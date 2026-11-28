@@ -1,0 +1,33 @@
+{
+  "hero-voice": { "query": "customer service headset smiling office" },
+  "hero-team": { "query": "team meeting modern office glass" },
+  "hero-code": { "query": "developer laptop code dark desk" },
+  "hero-city": { "query": "city skyline night aerial" },
+  "hero-phone": { "query": "person using smartphone night" },
+
+  "industry-healthcare": { "query": "hospital reception clinic" },
+  "industry-legal": { "query": "law office books desk" },
+  "industry-real-estate": { "query": "modern house exterior" },
+  "industry-sports": { "query": "stadium crowd night" },
+  "industry-transportation-logistics": { "query": "cargo trucks highway logistics" },
+  "industry-travel-tourism": { "query": "airport terminal travelers" },
+  "industry-retail-ecommerce": { "query": "retail store shopping" },
+  "industry-financial-services": { "query": "financial advisor meeting documents" },
+  "industry-education": { "query": "university students campus" },
+  "industry-manufacturing": { "query": "factory production line" },
+  "industry-hospitality": { "query": "hotel lobby" },
+  "industry-construction": { "query": "construction site crane" },
+  "industry-professional-services": { "query": "business consultants meeting" },
+
+  "service-ai-voice-agents": { "query": "call center headset" },
+  "service-ai-chatbots": { "query": "smartphone messaging hand" },
+  "service-rag-chatbots": { "query": "library bookshelves" },
+  "service-ai-automation": { "query": "workflow planning sticky notes" },
+  "service-mcp-integrations": { "query": "server rack cables" },
+  "service-ai-consulting": { "query": "workshop whiteboard strategy" },
+  "service-ksor": { "query": "abstract architecture lines" },
+  "service-web-development": { "query": "web design laptop" },
+  "service-mobile-app-development": { "query": "mobile app design smartphone" },
+
+  "chat-vs-rag": { "query": "archive documents shelves" }
+}
