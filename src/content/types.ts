@@ -60,6 +60,17 @@ export interface Service {
 
 export type IndustryStatus = "featured" | "proposed";
 
+export interface IndustryMetric {
+  value: string;
+  label: string;
+}
+
+export interface IndustryCapability {
+  title: string;
+  description: string;
+  icon: IconName;
+}
+
 export interface Industry {
   slug: string;
   name: string;
@@ -74,6 +85,12 @@ export interface Industry {
   guardrail?: string;
   palette: { from: string; to: string; accent: string };
   futureRoute: `/industries/${string}`;
+  /** Rich detail-page content. */
+  headline?: string;
+  subhead?: string;
+  metrics?: IndustryMetric[];
+  capabilities?: IndustryCapability[];
+  outcomes?: string[];
 }
 
 export interface TechItem {

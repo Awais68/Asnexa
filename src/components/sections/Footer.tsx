@@ -10,22 +10,23 @@ import { SocialIcon, socialIcons } from "@/components/ui/SocialIcon";
 
 const COPYRIGHT_YEAR = 2026;
 
-export function Footer() {
+/** `base` prefixes in-page anchors so the footer also works on subpages (pass "/"). */
+export function Footer({ base = "" }: { base?: string }) {
   const cols = [
     {
       title: "Services",
-      href: "#services",
-      links: topServices.map((s) => ({ label: s.name, href: `#service-${s.slug}` })),
+      href: `${base}#services`,
+      links: topServices.map((s) => ({ label: s.name, href: `${base}#service-${s.slug}` })),
     },
     {
       title: "Industries",
-      href: "#industries",
+      href: `${base}#industries`,
       links: industries.slice(0, 5).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
     },
     {
       title: "Our Tech",
-      href: "#technology",
-      links: techCategories.slice(0, 5).map((t) => ({ label: t.name, href: `#tech-${t.id}` })),
+      href: `${base}#technology`,
+      links: techCategories.slice(0, 5).map((t) => ({ label: t.name, href: `${base}#tech-${t.id}` })),
     },
   ];
 
@@ -47,7 +48,7 @@ export function Footer() {
             />
             <p className="mt-6 max-w-sm text-white/75">{company.description}</p>
             <div className="mt-7">
-              <CtaButton tone="light" />
+              <CtaButton tone="light" href={`${base}#start`} />
             </div>
             <ul className="mt-8 flex max-w-sm flex-wrap gap-2" aria-label="AsNexa on social media">
               {socials.map((s) => (
@@ -85,22 +86,22 @@ export function Footer() {
               </div>
             ))}
             <div>
-              <a href="#start" className="font-display text-lg font-semibold text-white hover:text-lilac-2">
+              <a href={`${base}#start`} className="font-display text-lg font-semibold text-white hover:text-lilac-2">
                 Contact
               </a>
               <ul className="mt-3 space-y-1">
                 <li>
-                  <a href="#start" className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
+                  <a href={`${base}#start`} className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
                     Project brief
                   </a>
                 </li>
                 <li>
-                  <a href="#markets" className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
+                  <a href={`${base}#markets`} className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
                     Markets we serve
                   </a>
                 </li>
                 <li>
-                  <a href="#faq" className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
+                  <a href={`${base}#faq`} className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
                     Quick answers
                   </a>
                 </li>

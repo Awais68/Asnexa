@@ -21,6 +21,20 @@ export const industries: Industry[] = [
     guardrail: "Gives no medical advice. Clinical questions always go to your staff.",
     palette: { from: "#E9E2FF", to: "#CFE3FF", accent: "#5632CF" },
     futureRoute: "/industries/healthcare",
+    headline: "Patient-first AI for modern healthcare operations.",
+    subhead:
+      "Reduce front-desk load, speed up scheduling, and keep every clinical decision with qualified staff.",
+    metrics: [
+      { value: "24/7", label: "Patient intake availability" },
+      { value: "< 30s", label: "Typical request routing" },
+      { value: "100%", label: "Clinical escalation to staff" },
+    ],
+    capabilities: [
+      { title: "Smart scheduling", description: "Book, reschedule, and confirm appointments across channels.", icon: "phone" },
+      { title: "Patient triage", description: "Collect symptoms and intent, then route safely to the right team.", icon: "workflow" },
+      { title: "Knowledge answers", description: "Answer admin questions from approved clinic documents.", icon: "library" },
+    ],
+    outcomes: ["Faster appointment handling", "Lower administrative burden", "Safer human handoff"],
   },
   {
     slug: "legal",
@@ -37,6 +51,20 @@ export const industries: Industry[] = [
     guardrail: "Gives no legal advice. Every inquiry is reviewed by your team.",
     palette: { from: "#F1E8FF", to: "#E2D6FF", accent: "#3F2A8C" },
     futureRoute: "/industries/legal",
+    headline: "AI intake that respects legal precision.",
+    subhead:
+      "Capture, qualify, and route inquiries with structured workflows while keeping attorneys in control.",
+    metrics: [
+      { value: "2x", label: "Faster initial intake" },
+      { value: "Structured", label: "Matter data capture" },
+      { value: "Human", label: "Attorney review required" },
+    ],
+    capabilities: [
+      { title: "Matter intake", description: "Collect case details through guided conversational flows.", icon: "message" },
+      { title: "Practice routing", description: "Sort inquiries by practice area and urgency.", icon: "workflow" },
+      { title: "Secure handoff", description: "Deliver clean summaries to your legal team for review.", icon: "plug" },
+    ],
+    outcomes: ["Cleaner intake data", "Faster response times", "Consistent client experience"],
   },
   {
     slug: "real-estate",
@@ -69,19 +97,33 @@ export const industries: Industry[] = [
     futureRoute: "/industries/sports",
   },
   {
-    slug: "transportation-logistics",
-    name: "Transportation & Logistics",
+    slug: "transportation",
+    name: "Transportation",
     icon: "truck",
     status: "featured",
     useCase: {
-      title: "Shipment updates",
+      title: "Shipment updates & dispatch coordination",
       description:
-        "Looks up shipment status, flags delays to dispatch and sends customers a plain-language update.",
+        "Looks up shipment status, flags delays to dispatch, and sends customers clear updates across voice and chat.",
     },
     sampleChip: "Shipment A-1042 · Delay flagged to dispatch",
-    services: ["ai-automation", "ai-voice-agents"],
+    services: ["ai-automation", "ai-voice-agents", "ai-chatbots"],
     palette: { from: "#E2ECFF", to: "#EFE6FF", accent: "#1F4FA8" },
-    futureRoute: "/industries/transportation-logistics",
+    futureRoute: "/industries/transportation",
+    headline: "Keep every shipment moving with intelligent coordination.",
+    subhead:
+      "Automate status updates, exception handling, and customer communication across your logistics operations.",
+    metrics: [
+      { value: "Real-time", label: "Status visibility" },
+      { value: "Auto", label: "Delay escalation" },
+      { value: "24/7", label: "Customer updates" },
+    ],
+    capabilities: [
+      { title: "Live tracking support", description: "Instant shipment answers from connected systems.", icon: "truck" },
+      { title: "Exception alerts", description: "Detect delays and notify dispatch before they escalate.", icon: "workflow" },
+      { title: "Customer comms", description: "Proactive voice and chat updates in plain language.", icon: "message" },
+    ],
+    outcomes: ["Fewer support calls", "Faster exception response", "Better customer transparency"],
   },
   {
     slug: "travel-tourism",
@@ -100,33 +142,93 @@ export const industries: Industry[] = [
   },
   // Proposed verticals: keep the "Proposed" label until confirmed.
   {
-    slug: "retail-ecommerce",
-    name: "Retail & E-commerce",
+    slug: "retail",
+    name: "Retail",
     icon: "cart",
-    status: "proposed",
+    status: "featured",
     useCase: {
-      title: "Order status & returns",
-      description: "Answers where-is-my-order questions and starts a return request for staff approval.",
+      title: "Order support & personalized shopping assistance",
+      description:
+        "Handles order status, returns, and product questions while escalating complex cases to your support team.",
     },
     sampleChip: "Order #20931 · Return requested",
-    services: ["ai-chatbots", "ai-automation"],
+    services: ["ai-chatbots", "ai-automation", "rag-chatbots"],
     palette: { from: "#FFE9F1", to: "#ECE4FF", accent: "#9C2C5A" },
-    futureRoute: "/industries/retail-ecommerce",
+    futureRoute: "/industries/retail",
+    headline: "Retail experiences that convert and support at scale.",
+    subhead:
+      "Give customers instant answers, smoother post-purchase support, and a consistent brand voice across channels.",
+    metrics: [
+      { value: "24/7", label: "Customer support coverage" },
+      { value: "Fast", label: "Order status resolution" },
+      { value: "Seamless", label: "Human escalation" },
+    ],
+    capabilities: [
+      { title: "Order & returns", description: "Automate WISMO, returns, and exchange workflows.", icon: "cart" },
+      { title: "Product guidance", description: "Answer product questions from approved catalogs and policies.", icon: "library" },
+      { title: "Support automation", description: "Route edge cases to agents with full conversation context.", icon: "workflow" },
+    ],
+    outcomes: ["Higher support efficiency", "Better customer experience", "Reduced repetitive tickets"],
   },
   {
-    slug: "financial-services",
-    name: "Financial Services",
+    slug: "finance",
+    name: "Finance",
     icon: "landmark",
-    status: "proposed",
+    status: "featured",
     useCase: {
-      title: "Document collection",
-      description: "Reminds clients which documents are still outstanding and files uploads for an advisor to check.",
+      title: "Client onboarding & document intelligence",
+      description:
+        "Automates intake, collects missing documents, answers policy questions from approved sources, and routes sensitive cases to advisors.",
     },
-    sampleChip: "2 of 5 documents received",
-    services: ["ai-automation"],
-    guardrail: "Gives no financial advice.",
-    palette: { from: "#E6EEF7", to: "#E9E3FF", accent: "#2C4766" },
-    futureRoute: "/industries/financial-services",
+    sampleChip: "KYC packet · 3 of 5 documents verified",
+    services: ["ai-automation", "rag-chatbots", "ai-chatbots"],
+    guardrail: "Gives no financial advice. Human review stays in the loop.",
+    palette: { from: "#E6EEF7", to: "#DCE8FF", accent: "#1E4D8C" },
+    futureRoute: "/industries/finance",
+    headline: "Secure, intelligent AI for financial workflows.",
+    subhead:
+      "Streamline onboarding, document collection, and client support while maintaining compliance and human oversight.",
+    metrics: [
+      { value: "60%", label: "Less manual document chasing" },
+      { value: "24/7", label: "Client query handling" },
+      { value: "Human", label: "Advisor oversight retained" },
+    ],
+    capabilities: [
+      { title: "Document intake", description: "Collect, track, and remind clients about missing KYC documents.", icon: "workflow" },
+      { title: "Knowledge assistant", description: "Answer policy/process questions from approved internal sources.", icon: "library" },
+      { title: "Advisor handoff", description: "Escalate sensitive requests with full context and audit trail.", icon: "plug" },
+    ],
+    outcomes: ["Faster onboarding cycles", "Reduced operational overhead", "Consistent compliant responses"],
+  },
+  {
+    slug: "insurance",
+    name: "Insurance",
+    icon: "scale",
+    status: "featured",
+    useCase: {
+      title: "Claims intake & policy support",
+      description:
+        "Captures claim details, answers coverage questions from approved policy documents, and escalates complex cases to licensed agents.",
+    },
+    sampleChip: "Claim #IN-2841 · Triage complete",
+    services: ["ai-chatbots", "rag-chatbots", "ai-voice-agents"],
+    guardrail: "Gives no legal or coverage advice. Licensed agents handle decisions.",
+    palette: { from: "#E8F4FF", to: "#E6E0FF", accent: "#245C94" },
+    futureRoute: "/industries/insurance",
+    headline: "Faster claims. Clearer policy support.",
+    subhead:
+      "Automate first-line claims intake and policy Q&A while keeping licensed agents in control of decisions.",
+    metrics: [
+      { value: "Fast", label: "First-notice-of-loss intake" },
+      { value: "24/7", label: "Policy support availability" },
+      { value: "Safe", label: "Escalation to licensed agents" },
+    ],
+    capabilities: [
+      { title: "Claims intake", description: "Capture FNOL details through voice or chat with structured data.", icon: "phone" },
+      { title: "Policy Q&A", description: "Answer coverage questions from approved policy documents.", icon: "library" },
+      { title: "Agent escalation", description: "Route complex or sensitive cases to licensed staff instantly.", icon: "workflow" },
+    ],
+    outcomes: ["Quicker claim triage", "Lower call center load", "Better policyholder experience"],
   },
   {
     slug: "education",

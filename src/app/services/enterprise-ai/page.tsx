@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { company } from "@/content/site";
+import { enterpriseFaqs, enterpriseHero } from "@/content/enterprise-ai";
+import { photo } from "@/lib/photos";
+import { Footer } from "@/components/sections/Footer";
+import { GlassDefs } from "@/components/enterprise/GlassDefs";
+import { MotionRoot } from "@/components/enterprise/MotionRoot";
+import { EnterpriseHero } from "@/components/enterprise/EnterpriseHero";
+import { PlatformMarquee } from "@/components/enterprise/PlatformMarquee";
+import { StatsRow } from "@/components/enterprise/StatsRow";
+import { Principle } from "@/components/enterprise/Principle";
+import { Challenges } from "@/components/enterprise/Challenges";
+import { Solutions } from "@/components/enterprise/Solutions";
+import { Process } from "@/components/enterprise/Process";
+import { EnterpriseFaq } from "@/components/enterprise/EnterpriseFaq";
+import { EnterpriseCta } from "@/components/enterprise/EnterpriseCta";
+
+const title = `Enterprise AI Development Services | ${company.name}`;
+
+export const metadata: Metadata = {
+  title,
+  description: enterpriseHero.lead,
+  alternates: company.siteUrl ? { canonical: "/services/enterprise-ai" } : undefined,
+  openGraph: { title, description: enterpriseHero.lead },
+};
+
+function FaqJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: enterpriseFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+export default function EnterpriseAiPage() {
+  return (
+    <>
+      <FaqJsonLd />
+      <GlassDefs />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <div className="ent on-dark">
+        <MotionRoot>
+          <main id="main" tabIndex={-1} className="outline-none">
+            <EnterpriseHero photo={photo("service-mcp-integrations") ?? null} />
+            <PlatformMarquee />
+            <StatsRow />
+            <Principle photo={photo("industry-professional-services") ?? null} />
+            <Challenges />
+            <Solutions photo={photo("service-ai-consulting") ?? null} />
+            <Process />
+            <EnterpriseFaq />
+            <EnterpriseCta />
+          </main>
+        </MotionRoot>
+      </div>
+      <Footer base="/" />
+    </>
+  );
+}

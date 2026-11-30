@@ -3,7 +3,7 @@ import { company } from "@/content/site";
 import { industries } from "@/content/industries";
 
 /** Only real, published routes. */
-const publishedRoutes = ["/", ...industries.map((i) => `/industries/${i.slug}`)];
+const publishedRoutes = ["/", "/services/enterprise-ai", ...industries.map((i) => `/industries/${i.slug}`)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!company.siteUrl) return [];
