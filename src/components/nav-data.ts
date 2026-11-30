@@ -35,16 +35,16 @@ export const megaMenus: MegaMenu[] = [
         .filter((s) => s.group === g.id)
         .map((s) => ({
           label: s.name,
-          href: `#service-${s.slug}`,
+          href: s.pendingApproval ? `#service-${s.slug}` : `/services/${s.slug}`,
           hint: s.pendingApproval ? "Description coming soon" : s.includes.slice(0, 2).join(" · "),
         })),
     })),
     featured: {
-      eyebrow: "Featured",
-      title: "See it working",
-      text: "Run a voice booking, a lead-to-CRM flow or a cited RAG answer, all with sample data.",
-      href: "#demo",
-      cta: "Open the demo",
+      eyebrow: "Enterprise",
+      title: "Enterprise AI Development",
+      text: "Governance, audit trails, legacy integration and an operating model for after launch.",
+      href: "/services/enterprise-ai",
+      cta: "Explore Enterprise AI",
     },
   },
   {
@@ -97,4 +97,5 @@ export const megaMenus: MegaMenu[] = [
 export const simpleLinks: NavLink[] = [
   { label: "About", href: "#about" },
   { label: "ROI", href: "#roi" },
+  { label: "All Services", href: "/services" },
 ];

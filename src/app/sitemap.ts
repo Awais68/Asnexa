@@ -1,15 +1,27 @@
 import type { MetadataRoute } from "next";
 import { company } from "@/content/site";
+import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 
-/** Only real, published routes. */
-const publishedRoutes = ["/", "/services/enterprise-ai", ...industries.map((i) => `/industries/${i.slug}`)];
+const serviceRoutes = services
+  .filter((s) => !s.pendingApproval)
+  .map((s) => `/services/${s.slug}`);
+
+const publishedRoutes = [
+  "/",
+  "/services",
+  ...serviceRoutes,
+  "/services/enterprise-ai",
+  ...industries.map((i) => `/industries/${i.slug}`),
+];
+
+const unique = [...new Set(publishedRoutes)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!company.siteUrl) return [];
-  return publishedRoutes.map((path) => ({
+  return unique.map((path) => ({
     url: new URL(path, company.siteUrl!).toString(),
     changeFrequency: "monthly",
-    priority: path === "/" ? 1 : 0.7,
+    priority: path === "/" ? 1 : path === "/services" ? 0.9 : 0.7,
   }));
 }
