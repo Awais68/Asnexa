@@ -1,6 +1,13 @@
 import type { FaqItem } from "./types";
 
 /**
+ * Copyright year. A literal, not `new Date()`: this version of Next.js treats
+ * the current time as an unstable value during prerendering and will fail the
+ * build rather than bake a stale year into static HTML.
+ */
+export const copyrightYear = 2026;
+
+/**
  * Company-level facts. Only verified details belong here. Unknown values stay
  * null so nothing invented reaches metadata or structured data.
  */

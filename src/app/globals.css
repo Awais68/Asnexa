@@ -631,3 +631,376 @@ html[data-motion="on"] .marquee__track {
 .acc-panel > div {
   overflow: hidden;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ASNEXA DESIGN SYSTEM — dark navy theme, liquid glass UI kit
+   Scope: everything below is additive and opt-in via `.theme-navy`, so the
+   phase-one light pages keep rendering exactly as before. See /design-system.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* --- Surfaces: one navy base, two raised steps --- */
+  --color-navy: #060b1a;
+  --color-navy-2: #0a1226;
+  --color-navy-3: #121c3c;
+  --color-navy-4: #1b2854;
+
+  /* --- The single accent, expressed as two gradient stops --- */
+  --color-cyan: #3fe0ff;
+  --color-cyan-soft: #9ef0ff;
+  --color-iris: #7c5cff;
+  --color-iris-soft: #b9a4ff;
+
+  /* --- Warm off-white text ramp --- */
+  --color-cream: #f7f3ec;
+  --color-cream-2: #d9d4cc;
+  --color-cream-3: #a6a2a0;
+
+  /* --- Display type scale (serif headings) --- */
+  --text-d1: clamp(2.85rem, 7.2vw, 5.75rem);
+  --text-d1--line-height: 0.96;
+  --text-d1--letter-spacing: -0.032em;
+  --text-d2: clamp(2.2rem, 4.8vw, 3.75rem);
+  --text-d2--line-height: 1.04;
+  --text-d2--letter-spacing: -0.026em;
+  --text-d3: clamp(1.6rem, 2.6vw, 2.25rem);
+  --text-d3--line-height: 1.12;
+  --text-d3--letter-spacing: -0.02em;
+  --text-eyebrow: 0.72rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.26em;
+
+  /* --- Geometry + motion --- */
+  --radius-glass: 1.75rem;
+  --radius-glass-lg: 2.25rem;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --shadow-glass: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 40px 80px -36px rgb(0 0 0 / 0.8);
+}
+
+/* Theme scope. Put it on the outermost wrapper of a dark page. */
+.theme-navy {
+  color-scheme: dark;
+  --navy: var(--color-navy);
+  --navy-2: var(--color-navy-2);
+  --navy-3: var(--color-navy-3);
+  --accent-grad: linear-gradient(100deg, var(--color-cyan), var(--color-iris));
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.18);
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+}
+.theme-navy ::selection {
+  background: var(--color-iris);
+  color: var(--color-cream);
+}
+.theme-navy :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--color-cyan-soft);
+}
+
+/* ---------- Layout rhythm ---------- */
+.shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+.shell-narrow {
+  max-width: 56rem;
+}
+.section {
+  position: relative;
+  padding-block: 5rem;
+}
+@media (min-width: 640px) {
+  .section {
+    padding-block: 7rem;
+  }
+}
+.section-tight {
+  padding-block: 3.5rem;
+}
+
+/* ---------- Accent text + rules ---------- */
+.accent-text {
+  background-image: var(--accent-grad, linear-gradient(100deg, #3fe0ff, #7c5cff));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.accent-rule {
+  height: 1px;
+  background-image: linear-gradient(90deg, transparent, var(--color-iris-soft), transparent);
+}
+.accent-dot {
+  background-image: var(--accent-grad, linear-gradient(100deg, #3fe0ff, #7c5cff));
+}
+
+/* ---------- Liquid glass: distortion only on hover ----------
+   The base `.lglass` material is defined above (shared with the enterprise
+   page). `.glass-distort` adds the feTurbulence/feDisplacementMap warped sheen
+   and fades it in on hover/focus so idle paint cost stays at zero. */
+@layer components {
+  /* The sheen is inset -8%, so the host must clip it — otherwise it escapes
+     any card that is not already `overflow: clip` and widens the document. */
+  .glass-distort {
+    overflow: clip;
+  }
+  .glass-distort::after {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      radial-gradient(45% 45% at var(--mx, 50%) var(--my, 30%), rgb(255 255 255 / 0.22), transparent 70%),
+      linear-gradient(115deg, transparent 32%, rgb(159 240 255 / 0.18) 48%, transparent 64%);
+    filter: url(#ds-distort);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out-soft);
+    pointer-events: none;
+  }
+  .glass-distort:hover::after,
+  .glass-distort:focus-within::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass-distort::after {
+      filter: none;
+    }
+  }
+  /* A flat, cheap fallback where backdrop-filter is unavailable. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-distort::after {
+      display: none;
+    }
+  }
+
+  /* Hairline border variant for list rows and nav shells. */
+  .lglass-thin {
+    background: rgb(255 255 255 / 0.04);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+  }
+}
+
+/* ---------- Background fields ---------- */
+.navy-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+}
+.navy-aurora {
+  background-image:
+    radial-gradient(55% 45% at 78% 18%, rgb(124 92 255 / 0.34), transparent 70%),
+    radial-gradient(45% 40% at 14% 72%, rgb(63 224 255 / 0.18), transparent 70%),
+    radial-gradient(40% 45% at 52% 108%, rgb(124 92 255 / 0.2), transparent 70%);
+}
+.navy-noise {
+  background-image: radial-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* ---------- Duotone photo treatment (keeps every image on-theme) ---------- */
+.duotone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(160deg, rgb(6 11 26 / 0.3), rgb(6 11 26 / 0.86)),
+    linear-gradient(100deg, rgb(63 224 255 / 0.14), rgb(124 92 255 / 0.3));
+  mix-blend-mode: normal;
+}
+.duotone-soft {
+  background: linear-gradient(to top, rgb(6 11 26 / 0.92), rgb(6 11 26 / 0.15) 65%, transparent);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CLIP-PATH / SHAPE-OUTSIDE TECHNIQUES (1–5)
+   Decorative and hero use only — never applied to body copy itself, only to
+   the floated figure the copy flows around. All five collapse to normal flow
+   below 768px, and each is guarded by @supports (shape-outside: circle(50%)).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1 — circle(50%) float with shape-margin (stat badge) */
+.shape-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 12.5rem;
+  height: 12.5rem;
+  margin: 0 auto 1.5rem;
+  clip-path: circle(50%);
+  text-align: center;
+}
+
+/* 2 — polygon() float with an identical clip-path (angled figure) */
+.shape-poly {
+  --poly: polygon(0 0, 100% 0, 74% 100%, 0 100%);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius-glass);
+  overflow: hidden;
+}
+
+/* 3 — inverted (evenodd) clip-path: a panel with a notch cut out of it */
+.shape-cutout {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    2rem 2rem,
+    2rem calc(100% - 2rem),
+    calc(100% - 2rem) calc(100% - 2rem),
+    calc(100% - 2rem) 2rem,
+    2rem 2rem
+  );
+  clip-rule: evenodd;
+}
+.shape-notch {
+  /* A single corner bitten out — readable on small screens too. */
+  clip-path: polygon(0 0, calc(100% - 4.5rem) 0, 100% 4.5rem, 100% 100%, 0 100%);
+}
+
+/* 4 — two opposing floats so a pull-quote is squeezed from both sides */
+.shape-quote-l,
+.shape-quote-r {
+  display: none;
+}
+
+/* 5 — external SVG shape-outside + inline SVG clipPath (organic hero shape) */
+.shape-organic {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 1.5rem;
+}
+.shape-organic__clip {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#ds-organic);
+}
+
+@supports (shape-outside: circle(50%)) {
+  @media (min-width: 768px) {
+    .shape-circle {
+      float: left;
+      width: 200px;
+      height: 200px;
+      margin: 0.25rem 1rem 0.5rem 0;
+      shape-outside: circle(50%);
+      shape-margin: 10px;
+    }
+    .shape-circle-right {
+      float: right;
+      margin: 0.25rem 0 0.5rem 1rem;
+    }
+
+    .shape-poly {
+      float: left;
+      width: 46%;
+      margin: 0 1.75rem 1rem 0;
+      border-radius: 0;
+      clip-path: var(--poly);
+      shape-outside: var(--poly);
+      shape-margin: 14px;
+    }
+    .shape-poly-right {
+      --poly: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
+      float: right;
+      margin: 0 0 1rem 1.75rem;
+    }
+
+    .shape-quote-l,
+    .shape-quote-r {
+      display: block;
+      width: 22%;
+      height: 14rem;
+      shape-margin: 16px;
+    }
+    .shape-quote-l {
+      float: left;
+      --poly: polygon(0 0, 100% 12%, 100% 88%, 0 100%);
+      clip-path: var(--poly);
+      shape-outside: var(--poly);
+    }
+    .shape-quote-r {
+      float: right;
+      --poly: polygon(0 12%, 100% 0, 100% 100%, 0 88%);
+      clip-path: var(--poly);
+      shape-outside: var(--poly);
+    }
+
+    .shape-organic {
+      float: right;
+      width: 44%;
+      aspect-ratio: auto;
+      height: 34rem;
+      margin: 0 0 1rem 1.5rem;
+      shape-outside: url(/shapes/hero-organic.svg);
+      shape-image-threshold: 0.5;
+      shape-margin: 18px;
+    }
+    .shape-organic-left {
+      float: left;
+      margin: 0 1.5rem 1rem 0;
+    }
+  }
+}
+
+/* ---------- Split-text reveal (GSAP swaps the custom property) ---------- */
+.split-line {
+  display: block;
+  overflow: hidden;
+}
+.split-line > span {
+  display: block;
+  will-change: transform;
+}
+
+/* ---------- Magnetic button ---------- */
+.magnetic {
+  transition: transform 0.35s var(--ease-out-soft);
+  will-change: transform;
+}
+
+/* ---------- Horizontal scroll showcase (archetype C) ----------
+   GSAP pins the section and translates the track. Without JS, or with motion
+   off, the track stays a normal swipeable overflow rail. */
+.hrail {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-inline: 1.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+.hrail > * {
+  flex: 0 0 min(82vw, 30rem);
+  scroll-snap-align: center;
+}
+[data-hscroll="pinned"] .hrail {
+  overflow-x: visible;
+  scroll-snap-type: none;
+  padding-inline: 0;
+}
+
+/* ---------- Pinned timeline (archetype F) ---------- */
+.tl-spine {
+  background-image: linear-gradient(to bottom, transparent, var(--color-iris-soft) 12%, var(--color-cyan) 88%, transparent);
+}

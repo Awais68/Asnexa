@@ -1,0 +1,50 @@
+import { SplitText } from "./SplitText";
+
+/**
+ * Eyebrow + display heading + intro. The heading id is required: sections are
+ * labelled by it, which is what makes the page navigable by landmark.
+ */
+export function SectionHeader({
+  id,
+  eyebrow,
+  title,
+  intro,
+  align = "left",
+  split = false,
+  as = "h2",
+  className = "",
+}: {
+  id: string;
+  eyebrow?: string;
+  title: React.ReactNode;
+  intro?: React.ReactNode;
+  align?: "left" | "center";
+  /** Animate the title in line by line. Pass a string title when using this. */
+  split?: boolean;
+  as?: "h1" | "h2" | "h3";
+  className?: string;
+}) {
+  const Heading = as;
+  const centered = align === "center";
+
+  return (
+    <div
+      data-reveal
+      className={`max-w-3xl ${centered ? "mx-auto text-center" : ""} ${className}`}
+      data-split={split ? "" : undefined}
+    >
+      {eyebrow && (
+        <p className="font-mono text-eyebrow font-medium uppercase text-cyan-soft">
+          {eyebrow}
+        </p>
+      )}
+      <Heading
+        id={id}
+        className={`mt-3 font-display text-d2 font-medium text-balance text-cream ${as === "h1" ? "text-d1" : ""}`}
+      >
+        {split && typeof title === "string" ? <SplitText text={title} /> : title}
+      </Heading>
+      {intro && <p className="mt-5 text-lg leading-relaxed text-pretty text-cream-2">{intro}</p>}
+    </div>
+  );
+}

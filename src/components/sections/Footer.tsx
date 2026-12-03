@@ -2,13 +2,11 @@ import Image from "next/image";
 import { topServices } from "@/content/services";
 import { industries } from "@/content/industries";
 import { techCategories } from "@/content/technology";
-import { company, socials } from "@/content/site";
+import { company, copyrightYear, socials } from "@/content/site";
 import { FooterVisual } from "@/components/three/FooterVisual";
 import { MotionToggle } from "@/components/MotionToggle";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { SocialIcon, socialIcons } from "@/components/ui/SocialIcon";
-
-const COPYRIGHT_YEAR = 2026;
 
 /** `base` prefixes in-page anchors so the footer also works on subpages (pass "/"). */
 export function Footer({ base = "" }: { base?: string }) {
@@ -128,7 +126,7 @@ export function Footer({ base = "" }: { base?: string }) {
         </div>
         <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {COPYRIGHT_YEAR} {company.name}. Demos on this page are simulations using fictional data.
+            © {copyrightYear} {company.name}. Demos on this page are simulations using fictional data.
           </p>
           <MotionToggle tone="dark" />
         </div>
