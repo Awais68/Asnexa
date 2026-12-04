@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { preselectService } from "@/lib/brief-store";
-import { CtaButton } from "./ui/CtaButton";
+import { Button } from "@/components/kit/Button";
 
 const currencies = { USD: "$", CAD: "C$", GBP: "£", EUR: "€", AED: "AED " } as const;
 type Currency = keyof typeof currencies;
@@ -37,6 +37,10 @@ const defaults = { volume: 3000, minutes: 6, rate: 30, share: 40, running: 900, 
 /**
  * Back-of-envelope ROI from the visitor's own numbers. Pure arithmetic in the
  * browser; nothing is sent. Copy is explicit that this is not a quote.
+ *
+ * Token-driven: the controls sit on glass and the results panel on `--panel`,
+ * so the same component is correct in both themes — there is no light-only or
+ * dark-only branch anywhere in it.
  */
 export function RoiCalculator() {
   const id = useId();
@@ -61,10 +65,10 @@ export function RoiCalculator() {
     f.unit === "money" ? money(n) : f.unit === "pct" ? `${n}%` : f.unit === "min" ? `${n} min` : n.toLocaleString("en-US");
 
   return (
-    <div className="grid overflow-hidden rounded-[2rem] border border-ink/8 bg-white shadow-[0_40px_90px_-50px_rgba(40,20,110,0.45)] lg:grid-cols-[1.15fr_1fr]">
+    <div className="lglass grid overflow-hidden rounded-glass-lg lg:grid-cols-[1.15fr_1fr]">
       <div className="p-6 sm:p-9">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex rounded-full bg-lav p-1" role="radiogroup" aria-label="What would AI handle?">
+          <div className="lglass-thin flex rounded-full p-1" role="radiogroup" aria-label="What would AI handle?">
             {workloads.map((w) => (
               <button
                 key={w.id}
@@ -73,19 +77,21 @@ export function RoiCalculator() {
                 aria-checked={workload === w.id}
                 onClick={() => setWorkload(w.id)}
                 className={`min-h-10 rounded-full px-4 text-sm font-semibold transition-colors ${
-                  workload === w.id ? "bg-ink text-white" : "text-ink-2 hover:text-ink"
+                  workload === w.id
+                    ? "bg-accent-2 text-on-accent"
+                    : "text-muted hover:text-text"
                 }`}
               >
                 {w.label}
               </button>
             ))}
           </div>
-          <label className="flex items-center gap-2 text-sm font-semibold text-ink-2">
+          <label className="flex items-center gap-2 text-sm font-semibold text-muted">
             Currency
             <select
               value={cur}
               onChange={(e) => setCur(e.target.value as Currency)}
-              className="min-h-10 rounded-full border border-ink/15 bg-paper px-3 text-ink"
+              className="min-h-10 rounded-full border border-line-strong bg-surface px-3 text-text"
             >
               {Object.keys(currencies).map((c) => (
                 <option key={c}>{c}</option>
@@ -101,26 +107,38 @@ export function RoiCalculator() {
             return (
               <div key={f.key}>
                 <div className="flex items-baseline justify-between gap-3">
-                  <label htmlFor={`${id}-${f.key}`} className="text-sm font-semibold text-ink">
+                  <label htmlFor={`${id}-${f.key}`} className="text-sm font-semibold text-text">
                     {f.label}
                   </label>
-                  <output htmlFor={`${id}-${f.key}`} className="font-mono text-sm font-medium tabular-nums text-violet">
+                  <output htmlFor={`${id}-${f.key}`} className="font-mono text-sm font-medium tabular-nums text-accent">
                     {fmt(f, val)}
                   </output>
                 </div>
-                <input
-                  id={`${id}-${f.key}`}
-                  type="range"
-                  min={f.min}
-                  max={f.max}
-                  step={f.step}
-                  value={val}
-                  onChange={(e) => setV((p) => ({ ...p, [f.key]: Number(e.target.value) }))}
-                  className="range mt-3"
-                  style={{ "--fill": `${fill}%` } as React.CSSProperties}
-                  aria-describedby={`${id}-${f.key}-hint`}
-                />
-                <p id={`${id}-${f.key}-hint`} className="mt-1.5 text-xs text-ink-3">
+                {/* The track and its filled portion are two solid blocks behind a
+                    transparent-track input, so progress needs no two-stop gradient. */}
+                <div className="relative mt-3">
+                  <span
+                    aria-hidden="true"
+                    className="range-track pointer-events-none absolute inset-x-0 top-1/2 h-[0.4rem] -translate-y-1/2 rounded-full"
+                  >
+                    <span
+                      className="range-fill absolute inset-y-0 left-0 rounded-full"
+                      style={{ width: `${fill}%` }}
+                    />
+                  </span>
+                  <input
+                    id={`${id}-${f.key}`}
+                    type="range"
+                    min={f.min}
+                    max={f.max}
+                    step={f.step}
+                    value={val}
+                    onChange={(e) => setV((p) => ({ ...p, [f.key]: Number(e.target.value) }))}
+                    className="range relative"
+                    aria-describedby={`${id}-${f.key}-hint`}
+                  />
+                </div>
+                <p id={`${id}-${f.key}-hint`} className="mt-1.5 text-xs text-faint">
                   {f.hint}
                 </p>
               </div>
@@ -129,42 +147,40 @@ export function RoiCalculator() {
         </div>
       </div>
 
-      <div className="on-dark relative isolate flex flex-col bg-plum p-6 text-white sm:p-9">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 opacity-40 [background:radial-gradient(70%_50%_at_100%_0%,rgba(185,164,255,0.35),transparent_70%)]"
-        />
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-lilac-2">Estimated monthly impact</p>
+      <div className="relative isolate flex flex-col bg-panel p-6 sm:p-9">
+        <p className="font-mono text-eyebrow uppercase text-accent-soft">Estimated monthly impact</p>
         <div aria-live="polite" className="mt-4">
-          <p className="font-display text-5xl font-medium tracking-tight tabular-nums sm:text-6xl">{money(r.net)}</p>
-          <p className="mt-1 text-white/70">net saving per month, after running costs</p>
+          <p className="font-display text-5xl font-medium tracking-tight tabular-nums text-text sm:text-6xl">
+            {money(r.net)}
+          </p>
+          <p className="mt-1 text-muted">net saving per month, after running costs</p>
         </div>
 
-        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10">
+        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-line">
           {[
             { k: "Staff hours freed", val: `${Math.round(r.hours).toLocaleString("en-US")} h` },
             { k: "Gross saving", val: money(r.gross) },
             { k: "Payback", val: r.payback === null ? "Not yet" : r.payback < 1 ? "< 1 month" : `${r.payback.toFixed(1)} months` },
             { k: "First-year return", val: r.roi === null ? "–" : `${Math.round(r.roi)}%` },
           ].map((s) => (
-            <div key={s.k} className="bg-plum-2/80 p-4">
-              <dt className="text-xs text-white/60">{s.k}</dt>
-              <dd className="mt-1 font-display text-2xl font-medium tabular-nums">{s.val}</dd>
+            <div key={s.k} className="bg-surface p-4">
+              <dt className="text-xs text-faint">{s.k}</dt>
+              <dd className="mt-1 font-display text-2xl font-medium tabular-nums text-text">{s.val}</dd>
             </div>
           ))}
         </dl>
 
-        <p className="mt-6 text-sm leading-relaxed text-white/60">
-          First-year net: <span className="font-semibold text-white">{money(r.year1)}</span>. This is arithmetic on your
+        <p className="mt-6 text-sm leading-relaxed text-faint">
+          First-year net: <span className="font-semibold text-text">{money(r.year1)}</span>. This is arithmetic on your
           inputs, not a quote or a promised result. We firm it up with real numbers during discovery.
         </p>
         <div className="mt-auto pt-8">
-          <CtaButton
-            tone="light"
+          <Button
+            href="/contact"
             onClick={() => preselectService(workloads.find((w) => w.id === workload)!.service)}
           >
             Check these numbers with us
-          </CtaButton>
+          </Button>
         </div>
       </div>
     </div>

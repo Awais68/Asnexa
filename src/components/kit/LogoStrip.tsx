@@ -27,12 +27,15 @@ export function LogoStrip({
         <li
           key={item.name}
           data-stagger-item
-          className="lglass-thin flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl px-3 py-4 text-center transition-colors duration-300 hover:bg-white/[0.08]"
+          className="lglass-thin flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl px-3 py-4 text-center transition-colors duration-300 hover:bg-raise-2"
         >
-          <span className="grid size-7 place-items-center [&_svg]:size-6 [&_svg]:brightness-0 [&_svg]:invert">
+          <span // brightness-0 flattens each brand mark to a single ink colour so the
+            // strip reads as one row; the invert that lifts it to white is the
+            // dark theme's job only.
+            className="grid size-7 place-items-center [&_svg]:size-6 [&_svg]:brightness-0 dark:[&_svg]:invert">
             <TechLogo name={item.name} logo={item.logo} className="size-6" />
           </span>
-          <span className="text-xs font-medium text-cream-2">{item.name}</span>
+          <span className="text-xs font-medium text-muted">{item.name}</span>
         </li>
       ))}
     </ul>

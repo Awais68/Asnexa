@@ -53,7 +53,7 @@ export function Accordion({
             key={item.title}
             data-stagger-item
             data-glass
-            className={`lglass rounded-2xl transition-colors duration-300 ${isOpen ? "bg-white/[0.07]" : ""}`}
+            className={`lglass rounded-2xl transition-colors duration-300 ${isOpen ? "bg-raise-2" : ""}`}
           >
             <h3>
               <button
@@ -65,14 +65,14 @@ export function Accordion({
                 onKeyDown={(e) => onKey(e, i)}
                 className="flex min-h-16 w-full items-center gap-4 px-5 py-4 text-left"
               >
-                {numbered && <span className="font-mono text-sm text-cyan">{String(i + 1).padStart(2, "0")}</span>}
-                <span className="flex-1 font-display text-lg font-medium leading-snug text-cream sm:text-xl">
+                {numbered && <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>}
+                <span className="flex-1 font-display text-lg font-medium leading-snug text-text sm:text-xl">
                   {item.title}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 transition-all duration-300 ${
-                    isOpen ? "rotate-45 bg-[linear-gradient(100deg,var(--color-cyan),var(--color-iris))] text-navy" : "text-cream"
+                  className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line-strong transition-all duration-300 ${
+                    isOpen ? "rotate-45 bg-accent-2 text-on-accent" : "text-text"
                   }`}
                 >
                   <Plus className="size-4" />
@@ -82,9 +82,9 @@ export function Accordion({
             <div id={panel} role="region" aria-labelledby={btn} className="acc-panel" data-open={isOpen} inert={!isOpen}>
               <div>
                 <div className={`px-5 pb-5 ${numbered ? "sm:pl-14" : ""}`}>
-                  <p className="leading-relaxed text-cream-2">{item.body}</p>
+                  <p className="leading-relaxed text-muted">{item.body}</p>
                   {item.answer && (
-                    <p className="mt-3 flex items-start gap-2 text-sm font-medium text-cyan-soft">
+                    <p className="mt-3 flex items-start gap-2 text-sm font-medium text-accent-soft">
                       <CornerDownRight aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                       {item.answer}
                     </p>

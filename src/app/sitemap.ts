@@ -9,11 +9,20 @@ const serviceRoutes = services
 
 const publishedRoutes = [
   "/",
+  "/contact",
+  "/company/about",
+  "/company/careers",
+  "/work",
+  "/insights",
   "/services",
   ...serviceRoutes,
   "/services/enterprise-ai",
   ...industries.map((i) => `/industries/${i.slug}`),
 ];
+
+/** Rough priority bands. /design-system is noindex and never listed. */
+const priorityFor = (path: string) =>
+  path === "/" ? 1 : path === "/contact" || path === "/services" ? 0.9 : 0.7;
 
 const unique = [...new Set(publishedRoutes)];
 
@@ -22,6 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return unique.map((path) => ({
     url: new URL(path, company.siteUrl!).toString(),
     changeFrequency: "monthly",
-    priority: path === "/" ? 1 : path === "/services" ? 0.9 : 0.7,
+    priority: priorityFor(path),
   }));
 }

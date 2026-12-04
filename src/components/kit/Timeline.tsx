@@ -42,7 +42,7 @@ export function Timeline({
             <div className={centered ? "md:px-2" : ""}>
               <span
                 aria-hidden="true"
-                className={`absolute left-0 top-1 grid size-11 place-items-center rounded-full border border-white/15 bg-navy-3 font-mono text-sm text-cyan ${
+                className={`absolute left-0 top-1 grid size-11 place-items-center rounded-full border border-line-strong bg-panel font-mono text-sm text-accent ${
                   centered ? "md:left-1/2 md:-translate-x-1/2" : ""
                 }`}
               >
@@ -50,12 +50,12 @@ export function Timeline({
               </span>
               <div data-stagger-item data-glass className="lglass glass-distort rounded-glass p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-d3 font-medium leading-tight text-cream">{p.title}</h3>
-                  {p.duration && <span className="font-mono text-xs text-cream-3">{p.duration}</span>}
+                  <h3 className="font-display text-d3 font-medium leading-tight text-text">{p.title}</h3>
+                  {p.duration && <span className="font-mono text-xs text-faint">{p.duration}</span>}
                 </div>
-                <p className="mt-3 leading-relaxed text-cream-2">{p.body}</p>
-                <p className="mt-4 flex flex-wrap items-baseline gap-2 rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm text-cream-2">
-                  <span className="font-mono text-eyebrow uppercase text-cyan-soft">Output</span>
+                <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
+                <p className="mt-4 flex flex-wrap items-baseline gap-2 rounded-2xl border border-line-strong bg-raise px-4 py-2.5 text-sm text-muted">
+                  <span className="font-mono text-eyebrow uppercase text-accent-soft">Output</span>
                   {p.output}
                 </p>
               </div>

@@ -20,13 +20,15 @@ export function TechLogo({ name, logo, className = "size-5" }: { name: string; l
     return (
       <span
         aria-hidden="true"
-        className={`${className} inline-flex shrink-0 items-center justify-center rounded-md bg-ink font-mono text-[0.55rem] font-semibold text-white`}
+        className={`${className} inline-flex shrink-0 items-center justify-center rounded-md bg-text font-mono text-[0.55rem] font-semibold text-bg`}
       >
         {name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)}
       </span>
     );
   }
-  const color = darkHex(icon.hex) ? "#221a35" : `#${icon.hex}`;
+  // The strip flattens marks to one ink colour anyway (see LogoStrip), so a
+  // too-dark brand hex only matters on the pages that render a mark raw.
+  const color = darkHex(icon.hex) ? "currentColor" : `#${icon.hex}`;
   return (
     <svg role="img" aria-hidden="true" viewBox="0 0 24 24" className={`${className} shrink-0`} fill={color}>
       <path d={icon.path} />

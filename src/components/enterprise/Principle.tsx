@@ -7,7 +7,7 @@ export function Principle({ photo }: { photo: PhotoRecord | null }) {
     <section aria-labelledby="ent-principle" className="relative overflow-hidden bg-[var(--navy-2)] py-20 sm:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_60%_at_15%_40%,rgb(86_50_207/0.25),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[var(--navy-2)]"
       />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div data-reveal className="flow-root">
@@ -19,9 +19,9 @@ export function Principle({ photo }: { photo: PhotoRecord | null }) {
                 alt="Colleagues around a table with pens in hand, reviewing documents before signing off"
               />
             ) : (
-              <div className="absolute inset-0 bg-gradient-to-br from-violet to-plum" />
+              <div className="absolute inset-0 bg-violet" />
             )}
-            <div className="absolute inset-0 bg-[linear-gradient(160deg,transparent_40%,rgb(7_11_26/0.75))]" />
+            <div className="absolute inset-0 bg-scrim" />
           </div>
 
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-lilac">{p.eyebrow}</p>

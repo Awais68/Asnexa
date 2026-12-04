@@ -84,6 +84,12 @@ try {
   }
   for (const [key, rec] of Object.entries(photos)) {
     if (rec.tracked) continue;
+    // A hand-added slot can have no download endpoint. Warn and move on rather
+    // than throwing, which would strand every slot queued behind it.
+    if (!rec.downloadLocation) {
+      console.warn(`${key}: no downloadLocation — added by hand? Skipping the download ping.`);
+      continue;
+    }
     const sep = rec.downloadLocation.includes("?") ? "&" : "?";
     await api(`${new URL(rec.downloadLocation).pathname}${new URL(rec.downloadLocation).search}${sep}`.replace(/[?&]$/, ""));
     rec.tracked = true;

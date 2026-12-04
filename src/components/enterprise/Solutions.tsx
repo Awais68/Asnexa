@@ -52,7 +52,7 @@ export function Solutions({ photo }: { photo: PhotoRecord | null }) {
                       alt="Team members pointing at notes on a wall during a strategy workshop"
                       className="transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--navy-2)]/70 to-transparent" />
+                    <div className="absolute inset-0 bg-scrim" />
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-7">

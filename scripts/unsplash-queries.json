@@ -85,5 +85,101 @@
   },
   "industry-retail": {
     "query": "retail store shopping experience"
+  },
+  "home-principle": {
+    "query": "engineer reviewing documents desk signature"
+  },
+  "about-figure": {
+    "query": "architect studio drafting table daylight"
+  },
+  "about-studio": {
+    "query": "small design studio workspace plants"
+  },
+  "about-team": {
+    "query": "colleagues whiteboard discussion office"
+  },
+  "contact-hero": {
+    "query": "video call laptop headset home office"
+  },
+  "work-hero": {
+    "query": "control room monitors dashboards"
+  },
+  "work-voice": {
+    "query": "receptionist desk phone hotel"
+  },
+  "work-ops": {
+    "query": "warehouse scanner inventory worker"
+  },
+  "work-knowledge": {
+    "query": "archive shelves documents library"
+  },
+  "work-compliance": {
+    "query": "auditor paperwork magnifying desk"
+  },
+  "work-field": {
+    "query": "field technician tablet site inspection"
+  },
+  "work-retail": {
+    "query": "shop assistant tablet counter"
+  },
+  "insights-hero": {
+    "query": "notebook pen desk writing dark"
+  },
+  "insights-featured": {
+    "query": "server room fibre optic cables"
+  },
+  "insights-evals": {
+    "query": "laboratory measurement instrument dials"
+  },
+  "insights-governance": {
+    "query": "courthouse columns architecture"
+  },
+  "insights-retrieval": {
+    "query": "card catalogue drawers index"
+  },
+  "insights-voice": {
+    "query": "microphone studio recording closeup"
+  },
+  "insights-cost": {
+    "query": "calculator spreadsheet desk finance"
+  },
+  "careers-studio": {
+    "query": "developer pair programming two monitors"
+  },
+  "careers-craft": {
+    "query": "woodworker hands tools workshop"
+  },
+  "careers-remote": {
+    "query": "person working laptop window city view"
+  },
+  "voice-hero": {
+    "query": "call centre agent headset desk"
+  },
+  "voice-call": {
+    "query": "woman talking on phone office window"
+  },
+  "voice-floor": {
+    "query": "contact centre operations open office"
+  },
+  "voice-reception": {
+    "query": "clinic reception desk appointment"
+  },
+  "voice-waveform": {
+    "query": "audio mixing console studio"
+  },
+  "voice-dispatch": {
+    "query": "logistics dispatch control room screens"
+  },
+  "voice-review": {
+    "query": "two colleagues reviewing laptop screen"
+  },
+  "voice-telephony": {
+    "query": "server room network infrastructure"
+  },
+  "voice-outbound": {
+    "query": "man headset laptop home office call"
+  },
+  "voice-handoff": {
+    "query": "support agent helping customer desk"
   }
 }

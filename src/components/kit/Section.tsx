@@ -26,8 +26,8 @@ export function Section({
 }) {
   const tones = {
     base: "",
-    raised: "bg-navy-2",
-    deep: "bg-navy-3",
+    raised: "bg-surface",
+    deep: "bg-panel",
   } as const;
 
   return (

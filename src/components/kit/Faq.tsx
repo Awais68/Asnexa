@@ -30,15 +30,15 @@ export function Faq({
           {items.map((f, i) => (
             <details key={f.q} data-stagger-item open={i === 0} className="lglass group rounded-2xl">
               <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
-                <span className="flex-1 font-display text-lg font-medium leading-snug text-cream">{f.q}</span>
+                <span className="flex-1 font-display text-lg font-medium leading-snug text-text">{f.q}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-cream transition-all duration-300 group-open:rotate-45 group-open:bg-[linear-gradient(100deg,var(--color-cyan),var(--color-iris))] group-open:text-navy"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line-strong text-text transition-all duration-300 group-open:rotate-45 group-open:bg-accent-2 group-open:text-on-accent"
                 >
                   <Plus className="size-4" />
                 </span>
               </summary>
-              <p className="px-5 pb-5 leading-relaxed text-cream-2">{f.a}</p>
+              <p className="px-5 pb-5 leading-relaxed text-muted">{f.a}</p>
             </details>
           ))}
         </div>

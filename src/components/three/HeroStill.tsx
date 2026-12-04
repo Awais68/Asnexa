@@ -32,36 +32,14 @@ export function HeroStill() {
   const Node = ({ n }: { n: (typeof nodes)[number] }) => (
     <g>
       <ellipse cx={n.x} cy={n.y + n.r * 1.25} rx={n.r * 0.9} ry={n.r * 0.25} fill="#5632CF" opacity="0.12" />
-      <circle cx={n.x} cy={n.y} r={n.r} fill={`url(#clay-${n.id})`} />
+      <circle cx={n.x} cy={n.y} r={n.r} fill={n.color} />
       <circle cx={n.x - n.r * 0.35} cy={n.y - n.r * 0.4} r={n.r * 0.28} fill="white" opacity="0.55" />
     </g>
   );
 
   return (
     <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="still-halo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#B9A4FF" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#B9A4FF" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="still-shell" cx="38%" cy="32%" r="70%">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-          <stop offset="45%" stopColor="#DCD0FF" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="#9C83FF" stopOpacity="0.55" />
-        </radialGradient>
-        <linearGradient id="still-gem" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#A58BFF" />
-          <stop offset="100%" stopColor="#5632CF" />
-        </linearGradient>
-        {capabilityNodes.map((n) => (
-          <radialGradient key={n.id} id={`clay-${n.id}`} cx="35%" cy="30%" r="75%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="55%" stopColor={n.color} />
-            <stop offset="100%" stopColor={n.color} stopOpacity="0.85" />
-          </radialGradient>
-        ))}
-      </defs>
-      <circle cx={core.x} cy={core.y} r={coreR * 2.4} fill="url(#still-halo)" />
+      <circle cx={core.x} cy={core.y} r={coreR * 2.4} fill="#B9A4FF" opacity="0.18" />
       <path d={orbit} fill="none" stroke="#7C62E6" strokeOpacity="0.35" strokeWidth="0.25" strokeDasharray="0.8 0.9" />
       {nodes.map((n) => (
         <line key={n.id} x1={core.x} y1={core.y} x2={n.x} y2={n.y} stroke="#7C62E6" strokeOpacity="0.22" strokeWidth="0.25" />
@@ -69,10 +47,10 @@ export function HeroStill() {
       {back.map((n) => (
         <Node key={n.id} n={n} />
       ))}
-      <circle cx={core.x} cy={core.y} r={coreR} fill="url(#still-shell)" stroke="white" strokeOpacity="0.8" strokeWidth="0.3" />
+      <circle cx={core.x} cy={core.y} r={coreR} fill="#DCD0FF" fillOpacity="0.75" stroke="white" strokeOpacity="0.8" strokeWidth="0.3" />
       <polygon
         points={hexagon(core.x, core.y, coreR * 0.55)}
-        fill="url(#still-gem)"
+        fill="#6B49E0"
         stroke="#ffffff"
         strokeOpacity="0.5"
         strokeWidth="0.2"

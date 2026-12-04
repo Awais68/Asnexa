@@ -34,17 +34,17 @@ export function SectionHeader({
       data-split={split ? "" : undefined}
     >
       {eyebrow && (
-        <p className="font-mono text-eyebrow font-medium uppercase text-cyan-soft">
+        <p className="font-mono text-eyebrow font-medium uppercase text-accent-soft">
           {eyebrow}
         </p>
       )}
       <Heading
         id={id}
-        className={`mt-3 font-display text-d2 font-medium text-balance text-cream ${as === "h1" ? "text-d1" : ""}`}
+        className={`mt-3 font-display text-d2 font-medium text-balance text-text ${as === "h1" ? "text-d1" : ""}`}
       >
         {split && typeof title === "string" ? <SplitText text={title} /> : title}
       </Heading>
-      {intro && <p className="mt-5 text-lg leading-relaxed text-pretty text-cream-2">{intro}</p>}
+      {intro && <p className="mt-5 text-lg leading-relaxed text-pretty text-muted">{intro}</p>}
     </div>
   );
 }

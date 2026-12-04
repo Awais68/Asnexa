@@ -1,7 +1,21 @@
 import Image from "next/image";
 
-/** Wordmark-led lockup: supplied AsNexa mark (with a slow 3D turn) + live HTML wordmark. */
-export function Logo({ tone = "ink" }: { tone?: "ink" | "light" }) {
+/**
+ * Wordmark-led lockup: the supplied AsNexa mark (with a slow 3D turn) plus a
+ * live HTML wordmark.
+ *
+ * The mark is a full-colour raster that reads on both light and dark grounds,
+ * so it needs no variant. The wordmark is text, which is why `tone: "token"`
+ * — the default on every kit page — paints it from `--text` / `--faint` and is
+ * therefore correct in both themes with no second asset. `"ink"` and
+ * `"light"` are the fixed legacy tones, kept for the phase-one light pages and
+ * the plum footer, which are not token-driven yet.
+ */
+export function Logo({ tone = "token" }: { tone?: "token" | "ink" | "light" }) {
+  const wordmark =
+    tone === "token" ? "text-text" : tone === "ink" ? "text-ink" : "text-white";
+  const sub =
+    tone === "token" ? "text-faint" : tone === "ink" ? "text-ink-3" : "text-white/70";
   return (
     <span className="flex items-center gap-2.5">
       <span className="logo-3d logo-float">
@@ -18,12 +32,12 @@ export function Logo({ tone = "ink" }: { tone?: "ink" | "light" }) {
       </span>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-sans text-[1.15rem] font-extrabold tracking-[0.1em] ${tone === "ink" ? "text-ink" : "text-white"}`}
+          className={`font-sans text-[1.15rem] font-extrabold tracking-[0.1em] ${wordmark}`}
         >
           ASNEXA
         </span>
         <span
-          className={`mt-0.5 font-mono text-[0.58rem] tracking-[0.32em] ${tone === "ink" ? "text-ink-3" : "text-white/70"}`}
+          className={`mt-0.5 font-mono text-[0.58rem] tracking-[0.32em] ${sub}`}
         >
           TECHNOLOGIES
         </span>

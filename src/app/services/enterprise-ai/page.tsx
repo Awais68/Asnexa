@@ -50,10 +50,10 @@ export default function EnterpriseAiPage() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="ent on-dark">
+      <div className="ent on-dark theme-dark">
         <MotionRoot>
           <main id="main" tabIndex={-1} className="outline-none">
-            <EnterpriseHero photo={photo("service-mcp-integrations") ?? null} />
+            <EnterpriseHero />
             <PlatformMarquee />
             <StatsRow />
             <Principle photo={photo("industry-professional-services") ?? null} />

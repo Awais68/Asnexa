@@ -2,24 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ShieldCheck } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Industry } from "@/content/types";
 import type { PhotoRecord } from "@/lib/photos";
-import { Photo, PhotoCredit } from "./Photo";
+import { Photo } from "./Photo";
 import { Logo } from "./Logo";
 import { Icon } from "./ui/Icon";
 import { CtaButton } from "./ui/CtaButton";
-import { IndustryScene } from "./three/IndustryScene";
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 export function IndustryDetail({ industry, photo }: { industry: Industry; photo: PhotoRecord | null }) {
-  const reduce = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -70,125 +64,65 @@ export function IndustryDetail({ industry, photo }: { industry: Industry; photo:
   const outcomes = industry.outcomes ?? [];
 
   return (
-    <div ref={root} className="bg-[#0d1020] text-white">
-      {/* HERO */}
-      <section ref={heroRef} className="relative isolate min-h-[100svh] overflow-hidden">
-        <div className="absolute inset-0 -z-20">
-          {photo ? (
-            <Photo photo={photo} sizes="100vw" preload alt="" className="scale-[1.03]" />
-          ) : (
-            <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${palette.from}, ${palette.to})` }} />
+    <div ref={root} className="theme-dark bg-[#0d1020] text-white">
+      {/* The hero itself is the shared carousel hero, rendered by the page
+          (a server component) so the first slide ships in the initial HTML.
+          What stays here is this page's own header and the use-case panel that
+          used to float inside that hero. */}
+      <header className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-10">
+        <Link href="/" aria-label="AsNexa Technologies home" className="rounded-lg">
+          <Logo tone="light" />
+        </Link>
+        <Link
+          href="/#industries"
+          className="glass-dark inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-white transition-colors hover:bg-white/15"
+        >
+          <ArrowLeft aria-hidden="true" className="size-4" />
+          All industries
+        </Link>
+      </header>
+
+      <section aria-label={`${industry.name} at a glance`} className="relative z-10 mx-auto max-w-7xl px-5 py-12 sm:px-10">
+        <div className="glass-dark rounded-[2rem] p-6 sm:p-8" data-reveal>
+          <div className="flex items-center gap-3">
+            <span
+              className="inline-flex size-12 items-center justify-center rounded-2xl bg-white/10"
+              style={{ color: palette.from }}
+            >
+              <Icon name={industry.icon} className="size-6" />
+            </span>
+            <div>
+              <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-white/55">Use case</p>
+              <p className="font-display text-xl font-medium">{industry.useCase.title}</p>
+            </div>
+          </div>
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-white/72">{industry.useCase.description}</p>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3" data-stagger>
+            {metrics.map((m) => (
+              <div
+                key={m.label}
+                data-stagger-item
+                className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-center"
+              >
+                <div className="font-display text-2xl font-semibold" style={{ color: palette.from }}>
+                  {m.value}
+                </div>
+                <div className="mt-1 text-[0.72rem] leading-snug text-white/60">{m.label}</div>
+              </div>
+            ))}
+          </div>
+          {industry.guardrail && (
+            <div className="mt-5 flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-white/65">
+              <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-300" />
+              <span>{industry.guardrail}</span>
+            </div>
           )}
         </div>
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,rgba(8,10,24,0.88)_0%,rgba(8,10,24,0.72)_45%,rgba(8,10,24,0.45)_100%)]" />
-        <div
-          className="absolute inset-0 -z-10 opacity-60"
-          style={{
-            background: `radial-gradient(ellipse 60% 50% at 70% 30%, ${palette.accent}55, transparent 70%), radial-gradient(ellipse 40% 40% at 20% 80%, ${palette.from}33, transparent 70%)`,
-          }}
-        />
-
-        {/* Three.js decorative scene */}
-        <div className="absolute inset-0 -z-[5] hidden lg:block">
-          <IndustryScene accent={palette.accent} secondary={palette.from} />
-        </div>
-
-        <header className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-10">
-          <Link href="/" aria-label="AsNexa Technologies home" className="rounded-lg">
-            <Logo tone="light" />
-          </Link>
-          <Link
-            href="/#industries"
-            className="glass-dark inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-white transition-colors hover:bg-white/15"
-          >
-            <ArrowLeft aria-hidden="true" className="size-4" />
-            All industries
-          </Link>
-        </header>
-
-        <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-5 pb-20 pt-10 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:pb-28 lg:pt-20">
-          <div>
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease }}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.22em] text-white/80 backdrop-blur"
-            >
-              <span className="size-1.5 rounded-full" style={{ background: palette.accent }} />
-              Industry / {industry.name}
-            </motion.p>
-            <motion.h1
-              initial={reduce ? false : { opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.1, ease }}
-              className="mt-6 max-w-4xl font-display text-[2.8rem] font-medium leading-[1.02] tracking-[-0.03em] text-balance sm:text-6xl xl:text-[5rem]"
-            >
-              {industry.headline ?? industry.useCase.title}
-            </motion.h1>
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.2, ease }}
-              className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75 sm:text-xl"
-            >
-              {industry.subhead ?? industry.useCase.description}
-            </motion.p>
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.35, ease }}
-              className="mt-9 flex flex-col gap-3 sm:flex-row"
-            >
-              <CtaButton href="/#start" tone="light">Start a Project</CtaButton>
-              <a
-                href="#capabilities"
-                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-white/25 px-7 font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
-              >
-                Explore capabilities <ArrowRight aria-hidden="true" className="size-4" />
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Glass stats panel */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.25, ease }}
-            className="glass-dark rounded-[2rem] p-6 sm:p-8"
-          >
-            <div className="flex items-center gap-3">
-              <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-white/10" style={{ color: palette.from }}>
-                <Icon name={industry.icon} className="size-6" />
-              </span>
-              <div>
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-white/55">Use case</p>
-                <p className="font-display text-xl font-medium">{industry.useCase.title}</p>
-              </div>
-            </div>
-            <p className="mt-5 text-sm leading-relaxed text-white/72">{industry.useCase.description}</p>
-            <div className="mt-6 grid grid-cols-3 gap-3" data-stagger>
-              {metrics.map((m) => (
-                <div key={m.label} data-stagger-item className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-center">
-                  <div className="font-display text-2xl font-semibold" style={{ color: palette.from }}>{m.value}</div>
-                  <div className="mt-1 text-[0.72rem] leading-snug text-white/60">{m.label}</div>
-                </div>
-              ))}
-            </div>
-            {industry.guardrail && (
-              <div className="mt-5 flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-white/65">
-                <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-300" />
-                <span>{industry.guardrail}</span>
-              </div>
-            )}
-          </motion.div>
-        </div>
-
-        {photo && <PhotoCredit photo={photo} className="absolute bottom-4 right-5 z-10 text-[0.68rem] text-white/45 sm:right-10" />}
       </section>
 
       {/* CAPABILITIES */}
       <section id="capabilities" className="relative overflow-hidden py-20 sm:py-28">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_50%_0%,rgba(120,90,255,0.12),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-raise" />
         <div className="mx-auto max-w-7xl px-5 sm:px-10">
           <div data-reveal className="max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-[0.24em] text-lilac">Capabilities</p>
@@ -245,10 +179,10 @@ export function IndustryDetail({ industry, photo }: { industry: Industry; photo:
                 {photo ? (
                   <div className="relative aspect-[4/3]">
                     <Photo photo={photo} sizes="(min-width:1024px) 40vw, 100vw" alt="" />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#0d1020]/50 to-transparent" />
+                    <div className="absolute inset-0 bg-scrim" />
                   </div>
                 ) : (
-                  <div className="aspect-[4/3]" style={{ background: `linear-gradient(135deg, ${palette.from}, ${palette.to})` }} />
+                  <div className="aspect-[4/3]" style={{ background: palette.from }} />
                 )}
               </div>
               {/* Inverted clip-path accent panel */}
@@ -282,7 +216,7 @@ export function IndustryDetail({ industry, photo }: { industry: Industry; photo:
                   style={{
                     shapeOutside: "circle(50%)",
                     clipPath: "circle(50%)",
-                    background: `radial-gradient(circle at 35% 35%, ${palette.from}cc, ${palette.accent}88)`,
+                    background: `${palette.from}cc`,
                   }}
                 />
                 <p>
@@ -309,7 +243,7 @@ export function IndustryDetail({ industry, photo }: { industry: Industry; photo:
 
       {/* PROCESS / CTA */}
       <section className="relative overflow-hidden py-20 sm:py-28">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.02),transparent_30%,rgba(120,90,255,0.08)_100%)]" />
+        <div className="absolute inset-0 bg-raise" />
         <div className="mx-auto max-w-7xl px-5 sm:px-10">
           <div data-reveal className="glass-dark relative overflow-hidden rounded-[2rem] p-8 sm:p-12">
             <div

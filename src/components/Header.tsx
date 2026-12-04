@@ -114,7 +114,7 @@ export function Header() {
       </a>
       <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a href="#top" aria-label="AsNexa Technologies home" className="shrink-0 rounded-lg">
-          <Logo />
+          <Logo tone="ink" />
         </a>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -253,7 +253,7 @@ function MegaPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate: () => voi
       >
         <span
           aria-hidden="true"
-          className="absolute -right-10 -top-10 size-48 rounded-full bg-[radial-gradient(circle,rgba(185,164,255,0.7),transparent_65%)] transition-transform duration-500 group-hover:scale-110"
+          className="absolute -right-10 -top-10 size-48 rounded-full bg-lilac/25 transition-transform duration-500 group-hover:scale-110"
         />
         <span className="relative font-mono text-[0.7rem] uppercase tracking-[0.2em] text-lilac-2">
           {menu.featured.eyebrow}
@@ -329,7 +329,7 @@ function Drawer({
         className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto bg-paper shadow-2xl"
       >
         <div className="flex h-[var(--header-h)] items-center justify-between border-b border-ink/10 px-5">
-          <Logo />
+          <Logo tone="ink" />
           <button
             type="button"
             onClick={onClose}

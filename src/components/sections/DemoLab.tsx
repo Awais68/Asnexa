@@ -69,13 +69,13 @@ export function DemoLab() {
               onClick={() => setActive(f.id)}
               onKeyDown={(e) => onTabKey(e, i)}
               className={`relative min-h-11 shrink-0 rounded-full px-5 text-sm font-semibold transition-colors ${
-                selected ? "text-plum" : "text-white/80 hover:text-white"
+                selected ? "text-on-accent" : "text-muted hover:text-text"
               }`}
             >
               {selected && (
                 <motion.span
                   layoutId={`${baseId}-pill`}
-                  className="absolute inset-0 rounded-full bg-white"
+                  className="absolute inset-0 rounded-full bg-panel"
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
@@ -131,21 +131,21 @@ function FlowRunner({ flow }: { flow: DemoFlow }) {
   return (
     <div className="grid gap-4 lg:grid-cols-12">
       {/* Main stage */}
-      <div className="glass-dark flex min-h-[30rem] flex-col rounded-[1.75rem] p-5 sm:p-7 lg:col-span-7 lg:row-span-3">
+      <div className="lglass glass-distort flex min-h-[30rem] flex-col rounded-glass p-5 sm:p-7 lg:col-span-7 lg:row-span-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="font-display text-2xl font-semibold text-white">{flow.title}</h3>
-            <p className="mt-1 max-w-lg text-white/75">{flow.intro}</p>
+            <h3 className="font-display text-2xl font-semibold text-text">{flow.title}</h3>
+            <p className="mt-1 max-w-lg text-muted">{flow.intro}</p>
           </div>
-          <span className="rounded-full border border-amber-200/40 bg-amber-100/10 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-amber-100">
+          <span className="rounded-full border border-notice/40 bg-notice/10 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-notice">
             Simulation · sample data
           </span>
         </div>
 
         <ol ref={listRef} className="mt-6 flex-1 space-y-3 overflow-y-auto pr-1 lg:max-h-[24rem]" aria-label="Steps">
           {shown === 0 && (
-            <li className="flex h-full min-h-40 items-center justify-center rounded-2xl border border-dashed border-white/20 p-6 text-center text-white/70">
-              Press <strong className="mx-1 text-white">Run demo</strong> to play the flow, or step through it.
+            <li className="flex h-full min-h-40 items-center justify-center rounded-2xl border border-dashed border-line-strong p-6 text-center text-muted">
+              Press <strong className="mx-1 text-text">Run demo</strong> to play the flow, or step through it.
             </li>
           )}
           <AnimatePresence initial={false}>
@@ -161,20 +161,20 @@ function FlowRunner({ flow }: { flow: DemoFlow }) {
             ))}
           </AnimatePresence>
           {waitingOnReview && (
-            <li className="rounded-2xl border border-lilac/40 bg-white/5 p-4">
-              <p className="text-sm text-white/85">Your call, reviewer. What should happen to the drafted record?</p>
+            <li className="rounded-2xl border border-accent-2/40 bg-raise p-4">
+              <p className="text-sm text-muted">Your call, reviewer. What should happen to the drafted record?</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => setDecision("approve")}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-plum"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-panel px-4 text-sm font-semibold text-on-accent"
                 >
                   <Check aria-hidden="true" className="size-4" /> Approve (simulated)
                 </button>
                 <button
                   type="button"
                   onClick={() => setDecision("discard")}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-sm font-semibold text-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm font-semibold text-text"
                 >
                   Discard
                 </button>
@@ -183,12 +183,12 @@ function FlowRunner({ flow }: { flow: DemoFlow }) {
           )}
         </ol>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-5">
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5">
           <button
             type="button"
             onClick={() => (shown >= total ? (reset(), setRunning(true)) : setRunning(true))}
             disabled={isRunning || waitingOnReview}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-lilac px-5 text-sm font-semibold text-plum transition-colors hover:bg-lilac-2 disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-2 px-5 text-sm font-semibold text-on-accent transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-50"
           >
             <Play aria-hidden="true" className="size-4" />
             {shown === 0 ? "Run demo" : shown >= total ? "Run again" : isRunning ? "Running…" : "Resume"}
@@ -200,7 +200,7 @@ function FlowRunner({ flow }: { flow: DemoFlow }) {
               advance();
             }}
             disabled={shown >= total}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold text-white disabled:opacity-40"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm font-semibold text-text disabled:opacity-40"
           >
             <SkipForward aria-hidden="true" className="size-4" /> Next step
           </button>
@@ -208,7 +208,7 @@ function FlowRunner({ flow }: { flow: DemoFlow }) {
             type="button"
             onClick={reset}
             disabled={shown === 0}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold text-white disabled:opacity-40"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm font-semibold text-text disabled:opacity-40"
           >
             <RotateCcw aria-hidden="true" className="size-4" /> Reset
           </button>
@@ -220,30 +220,30 @@ function FlowRunner({ flow }: { flow: DemoFlow }) {
       </div>
 
       {/* Progress tile */}
-      <div className="glass-dark flex items-center gap-5 rounded-[1.75rem] p-5 lg:col-span-5">
+      <div className="lglass glass-distort flex items-center gap-5 rounded-glass p-5 lg:col-span-5">
         <ProgressRing pct={pct} />
         <div>
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-white/60">Progress</p>
-          <p className="mt-1 font-display text-2xl font-semibold text-white">
-            Step {Math.min(shown, total)} <span className="text-white/50">/ {total}</span>
+          <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-faint">Progress</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-text">
+            Step {Math.min(shown, total)} <span className="text-faint">/ {total}</span>
           </p>
-          <p className="mt-1 text-sm text-white/70">{current ? current.label : "Not started"}</p>
+          <p className="mt-1 text-sm text-muted">{current ? current.label : "Not started"}</p>
         </div>
       </div>
 
       {/* Sample tiles */}
       <div className="grid grid-cols-3 gap-3 lg:col-span-5">
         {flow.tiles.map((t) => (
-          <div key={t.label} className="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10">
-            <p className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-white/55">{t.label}</p>
-            <p className="mt-1 font-display text-xl font-semibold text-white">{t.value}</p>
+          <div key={t.label} className="rounded-2xl bg-raise p-4 ring-1 ring-line">
+            <p className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-faint">{t.label}</p>
+            <p className="mt-1 font-display text-xl font-semibold text-text">{t.value}</p>
           </div>
         ))}
       </div>
 
       {/* Result tile */}
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-white p-5 text-ink lg:col-span-5">
-        <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-violet">{flow.result.title}</p>
+      <div className="relative overflow-hidden rounded-glass bg-panel p-5 text-text lg:col-span-5">
+        <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">{flow.result.title}</p>
         <AnimatePresence mode="wait">
           {done ? (
             <motion.div
@@ -255,31 +255,31 @@ function FlowRunner({ flow }: { flow: DemoFlow }) {
             >
               <dl className="mt-3 space-y-2 text-sm">
                 {Object.entries(flow.result.rows).map(([k, v]) => (
-                  <div key={k} className="flex justify-between gap-4 border-b border-ink/8 pb-2">
-                    <dt className="text-ink-3">{k}</dt>
+                  <div key={k} className="flex justify-between gap-4 border-b border-line pb-2">
+                    <dt className="text-faint">{k}</dt>
                     <dd className="text-right font-semibold">{v}</dd>
                   </div>
                 ))}
                 {decision && (
-                  <div className="flex justify-between gap-4 border-b border-ink/8 pb-2">
-                    <dt className="text-ink-3">Reviewer decision</dt>
+                  <div className="flex justify-between gap-4 border-b border-line pb-2">
+                    <dt className="text-faint">Reviewer decision</dt>
                     <dd className="text-right font-semibold">
                       {decision === "approve" ? "Approved (simulated, nothing saved)" : "Discarded"}
                     </dd>
                   </div>
                 )}
               </dl>
-              <p className="mt-3 text-[0.8rem] text-ink-2">{flow.result.note}</p>
+              <p className="mt-3 text-[0.8rem] text-muted">{flow.result.note}</p>
               <a
                 href="#start"
                 onClick={() => preselectService(flow.service)}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-violet"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-accent"
               >
                 Brief us on something like this <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </motion.div>
           ) : (
-            <motion.p key="wait" className="mt-3 text-sm text-ink-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <motion.p key="wait" className="mt-3 text-sm text-muted" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               {waitingOnReview ? "Waiting for the reviewer's decision." : "The outcome appears here when the flow finishes."}
             </motion.p>
           )}
@@ -294,24 +294,24 @@ function StepRow({ step, index }: { step: DemoStep; index: number }) {
   const isUser = step.kind === "user";
   const tone =
     step.kind === "source"
-      ? "bg-amber-50 text-ink"
+      ? "bg-notice/10 text-text ring-1 ring-notice/40"
       : step.kind === "review"
-        ? "bg-lilac/20 text-white ring-1 ring-lilac/40"
+        ? "bg-raise-2 text-text ring-1 ring-accent-2/40"
         : isUser
-          ? "bg-white text-ink"
-          : "bg-white/[0.07] text-white ring-1 ring-white/10";
+          ? "bg-panel text-text"
+          : "bg-raise-2 text-text ring-1 ring-line";
   return (
     <div className={`flex gap-3 ${isUser ? "flex-row-reverse text-right" : ""}`}>
       <span
         className={`mt-1 inline-flex size-8 shrink-0 items-center justify-center rounded-full ${
-          isUser ? "bg-white/15 text-white" : "bg-lilac text-plum"
+          isUser ? "bg-raise-2 text-text" : "bg-accent-2 text-on-accent"
         }`}
         aria-hidden="true"
       >
         <Ico className="size-4" />
       </span>
       <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${tone}`}>
-        <p className={`font-mono text-[0.66rem] uppercase tracking-[0.14em] ${step.kind === "source" || isUser ? "text-ink-3" : "text-white/60"}`}>
+        <p className={`font-mono text-[0.66rem] uppercase tracking-[0.14em] ${step.kind === "source" || isUser ? "text-faint" : "text-faint"}`}>
           <span className="sr-only">Step {index + 1}: </span>
           {step.label}
         </p>
@@ -320,7 +320,7 @@ function StepRow({ step, index }: { step: DemoStep; index: number }) {
           <dl className="mt-2 grid gap-1 text-left text-[0.8rem]">
             {Object.entries(step.detail).map(([k, v]) => (
               <div key={k} className="flex gap-2">
-                <dt className={isUser || step.kind === "source" ? "text-ink-3" : "text-white/55"}>{k}:</dt>
+                <dt className={isUser || step.kind === "source" ? "text-faint" : "text-faint"}>{k}:</dt>
                 <dd className="font-medium">{v}</dd>
               </div>
             ))}
@@ -363,15 +363,15 @@ export function AskAsnexa() {
   const answer = picked !== null ? askPresets[picked] : null;
 
   return (
-    <div className="glass-dark rounded-[1.75rem] p-5 sm:p-7">
+    <div className="lglass glass-distort rounded-glass p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-lilac text-plum" aria-hidden="true">
+          <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-accent-2 text-on-accent" aria-hidden="true">
             <MessagesSquare className="size-5" />
           </span>
           <div>
-            <h3 className="font-display text-xl font-semibold text-white">Ask AsNexa</h3>
-            <p className="text-sm text-white/70">Preset questions with fixed answers. No live AI, nothing stored.</p>
+            <h3 className="font-display text-xl font-semibold text-text">Ask AsNexa</h3>
+            <p className="text-sm text-muted">Preset questions with fixed answers. No live AI, nothing stored.</p>
           </div>
         </div>
         <button
@@ -379,7 +379,7 @@ export function AskAsnexa() {
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((o) => !o)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold text-white hover:bg-white/10"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm font-semibold text-text hover:bg-raise-2"
         >
           <Headphones aria-hidden="true" className="size-4" />
           {open ? "Hide questions" : "Show questions"}
@@ -404,7 +404,7 @@ export function AskAsnexa() {
                       aria-pressed={picked === i}
                       onClick={() => setPicked(i)}
                       className={`min-h-11 w-full rounded-2xl px-4 py-3 text-left text-sm font-medium transition-colors ${
-                        picked === i ? "bg-white text-plum" : "bg-white/[0.06] text-white ring-1 ring-white/10 hover:bg-white/10"
+                        picked === i ? "bg-panel text-on-accent" : "bg-raise text-text ring-1 ring-line hover:bg-raise-2"
                       }`}
                     >
                       {p.q}
@@ -412,23 +412,23 @@ export function AskAsnexa() {
                   </li>
                 ))}
               </ul>
-              <div aria-live="polite" className="min-h-40 rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10">
+              <div aria-live="polite" className="min-h-40 rounded-2xl bg-raise p-5 ring-1 ring-line">
                 {answer ? (
                   <motion.div key={picked} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
-                    <p className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-lilac-2">Preset answer</p>
-                    <p className="mt-2 leading-relaxed text-white">{answer.a}</p>
+                    <p className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-accent-soft">Preset answer</p>
+                    <p className="mt-2 leading-relaxed text-text">{answer.a}</p>
                     {answer.suggest && (
                       <a
                         href="#start"
                         onClick={() => preselectService(answer.suggest!.service)}
-                        className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-lilac-2 hover:text-white"
+                        className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-accent-soft hover:text-text"
                       >
                         {answer.suggest.label} <ArrowRight aria-hidden="true" className="size-4" />
                       </a>
                     )}
                   </motion.div>
                 ) : (
-                  <p className="text-white/70">Pick a question to see the answer.</p>
+                  <p className="text-muted">Pick a question to see the answer.</p>
                 )}
               </div>
             </div>

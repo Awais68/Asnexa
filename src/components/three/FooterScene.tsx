@@ -67,8 +67,7 @@ const arcFragment = /* glsl */ `
     float pulse = d >= 0.0 ? exp(-d * 9.0) : 0.0;
     float base = 0.12;
     float a = (base + pulse * 0.9) * mix(0.15, 1.0, smoothstep(-0.3, 0.6, vFacing));
-    vec3 col = mix(vec3(0.72, 0.64, 1.0), vec3(1.0), pulse);
-    gl_FragColor = vec4(col, a);
+    gl_FragColor = vec4(0.80, 0.74, 1.0, a);
   }
 `;
 

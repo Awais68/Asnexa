@@ -38,8 +38,8 @@ export function StatCounter({
         {stat.value}
         {stat.suffix}
       </p>
-      <h3 className="mt-4 text-lg font-semibold text-cream">{stat.label}</h3>
-      {stat.note && <p className="mt-2 text-sm leading-relaxed text-cream-3">{stat.note}</p>}
+      <h3 className="mt-4 text-lg font-semibold text-text">{stat.label}</h3>
+      {stat.note && <p className="mt-2 text-sm leading-relaxed text-faint">{stat.note}</p>}
     </div>
   );
 }
@@ -56,7 +56,7 @@ export function StatsStrip({ stats, columns = 3 }: { stats: Stat[]; columns?: 2 
           data-glass
           className="lglass glass-distort relative isolate overflow-hidden rounded-glass p-7"
         >
-          <div aria-hidden="true" className="absolute -right-10 -top-10 -z-10 size-36 rounded-full bg-iris/25 blur-3xl" />
+          <div aria-hidden="true" className="absolute -right-10 -top-10 -z-10 size-36 rounded-full bg-accent-2/25 blur-3xl" />
           <StatCounter stat={s} />
         </li>
       ))}

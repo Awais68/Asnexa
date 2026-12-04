@@ -16,7 +16,7 @@ export default async function OpengraphImage() {
           justifyContent: "space-between",
           padding: 72,
           background:
-            "radial-gradient(60% 60% at 80% 30%, rgba(140,120,255,0.55), transparent 70%), radial-gradient(50% 50% at 10% 90%, rgba(120,170,255,0.4), transparent 70%), #F3EEFF",
+            "#F3EEFF",
           color: "#221A35",
           fontFamily: "sans-serif",
         }}

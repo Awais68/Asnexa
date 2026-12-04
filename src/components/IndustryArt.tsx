@@ -2,14 +2,14 @@ import { Icon } from "@/components/ui/Icon";
 import type { Industry } from "@/content/types";
 
 /**
- * Original vector "editorial" art for an industry card: gradient field,
+ * Original vector "editorial" art for an industry card: solid field,
  * clipped organic shapes, a clay icon and a sample UI chip. No stock photos.
  */
 export function IndustryArt({ industry, compact = false }: { industry: Industry; compact?: boolean }) {
-  const { from, to, accent } = industry.palette;
+  const { from, accent } = industry.palette;
   const clipId = `clip-${industry.slug}${compact ? "-c" : ""}`;
   return (
-    <div className="absolute inset-0 overflow-hidden" style={{ background: `linear-gradient(160deg, ${from}, ${to})` }}>
+    <div className="absolute inset-0 overflow-hidden" style={{ background: from }}>
       <svg viewBox="0 0 240 320" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden="true">
         <defs>
           <clipPath id={clipId}>

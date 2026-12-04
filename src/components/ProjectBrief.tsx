@@ -93,7 +93,7 @@ export function ProjectBrief() {
     }
   };
 
-  const field = "mt-1.5 block min-h-12 w-full rounded-xl border border-ink/15 bg-white px-3 text-ink";
+  const field = "mt-1.5 block min-h-12 w-full rounded-xl border border-line-strong bg-surface px-3 text-text";
 
   return (
     <div className="relative">
@@ -111,7 +111,7 @@ export function ProjectBrief() {
             aria-describedby={`${id}-note`}
           >
             <label className="block sm:col-span-2">
-              <span className="text-sm font-semibold text-ink">Service</span>
+              <span className="text-sm font-semibold text-text">Service</span>
               <select value={brief.service} onChange={set("service")} className={field}>
                 <option value="">Not sure yet</option>
                 {services.map((s) => (
@@ -121,13 +121,13 @@ export function ProjectBrief() {
                 ))}
               </select>
               {selected && brief.service === selected && (
-                <span className="mt-1.5 inline-flex items-center gap-1 text-sm text-violet">
+                <span className="mt-1.5 inline-flex items-center gap-1 text-sm text-accent">
                   <Check aria-hidden="true" className="size-4" /> Preselected from your last click
                 </span>
               )}
             </label>
             <label className="block">
-              <span className="text-sm font-semibold text-ink">Industry</span>
+              <span className="text-sm font-semibold text-text">Industry</span>
               <select value={brief.industry} onChange={set("industry")} className={field}>
                 <option value="">Choose one</option>
                 {industries.map((i) => (
@@ -139,7 +139,7 @@ export function ProjectBrief() {
               </select>
             </label>
             <label className="block">
-              <span className="text-sm font-semibold text-ink">Market</span>
+              <span className="text-sm font-semibold text-text">Market</span>
               <select value={brief.market} onChange={set("market")} className={field}>
                 <option value="">Choose one</option>
                 {regions.map((r) => (
@@ -151,12 +151,12 @@ export function ProjectBrief() {
               </select>
             </label>
             <fieldset className="sm:col-span-2">
-              <legend className="text-sm font-semibold text-ink">Starting from</legend>
+              <legend className="text-sm font-semibold text-text">Starting from</legend>
               <div className="mt-1.5 grid gap-2 sm:grid-cols-3">
                 {stages.map((s) => (
                   <label
                     key={s.id}
-                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-ink/15 bg-white px-3 has-[:checked]:border-violet has-[:checked]:bg-lav has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-violet"
+                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-line-strong bg-surface px-3 has-[:checked]:border-accent-2 has-[:checked]:bg-raise-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent-2"
                   >
                     <input
                       type="radio"
@@ -164,15 +164,15 @@ export function ProjectBrief() {
                       value={s.id}
                       checked={brief.stage === s.id}
                       onChange={set("stage")}
-                      className="size-4 accent-violet"
+                      className="size-4 accent-[var(--accent-2)]"
                     />
-                    <span className="text-sm text-ink">{s.label}</span>
+                    <span className="text-sm text-text">{s.label}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
             <label className="block sm:col-span-2">
-              <span className="text-sm font-semibold text-ink">What do you want to achieve?</span>
+              <span className="text-sm font-semibold text-text">What do you want to achieve?</span>
               <textarea
                 id={`${id}-goal`}
                 value={brief.goal}
@@ -180,20 +180,20 @@ export function ProjectBrief() {
                 rows={4}
                 aria-invalid={!!error}
                 aria-describedby={`${id}-goal-hint${error ? ` ${id}-goal-err` : ""}`}
-                className="mt-1.5 block w-full rounded-xl border border-ink/15 bg-white p-3 text-ink"
+                className="mt-1.5 block w-full rounded-xl border border-line-strong bg-surface p-3 text-text"
                 placeholder="e.g. Answer after-hours booking calls and send the front desk a summary each morning."
               />
-              <span id={`${id}-goal-hint`} className="mt-1.5 block text-sm text-ink-3">
+              <span id={`${id}-goal-hint`} className="mt-1.5 block text-sm text-faint">
                 Please leave out personal, patient, client or confidential details.
               </span>
               {error && (
-                <span id={`${id}-goal-err`} className="mt-1 block text-sm font-semibold text-[#B42318]">
+                <span id={`${id}-goal-err`} className="mt-1 block text-sm font-semibold text-danger">
                   {error}
                 </span>
               )}
             </label>
             <label className="block">
-              <span className="text-sm font-semibold text-ink">Timeline</span>
+              <span className="text-sm font-semibold text-text">Timeline</span>
               <select value={brief.timeline} onChange={set("timeline")} className={field}>
                 {timelines.map((t) => (
                   <option key={t}>{t}</option>
@@ -203,7 +203,7 @@ export function ProjectBrief() {
             <div className="flex items-end">
               <button
                 type="submit"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-violet px-6 font-semibold text-white shadow-[0_16px_32px_-14px_rgba(86,50,207,0.9)] hover:bg-violet-700"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent-2 px-6 font-semibold text-on-accent shadow-[var(--shadow-accent)] transition-transform duration-300 hover:-translate-y-0.5"
               >
                 Build my brief <ArrowRight aria-hidden="true" className="size-4" />
               </button>
@@ -220,18 +220,18 @@ export function ProjectBrief() {
             transition={{ duration: 0.2 }}
             aria-labelledby={`${id}-summary-title`}
           >
-            <h3 id={`${id}-summary-title`} className="font-display text-2xl font-semibold text-ink">
+            <h3 id={`${id}-summary-title`} className="font-display text-2xl font-semibold text-text">
               Your brief is ready to copy
             </h3>
-            <p className="mt-1 text-ink-2">It has not been sent anywhere. Copy it and keep it handy for your first conversation with us.</p>
-            <pre className="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-2xl bg-plum p-5 font-mono text-sm leading-relaxed text-white/90">
+            <p className="mt-1 text-muted">It has not been sent anywhere. Copy it and keep it handy for your first conversation with us.</p>
+            <pre className="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-2xl border border-line bg-panel p-5 font-mono text-sm leading-relaxed text-muted">
               {summary}
             </pre>
             <div className="mt-4 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={copy}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-violet px-5 font-semibold text-white hover:bg-violet-700"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-2 px-5 font-semibold text-on-accent shadow-[var(--shadow-accent)] transition-transform duration-300 hover:-translate-y-0.5"
               >
                 {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
                 {copied ? "Copied" : "Copy brief"}
@@ -239,7 +239,7 @@ export function ProjectBrief() {
               <button
                 type="button"
                 onClick={() => setView("form")}
-                className="clay-chip inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-semibold text-ink"
+                className="lglass-thin inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-semibold text-text transition-colors duration-300 hover:bg-raise-2"
               >
                 <PencilLine aria-hidden="true" className="size-4" /> Edit
               </button>
@@ -250,8 +250,8 @@ export function ProjectBrief() {
           </motion.div>
         )}
       </AnimatePresence>
-      <p id={`${id}-note`} className="mt-6 flex items-start gap-2 rounded-xl bg-lav p-3 text-sm text-ink-2">
-        <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-violet" />
+      <p id={`${id}-note`} className="mt-6 flex items-start gap-2 rounded-xl border border-line bg-raise p-3 text-sm text-muted">
+        <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
         Preview mode: online submission isn&apos;t connected yet, so nothing you enter here is sent or stored.
       </p>
     </div>

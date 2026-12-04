@@ -25,8 +25,9 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Theme-independent root values. The colour tokens themselves are declared in
+   the design-system section at the bottom of this file, light and dark. */
 :root {
-  color-scheme: light;
   --header-h: 4.5rem;
 }
 
@@ -40,20 +41,20 @@ html[data-motion="off"] {
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--color-lilac-2);
-  color: var(--color-ink);
+  background: var(--accent-2);
+  color: var(--on-accent);
 }
 
 /* ---------- Focus ---------- */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 3px solid var(--color-violet);
+  outline: 3px solid var(--accent-2);
   outline-offset: 3px;
   border-radius: 0.6rem;
 }
@@ -66,8 +67,8 @@ body {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--color-ink);
-  color: white;
+  background: var(--text);
+  color: var(--bg);
   padding: 0.75rem 1rem;
   border-radius: 0.75rem;
   font-weight: 600;
@@ -78,7 +79,7 @@ body {
 
 /* ---------- Materials ---------- */
 .glass {
-  background: linear-gradient(140deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.62));
+  background: rgb(255 255 255 / 0.72);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
   border: 1px solid rgb(255 255 255 / 0.7);
@@ -87,7 +88,7 @@ body {
     inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 .glass-strong {
-  background: linear-gradient(140deg, rgb(255 255 255 / 0.97), rgb(250 247 255 / 0.95));
+  background: rgb(255 255 255 / 0.96);
   backdrop-filter: blur(22px) saturate(1.5);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   border: 1px solid rgb(255 255 255 / 0.8);
@@ -96,14 +97,14 @@ body {
     inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 .glass-dark {
-  background: linear-gradient(150deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+  background: rgb(255 255 255 / 0.07);
   backdrop-filter: blur(16px) saturate(1.3);
   -webkit-backdrop-filter: blur(16px) saturate(1.3);
   border: 1px solid rgb(255 255 255 / 0.14);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
 .clay {
-  background: linear-gradient(150deg, #ffffff, #efe8ff);
+  background: #f7f4ff;
   box-shadow:
     8px 10px 22px -8px rgb(86 50 207 / 0.35),
     -6px -6px 14px -6px rgb(255 255 255 / 0.95),
@@ -111,31 +112,26 @@ body {
     inset -3px -4px 8px rgb(140 110 230 / 0.22);
 }
 .clay-chip {
-  background: linear-gradient(150deg, #ffffff, #f1ebff);
+  background: #f8f5ff;
   box-shadow:
     3px 4px 10px -4px rgb(86 50 207 / 0.3),
     inset 1px 1px 2px rgb(255 255 255 / 0.95),
     inset -2px -2px 4px rgb(140 110 230 / 0.18);
 }
 
-/* ---------- Hero / transition glow (inspired by soft orbital backdrops) ---------- */
+/* ---------- Hero / transition field: one flat surface, hairline rings ---------- */
 .glow-field {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(60% 55% at 78% 30%, rgb(140 120 255 / 0.45), transparent 70%),
-    radial-gradient(45% 50% at 12% 80%, rgb(120 170 255 / 0.35), transparent 70%),
-    radial-gradient(40% 40% at 55% 100%, rgb(214 160 255 / 0.35), transparent 70%),
-    var(--color-lav);
+  background: var(--color-lav);
 }
 .orbit-shape {
   position: absolute;
   border-radius: 9999px;
   border: 1px solid rgb(255 255 255 / 0.65);
-  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.55), rgb(200 185 255 / 0.12) 60%, transparent 72%);
-  box-shadow: inset 0 0 60px rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.26);
 }
 html[data-motion="on"] .orbit-shape {
   animation: drift 26s ease-in-out infinite alternate;
@@ -158,7 +154,7 @@ html[data-motion="on"] .orbit-shape:nth-child(3) {
 
 /* Text highlight sweep used for the headline-to-demo reveal */
 .sweep {
-  background-image: linear-gradient(100deg, #cbb9ff, #9fd7ff);
+  background-color: #cbb9ff;
   background-repeat: no-repeat;
   background-position: 0 88%;
   background-size: 100% 0.32em;
@@ -212,11 +208,6 @@ html[data-motion="on"] .kenburns-slow {
 /* ---------- Primary CTA ----------
    Dark pill with a slowly travelling lilac edge. On hover the arrow disc
    grows to fill the button and the label flips to dark on light. */
-@property --cta-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
 .cta {
   --cta-bg: var(--color-ink);
   position: relative;
@@ -230,10 +221,8 @@ html[data-motion="on"] .kenburns-slow {
   color: white;
   font-weight: 650;
   letter-spacing: -0.005em;
-  background:
-    linear-gradient(var(--cta-bg), var(--cta-bg)) padding-box,
-    conic-gradient(from var(--cta-angle), transparent 0 70%, #cbb9ff 82%, #fff 88%, transparent 96%) border-box;
-  border: 1.5px solid transparent;
+  background: var(--cta-bg);
+  border: 1.5px solid var(--color-lilac);
   box-shadow: 0 18px 36px -18px rgb(28 16 48 / 0.85);
   transition:
     color 0.35s var(--ease-out-soft),
@@ -248,14 +237,6 @@ html[data-motion="on"] .kenburns-slow {
 .cta-light {
   --cta-bg: #fff;
   color: var(--color-ink);
-}
-html[data-motion="on"] .cta {
-  animation: cta-orbit 5s linear infinite;
-}
-@keyframes cta-orbit {
-  to {
-    --cta-angle: 360deg;
-  }
 }
 .cta-disc {
   position: relative;
@@ -365,11 +346,11 @@ html[data-motion="on"] .logo-float {
   }
 }
 
-/* ---------- Thin line grid used on a few light sections ---------- */
+/* ---------- Thin line grid used on a few light sections ----------
+   The hairlines are one tiled SVG rather than two hard-stop gradients, so the
+   no-gradient rule holds without losing the texture. */
 .line-grid {
-  background-image:
-    linear-gradient(to right, rgb(34 26 53 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(34 26 53 / 0.05) 1px, transparent 1px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M0 .5H56M.5 0V56' stroke='rgba(34,26,53,0.05)' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 56px 56px;
 }
 
@@ -379,25 +360,33 @@ html[data-motion="on"] .logo-float {
   width: 100%;
   height: 0.4rem;
   border-radius: 9999px;
-  background: linear-gradient(to right, var(--color-violet) var(--fill, 50%), rgb(34 26 53 / 0.12) var(--fill, 50%));
+  background: transparent;
   cursor: pointer;
+}
+/* The track and its filled portion are two solid blocks painted by the
+   wrapper, so no two-stop gradient is needed to show progress. */
+.range-track {
+  background: var(--border);
+}
+.range-fill {
+  background: var(--accent-2);
 }
 .range::-webkit-slider-thumb {
   appearance: none;
   width: 1.4rem;
   height: 1.4rem;
   border-radius: 9999px;
-  background: white;
-  border: 2px solid var(--color-violet);
-  box-shadow: 0 4px 10px -2px rgb(56 30 140 / 0.45);
+  background: var(--panel);
+  border: 2px solid var(--accent-2);
+  box-shadow: var(--shadow-accent);
 }
 .range::-moz-range-thumb {
   width: 1.4rem;
   height: 1.4rem;
   border-radius: 9999px;
-  background: white;
-  border: 2px solid var(--color-violet);
-  box-shadow: 0 4px 10px -2px rgb(56 30 140 / 0.45);
+  background: var(--panel);
+  border: 2px solid var(--accent-2);
+  box-shadow: var(--shadow-accent);
 }
 
 @keyframes hero-bar {
@@ -449,82 +438,97 @@ html[data-motion="on"] .logo-float {
   color: #fff;
 }
 
-/* In the components layer so Tailwind utilities (absolute, etc.) can override. */
+/* In the components layer so Tailwind utilities (absolute, etc.) can override.
+
+   Liquid glass, gradient-free: a backdrop blur, one solid translucent fill and
+   a 1px border. The depth comes from what shows THROUGH the panel, not from a
+   painted highlight — so there is no ::before specular ring and no ::after
+   sheen to keep in sync with two themes. */
 @layer components {
 .lglass {
-  --mx: 30%;
-  --my: 0%;
   position: relative;
   isolation: isolate;
-  background: linear-gradient(140deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.025) 55%, rgb(185 164 255 / 0.05));
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-flat);
   backdrop-filter: blur(16px) saturate(165%);
   -webkit-backdrop-filter: blur(16px) saturate(165%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    inset 0 -1px 0 rgb(255 255 255 / 0.04),
-    0 30px 60px -30px rgb(0 0 0 / 0.7);
+    inset 0 1px 0 var(--glass-inset),
+    var(--shadow-glass);
   overflow: clip;
-}
-/* Specular border: bright where light hits, fading round the edge. */
-.lglass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  padding: 1px;
-  border-radius: inherit;
-  background:
-    radial-gradient(40% 60% at var(--mx) var(--my), rgb(255 255 255 / 0.85), transparent 70%),
-    linear-gradient(135deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.06) 35%, rgb(255 255 255 / 0) 55%, rgb(185 164 255 / 0.4) 90%);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-/* Refraction sheen, warped by the SVG displacement filter. */
-.lglass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background:
-    radial-gradient(60% 50% at var(--mx) var(--my), rgb(255 255 255 / 0.1), transparent 70%),
-    linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.06) 45%, transparent 60%);
-  filter: url(#lg-distort);
-  pointer-events: none;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .lglass {
-    background: rgb(19 28 66 / 0.94);
+    background: var(--glass-opaque);
   }
 }
 }
 
 .ent-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M0 .5H64M.5 0V64' stroke='rgba(255,255,255,0.04)' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
 }
 
 .glass-orb-still {
   position: absolute;
   inset: 12%;
   border-radius: 9999px;
-  background:
-    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.55), transparent 22%),
-    radial-gradient(circle at 60% 65%, rgb(143 184 255 / 0.35), transparent 50%),
-    radial-gradient(circle at 50% 50%, rgb(185 164 255 / 0.4), rgb(86 50 207 / 0.15) 55%, transparent 70%);
-  box-shadow:
-    inset 0 0 60px rgb(255 255 255 / 0.15),
-    0 0 120px rgb(185 164 255 / 0.25);
-  filter: blur(0.5px);
+  background: color-mix(in oklab, var(--three-core) 30%, transparent);
+  border: 1px solid color-mix(in oklab, var(--three-wire) 45%, transparent);
+  box-shadow: inset 0 0 60px var(--glass-inset);
+}
+
+/* ---------- Voice scene still ----------
+   The solid fallback under the voice waveform scene: a core disc, a hairline
+   orbit and sixteen bars placed around it with one rotate per bar. Every
+   colour is a --three-* token composited with color-mix, so it is correct in
+   both themes, and it is what everyone sees when WebGL is unavailable, data
+   saver is on or decorative motion is off. */
+.voice-still {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+}
+.voice-still::before {
+  content: "";
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--three-core) 30%, transparent);
+  border: 1px solid color-mix(in oklab, var(--three-wire) 45%, transparent);
+  box-shadow: inset 0 0 50px var(--glass-inset);
+}
+.voice-still::after {
+  content: "";
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--three-ring-b) 35%, transparent);
+}
+.voice-still__bar {
+  position: absolute;
+  width: 2px;
+  height: 1.1rem;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--three-ring-a) 65%, transparent);
+  /* The radius is a container query unit, so the ring stays centred on the
+     core at every width the figure is used at. Declared on the bar, not on
+     the container, because an element cannot query itself. */
+  transform: rotate(calc(var(--i) * 22.5deg)) translateY(calc(clamp(3.5rem, 15.5cqi, 9rem) * -1));
+  transform-origin: center;
+}
+/* Four height steps around the ring, so it reads as a waveform, not a dial. */
+.voice-still__bar:nth-child(4n + 2) {
+  height: 1.9rem;
+}
+.voice-still__bar:nth-child(4n + 3) {
+  height: 1.45rem;
+}
+.voice-still__bar:nth-child(4n) {
+  height: 2.4rem;
 }
 
 /* Hero: external SVG shape-outside + inline SVG clipPath (desktop only). */
@@ -601,7 +605,7 @@ html[data-motion="on"] .logo-float {
 
 /* Platform marquee */
 .marquee {
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  overflow: clip;
 }
 .marquee__track {
   display: flex;
@@ -633,29 +637,219 @@ html[data-motion="on"] .marquee__track {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   ASNEXA DESIGN SYSTEM — dark navy theme, liquid glass UI kit
-   Scope: everything below is additive and opt-in via `.theme-navy`, so the
-   phase-one light pages keep rendering exactly as before. See /design-system.
+   ASNEXA DESIGN SYSTEM — one design system, two themes, all tokens
+   ──────────────────────────────────────────────────────────────────────────
+   Every colour a component may use is a semantic token declared twice: once
+   on :root (light) and once on [data-theme="dark"]. Components never name a
+   hue — no `bg-navy`, no `text-white/10`, no hex in a className — they name a
+   ROLE (`bg-surface`, `text-muted`, `border-line`). That is what makes a
+   single component correct in both themes, and what lets a third theme be
+   added later by declaring one more block.
+
+   next-themes writes `data-theme` on <html> before first paint, so there is
+   no flash: see src/components/kit/ThemeProvider.tsx.
+
+   The token set (the contract every component is written against):
+
+     --bg --bg-deep --surface --panel --edge     surfaces, lightest → deepest
+     --text --muted --faint                      type ramp, 3 steps
+     --accent --accent-soft                      accent stop 1 (+ legible step)
+     --accent-2 --accent-2-soft                  accent stop 2
+     --on-accent                                 type on an accent fill
+     --border --border-strong --raise --raise-2  hairlines and lift layers
+     --glass-bg --glass-border-flat              the liquid-glass material
+     --shadow-glass --shadow-lift                elevation
+     --grid-line --noise                         background fields
+     --scrim --scrim-strong --photo-wash         the photo treatment
+     --three-*                                   the WebGL scene's palette
+
+   Contrast: every type-on-surface pair in both themes is checked by
+   `node scripts/contrast-check.mjs`, which fails on anything under WCAG AA.
    ══════════════════════════════════════════════════════════════════════════ */
 
+/* Tailwind v4 has no `darkMode` key in a JS config — the `dark:` variant is
+   declared here, and is driven by the same attribute next-themes writes. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- LIGHT (default) ---------- */
+:root,
+[data-theme="light"],
+.theme-light {
+  color-scheme: light;
+
+  --bg: #faf8ff;
+  --bg-deep: #efe9fd;
+  --surface: #f3eefc;
+  --panel: #ffffff;
+  --edge: #e0d8f4;
+
+  --text: #191230;
+  --muted: #453c60;
+  --faint: #5d5478;
+
+  --accent: #07687f;
+  --accent-soft: #055363;
+  --accent-2: #5a33d6;
+  --accent-2-soft: #4a28b8;
+  --on-accent: #ffffff;
+  /* The only two non-accent hues in the system: form validation, and the
+     "this is a simulation / sample data" notice. */
+  --danger: #a4221a;
+  --notice: #7d5300;
+
+  --border: rgb(25 18 48 / 0.12);
+  --border-strong: rgb(25 18 48 / 0.22);
+  --raise: rgb(25 18 48 / 0.04);
+  --raise-2: rgb(25 18 48 / 0.08);
+
+  /* Liquid glass on a light ground: ONE solid translucent fill, a 1px border
+     and a real shadow. No highlight, no sheen, no gradient — the blur behind
+     it is what reads as glass. */
+  --glass-bg: rgb(255 255 255 / 0.78);
+  --glass-bg-thin: rgb(255 255 255 / 0.62);
+  --glass-border-flat: rgb(90 51 214 / 0.16);
+  --glass-inset: rgb(255 255 255 / 0.9);
+  --glass-opaque: rgb(255 255 255 / 0.96);
+  /* Menu panels. Fully opaque, deliberately: this build's CSS pipeline drops
+     `backdrop-filter` from the output, so a translucent dropdown has nothing
+     blurring behind it and the page's own headings read straight through the
+     menu. The gloss comes from the inset sheen and the lift shadow instead. */
+  --glass-panel-bg: #fcfaff;
+  --glass-panel-sheen: rgb(255 255 255 / 0.9);
+  /* The veil over the Orbit section's backdrop photographs. It is the page's
+     own ground colour, not `--scrim`: a scrim is a dark veil for type sitting
+     ON a photo, and this one has to keep a light page light. */
+  --orbit-veil: rgb(250 248 255 / 0.88);
+
+  --shadow-glass: 0 24px 60px -28px rgb(56 30 140 / 0.3);
+  --shadow-lift: 0 36px 72px -32px rgb(56 30 140 / 0.4);
+  --shadow-accent: 0 18px 40px -18px rgb(90 51 214 / 0.45);
+
+  --grid-line: rgb(25 18 48 / 0.06);
+  --noise: rgb(25 18 48 / 0.05);
+
+  /* Photos: ONE flat semi-opaque scrim, never a gradient overlay. `--scrim`
+     is the base veil; `--scrim-strong` goes behind type that has to clear AA
+     over an unknown photograph. */
+  /* 0.55, not the 0.45 first specified: at 0.45 this veil over a white
+     photograph leaves only 2.68:1 against --on-photo, which misses even the
+     3:1 non-text floor. scripts/contrast-check.mjs enforces it. */
+  --scrim: rgb(25 18 48 / 0.55);
+  --scrim-strong: rgb(25 18 48 / 0.72);
+  --photo-wash: rgb(25 18 48 / 0.52);
+  /* Both themes darken a photograph, so type sitting ON one is light in both.
+     This is the single token that does not flip. */
+  --on-photo: #f7f3ec;
+
+  /* WebGL scene. Read by GlassScene and tweened on theme change. */
+  --three-core: #8d6bf0;
+  --three-wire: #5a33d6;
+  --three-ring-a: #0a7490;
+  --three-ring-b: #5a33d6;
+  --three-dots: #4a28b8;
+  --three-light-a: #ffffff;
+  --three-light-b: #7c5cff;
+  --three-light-c: #0a7490;
+  --three-ambient: 0.9;
+  --three-core-opacity: 0.72;
+  --three-wire-opacity: 0.22;
+}
+
+/* ---------- DARK ---------- */
+[data-theme="dark"],
+.theme-dark {
+  color-scheme: dark;
+
+  --bg: #060b1a;
+  --bg-deep: #02060f;
+  --surface: #0a1226;
+  --panel: #121c3c;
+  --edge: #1b2854;
+
+  --text: #f7f3ec;
+  --muted: #d9d4cc;
+  --faint: #a6a2a0;
+
+  --accent: #3fe0ff;
+  --accent-soft: #9ef0ff;
+  --accent-2: #8a6cff;
+  --accent-2-soft: #b9a4ff;
+  --on-accent: #060b1a;
+  --danger: #ffa49a;
+  --notice: #ffd48a;
+
+  --border: rgb(255 255 255 / 0.1);
+  --border-strong: rgb(255 255 255 / 0.2);
+  --raise: rgb(255 255 255 / 0.05);
+  --raise-2: rgb(255 255 255 / 0.09);
+
+  --glass-bg: rgb(255 255 255 / 0.07);
+  --glass-bg-thin: rgb(255 255 255 / 0.04);
+  --glass-border-flat: rgb(255 255 255 / 0.14);
+  --glass-inset: rgb(255 255 255 / 0.22);
+  --glass-opaque: rgb(19 28 66 / 0.94);
+  --glass-panel-bg: #0a1024;
+  --glass-panel-sheen: rgb(255 255 255 / 0.14);
+  --orbit-veil: rgb(6 11 26 / 0.8);
+
+  --shadow-glass: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 40px 80px -36px rgb(0 0 0 / 0.8);
+  --shadow-accent: 0 18px 40px -18px rgb(124 92 255 / 0.75);
+
+  --grid-line: rgb(255 255 255 / 0.04);
+  --noise: rgb(255 255 255 / 0.045);
+
+  --scrim: rgb(3 6 14 / 0.55);
+  --scrim-strong: rgb(3 6 14 / 0.78);
+  --photo-wash: rgb(3 6 14 / 0.62);
+  --on-photo: #f7f3ec;
+
+  --three-core: #cfc2ff;
+  --three-wire: #b9a4ff;
+  --three-ring-a: #d8ccff;
+  --three-ring-b: #8fb8ff;
+  --three-dots: #e9e1ff;
+  --three-light-a: #ffffff;
+  --three-light-b: #b9a4ff;
+  --three-light-c: #6aa8ff;
+  --three-ambient: 0.35;
+  --three-core-opacity: 0.92;
+  --three-wire-opacity: 0.16;
+}
+
+/* `@theme inline` keeps the var() reference in the generated utility instead of
+   copying today's value into it — which is exactly what makes `text-muted` and
+   `bg-surface` follow the active theme. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-edge: var(--edge);
+
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-accent-2-soft: var(--accent-2-soft);
+  --color-on-accent: var(--on-accent);
+  --color-on-photo: var(--on-photo);
+  --color-danger: var(--danger);
+  --color-notice: var(--notice);
+
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-raise: var(--raise);
+  --color-raise-2: var(--raise-2);
+
+  --color-scrim: var(--scrim);
+  --color-scrim-strong: var(--scrim-strong);
+}
+
 @theme {
-  /* --- Surfaces: one navy base, two raised steps --- */
-  --color-navy: #060b1a;
-  --color-navy-2: #0a1226;
-  --color-navy-3: #121c3c;
-  --color-navy-4: #1b2854;
-
-  /* --- The single accent, expressed as two gradient stops --- */
-  --color-cyan: #3fe0ff;
-  --color-cyan-soft: #9ef0ff;
-  --color-iris: #7c5cff;
-  --color-iris-soft: #b9a4ff;
-
-  /* --- Warm off-white text ramp --- */
-  --color-cream: #f7f3ec;
-  --color-cream-2: #d9d4cc;
-  --color-cream-3: #a6a2a0;
-
   /* --- Display type scale (serif headings) --- */
   --text-d1: clamp(2.85rem, 7.2vw, 5.75rem);
   --text-d1--line-height: 0.96;
@@ -674,29 +868,41 @@ html[data-motion="on"] .marquee__track {
   --radius-glass: 1.75rem;
   --radius-glass-lg: 2.25rem;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  --shadow-glass: 0 30px 60px -30px rgb(0 0 0 / 0.7);
-  --shadow-lift: 0 40px 80px -36px rgb(0 0 0 / 0.8);
 }
 
-/* Theme scope. Put it on the outermost wrapper of a dark page. */
-.theme-navy {
-  color-scheme: dark;
-  --navy: var(--color-navy);
-  --navy-2: var(--color-navy-2);
-  --navy-3: var(--color-navy-3);
-  --accent-grad: linear-gradient(100deg, var(--color-cyan), var(--color-iris));
-  --line: rgb(255 255 255 / 0.1);
-  --line-strong: rgb(255 255 255 / 0.18);
-  background-color: var(--color-navy);
-  color: var(--color-cream);
+/* Theme-scoped page chrome. `.theme-root` goes on the outermost wrapper of
+   every page built on this kit; it paints the page surface from tokens, so the
+   same wrapper is correct in both themes. */
+.theme-root {
+  background-color: var(--bg);
+  color: var(--text);
 }
-.theme-navy ::selection {
-  background: var(--color-iris);
-  color: var(--color-cream);
+.theme-root ::selection {
+  background: var(--accent-2);
+  color: var(--on-accent);
 }
-.theme-navy :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline-color: var(--color-cyan-soft);
+.theme-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--accent-2);
+}
+[data-theme="dark"] .theme-root :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--accent-soft);
+}
+
+/* The theme change itself: surfaces and type cross-fade rather than snapping.
+   next-themes sets the attribute before first paint, so this never fires on
+   load — only on a real toggle. Suppressed under reduced-motion. */
+/* Declared in @layer base so every Tailwind `transition-*` utility still wins
+   on the components that manage their own motion (buttons, cards, the nav). */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    .theme-root,
+    .theme-root :where(section, header, footer, aside, article, nav, details, summary, li) {
+      transition:
+        background-color 0.35s var(--ease-out-soft),
+        border-color 0.35s var(--ease-out-soft),
+        color 0.35s var(--ease-out-soft);
+    }
+  }
 }
 
 /* ---------- Layout rhythm ---------- */
@@ -727,102 +933,106 @@ html[data-motion="on"] .marquee__track {
   padding-block: 3.5rem;
 }
 
-/* ---------- Accent text + rules ---------- */
+/* ---------- Accent text + rules ----------
+   One solid accent colour, not a clipped gradient: `color` keeps the text
+   selectable, high-contrast and legible with forced colours on. */
 .accent-text {
-  background-image: var(--accent-grad, linear-gradient(100deg, #3fe0ff, #7c5cff));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-2);
 }
 .accent-rule {
   height: 1px;
-  background-image: linear-gradient(90deg, transparent, var(--color-iris-soft), transparent);
+  background-color: var(--border-strong);
 }
 .accent-dot {
-  background-image: var(--accent-grad, linear-gradient(100deg, #3fe0ff, #7c5cff));
+  background-color: var(--accent-2);
 }
 
-/* ---------- Liquid glass: distortion only on hover ----------
+/* ---------- Liquid glass variants ----------
    The base `.lglass` material is defined above (shared with the enterprise
-   page). `.glass-distort` adds the feTurbulence/feDisplacementMap warped sheen
-   and fades it in on hover/focus so idle paint cost stays at zero. */
+   page). The old `.glass-distort` sheen was a pair of gradients warped by an
+   SVG displacement filter; with the no-gradient rule there is nothing left for
+   it to warp, so it now only lifts the border on hover. */
 @layer components {
-  /* The sheen is inset -8%, so the host must clip it — otherwise it escapes
-     any card that is not already `overflow: clip` and widens the document. */
   .glass-distort {
     overflow: clip;
+    transition: border-color 0.4s var(--ease-out-soft);
   }
-  .glass-distort::after {
-    content: "";
-    position: absolute;
-    inset: -8%;
-    z-index: -1;
-    border-radius: inherit;
-    background:
-      radial-gradient(45% 45% at var(--mx, 50%) var(--my, 30%), rgb(255 255 255 / 0.22), transparent 70%),
-      linear-gradient(115deg, transparent 32%, rgb(159 240 255 / 0.18) 48%, transparent 64%);
-    filter: url(#ds-distort);
-    opacity: 0;
-    transition: opacity 0.5s var(--ease-out-soft);
-    pointer-events: none;
+  .glass-distort:hover,
+  .glass-distort:focus-within {
+    border-color: var(--border-strong);
   }
-  .glass-distort:hover::after,
-  .glass-distort:focus-within::after {
-    opacity: 1;
+
+  /* Menu / dropdown material.
+
+     The mega menu and the mobile drawer used the standard `.lglass`, which at
+     7% white on dark let the page's own headings read straight through the
+     panel. This variant is opaque instead, and gets its gloss from a bright
+     inset sheen along the top edge, a darker inset line along the bottom and
+     the lift shadow — all of which survive this build, where backdrop blur
+     does not. */
+  .lglass-panel {
+    position: relative;
+    isolation: isolate;
+    background: var(--glass-panel-bg);
+    backdrop-filter: blur(28px) saturate(185%);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
+    border: 1px solid var(--glass-border-flat);
+    box-shadow:
+      inset 0 1px 0 var(--glass-panel-sheen),
+      inset 0 -1px 0 var(--glass-inset),
+      var(--shadow-lift);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .glass-distort::after {
-      filter: none;
-    }
-  }
-  /* A flat, cheap fallback where backdrop-filter is unavailable. */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass-distort::after {
-      display: none;
+    .lglass-panel {
+      background: var(--glass-opaque);
     }
   }
 
   /* Hairline border variant for list rows and nav shells. */
   .lglass-thin {
-    background: rgb(255 255 255 / 0.04);
+    background: var(--glass-bg-thin);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid rgb(255 255 255 / 0.1);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+    border: 1px solid var(--glass-border-flat);
+    box-shadow:
+      inset 0 1px 0 var(--glass-inset),
+      var(--shadow-thin, none);
   }
 }
 
-/* ---------- Background fields ---------- */
-.navy-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+/* ---------- Background fields ----------
+   Both textures are tiled SVG, so the hairline grid and the dot noise survive
+   the no-gradient rule. The old `.field-aurora` wash was three radial
+   gradients with no solid equivalent, so it is gone: sections now sit on the
+   flat `--bg` and are separated by hairlines and surface steps instead. */
+.field-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M0 .5H64M.5 0V64' stroke='rgba(127,127,127,0.16)' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
 }
-.navy-aurora {
-  background-image:
-    radial-gradient(55% 45% at 78% 18%, rgb(124 92 255 / 0.34), transparent 70%),
-    radial-gradient(45% 40% at 14% 72%, rgb(63 224 255 / 0.18), transparent 70%),
-    radial-gradient(40% 45% at 52% 108%, rgb(124 92 255 / 0.2), transparent 70%);
-}
-.navy-noise {
-  background-image: radial-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px);
+.field-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Ccircle cx='.5' cy='.5' r='.5' fill='rgba(127,127,127,0.18)'/%3E%3C/svg%3E");
   background-size: 3px 3px;
 }
+/* A flat scrim for type over a photograph. Solid, never a ramp. */
+.scrim {
+  background-color: var(--scrim);
+}
+.scrim-strong {
+  background-color: var(--scrim-strong);
+}
 
-/* ---------- Duotone photo treatment (keeps every image on-theme) ---------- */
+/* ---------- Photo scrim (keeps every image on-theme and type legible) ----------
+   Was a duotone of two stacked gradients; now one flat semi-opaque veil, which
+   is both gradient-free and more predictable to contrast-check, because the
+   luminance behind the type is the same at every point of the image. */
 .duotone {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(160deg, rgb(6 11 26 / 0.3), rgb(6 11 26 / 0.86)),
-    linear-gradient(100deg, rgb(63 224 255 / 0.14), rgb(124 92 255 / 0.3));
-  mix-blend-mode: normal;
+  background-color: var(--photo-wash);
 }
 .duotone-soft {
-  background: linear-gradient(to top, rgb(6 11 26 / 0.92), rgb(6 11 26 / 0.15) 65%, transparent);
+  background-color: var(--scrim);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -920,6 +1130,12 @@ html[data-motion="on"] .marquee__track {
       shape-outside: var(--poly);
       shape-margin: 14px;
     }
+    /* For a float inside an already-narrow column (archetype F's pinned
+       statement column), where 46% would leave no measure for the copy. */
+    .shape-poly-narrow {
+      width: 38%;
+      margin-right: 1.25rem;
+    }
     .shape-poly-right {
       --poly: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
       float: right;
@@ -963,6 +1179,208 @@ html[data-motion="on"] .marquee__track {
   }
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   SHOWCASE RAIL FIGURES (archetype C)
+   Six treatments, cycled by card index, so a rail of six industries is six
+   different cards rather than one card six times. Each has its own hover
+   move. Everything collapses to a plain stacked frame below 768px, where the
+   cards are a swipe rail and no float is in play.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rail-fig {
+  --rail-ease: var(--ease-out-soft);
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius-glass);
+  aspect-ratio: 16 / 10;
+  transition: transform 0.7s var(--rail-ease);
+}
+.rail-fig img {
+  transition:
+    transform 0.9s var(--rail-ease),
+    filter 0.6s var(--rail-ease);
+}
+
+/* Full-bleed treatments sit above the padded body, so they have no margin of
+   their own and square off the bottom corners. */
+.rail-fig--band,
+.rail-fig--notch {
+  margin-bottom: 0;
+  border-radius: 0;
+  aspect-ratio: 16 / 9;
+}
+
+/* 2 — notched head: a corner bitten out of the band. */
+.rail-fig--notch {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 3.5rem 100%, 0 calc(100% - 3.5rem));
+}
+
+@media (min-width: 768px) {
+  /* 1 — angled float (the original technique 2) */
+  .rail-fig--poly {
+    --poly: polygon(0 0, 100% 0, 74% 100%, 0 100%);
+    float: left;
+    width: 52%;
+    aspect-ratio: 4 / 5;
+    margin: 0 1.5rem 0.75rem 0;
+    border-radius: 0;
+    clip-path: var(--poly);
+    shape-outside: var(--poly);
+    shape-margin: 14px;
+  }
+
+  /* 3 — circular float, left */
+  .rail-fig--disc {
+    float: left;
+    width: 10rem;
+    height: 10rem;
+    aspect-ratio: auto;
+    margin: 0 1.25rem 0.75rem 0;
+    border-radius: 9999px;
+    clip-path: circle(50%);
+    shape-outside: circle(50%);
+    shape-margin: 12px;
+  }
+
+  /* 4 — arch float, right: a half-round head on a square base */
+  .rail-fig--arch {
+    float: right;
+    width: 48%;
+    aspect-ratio: 3 / 4;
+    margin: 0 0 0.75rem 1.5rem;
+    border-radius: 50% 50% 1rem 1rem / 32% 32% 1rem 1rem;
+  }
+
+  /* 6 — side strip: a narrow full-height column down the left of the copy */
+  .rail-fig--strip {
+    float: left;
+    width: 32%;
+    aspect-ratio: 1 / 2.1;
+    margin: 0 1.5rem 0.75rem 0;
+    border-radius: 999rem;
+  }
+}
+
+/* Hover: one move per treatment, so the rail does not animate as a block. */
+.group:hover .rail-fig img,
+.group:focus-within .rail-fig img {
+  transform: scale(1.07);
+}
+.group:hover .rail-fig--poly,
+.group:focus-within .rail-fig--poly {
+  transform: translateX(-0.4rem);
+}
+.group:hover .rail-fig--band img,
+.group:focus-within .rail-fig--band img {
+  transform: scale(1.12) translateY(-1.5%);
+}
+.group:hover .rail-fig--disc,
+.group:focus-within .rail-fig--disc {
+  transform: rotate(-5deg) scale(1.05);
+}
+.group:hover .rail-fig--arch,
+.group:focus-within .rail-fig--arch {
+  transform: translateY(-0.5rem);
+}
+.group:hover .rail-fig--notch img,
+.group:focus-within .rail-fig--notch img {
+  transform: scale(1.1) translateX(2%);
+}
+.group:hover .rail-fig--strip,
+.group:focus-within .rail-fig--strip {
+  transform: translateY(-0.5rem) scale(1.02);
+}
+html[data-motion="off"] .rail-fig,
+html[data-motion="off"] .rail-fig img {
+  transition: none;
+}
+
+/* ---------- Bento tile artwork ----------
+   Three placements, chosen by the tile's span in page.tsx, each with its own
+   hover move. The point is that eight tiles in one grid never share a single
+   treatment. `.tile-art` itself only carries the shared transition. */
+.tile-art img {
+  transition: transform 0.8s var(--ease-out-soft);
+}
+
+/* Wide tiles: the photograph fills the card and sits behind the copy, under a
+   second flat veil so the type clears AA over any frame. */
+.tile-art--cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-strong);
+}
+/* Both themes darken a photograph, so type sitting on one is light in BOTH —
+   the same rule `--on-photo` exists for. Re-pointing the type tokens on this
+   subtree is what makes the whole tile (heading, body, link, icon chip and the
+   "page soon" pill) follow, instead of each one needing its own override. */
+.tile-body--cover {
+  /* The `--color-*` names, not the raw `--text` / `--muted` ones: `@theme
+     inline` resolves `--color-text: var(--text)` where it is DECLARED, on the
+     root, so re-pointing `--text` further down the tree never reaches the
+     `text-text` utility. These are what the utilities actually read. */
+  --color-text: var(--on-photo);
+  --color-muted: color-mix(in oklab, var(--on-photo) 90%, transparent);
+  --color-faint: color-mix(in oklab, var(--on-photo) 78%, transparent);
+  --color-accent: var(--on-photo);
+  --color-accent-soft: #9ef0ff;
+  --color-line-strong: rgb(255 255 255 / 0.4);
+  --color-line: rgb(255 255 255 / 0.22);
+  --color-raise: rgb(255 255 255 / 0.14);
+  --color-accent-2: #b9a4ff;
+  --color-on-accent: #060b1a;
+}
+.group:hover .tile-art--cover img,
+.group:focus-within .tile-art--cover img {
+  transform: scale(1.08);
+}
+
+/* The tall tile: a band across the head, which lifts and widens on hover. */
+.tile-art--band {
+  transition: transform 0.6s var(--ease-out-soft);
+}
+.group:hover .tile-art--band,
+.group:focus-within .tile-art--band {
+  transform: translateY(-0.35rem);
+}
+.group:hover .tile-art--band img,
+.group:focus-within .tile-art--band img {
+  transform: scale(1.1) translateX(-1.5%);
+}
+
+/* Square tiles: a disc in the top-right corner that turns upright and grows
+   when the tile is pointed at. */
+.tile-art--disc {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  transform: rotate(-6deg);
+  transition: transform 0.6s var(--ease-out-soft);
+}
+.group:hover .tile-art--disc,
+.group:focus-within .tile-art--disc {
+  transform: rotate(0deg) scale(1.06);
+}
+.group:hover .tile-art--disc img,
+.group:focus-within .tile-art--disc img {
+  transform: scale(1.12);
+}
+/* The disc sits in the corner the heading would otherwise run into, so the
+   heading keeps a gutter the width of the disc for as long as the disc is
+   beside it. */
+.tile-body--disc h3 {
+  padding-right: 5rem;
+}
+html[data-motion="off"] .tile-art,
+html[data-motion="off"] .tile-art img {
+  transition: none;
+}
+
 /* ---------- Split-text reveal (GSAP swaps the custom property) ---------- */
 .split-line {
   display: block;
@@ -1002,5 +1420,407 @@ html[data-motion="on"] .marquee__track {
 
 /* ---------- Pinned timeline (archetype F) ---------- */
 .tl-spine {
-  background-image: linear-gradient(to bottom, transparent, var(--color-iris-soft) 12%, var(--color-cyan) 88%, transparent);
+  background-color: var(--border-strong);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HERO SYSTEM
+   One hero on every page: a full-bleed background photo carousel, copy on a
+   flat scrim panel to the left, and a glass box of imagery to the right.
+
+   The six `.hero-shape-*` classes below are the ONLY place the hero differs
+   between pages: each archetype A–F crops its right-hand box differently, so
+   neighbouring pages never repeat a silhouette. Every one of them is
+   decoration on that box alone — body copy is never clipped — and all six
+   collapse to a plain rounded rectangle below 768px, where the box stacks
+   under the text and no float or shape-outside is in play.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.hero-figure {
+  position: relative;
+  border-radius: var(--radius-glass-lg);
+}
+
+@media (min-width: 768px) {
+  /* A — angled corner */
+  .hero-shape-angled {
+    clip-path: polygon(0 0, 100% 0, 100% 84%, 86% 100%, 0 100%);
+    border-radius: var(--radius-glass);
+  }
+  /* B — rounded bento: one oversized corner against three tight ones */
+  .hero-shape-bento {
+    border-radius: 7rem 1rem 7rem 1rem;
+  }
+  /* C — wide cinematic: a letterboxed slab, edges very slightly off-parallel */
+  .hero-shape-cinematic {
+    clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+    border-radius: 0.75rem;
+  }
+  /* D — arch: a half-round head on a square base */
+  .hero-shape-arch {
+    border-radius: 50% 50% 1.25rem 1.25rem / 38% 38% 1.25rem 1.25rem;
+  }
+  /* E — tall editorial: a narrow column with a canted head and foot */
+  .hero-shape-editorial {
+    clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+    border-radius: 1.5rem;
+  }
+  /* F — notched: a bite out of the top-right corner */
+  .hero-shape-notched {
+    clip-path: polygon(0 0, 68% 0, 68% 14%, 100% 14%, 100% 100%, 0 100%);
+    border-radius: 1rem;
+  }
+}
+
+/* The carousel crossfade: opacity only, so nothing reflows and the compositor
+   does all of it. 0.9s, and instant whenever motion is off. */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s linear;
+}
+.hero-slide[data-active="true"] {
+  opacity: 1;
+}
+html[data-motion="off"] .hero-slide {
+  transition: none;
+}
+
+/* The background photograph is defocused: it is the hero's atmosphere, not
+   its subject — the sharp copy and the glass box in front of it are. The
+   wrapper is scaled slightly past the viewport so the blur never bleeds a
+   soft edge in from the sides. */
+.hero-slide__blur {
+  position: absolute;
+  inset: -3%;
+  filter: blur(14px) saturate(115%);
+  will-change: transform;
+}
+@media (min-width: 1024px) {
+  .hero-slide__blur {
+    filter: blur(18px) saturate(115%);
+  }
+}
+
+/* Slow push-in on whichever slide is showing. Re-keyed in React on every
+   activation so it restarts from 1x instead of sitting at the end state. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.16);
+  }
+}
+html[data-motion="on"] .hero-slide[data-active="true"] .hero-slide__blur {
+  animation: hero-zoom var(--hero-zoom, 7s) linear forwards;
+}
+
+/* The glass box's photograph gets the same treatment, sharp. */
+.hero-figure__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+html[data-motion="on"] .hero-figure__photo > * {
+  animation: hero-zoom var(--hero-zoom, 7s) ease-out forwards;
+}
+
+/* Carousel controls: solid fills, never a ramp. */
+.hero-dot {
+  position: relative;
+  display: block;
+  height: 3px;
+  width: 2.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.3);
+}
+.hero-dot__fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 0;
+  border-radius: 9999px;
+  background: var(--on-photo);
+}
+.hero-dot__fill[data-state="done"] {
+  width: 100%;
+}
+/* The active dot's bar fills over exactly one slide interval, and freezes
+   mid-way whenever the carousel is paused (hover, focus or a hidden tab). */
+html[data-motion="on"] .hero-dot__fill[data-state="running"] {
+  animation: hero-dot-fill linear forwards;
+}
+html[data-motion="on"] .hero-dot__fill[data-state="paused"] {
+  animation: hero-dot-fill linear forwards;
+  animation-play-state: paused;
+}
+@keyframes hero-dot-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ORBIT — "Services & Industries"
+   Two concentric rings turning in opposite directions: the inner one carries
+   the services, the outer one the industries, with the ASNEXA mark at the
+   centre.
+
+   The rotation is pure CSS, not a per-frame JS loop. Each ring spins one way
+   and every node inside it counter-spins over the SAME duration, which keeps
+   the icons and labels upright for free — no transform has to be recomputed in
+   JavaScript, so the whole section costs two composited animations.
+
+   `--orbit-speed` scales both durations together and `--orbit-scale` the whole
+   diagram; ScrollTrigger scrubs them as the section passes through the
+   viewport. Hovering or focusing the diagram pauses every animation at once.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.orbit {
+  --orbit-speed: 1;
+  --orbit-scale: 1;
+  --orbit-inner: 150s;
+  --orbit-outer: 210s;
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  transform: scale(var(--orbit-scale));
+  transition: transform 0.6s var(--ease-out-soft);
+}
+
+.orbit__ring {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.orbit__node {
+  position: absolute;
+  /* Positioned by --x/--y (percentages of the box) and pulled back by half
+     its own size so the anchor's centre lands on the ring. */
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  transform-origin: 50% 50%;
+}
+
+html[data-motion="on"] .orbit__ring--inner {
+  animation: orbit-spin calc(var(--orbit-inner) * var(--orbit-speed)) linear infinite;
+}
+html[data-motion="on"] .orbit__ring--inner .orbit__node {
+  animation: orbit-spin calc(var(--orbit-inner) * var(--orbit-speed)) linear infinite reverse;
+}
+/* The outer ring turns the other way, so the two read as counter-rotating. */
+html[data-motion="on"] .orbit__ring--outer {
+  animation: orbit-spin calc(var(--orbit-outer) * var(--orbit-speed)) linear infinite reverse;
+}
+html[data-motion="on"] .orbit__ring--outer .orbit__node {
+  animation: orbit-spin calc(var(--orbit-outer) * var(--orbit-speed)) linear infinite;
+}
+
+/* One hover anywhere in the diagram stops everything, so a label can be read
+   and its link clicked without chasing it. Focus does the same, which is what
+   makes tabbing through 20-odd nodes usable. */
+.orbit:hover .orbit__ring,
+.orbit:hover .orbit__node,
+.orbit:focus-within .orbit__ring,
+.orbit:focus-within .orbit__node {
+  animation-play-state: paused;
+}
+
+@keyframes orbit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* The animated section title. Each word rises once; `.orbit-title__spin` is
+   the slowly turning glyph between the two halves. */
+html[data-motion="on"] .orbit-title__spin {
+  animation: orbit-spin 14s linear infinite;
+  transform-origin: 50% 50%;
+  display: inline-block;
+}
+
+.orbit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem 0.4rem 0.45rem;
+  border-radius: 9999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: var(--shadow-glass);
+  transition:
+    border-color 0.25s var(--ease-out-soft),
+    background-color 0.25s var(--ease-out-soft),
+    color 0.25s var(--ease-out-soft);
+}
+/* One service name ("AI Consulting & Custom AI Solutions") is long enough to
+   reach across the core. Cap the visible label; the tooltip and the chip's
+   sr-only text carry the full string. */
+.orbit-chip__label {
+  max-width: 10.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.orbit-chip__icon {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 9999px;
+  background: var(--raise-2);
+  color: var(--accent);
+  flex: none;
+}
+/* Only the outer ring hides its label until hover — 14 of them at once is
+   noise. The inner ring's nine are always legible. */
+.orbit-chip--terse .orbit-chip__label {
+  display: none;
+}
+.orbit__node:hover .orbit-chip,
+.orbit__node:focus-visible .orbit-chip,
+.orbit__node a:focus-visible .orbit-chip {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--on-accent);
+}
+.orbit__node:hover .orbit-chip__icon,
+.orbit__node a:focus-visible .orbit-chip__icon {
+  background: var(--on-accent);
+  color: var(--accent-2);
+}
+.orbit__node:hover .orbit-chip--terse .orbit-chip__label,
+.orbit__node a:focus-visible .orbit-chip--terse .orbit-chip__label {
+  display: inline;
+}
+
+.orbit__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  gap: 0.35rem;
+  width: 27%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lift);
+  text-align: center;
+  padding: 1rem;
+}
+/* The mark at the centre. It breathes rather than spins: the two rings are
+   already turning, and a third rotation at the focal point reads as noise. */
+.orbit__core-mark {
+  width: 38%;
+  max-width: 4.5rem;
+  height: auto;
+}
+html[data-motion="on"] .orbit__core-mark {
+  animation: orbit-core-pulse 6s var(--ease-out-soft) infinite;
+}
+@keyframes orbit-core-pulse {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.07) translateY(-2px);
+  }
+}
+/* A soft ring that leaves the core and fades out into the inner ring, so the
+   centre reads as the source the two rings are turning around. */
+.orbit__core::after {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  pointer-events: none;
+}
+html[data-motion="on"] .orbit__core::after {
+  animation: orbit-core-halo 4.5s ease-out infinite;
+}
+@keyframes orbit-core-halo {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ---------- Orbit backdrop ----------
+   Photographs of the work behind the diagram, defocused and veiled, so the
+   section is not a diagram floating on a flat field. They are decorative:
+   every one carries alt="" and none of them is a link. */
+.orbit-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orbit-field__tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 999rem;
+  filter: blur(3px) saturate(110%);
+  opacity: 0.7;
+}
+html[data-motion="on"] .orbit-field__tile {
+  animation: orbit-field-drift 18s ease-in-out infinite alternate;
+}
+.orbit-field__tile:nth-child(2) {
+  animation-delay: -6s;
+}
+.orbit-field__tile:nth-child(3) {
+  animation-delay: -12s;
+}
+@keyframes orbit-field-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -1.5rem, 0) scale(1.06);
+  }
+}
+/* One flat veil over the whole backdrop, so the chips and the section's own
+   heading keep their contrast whatever the photographs happen to be. */
+.orbit-field__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--orbit-veil);
+}
+
+/* Decorative ring guides. Solid hairline circles, no ramp. */
+.orbit__guide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  /* Below 768px the diagram is replaced outright by the tabbed card grid, so
+     nothing here spins and nothing is absolutely positioned. */
+  .orbit {
+    display: none;
+  }
 }

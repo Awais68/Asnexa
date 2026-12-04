@@ -106,7 +106,7 @@ export function IndustryFan() {
                 onClick={() => !isActive && setActive(i)}
               >
                 <IndustryPhoto slug={ind.slug} chip={ind.sampleChip} active={isActive} />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/70 to-transparent p-5 pt-16 text-white">
+                <div className="absolute inset-x-0 bottom-0 bg-scrim-strong p-5 pt-10 text-on-photo">
                   <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-white/75">{ind.name}</p>
                   <p className="mt-1 font-display text-2xl font-semibold leading-tight">{ind.useCase.title}</p>
                   {isActive ? (

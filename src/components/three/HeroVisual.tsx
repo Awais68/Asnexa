@@ -60,7 +60,7 @@ export function HeroVisual() {
       <div ref={wrap} className="relative aspect-square w-full">
         <div
           aria-hidden="true"
-          className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.9),rgba(255,255,255,0)_70%)]"
+          className="absolute inset-[8%] rounded-full bg-white/35"
         />
         <div className={`absolute inset-0 transition-opacity duration-700 ${show3D && ready ? "opacity-0" : "opacity-100"}`}>
           <HeroStill />
@@ -114,7 +114,7 @@ export function HeroVisual() {
             {prefs.saveData ? "Static view: data saver on" : !prefs.webgl ? "Static view: WebGL unavailable" : ""}
           </span>
         )}
-        <MotionToggle />
+        <MotionToggle tone="light" />
       </div>
     </div>
   );

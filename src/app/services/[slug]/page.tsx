@@ -7,9 +7,12 @@ import { services, serviceBySlug, serviceGroups } from "@/content/services";
 import { servicePageBySlug } from "@/content/service-pages";
 import { Icon } from "@/components/ui/Icon";
 import { Header } from "@/components/Header";
+import { HeroSection } from "@/components/archetypes";
+import { serviceHero } from "@/content/hero";
+import type { HeroContent } from "@/components/archetypes/types";
 import { Footer } from "@/components/sections/Footer";
 
-const slugsWithDedicatedPage = ["enterprise-ai"];
+const slugsWithDedicatedPage = ["enterprise-ai", "ai-voice-agents"];
 
 const slugsForDynamic = services
   .filter((s) => !slugsWithDedicatedPage.includes(s.slug) && !s.pendingApproval)
@@ -45,6 +48,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!service || !page) notFound();
 
   const groupLabel = serviceGroups.find((g) => g.id === service.group)?.label ?? "";
+
+  /* The page's own copy, handed to the shared hero system. */
+  const hero: HeroContent = {
+    eyebrow: groupLabel,
+    titleLines: [page.headline],
+    accentLine: page.headlineAccent,
+    lead: page.description,
+    primary: { label: "Start a project", href: "/#start" },
+    secondary: { label: "All services", href: "/services" },
+    media: serviceHero(slug),
+  };
+
   const relatedServices = services
     .filter((s) => s.group === service.group && s.slug !== slug && !s.pendingApproval)
     .slice(0, 3);
@@ -54,61 +69,29 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <BreadcrumbJsonLd name={service.name} slug={slug} />
       <ServiceJsonLd service={service} page={page} />
       <FaqJsonLd faqs={page.faqs} />
+      {/* Phase-one light page: pinned to the light token set until it migrates
+          onto the kit, so the theme toggle cannot half-apply to it. */}
+      <div className="theme-light bg-bg text-text">
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
-        {/* Hero */}
-        <section
-          aria-labelledby="service-hero-title"
-          className="relative overflow-hidden bg-gradient-to-b from-lav via-paper to-paper pb-16 pt-28 sm:pb-24 sm:pt-36"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute -right-32 -top-32 size-[480px] rounded-full bg-[radial-gradient(circle,rgba(185,164,255,0.35),transparent_65%)]"
-          />
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-ink-3">
-                <li>
-                  <Link href="/" className="hover:text-violet">Home</Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li>
-                  <Link href="/services" className="hover:text-violet">Services</Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-violet">{service.name}</li>
-              </ol>
-            </nav>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
-              {groupLabel}
-            </p>
-            <h1
-              id="service-hero-title"
-              className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl"
-            >
-              {page.headline}{" "}
-              <em className="text-violet">{page.headlineAccent}</em>
-            </h1>
-            <p className="mt-6 max-w-2xl text-xl leading-relaxed text-ink-2">
-              {page.description}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="/#start"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-violet px-6 font-semibold text-white hover:bg-violet-700 transition-colors"
-              >
-                Start a project
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </a>
-              <Link
-                href="/services"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-ink/15 px-6 font-semibold text-ink hover:bg-white transition-colors"
-              >
-                All services
-              </Link>
-            </div>
-          </div>
-        </section>
+        {/* Shared hero: background carousel + glass box. The crop comes from
+            the service's position in the list, so no two neighbouring service
+            pages show the same silhouette. */}
+        <HeroSection hero={hero} headingId="service-hero-title" />
+
+        <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-5 pt-8 sm:px-8">
+          <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-ink-3">
+            <li>
+              <Link href="/" className="hover:text-violet">Home</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/services" className="hover:text-violet">Services</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-violet">{service.name}</li>
+          </ol>
+        </nav>
 
         {/* What is included */}
         <section aria-labelledby="includes-title" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
@@ -217,7 +200,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
         {/* CTA */}
         <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
-          <div className="rounded-[2rem] bg-gradient-to-br from-violet to-plum-2 p-10 text-center text-white sm:p-16">
+          <div className="rounded-[2rem] bg-plum-2 p-10 text-center text-white sm:p-16">
             <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
               {page.cta.title}
             </h2>
@@ -233,6 +216,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
       </main>
       <Footer />
+      </div>
     </>
   );
 }

@@ -95,7 +95,7 @@ function Card({
             />
           </span>
         )}
-        <span className="absolute inset-0 bg-gradient-to-t from-[#120a22] via-[#120a22]/75 to-[#120a22]/20" />
+        <span className="absolute inset-0 bg-scrim-strong" />
         <span className="relative mb-auto self-start rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/85 backdrop-blur">
           {groupLabel[s.group]}
           {s.pendingApproval && " · Details pending"}

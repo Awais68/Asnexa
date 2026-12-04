@@ -26,6 +26,12 @@ export const company = {
   sameAs: [] as string[],
   /** No verified contact endpoint, address or phone in phase one. */
   contactEndpoint: null as string | null,
+  /**
+   * Public enquiry inbox. Null until an address is approved for publication —
+   * the contact page renders the honest "not published yet" state rather than
+   * inventing one, and starts showing a real mailto: the moment this is set.
+   */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
 };
 
 /**

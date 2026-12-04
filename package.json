@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "contrast": "node scripts/contrast-check.mjs",
+    "no-gradients": "node scripts/no-gradients.mjs",
+    "check": "npm run no-gradients && npm run contrast && npm run build"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -15,6 +18,7 @@
     "lucide-react": "^1.83.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
+    "next-themes": "^0.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "simple-icons": "^16.38.1",

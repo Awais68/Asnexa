@@ -36,7 +36,7 @@ export const menus: SiteMenu[] = [
         heading: "Agentic systems",
         links: [
           { label: "Enterprise AI Development", href: "/services/enterprise-ai", hint: "Governance, integration, operating model", ready: true },
-          { label: "AI Voice Agents", href: "/services/ai-voice-agents", hint: "Inbound and outbound call handling" },
+          { label: "AI Voice Agents", href: "/services/ai-voice-agents", hint: "Inbound and outbound call handling", ready: true },
           { label: "AI Chatbots", href: "/services/ai-chatbots", hint: "Scoped conversational flows" },
           { label: "RAG Assistants", href: "/services/rag-chatbots", hint: "Answers from your approved sources" },
           { label: "Multi-Agent Orchestration", href: "/services/agent-orchestration", hint: "Planner, tools, handoff rules" },
@@ -121,17 +121,17 @@ export const menus: SiteMenu[] = [
       {
         heading: "Company",
         links: [
-          { label: "About ASNEXA", href: "/company/about" },
+          { label: "About ASNEXA", href: "/company/about", hint: "Who we are, and what we turn down", ready: true },
           { label: "How We Work", href: "/company/process" },
-          { label: "Careers", href: "/company/careers" },
-          { label: "Contact", href: "/#start", hint: "Project brief form", ready: true },
+          { label: "Careers", href: "/company/careers", hint: "Three open roles, two in the pipeline", ready: true },
+          { label: "Contact", href: "/contact", hint: "Book a call, or build a brief", ready: true },
         ],
       },
       {
         heading: "Resources",
         links: [
-          { label: "Insights", href: "/insights" },
-          { label: "Case Snapshots", href: "/work" },
+          { label: "Insights", href: "/insights", hint: "Six pieces, all in draft", ready: true },
+          { label: "Case Snapshots", href: "/work", hint: "Illustrative scenarios, labelled", ready: true },
           { label: "Design System", href: "/design-system", hint: "Internal component reference", ready: true },
         ],
       },
@@ -144,7 +144,7 @@ export const footerColumns: SiteGroup[] = [
     heading: "Services",
     links: [
       { label: "Enterprise AI Development", href: "/services/enterprise-ai", ready: true },
-      { label: "AI Voice Agents", href: "/services/ai-voice-agents" },
+      { label: "AI Voice Agents", href: "/services/ai-voice-agents", ready: true },
       { label: "RAG Assistants", href: "/services/rag-chatbots" },
       { label: "MLOps & Evaluation", href: "/services/mlops" },
       { label: "AI Workflow Automation", href: "/services/ai-automation" },
@@ -172,17 +172,19 @@ export const footerColumns: SiteGroup[] = [
   {
     heading: "Company",
     links: [
-      { label: "About", href: "/company/about" },
+      { label: "About", href: "/company/about", ready: true },
       { label: "How We Work", href: "/company/process" },
-      { label: "Insights", href: "/insights" },
-      { label: "Contact", href: "/#start", ready: true },
+      { label: "Careers", href: "/company/careers", ready: true },
+      { label: "Insights", href: "/insights", ready: true },
+      { label: "Case snapshots", href: "/work", ready: true },
+      { label: "Contact", href: "/contact", ready: true },
     ],
   },
 ];
 
 /**
  * Primary conversion target, referenced by the nav, every CTA band and the
- * footer. Points at the project-brief section on the homepage until a
- * dedicated /contact route exists.
+ * footer. Points at /contact, whose brief builder keeps the `#start` id — so
+ * the older `/#start` links on the phase-one pages still land on a brief form.
  */
-export const primaryCta = { label: "Start a project", href: "/#start" };
+export const primaryCta = { label: "Start a project", href: "/contact" };

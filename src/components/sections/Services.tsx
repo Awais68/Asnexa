@@ -18,7 +18,7 @@ export function Services() {
           <Photo photo={bg} sizes="100vw" alt="" />
         </div>
       )}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#120a22] via-[#120a22]/85 to-[#120a22]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-plum" />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
@@ -48,7 +48,7 @@ export function Services() {
               <Photo photo={rag} sizes="(min-width: 1280px) 1216px, 100vw" alt="" />
             </div>
           )}
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#120a22]/95 via-[#120a22]/85 to-[#120a22]/70" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-scrim-strong" />
           <div className="grid gap-8 p-7 sm:p-10 md:grid-cols-[0.9fr_1fr_1fr] md:gap-10 lg:p-12">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-lilac-2">Plain answer</p>

@@ -17,6 +17,8 @@ import {
   StatCounter,
   StatsStrip,
   SvgDefs,
+  Testimonials,
+  ThemeToggle,
   Timeline,
 } from "@/components/kit";
 import {
@@ -52,16 +54,28 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * Swatches read the live token, not a hex literal, so this table is correct in
+ * whichever theme is active rather than documenting one of the two.
+ */
 const swatches = [
-  { name: "navy", value: "#060B1A", role: "Page base. Every dark page starts here." },
-  { name: "navy-2", value: "#0A1226", role: "Raised sections, alternating bands." },
-  { name: "navy-3", value: "#121C3C", role: "Opaque panels and timeline nodes." },
-  { name: "navy-4", value: "#1B2854", role: "Borders and chart gridlines." },
-  { name: "cyan", value: "#3FE0FF", role: "Accent stop one. Eyebrows, numbers, icons." },
-  { name: "iris", value: "#7C5CFF", role: "Accent stop two. Glows and gradient ends." },
-  { name: "cream", value: "#F7F3EC", role: "Primary text. Warm, never pure white." },
-  { name: "cream-2", value: "#D9D4CC", role: "Body copy on dark surfaces." },
-  { name: "cream-3", value: "#A6A2A0", role: "Captions and metadata only." },
+  { token: "--bg", utility: "bg-bg", role: "Page base. Every page starts here." },
+  { token: "--surface", utility: "bg-surface", role: "Raised sections, alternating bands." },
+  { token: "--panel", utility: "bg-panel", role: "Opaque panels, timeline nodes, result columns." },
+  { token: "--edge", utility: "border-edge", role: "Heavier dividers and chart gridlines." },
+  { token: "--text", utility: "text-text", role: "Primary type. Warm off-white in dark, near-black in light." },
+  { token: "--muted", utility: "text-muted", role: "Body copy. The default for a paragraph." },
+  { token: "--faint", utility: "text-faint", role: "Captions and metadata only." },
+  { token: "--accent", utility: "text-accent", role: "Accent stop one. Figures, icons, mono labels." },
+  { token: "--accent-soft", utility: "text-accent-soft", role: "The legible accent step: eyebrows and inline links." },
+  { token: "--accent-2", utility: "text-accent-2", role: "Accent stop two. Gradient end, focus outlines." },
+  { token: "--on-accent", utility: "text-on-accent", role: "Type on an accent fill. Flips with the theme." },
+  { token: "--border", utility: "border-line", role: "Hairline. The default border everywhere." },
+  { token: "--border-strong", utility: "border-line-strong", role: "Emphasised border: inputs, chips, icon wells." },
+  { token: "--raise", utility: "bg-raise", role: "The lightest lift layer over a surface." },
+  { token: "--raise-2", utility: "bg-raise-2", role: "The second lift step: hover and active states." },
+  { token: "--danger", utility: "text-danger", role: "Form validation. One of two non-accent hues." },
+  { token: "--notice", utility: "text-notice", role: "\"Simulation / sample data\" labelling. The other one." },
 ];
 
 const typeScale = [
@@ -85,6 +99,7 @@ const motionHooks = [
 ];
 
 const index = [
+  ["themes", "Light & dark"],
   ["tokens", "Colour tokens"],
   ["type", "Typography"],
   ["materials", "Glass materials"],
@@ -103,12 +118,13 @@ const index = [
   ["arch-d", "Archetype D"],
   ["arch-e", "Archetype E"],
   ["arch-f", "Archetype F"],
+  ["testimonials", "Testimonials"],
   ["faq", "FAQ"],
 ];
 
 export default function DesignSystemPage() {
   return (
-    <div className="theme-navy min-h-dvh">
+    <div className="theme-root min-h-dvh">
       <SvgDefs />
       <GlassNav />
       <MotionProvider>
@@ -120,13 +136,13 @@ export default function DesignSystemPage() {
               as="h1"
               eyebrow="Internal reference"
               title="The ASNEXA design system"
-              intro="One theme, six layouts. Every token, component, clip-path technique and motion hook on this page is the same code the production pages import — so if it looks right here, it is right there."
+              intro="Two themes, six layouts, one set of tokens. Every component, clip-path technique and motion hook on this page is the same code the production pages import — so if it looks right here, in both themes, it is right there."
             />
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
                 {
-                  k: "One theme everywhere",
-                  v: "Navy base, a single cyan→violet accent, warm off-white text, serif display over clean sans. No page invents its own palette.",
+                  k: "One system, two themes",
+                  v: "Every component is written against semantic tokens — bg, surface, text, muted, accent — so light and dark are the same code with a different token block. No page invents its own palette.",
                 },
                 {
                   k: "Structure does the variety",
@@ -138,8 +154,8 @@ export default function DesignSystemPage() {
                 },
               ].map((item) => (
                 <GlassCard key={item.k} interactive>
-                  <h2 className="font-display text-xl font-medium text-cream">{item.k}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-cream-2">{item.v}</p>
+                  <h2 className="font-display text-xl font-medium text-text">{item.k}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.v}</p>
                 </GlassCard>
               ))}
             </div>
@@ -150,7 +166,7 @@ export default function DesignSystemPage() {
                   <li key={id}>
                     <a
                       href={`#${id}`}
-                      className="lglass-thin inline-flex min-h-9 items-center rounded-full px-3.5 text-xs text-cream-2 transition-colors hover:bg-white/10 hover:text-cream"
+                      className="lglass-thin inline-flex min-h-9 items-center rounded-full px-3.5 text-xs text-muted transition-colors hover:bg-raise-2 hover:text-text"
                     >
                       {label}
                     </a>
@@ -160,38 +176,93 @@ export default function DesignSystemPage() {
             </nav>
           </Section>
 
+          {/* ── Light & dark ───────────────────────────────────────── */}
+          <Shelf
+            id="themes"
+            title="Light & dark"
+            blurb="The same components, the same markup, two token blocks. The control below is the production ThemeToggle, not a preview widget — it writes data-theme on <html> through next-themes, exactly as the one in the nav does, and everything on this page follows it."
+            usage="<ThemeToggle /> · next-themes · data-theme"
+          >
+            <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+              <GlassCard className="flex flex-col items-start gap-4">
+                <p className="font-mono text-eyebrow uppercase text-accent-soft">Try it</p>
+                <ThemeToggle />
+                <p className="max-w-xs text-sm leading-relaxed text-muted">
+                  Three states, because a visitor who has never touched it is on &ldquo;system&rdquo; and a two-way
+                  switch gives them no way back to it. The choice persists in localStorage; the attribute is written
+                  before first paint, so there is no flash on load.
+                </p>
+              </GlassCard>
+              <GlassCard>
+                <h3 className="font-display text-xl font-medium text-text">The rules a component follows</h3>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+                  <li className="flex gap-3">
+                    <span aria-hidden="true" className="accent-dot mt-2 size-1.5 shrink-0 rounded-full" />
+                    Name a role, never a hue: <code className="whitespace-nowrap font-mono text-accent">text-muted</code>, not
+                    <code className="whitespace-nowrap font-mono text-accent"> text-cream-2</code>. There are no colour-named utilities
+                    left in the kit.
+                  </li>
+                  <li className="flex gap-3">
+                    <span aria-hidden="true" className="accent-dot mt-2 size-1.5 shrink-0 rounded-full" />
+                    No raw <code className="whitespace-nowrap font-mono text-accent">white/10</code> borders or fills. Those are
+                    <code className="whitespace-nowrap font-mono text-accent"> border-line</code> and
+                    <code className="whitespace-nowrap font-mono text-accent"> bg-raise</code>, which invert correctly.
+                  </li>
+                  <li className="flex gap-3">
+                    <span aria-hidden="true" className="accent-dot mt-2 size-1.5 shrink-0 rounded-full" />
+                    Glass is a token too. <code className="whitespace-nowrap font-mono text-accent">--glass-bg</code>,
+                    <code className="whitespace-nowrap font-mono text-accent"> --glass-border</code> and
+                    <code className="whitespace-nowrap font-mono text-accent"> --shadow-glass</code> give the light theme a stronger
+                    border and a real shadow, so a translucent panel does not dissolve into a pale page.
+                  </li>
+                  <li className="flex gap-3">
+                    <span aria-hidden="true" className="accent-dot mt-2 size-1.5 shrink-0 rounded-full" />
+                    The WebGL scene reads <code className="whitespace-nowrap font-mono text-accent">--three-*</code> and tweens to the
+                    new palette over about half a second. It is never remounted, so the context survives the switch.
+                  </li>
+                  <li className="flex gap-3">
+                    <span aria-hidden="true" className="accent-dot mt-2 size-1.5 shrink-0 rounded-full" />
+                    Every type-on-surface pair clears WCAG AA in both themes, checked by
+                    <code className="whitespace-nowrap font-mono text-accent"> npm run contrast</code>, which fails the run rather than
+                    warning.
+                  </li>
+                </ul>
+              </GlassCard>
+            </div>
+          </Shelf>
+
           {/* ── Tokens ─────────────────────────────────────────────── */}
           <Shelf
             id="tokens"
             title="Colour tokens"
-            blurb="Defined once in @theme in globals.css, which is what makes them Tailwind utilities (bg-navy-2, text-cream-3) and CSS variables (var(--color-cyan)) at the same time. The accent is one gradient, used sparingly: eyebrows, figures, one button per section."
-            usage="src/app/globals.css → @theme"
+            blurb="Every colour is a semantic token declared twice — once on :root (light) and once on [data-theme=&quot;dark&quot;] — and exposed to Tailwind through @theme inline, which is what makes bg-surface and text-muted follow the active theme. Components name a role, never a hue. Flip the toggle above: nothing on this page re-renders, the tokens simply resolve differently."
+            usage="src/app/globals.css → :root / [data-theme=&quot;dark&quot;] → @theme inline"
           >
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {swatches.map((s) => (
-                <li key={s.name} className="lglass-thin flex items-center gap-4 rounded-2xl p-4">
+                <li key={s.token} className="lglass-thin flex items-center gap-4 rounded-2xl p-4">
                   <span
                     aria-hidden="true"
-                    className="size-14 shrink-0 rounded-xl border border-white/15"
-                    style={{ background: s.value }}
+                    className="size-14 shrink-0 rounded-xl border border-line-strong"
+                    style={{ background: `var(${s.token})` }}
                   />
                   <div className="min-w-0">
-                    <p className="font-mono text-sm text-cream">{s.name}</p>
-                    <p className="font-mono text-xs text-cream-3">{s.value}</p>
-                    <p className="mt-1 text-xs leading-snug text-cream-3">{s.role}</p>
+                    <p className="font-mono text-sm text-text">{s.token}</p>
+                    <p className="font-mono text-xs text-accent">{s.utility}</p>
+                    <p className="mt-1 text-xs leading-snug text-faint">{s.role}</p>
                   </div>
                 </li>
               ))}
             </ul>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl p-6 bg-[linear-gradient(100deg,var(--color-cyan),var(--color-iris))]">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-navy">--accent-grad</p>
-                <p className="mt-1 font-display text-xl font-semibold text-navy">The only accent on the site</p>
+              <div className="rounded-2xl p-6 bg-accent-2">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-on-accent">--accent-2</p>
+                <p className="mt-1 font-display text-xl font-semibold text-on-accent">The only accent on the site</p>
               </div>
               <div className="lglass-thin rounded-2xl p-6">
                 <p className="accent-text font-display text-2xl font-semibold">.accent-text</p>
-                <p className="mt-1 text-sm text-cream-3">
-                  The same gradient clipped to text. Used for one clause per heading, never a whole heading.
+                <p className="mt-1 text-sm text-faint">
+                  The same accent as solid type. Used for one clause per heading, never a whole heading.
                 </p>
               </div>
             </div>
@@ -206,16 +277,16 @@ export default function DesignSystemPage() {
           >
             {typeScale.map((t) => (
               <Slot key={t.token} label={t.token} note={t.label}>
-                <p className={`font-display font-medium text-cream ${t.cls}`}>
+                <p className={`font-display font-medium text-text ${t.cls}`}>
                   Agents that act inside your actual systems
                 </p>
               </Slot>
             ))}
             <Slot label="font-mono text-eyebrow" note="Eyebrow: uppercase, wide tracking, accent colour.">
-              <p className="font-mono text-eyebrow uppercase text-cyan-soft">Enterprise AI, engineered</p>
+              <p className="font-mono text-eyebrow uppercase text-accent-soft">Enterprise AI, engineered</p>
             </Slot>
             <Slot label="Body copy" note="Max measure ~68 characters. text-pretty on every paragraph of prose.">
-              <p className="max-w-[68ch] text-lg leading-relaxed text-pretty text-cream-2">
+              <p className="max-w-[68ch] text-lg leading-relaxed text-pretty text-muted">
                 We design the decision first and the model second: which tools the agent may call, what it may do on its
                 own, and the point at which it has to stop and ask a person.
               </p>
@@ -232,8 +303,8 @@ export default function DesignSystemPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {(["glass", "thin", "solid", "bare"] as const).map((m) => (
                 <GlassCard key={m} material={m} interactive className="min-h-40">
-                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">{m}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-cream-2">
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{m}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
                     {m === "glass" && "Blur 20px, saturate 160%, 1px border, inner specular highlight."}
                     {m === "thin" && "Hairline variant for list rows and dense grids."}
                     {m === "solid" && "Opaque panel for long reading passages over busy artwork."}
@@ -295,18 +366,18 @@ export default function DesignSystemPage() {
                 return (
                   <GlassCard key={c.title} as="li" data-stagger-item interactive lift className="group flex flex-col">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.06] text-cyan transition-colors duration-300 group-hover:bg-[linear-gradient(100deg,var(--color-cyan),var(--color-iris))] group-hover:text-navy">
+                      <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-line-strong bg-raise text-accent transition-colors duration-300 group-hover:bg-accent-2 group-hover:text-on-accent">
                         <Ico aria-hidden="true" className="size-5" />
                       </span>
-                      <span className="font-mono text-xs text-cream-3">
+                      <span className="font-mono text-xs text-faint">
                         {String(i + 1).padStart(2, "0")} / {String(demoCapabilities.length).padStart(2, "0")}
                       </span>
                     </div>
-                    <h3 className="mt-6 font-display text-d3 font-medium text-cream">{c.title}</h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-cream-2">{c.body}</p>
+                    <h3 className="mt-6 font-display text-d3 font-medium text-text">{c.title}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{c.body}</p>
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label="Includes">
                       {c.tags.map((t) => (
-                        <li key={t} className="rounded-full border border-white/12 px-3 py-1 text-xs text-cream-2">
+                        <li key={t} className="rounded-full border border-line-strong px-3 py-1 text-xs text-muted">
                           {t}
                         </li>
                       ))}
@@ -359,7 +430,7 @@ export default function DesignSystemPage() {
           <Shelf
             id="timeline"
             title="Timeline"
-            blurb="Five to seven delivery phases, each with one named output. The gradient spine is decorative; the phases are an ordered list, so the sequence survives without colour. The rail variant fits inside a column, the centre variant alternates across the full width."
+            blurb="Five to seven delivery phases, each with one named output. The hairline spine is decorative; the phases are an ordered list, so the sequence survives without colour. The rail variant fits inside a column, the centre variant alternates across the full width."
             usage="<Timeline variant='center' />"
           >
             <Timeline phases={demoPhases.slice(0, 4)} label="Delivery phases" />
@@ -404,7 +475,7 @@ export default function DesignSystemPage() {
                 <div data-glass className="shape-circle lglass glass-distort">
                   <StatCounter stat={{ ...demoStats[0], note: "" }} align="center" size="sm" />
                 </div>
-                <p className="leading-relaxed text-cream-2">
+                <p className="leading-relaxed text-muted">
                   Enterprise AI rarely fails on the model. It fails on the foundations underneath it: who owns the data,
                   how quality is measured, what happens when an answer has to be explained, and who operates the system
                   once the build team has gone. We plan for those seven blockers before anyone writes model code, which
@@ -423,12 +494,12 @@ export default function DesignSystemPage() {
                   sizes="(min-width: 768px) 46vw, 100vw"
                   className="shape-poly"
                 />
-                <p className="leading-relaxed text-cream-2">
+                <p className="leading-relaxed text-muted">
                   Discovery is not a workshop we run at you. We sit with the people doing the work, follow one request
                   from arrival to resolution, and write down where it waits. That map is the first thing we hand over,
                   and it is usually the document that decides which half of the original brief is worth building.
                 </p>
-                <p className="mt-4 leading-relaxed text-cream-2">
+                <p className="mt-4 leading-relaxed text-muted">
                   By the end of it we know the systems involved, who owns each source of data, and what a good outcome
                   looks like in numbers you already track.
                 </p>
@@ -441,14 +512,14 @@ export default function DesignSystemPage() {
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="lglass shape-notch p-7 !rounded-none">
-                  <p className="font-mono text-eyebrow uppercase text-cyan">.shape-notch</p>
-                  <p className="mt-3 text-sm leading-relaxed text-cream-2">
+                  <p className="font-mono text-eyebrow uppercase text-accent">.shape-notch</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
                     One corner bitten out of the panel. Reads at every width, so it is the variant used in bento grids.
                   </p>
                 </div>
                 <div className="lglass shape-cutout p-7 !rounded-none">
-                  <p className="font-mono text-eyebrow uppercase text-cyan">.shape-cutout</p>
-                  <p className="mt-3 text-sm leading-relaxed text-cream-2">
+                  <p className="font-mono text-eyebrow uppercase text-accent">.shape-cutout</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
                     An evenodd polygon leaves only a frame: the panel becomes an outline with its middle cut away.
                   </p>
                 </div>
@@ -463,8 +534,8 @@ export default function DesignSystemPage() {
                 <div aria-hidden="true" className="shape-quote-l lglass" />
                 <div aria-hidden="true" className="shape-quote-r lglass" />
                 <blockquote className="text-center">
-                  <p className="font-display text-d3 font-medium text-balance text-cream">“{demoQuote.text}”</p>
-                  <footer className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-cream-3">
+                  <p className="font-display text-d3 font-medium text-balance text-text">“{demoQuote.text}”</p>
+                  <footer className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-faint">
                     {demoQuote.attribution}
                   </footer>
                 </blockquote>
@@ -485,13 +556,13 @@ export default function DesignSystemPage() {
                     />
                   </div>
                 </figure>
-                <p className="leading-relaxed text-cream-2">
+                <p className="leading-relaxed text-muted">
                   The wrap and the visible edge are two different mechanisms: the browser reads the alpha channel of an
                   external SVG to decide where text may go, and an inline clipPath cuts the element to the matching
                   shape. They have to be kept in sync by hand, which is why both live next to each other — the path is
                   exported once from SvgDefs and reused by the stylesheet.
                 </p>
-                <p className="mt-4 leading-relaxed text-cream-2">
+                <p className="mt-4 leading-relaxed text-muted">
                   Below 768px the float is dropped and the figure becomes a square block above the text, because an
                   organic wrap at phone width costs legibility and buys nothing.
                 </p>
@@ -509,8 +580,8 @@ export default function DesignSystemPage() {
             <ul className="grid gap-2 sm:grid-cols-2">
               {motionHooks.map(([attr, what]) => (
                 <li key={attr} className="lglass-thin flex flex-col gap-1 rounded-xl px-4 py-3">
-                  <code className="font-mono text-sm text-cyan-soft">{attr}</code>
-                  <span className="text-xs leading-snug text-cream-3">{what}</span>
+                  <code className="font-mono text-sm text-accent-soft">{attr}</code>
+                  <span className="text-xs leading-snug text-faint">{what}</span>
                 </li>
               ))}
             </ul>
@@ -577,6 +648,37 @@ export default function DesignSystemPage() {
           <Frame id="arch-f" letter="F" {...archetypes.F}>
             <ArchetypeF idPrefix="f-" headingAs="h2" hero={demoHeroes.F} phases={demoPhases} />
           </Frame>
+
+          {/* ── Testimonials ───────────────────────────────────────── */}
+          <Shelf
+            id="testimonials"
+            title="Testimonials"
+            blurb="The Testimonial type requires a `status`, and a placeholder quote renders its own badge plus a standing note above the group. Placeholder copy that looks like a testimonial is the easiest way for a site to start lying, so the label is enforced by the type rather than left to a content author to remember."
+            usage="<Testimonials items={…} />"
+          >
+            <Testimonials
+              items={[
+                {
+                  quote:
+                    "The evaluation set was the uncomfortable part. Writing down the right answer for two hundred cases showed us we disagreed internally about half of them.",
+                  attribution: "Operations lead · regulated services",
+                  status: "placeholder",
+                },
+                {
+                  quote:
+                    "It escalates more than we expected and we have stopped seeing that as a defect.",
+                  attribution: "Head of customer service · multi-site retail",
+                  status: "placeholder",
+                },
+                {
+                  quote: "The handover was real. Our own engineers changed the retrieval configuration unaided.",
+                  attribution: "Engineering manager · logistics",
+                  status: "placeholder",
+                },
+              ]}
+              label="Testimonial component example"
+            />
+          </Shelf>
 
           {/* ── FAQ + CTA ──────────────────────────────────────────── */}
           <Faq
