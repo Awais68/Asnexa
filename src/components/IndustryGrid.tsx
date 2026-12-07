@@ -64,7 +64,7 @@ export function IndustryGrid() {
                   className="group relative flex h-full flex-col justify-end overflow-hidden rounded-[1.6rem] bg-plum-2 p-5 text-white ring-1 ring-ink/5"
                 >
                   {p && (
-                    <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110">
+                    <span className="absolute inset-0 transition-transform duration-300 ease-out group-hover:scale-[1.05]">
                       <Photo photo={p} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw" alt="" />
                     </span>
                   )}
@@ -74,7 +74,7 @@ export function IndustryGrid() {
                   </span>
                   {ind.status === "proposed" && (
                     <span className="absolute left-4 top-4 rounded-full bg-white/15 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-wider backdrop-blur">
-                      Proposed
+                      Soon
                     </span>
                   )}
                   <span className="relative font-mono text-[0.68rem] uppercase tracking-[0.18em] text-white/70">

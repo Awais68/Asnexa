@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowLeft, CheckCircle2, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Industry } from "@/content/types";
 import type { PhotoRecord } from "@/lib/photos";
 import { Photo } from "./Photo";
-import { Logo } from "./Logo";
 import { Icon } from "./ui/Icon";
 import { CtaButton } from "./ui/CtaButton";
 
@@ -67,21 +66,9 @@ export function IndustryDetail({ industry, photo }: { industry: Industry; photo:
     <div ref={root} className="theme-dark bg-[#0d1020] text-white">
       {/* The hero itself is the shared carousel hero, rendered by the page
           (a server component) so the first slide ships in the initial HTML.
-          What stays here is this page's own header and the use-case panel that
-          used to float inside that hero. */}
-      <header className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-10">
-        <Link href="/" aria-label="AsNexa Technologies home" className="rounded-lg">
-          <Logo tone="light" />
-        </Link>
-        <Link
-          href="/#industries"
-          className="glass-dark inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-white transition-colors hover:bg-white/15"
-        >
-          <ArrowLeft aria-hidden="true" className="size-4" />
-          All industries
-        </Link>
-      </header>
-
+          What stays here is the use-case panel that used to float inside that
+          hero. There is no page-local header: the site-wide <GlassNav> sits
+          above this, as it does on every other route. */}
       <section aria-label={`${industry.name} at a glance`} className="relative z-10 mx-auto max-w-7xl px-5 py-12 sm:px-10">
         <div className="glass-dark rounded-[2rem] p-6 sm:p-8" data-reveal>
           <div className="flex items-center gap-3">

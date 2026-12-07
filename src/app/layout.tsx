@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, JetBrains_Mono, Manrope } from "next/font/google";
+import { Fraunces, Inter, JetBrains_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import { company } from "@/content/site";
 import { ThemeProvider } from "@/components/kit/ThemeProvider";
 import "./globals.css";
 
+/* ── Asnexa home-page families ───────────────────────────── */
 const display = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
@@ -22,6 +23,40 @@ const mono = JetBrains_Mono({
   display: "swap",
   weight: ["400", "500"],
 });
+
+/* ── Families for the pages ported from the portfolio. The scoped token
+      block in pf.css points --font-display / -sans / -mono at these inside
+      the [data-pf] subtree, so both type systems coexist. ─────────────── */
+/* `preload: false`: these three are declared here because `[data-pf]` can
+   appear under any route (ported pages, /services/[slug], error pages), but
+   the Asnexa pages never render a glyph in them. Without the flag Next emits
+   a <link rel="preload"> for each on EVERY page, and those requests compete
+   with the hero photograph for the first round trips. The files are still
+   self-hosted and still fetched the moment a pf page needs them. */
+const pfDisplay = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+const pfBody = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+/* The pf deck's mono is the same family as the Asnexa one. It used to be a
+   second JetBrains_Mono() call, which downloaded and preloaded an identical
+   woff2 under a second hash; pf.css now points --font-mono at
+   --font-jetbrains instead. */
+
+const fontVariables = [
+  display.variable,
+  body.variable,
+  mono.variable,
+  pfDisplay.variable,
+  pfBody.variable,
+].join(" ");
 
 const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation Studio";
 
@@ -57,19 +92,29 @@ export const viewport: Viewport = {
   ],
   width: "device-width",
   initialScale: 1,
+  // Makes env(safe-area-inset-*) non-zero, which the portfolio's floating
+  // launchers rely on to clear the iOS home indicator.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: next-themes sets data-theme on <html> before
-    // first paint, so this one attribute legitimately differs from the server
+    // suppressHydrationWarning: next-themes sets the theme attributes on
+    // <html> before first paint, so they legitimately differ from the server
     // HTML. It suppresses the warning for this element's attributes only.
-    <html
-      lang="en"
-      data-motion="off"
-      suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${mono.variable} antialiased`}
-    >
+    <html lang="en" data-motion="off" suppressHydrationWarning className={`${fontVariables} antialiased`}>
+      <head>
+        {/*
+          Every photograph on the site is served by Unsplash's imgix CDN, and
+          the hero's first slide is the LCP element. Its <link rel="preload">
+          is emitted by next/image, but the browser still has to do DNS, TCP
+          and TLS to a brand-new origin before that preload can start, which
+          on mobile is most of the hero's render delay. Warming the socket in
+          the document head takes that handshake off the critical path.
+        */}
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+      </head>
       <body className="min-h-dvh">
         <ThemeProvider>{children}</ThemeProvider>
       </body>

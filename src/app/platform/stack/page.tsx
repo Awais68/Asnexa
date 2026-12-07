@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import { company } from "@/content/site";
+import { techCategories } from "@/content/technology";
+import {
+  CTABand,
+  GlassNav,
+  MotionProvider,
+  Section,
+  SectionHeader,
+  SiteFooter,
+  SvgDefs,
+} from "@/components/kit";
+import { Technology } from "@/components/sections/Technology";
+
+const title = `Technology Stack | ${company.name}`;
+const description =
+  "The tools AsNexa Technologies builds with, grouped by the job each one does: agent frameworks and LLMs, retrieval and data, web and mobile, infrastructure. Chosen per project, not collected.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: company.siteUrl ? { canonical: "/platform/stack" } : undefined,
+  openGraph: { title, description },
+};
+
+const total = techCategories.reduce((n, c) => n + c.items.length, 0);
+
+/**
+ * Technology Stack.
+ *
+ * The stack used to sit on the home page between the ROI calculator and the
+ * markets grid. It is reference material — the kind of thing a visitor comes
+ * looking for rather than something that needs to argue for itself on the way
+ * past — so it lives on its own route here, and the home page is shorter for
+ * it. <Technology> is the same component, unchanged, and still carries the
+ * "right stack for the job, not a logo wall" heading.
+ */
+export default function StackPage() {
+  return (
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <div className="theme-root min-h-dvh">
+        <SvgDefs />
+        <GlassNav />
+        <MotionProvider>
+          <main id="main" tabIndex={-1} className="outline-none">
+            <Section labelledBy="stack-h" className="pt-32 sm:pt-40">
+              <SectionHeader
+                as="h1"
+                id="stack-h"
+                eyebrow="Platform · Technology stack"
+                title="What we build with, and why each piece is there."
+                intro="Every tool below is in the stack because a project needed it to hold up in production. We choose per engagement, against your team and your systems, and we say so when something simpler would do."
+              />
+              <dl className="mt-10 grid gap-4 sm:grid-cols-3">
+                {[
+                  { k: "Disciplines", v: String(techCategories.length) },
+                  { k: "Tools listed", v: `${total}+` },
+                  { k: "Chosen per project", v: "Always" },
+                ].map((s) => (
+                  <div key={s.k} className="rounded-[1.4rem] border border-line bg-panel/70 p-5">
+                    <dt className="font-mono text-[0.7rem] uppercase tracking-wider text-faint">{s.k}</dt>
+                    <dd className="mt-1 font-display text-3xl font-medium text-text">{s.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Section>
+
+            <Technology />
+
+            <CTABand
+              title="Tell us the problem,"
+              accent="not the tool list."
+              body="Bring the workflow that is costing you time. We will come back with the shortest stack that solves it, and what we would leave out."
+              primary={{ label: "Start a project", href: "/contact" }}
+              secondary={{ label: "See the services", href: "/services" }}
+              footnote="Tool examples are illustrative, not a claim of partnership or certification."
+            />
+          </main>
+        </MotionProvider>
+        <SiteFooter />
+      </div>
+    </>
+  );
+}

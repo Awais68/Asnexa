@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Photo, PhotoCredit } from "@/components/Photo";
+import { Photo } from "@/components/Photo";
 import { Button } from "@/components/kit/Button";
 import { SplitText } from "@/components/kit/SplitText";
 import { usePrefs } from "@/lib/prefs";
@@ -298,7 +298,6 @@ export function HeroCarousel({
               {current.label}
             </span>
           </div>
-          <PhotoCredit photo={current.record} className="text-[0.7rem] text-on-photo/60" />
         </div>
       </div>
     </section>

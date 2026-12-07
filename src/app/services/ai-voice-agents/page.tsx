@@ -4,7 +4,6 @@ import { Check, Phone } from "lucide-react";
 import { company } from "@/content/site";
 import { serviceBySlug } from "@/content/services";
 import { photo } from "@/lib/photos";
-import { PhotoCredit } from "@/components/Photo";
 import {
   Accordion,
   Button,
@@ -235,9 +234,6 @@ export default function VoiceAgentsPage() {
                 </ol>
               </div>
 
-              {floorPhoto && (
-                <PhotoCredit photo={floorPhoto} className="mt-6 block text-xs text-faint" />
-              )}
             </Section>
 
             {/* 6 — the eight things we actually build */}
@@ -439,7 +435,6 @@ export default function VoiceAgentsPage() {
                 Model choice is a cost decision as much as a quality one. We benchmark the reasoning step on your own
                 call types first, then run the smallest model that clears the bar.
               </p>
-              {stackPhoto && <PhotoCredit photo={stackPhoto} className="mt-3 block text-xs text-faint" />}
             </Section>
 
             {/* 13 — how we deliver it */}

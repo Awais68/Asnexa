@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 import { Photo } from "@/components/Photo";
@@ -53,8 +51,8 @@ const BACKDROP: { key: string; className: string; sizes: string }[] = [
  * an accessible name, and ordinary anchors get all three for free.
  *
  * Motion is CSS (see `.orbit` in globals.css), so nothing is recomputed per
- * frame; this component only scrubs two custom properties from ScrollTrigger
- * and owns the small-screen fallback. Three ways out of the animation:
+ * frame; this component only nudges one custom property on scroll and owns
+ * the small-screen fallback. Three ways out of the animation:
  *
  *   - hover or focus anywhere in the diagram pauses both rings
  *   - motion off (OS reduced-motion or the site toggle) renders the two plain
@@ -77,32 +75,45 @@ export function Orbit({
   const root = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<"services" | "industries">("services");
 
-  // Scroll nudges the diagram's speed and scale a little as it passes. Scoped
-  // to a matchMedia so it never installs under reduced motion or on mobile,
-  // where there is no diagram to scrub.
+  /* Scroll nudges the diagram's scale a little as it passes.
+     This used to be a GSAP ScrollTrigger scrub that also drove `--orbit-speed`,
+     which multiplies the `animation-duration` of both rings and of all ~24
+     counter-rotating nodes. Rewriting a duration every frame invalidates all
+     of those animations every frame — a style-recalc storm on the one section
+     with the most animated elements on the page. Scale alone is a single
+     transform on the container, it costs nothing, and GSAP no longer has to
+     load for it: the home page ships no tween engine at all now. */
   useEffect(() => {
     if (!prefs.motion) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-      const el = root.current?.querySelector<HTMLElement>(".orbit");
-      if (!el) return;
-      const tween = gsap.fromTo(
-        el,
-        { "--orbit-speed": 1.35, "--orbit-scale": 0.94 },
-        {
-          "--orbit-speed": 0.65,
-          "--orbit-scale": 1.02,
-          ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 },
-        },
-      );
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-      };
-    });
-    return () => mm.revert();
+    if (!window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches) {
+      return;
+    }
+    const el = root.current?.querySelector<HTMLElement>(".orbit");
+    if (!el) return;
+
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 as the diagram's top edge enters the viewport, 1 as its bottom
+      // edge leaves it.
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh)));
+      el.style.setProperty("--orbit-scale", (0.94 + p * 0.08).toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      el.style.removeProperty("--orbit-scale");
+    };
   }, [prefs.motion]);
 
   const title = (

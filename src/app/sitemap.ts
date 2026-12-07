@@ -13,6 +13,7 @@ const publishedRoutes = [
   "/company/about",
   "/company/careers",
   "/work",
+  "/platform/stack",
   "/insights",
   "/services",
   ...serviceRoutes,

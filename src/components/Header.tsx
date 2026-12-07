@@ -17,6 +17,7 @@ export function Header() {
   const triggerRefs = useRef<Partial<Record<MenuId, HTMLButtonElement | null>>>({});
   const burgerRef = useRef<HTMLButtonElement>(null);
   const pendingTarget = useRef<string | null>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reduce = useReducedMotion();
   const baseId = useId();
 
@@ -26,6 +27,28 @@ export function Header() {
       return null;
     });
   }, []);
+
+  const cancelHoverClose = useCallback(() => {
+    if (hoverTimer.current) {
+      clearTimeout(hoverTimer.current);
+      hoverTimer.current = null;
+    }
+  }, []);
+
+  const openOnHover = useCallback(
+    (id: MenuId) => {
+      cancelHoverClose();
+      setOpen((current) => (current === id ? current : id));
+    },
+    [cancelHoverClose],
+  );
+
+  const closeHoverSoon = useCallback(() => {
+    cancelHoverClose();
+    hoverTimer.current = setTimeout(() => setOpen(null), 140);
+  }, [cancelHoverClose]);
+
+  useEffect(() => cancelHoverClose, [cancelHoverClose]);
 
   // Glass header once the page scrolls.
   useEffect(() => {
@@ -104,6 +127,9 @@ export function Header() {
       className={`sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
         scrolled || open ? "glass-strong !rounded-none !border-x-0 !border-t-0" : "border-b border-transparent bg-transparent"
       }`}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") closeHoverSoon();
+      }}
       onBlur={(e) => {
         // Close when keyboard focus leaves the header entirely.
         if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) close(false);
@@ -112,7 +138,10 @@ export function Header() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div
+        className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
+        onPointerEnter={cancelHoverClose}
+      >
         <a href="#top" aria-label="AsNexa Technologies home" className="shrink-0 rounded-lg">
           <Logo tone="ink" />
         </a>
@@ -128,6 +157,9 @@ export function Header() {
                   type="button"
                   aria-expanded={open === m.id}
                   aria-controls={`${baseId}-${m.id}`}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") openOnHover(m.id);
+                  }}
                   onClick={() => setOpen((cur) => (cur === m.id ? null : m.id))}
                   onKeyDown={onTriggerKey(m.id)}
                   className={`flex min-h-11 items-center gap-1 rounded-full px-4 text-[0.95rem] font-semibold transition-colors ${
@@ -184,6 +216,7 @@ export function Header() {
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-x-0 top-full hidden px-5 pb-6 sm:px-8 lg:block"
+            onPointerEnter={cancelHoverClose}
           >
             <MegaPanel menu={activeMenu} onNavigate={() => close(false)} />
           </motion.div>

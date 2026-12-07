@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { industries } from "@/content/industries";
 import { company } from "@/content/site";
 import { photo } from "@/lib/photos";
+import { GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
 import { IndustryDetail } from "@/components/IndustryDetail";
 import { HeroSection } from "@/components/archetypes";
 import { industryHero } from "@/content/hero";
@@ -56,9 +57,23 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   };
 
   return (
-    <div className="theme-dark bg-[#0d1020] text-white">
-      <HeroSection hero={hero} headingId="industry-hero-title" />
-      <IndustryDetail industry={ind} photo={p ?? null} />
-    </div>
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <div className="theme-root min-h-dvh">
+        <SvgDefs />
+        <GlassNav />
+        <MotionProvider>
+          <main id="main" tabIndex={-1} className="outline-none">
+            <div className="theme-dark bg-[#0d1020] text-white">
+              <HeroSection hero={hero} headingId="industry-hero-title" />
+              <IndustryDetail industry={ind} photo={p ?? null} />
+            </div>
+          </main>
+        </MotionProvider>
+        <SiteFooter />
+      </div>
+    </>
   );
 }

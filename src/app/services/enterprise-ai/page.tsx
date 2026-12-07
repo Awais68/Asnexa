@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { company } from "@/content/site";
 import { enterpriseFaqs, enterpriseHero } from "@/content/enterprise-ai";
 import { photo } from "@/lib/photos";
-import { Footer } from "@/components/sections/Footer";
+import { GlassNav, SiteFooter, SvgDefs } from "@/components/kit";
 import { GlassDefs } from "@/components/enterprise/GlassDefs";
 import { MotionRoot } from "@/components/enterprise/MotionRoot";
 import { EnterpriseHero } from "@/components/enterprise/EnterpriseHero";
@@ -50,10 +50,12 @@ export default function EnterpriseAiPage() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="ent on-dark theme-dark">
+      <div className="theme-root min-h-dvh">
+        <SvgDefs />
+        <GlassNav />
         <MotionRoot>
-          <main id="main" tabIndex={-1} className="outline-none">
-            <EnterpriseHero />
+          <main id="main" tabIndex={-1} className="ent on-dark theme-dark outline-none">
+            <EnterpriseHero photo={photo("service-mcp-integrations") ?? null} />
             <PlatformMarquee />
             <StatsRow />
             <Principle photo={photo("industry-professional-services") ?? null} />
@@ -64,8 +66,8 @@ export default function EnterpriseAiPage() {
             <EnterpriseCta />
           </main>
         </MotionRoot>
+        <SiteFooter />
       </div>
-      <Footer base="/" />
     </>
   );
 }

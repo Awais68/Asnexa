@@ -1,0 +1,1214 @@
+# Awais Niaz
+
+> Full-Stack & Agentic AI Engineer serving clients worldwide, building autonomous AI agents, Digital FTEs, and production SaaS with Next.js, TypeScript, and the OpenAI Agents SDK. 3+ years, 31 projects shipped.
+
+Awais Niaz is a Full-Stack & Agentic AI Engineer working with teams worldwide. Over 3+ years, he has delivered 31 projects spanning autonomous AI agents, Digital FTEs (AI Employees), and SaaS applications built with Next.js, TypeScript, Python, and the OpenAI Agents SDK. He currently architects production-grade autonomous agents at Botsfy, specializing in persistent memory management, multi-tool orchestration, and human-in-the-loop guardrails. His earlier work includes full-stack applications for UK-based clients at 3ACE, ERP frontends at SuperNova Solutions, and web products at SaylaniTech. He founded ASNEXA Technologies, an agency focused on AI-powered products and automation systems. He works with founders and operations teams to turn manual, repetitive workflows into self-running systems that keep working after everyone logs off.
+
+- Role: Full-Stack Developer & AI Agent Engineer
+- Location: Pakistan (PKT), working with clients worldwide
+- Availability: Available for AI Agent & SaaS projects
+- Email: awaisniaz720@gmail.com
+- LinkedIn: https://www.linkedin.com/in/awaisniaz-dev/
+- GitHub: https://github.com/Awais68
+
+## Services
+
+### Digital FTE (AI Employee) Development
+
+URL: https://awaisniaz.online/services/ai-agent-development
+
+Transform How You Work with AI Employees That Never Sleep
+
+Autonomous AI Employees that work 24/7, handling business operations, financial audits, email management, customer support, and more. Built spec-first so you know exactly what your Digital FTE will and won't do.
+
+Included:
+- Autonomous AI Employees that work 24/7
+- Monday Morning CEO Briefing with financial audits
+- Email management and automated responses
+- Customer support automation
+- Task and project management oversight
+- Local-first, privacy-focused architecture
+- General Agents framework implementation
+- Multi-channel monitoring (Gmail, WhatsApp, etc.)
+
+Tech: OpenAI Agents SDK, TypeScript, Python, n8n, General Agents
+
+How it works:
+1. Discovery & spec: We document the exact workflow, inputs, outputs, and guardrails the agent must follow.
+2. Prototype: A working agent runs against real sample data so you can see behavior early.
+3. Integrate: The agent is wired into your tools, inboxes, and data sources.
+4. Deploy: Production deployment with monitoring, logging, and alerting in place.
+5. Operate & tune: We refine prompts and rules over a tuning window until output is reliable.
+
+Pricing:
+- Starter Agent: $2,500/project (Single workflow; Up to 2 integrations; Basic monitoring; 2-week delivery)
+- Production Agent: $6,000/project (Multi-step workflows; Up to 5 integrations; Full monitoring & alerts; Human-in-the-loop approvals; 4-week delivery)
+- Agent Retainer: $1,500/month (Ongoing operation; Continuous tuning; Priority support; Monthly reporting)
+
+FAQ:
+- Q: What can an agent actually do on its own?
+  A: Well-defined, repeatable work: triage, cross-system reconciliation, data entry and validation, reporting, drafting, routing, and status chasing. Judgement-heavy or reputationally sensitive decisions stay behind a human approval gate by design.
+- Q: How do you stop it going off the rails?
+  A: Four layers: an approved written spec with explicit boundaries, scoped credentials so it can only touch what its role needs, approval gates on high-stakes actions, and a fallback path that escalates with the full trace when it hits a case it was not designed for.
+- Q: Do I own the agent?
+  A: Yes. You own the full codebase, prompts, and infrastructure access on delivery.
+
+### Custom Agents & Automation
+
+URL: https://awaisniaz.online/services/custom-agents-automation
+
+Your Workflows, Running Themselves
+
+Task-specific agents and automations wired into the tools you already use. From n8n workflows to bespoke agents, I connect the moving parts of your business so routine work happens without anyone touching it.
+
+Included:
+- Workflow mapping & spec
+- n8n / workflow automation
+- Custom task-specific agents
+- CRM & spreadsheet syncing
+- Webhook & API plumbing
+- Retry & error handling
+- Notification routing
+- Documentation & handover
+
+Tech: n8n, TypeScript, Python, REST/Webhooks, Zapier
+
+How it works:
+1. Map the workflow: We chart every manual step and decide what to automate first.
+2. Design: A spec defines triggers, actions, and fallbacks for each automation.
+3. Build: Workflows and agents are built and tested against real data.
+4. Connect: Everything is wired into your existing tools and accounts.
+5. Monitor: Live monitoring with alerts so failures never pass silently.
+
+Pricing:
+- Single Automation: $1,200/project (One workflow; Up to 3 steps; Basic error handling; 1-week delivery)
+- Automation Suite: $4,000/project (Multiple workflows; Custom agent logic; Full error handling; Monitoring dashboard; 3-week delivery)
+- Ops Retainer: $1,000/month (Ongoing maintenance; New automations; Priority fixes; Monthly review)
+
+FAQ:
+- Q: Which tools can you connect?
+  A: Anything with an API or a webhook: CRMs, spreadsheets, email, chat, payment providers, and internal tools.
+- Q: What if a workflow breaks?
+  A: Every automation ships with retries and alerting, so a failure reaches me before it reaches your customer. Retainer clients get priority on fixes.
+- Q: Can you work with my existing n8n setup?
+  A: Yes. I can extend your existing instance or stand up a new one, whichever is cleaner for your setup.
+
+### Next.js SaaS Development
+
+URL: https://awaisniaz.online/services/nextjs-saas-development
+
+Production SaaS, Spec-First
+
+Full-stack SaaS products built with Next.js and TypeScript, from MVP to production scale. A spec-driven process means you approve exactly what gets built before code exists, and then it ships on modern, maintainable infrastructure.
+
+Included:
+- Product spec & architecture
+- Next.js 16 App Router build
+- TypeScript end to end
+- Auth & billing integration
+- Database design & ORM setup
+- Responsive, accessible UI
+- CI/CD & deployment
+- Performance & SEO tuning
+- Handover docs
+
+Tech: Next.js, TypeScript, PostgreSQL, Prisma ORM, Vercel
+
+How it works:
+1. Spec: We write the product spec: features, data model, and success criteria.
+2. Design: Architecture and UI are designed against the spec before building.
+3. Build: The app is built in typed, reviewable slices you can follow along.
+4. Deploy: CI/CD, environments, and production deployment are set up.
+5. Scale: Performance, monitoring, and iteration once real users arrive.
+
+Pricing:
+- MVP: $5,000/starting at (Core feature set; Auth included; Single environment; 4–6 week delivery)
+- Full SaaS: $12,000/starting at (Full feature set; Auth + billing; Multi-environment CI/CD; Admin tooling; 8–12 week delivery)
+- Growth Retainer: $3,000/month (Ongoing development; New features; Monitoring & support; Roadmap planning)
+
+FAQ:
+- Q: Can you take over an existing codebase?
+  A: Yes, after a short architecture review to map what is already there.
+- Q: Do you handle billing and auth?
+  A: Yes, wired in through well-supported providers rather than a custom implementation.
+- Q: How do you keep scope from ballooning?
+  A: The approved spec is the contract. Anything new is handled as an explicit addition, priced and scheduled before it is built.
+
+### CMS & E-commerce
+
+URL: https://awaisniaz.online/services/cms-ecommerce
+
+Storefronts Built Around Your Business
+
+Custom storefronts and content platforms tailored to how your business actually runs. Headless CMS, custom themes, and performance-tuned commerce that your team can edit without touching code.
+
+Included:
+- Headless CMS integration
+- Custom theme development
+- Product & catalog modeling
+- Checkout & payments
+- Content editing workflows
+- Storefront performance tuning
+- SEO & metadata
+- Analytics setup
+
+Tech: Next.js, Sanity CMS, Stripe, Tailwind CSS, Vercel
+
+How it works:
+1. Scope: We map your catalog, content model, and editing needs.
+2. Model: The CMS schema and commerce data model are designed.
+3. Build: A custom theme and storefront are built on the model.
+4. Launch: Payments, SEO, and analytics go live with the store.
+5. Handover: Your team is trained to edit content without developer help.
+
+Pricing:
+- Content Site: $3,000/project (Headless CMS; Custom theme; Up to 10 templates; 3-week delivery)
+- Full Storefront: $7,500/project (CMS + commerce; Custom checkout; Payments & tax; Analytics; 5–6 week delivery)
+- Care Plan: $800/month (Content support; Performance monitoring; Small changes; Monthly report)
+
+FAQ:
+- Q: Which CMS do you use?
+  A: Usually Sanity, though I can work with whichever headless CMS your team already knows.
+- Q: Can my team edit content themselves?
+  A: Yes. That is the point of a headless CMS, and I set up editing workflows your non-technical team can use without a developer.
+- Q: Do you migrate from an existing store?
+  A: Yes, content and catalog migration can be scoped into the build.
+
+### Technical Consulting & MVP
+
+URL: https://awaisniaz.online/services/technical-consulting-mvp
+
+From Idea to Validated Build
+
+Spec-first consulting, rapid MVP builds, and architecture reviews for early-stage products. Get a clear technical plan and a working MVP without committing to a full build before you've validated the idea.
+
+Included:
+- Spec-driven consulting
+- AI implementation strategy
+- Architecture design reviews
+- Tech stack recommendations
+- Rapid MVP scoping
+- Build vs. buy guidance
+- Roadmap planning
+- Founder-friendly documentation
+
+Tech: Next.js, TypeScript, OpenAI Agents SDK, Figma, Notion
+
+How it works:
+1. Intro call: We talk through the idea, constraints, and goals.
+2. Review: I assess the current state, market, and technical options.
+3. Spec: You get a written spec and architecture recommendation.
+4. MVP: An optional rapid MVP validates the core assumption.
+5. Roadmap: A prioritized plan for what to build next, and why.
+
+Pricing:
+- Advisory Call: $300/session (90-minute deep dive; Written summary; Stack recommendation)
+- MVP Sprint: $4,500/project (Full spec; Working MVP; Architecture doc; 2–3 week delivery)
+- Fractional CTO: $2,500/month (Ongoing advisory; Architecture reviews; Hiring support; Roadmap ownership)
+
+FAQ:
+- Q: Is a call enough to get value?
+  A: Often yes for a single specific decision. Bigger questions are better handled as a spec engagement.
+- Q: Do you build the MVP yourself?
+  A: Yes. MVP sprints are built by me directly against the approved spec.
+- Q: Can this roll into a full build?
+  A: Yes, consulting fees can carry over as credit into a follow-on SaaS build.
+
+### API Development & Integration
+
+URL: https://awaisniaz.online/services/api-development-integration
+
+Connect Everything, Cleanly
+
+APIs and integrations that connect your product to the tools your users already rely on. Well-documented REST and GraphQL APIs, third-party integrations, and webhooks built to be maintained, not just shipped.
+
+Included:
+- RESTful & GraphQL API design
+- Third-party integrations
+- Webhook handling
+- Authentication & rate limiting
+- OpenAPI / Swagger docs
+- Versioning strategy
+- Automated tests
+- Monitoring & logging
+
+Tech: Node.js, TypeScript, GraphQL, PostgreSQL, OpenAPI
+
+How it works:
+1. Contract: We define the API contract and data shapes up front.
+2. Design: Endpoints, auth, and versioning are designed against the contract.
+3. Build: The API is built with automated tests from day one.
+4. Document: OpenAPI/Swagger docs are generated for consumers.
+5. Integrate: Third-party services and webhooks are wired in and monitored.
+
+Pricing:
+- Single Integration: $1,500/project (One integration; Webhook handling; Basic docs; 1–2 week delivery)
+- API Build: $5,500/project (Full REST or GraphQL API; Auth & rate limiting; OpenAPI docs; Test suite; 4-week delivery)
+- Integration Retainer: $1,200/month (New integrations; Maintenance; Monitoring; Priority support)
+
+FAQ:
+- Q: REST or GraphQL?
+  A: It depends on who consumes it. I recommend one or the other after looking at how the API will actually be used.
+- Q: Do you document the API?
+  A: Yes. OpenAPI/Swagger documentation is part of every API build.
+- Q: Can you integrate a service I don't see listed?
+  A: Almost certainly. If the service has an API, it can be integrated.
+
+### Generative AI Development
+
+URL: https://awaisniaz.online/services/generative-ai-development
+
+Custom LLM Applications & RAG Systems for Production
+
+Custom LLM applications, RAG systems, and AI-powered products built for production. From fine-tuned models to multi-agent workflows, I build generative AI systems that solve real business problems, not demos. Every engagement starts with a written spec so you know exactly what the system will and won't do before a line of code exists.
+
+Included:
+- LLM fine-tuning & custom model training
+- RAG & vector search systems (Qdrant, Pinecone, Weaviate)
+- AI agents & multi-step workflows (OpenAI Agents SDK, LangGraph)
+- Prompt engineering & evaluation frameworks
+- Production MLOps: monitoring, guardrails, observability
+- Multi-modal: text, image, audio, video generation
+- Private deployment: on-prem, VPC, or edge
+- Cost optimization & token efficiency
+
+Tech: OpenAI / Anthropic / Google Gemini, LangChain / LangGraph / OpenAI Agents SDK, Qdrant / Pinecone / Weaviate, Python / TypeScript, Docker / Kubernetes, Vercel / AWS / GCP
+
+How it works:
+1. Discovery & Use Case Definition: We identify the highest-impact generative AI use case, define success criteria, and map data sources.
+2. Prototype & Evaluation: A working prototype runs against your real data with automated evals so you can measure quality before committing.
+3. Architecture & Guardrails: We design the production architecture: model selection, RAG pipeline, guardrails, monitoring, and deployment strategy.
+4. Build & Integrate: The system is built end-to-end and wired into your products, APIs, and user-facing interfaces.
+5. Deploy & Optimize: Production deployment with observability, cost tracking, and continuous evaluation. We tune prompts, retrieval, and models post-launch.
+
+Pricing:
+- RAG Prototype: $3,500/project (Custom RAG pipeline; Your data sources; Automated eval framework; 2-week delivery)
+- Production GenAI System: $10,000/starting at (Multi-agent workflows; Fine-tuned / custom models; Full MLOps & monitoring; Guardrails & safety; 6–8 week delivery)
+- GenAI Retainer: $2,500/month (Ongoing model tuning; New use cases; Eval & monitoring; Priority support)
+
+FAQ:
+- Q: Do you fine-tune models or just use APIs?
+  A: Both. For most use cases, RAG with strong prompts and evals outperforms fine-tuning at lower cost. I'll recommend the right approach after discovery.
+- Q: How do you handle hallucinations and accuracy?
+  A: RAG with citation-backed responses, automated evaluation frameworks, confidence scoring, and human-in-the-loop guardrails for sensitive outputs.
+- Q: Can you work with my private/on-prem data?
+  A: Yes. I architect for private deployment (VPC, on-prem, or edge) using open-source models (Llama, Mistral) or private endpoints for proprietary models.
+- Q: What's the difference between this and the AI Agent service?
+  A: Digital FTEs are autonomous employees for operations. Generative AI Development builds custom LLM-powered products, RAG systems, and multi-modal applications: the underlying AI capability layer.
+
+### RAG Chatbot Development
+
+URL: https://awaisniaz.online/services/rag-chatbot-development
+
+A Chatbot That Answers From Your Documents, With Receipts
+
+Retrieval-augmented chatbots grounded in your own help centre, policies, product docs, and ticket history. Every answer carries the passage it came from, low-confidence questions escalate instead of guessing, and quality is scored against a real question set before launch.
+
+Included:
+- Document ingestion and chunking tuned per source type
+- Hybrid keyword + vector retrieval with re-ranking
+- Inline citations back to the exact source passage
+- A scored evaluation set built from your real questions
+- Confidence thresholds with escalation to a human
+- Streaming answers with conversation memory
+- Embeddable web widget, or an API for your own UI
+- Knowledge-gap reporting on questions it could not answer
+
+Tech: OpenAI, Anthropic Claude, Qdrant, pgvector, LangGraph, TypeScript, Python, Next.js
+
+How it works:
+1. Corpus review: We look at what content actually exists, what state it is in, and which questions it can honestly answer.
+2. Evaluation set first: Real questions with expected answers are written before the bot is built. That set defines what working means.
+3. Retrieval build: Ingestion, chunking, embeddings, hybrid search, and re-ranking, tuned against the scored question set.
+4. Answer layer: Grounded generation with citations, refusal on low confidence, and escalation with the transcript attached.
+5. Ship & tune: Deployed with tracing and a knowledge-gap report, then tuned against real traffic for a fixed window.
+
+Pricing:
+- Starter Bot: $2,000/project (One content source; Citation-backed answers; Embeddable widget; 2-week delivery)
+- Production RAG: $5,500/project (Multiple content sources; Hybrid retrieval + re-ranking; Scored evaluation set; Escalation + handoff flow; 4-week delivery)
+- RAG Retainer: $1,200/month (Content re-indexing; Eval regression runs; Knowledge-gap reporting; Priority support)
+
+FAQ:
+- Q: How is this different from pasting my docs into ChatGPT?
+  A: Context windows do not scale to a real corpus and give you no way to measure quality. A RAG system retrieves only the relevant passages per question, cites them, is scored against a fixed question set, and refuses rather than inventing when retrieval comes back weak.
+- Q: What stops it from making things up?
+  A: Three things: answers are generated only from retrieved passages, every claim carries a citation a reader can open, and a confidence threshold routes weak retrievals to a human instead of to a guess.
+- Q: What content can it read?
+  A: PDFs, web pages, help-centre exports, Notion or Confluence spaces, spreadsheets, and past ticket history. Parsing is set up per source type, because a policy PDF and a ticket thread do not chunk the same way.
+- Q: How do you know it actually works?
+  A: A scored evaluation set built from your real questions exists before the bot does. You see baseline scores at prototype, and every prompt or model change is re-scored against the same set.
+
+### Voice AI Agents
+
+URL: https://awaisniaz.online/services/voice-ai-agents
+
+Agents That Take the Call and Finish the Job
+
+Phone and in-app voice agents built on low-latency speech pipelines. They hold a natural conversation, call your real systems to book, update, or check something, and transfer to a human with the full context when the call goes outside their scope.
+
+Included:
+- Low-latency speech-to-speech pipeline with barge-in
+- Telephony integration (inbound and outbound)
+- Tool calling into CRM, calendar, and booking systems
+- Warm transfer to a human with the transcript attached
+- Scoped permissions on anything that writes or charges
+- Call transcripts, recordings, and per-call tracing
+- Multilingual handling, including Urdu and English
+- After-call summaries written into your system of record
+
+Tech: OpenAI Realtime, Deepgram, ElevenLabs, Twilio, LiveKit, TypeScript, Python, Postgres
+
+How it works:
+1. Call-flow spec: We write down what the agent may say, what it may do, and the exact point where a human takes over.
+2. Voice prototype: A callable prototype on a test number so you hear the latency, the interruptions, and the tone early.
+3. Tool wiring: The agent is connected to the systems that make the call useful: calendar, CRM, order, or ticket APIs.
+4. Handoff & guardrails: Escalation triggers, warm transfer, refusal paths, and permission scoping on anything irreversible.
+5. Launch & tune: Production numbers, call tracing, and a tuning window against real calls before scaling volume.
+
+Pricing:
+- Single Call Flow: $3,000/project (One inbound or outbound flow; Up to 2 system integrations; Transcripts and call logs; 3-week delivery)
+- Production Voice Agent: $7,500/project (Multiple call flows; Up to 5 system integrations; Warm human transfer; After-call summaries written back; 5-week delivery)
+- Voice Retainer: $1,800/month (Ongoing call-quality tuning; Prompt and flow updates; Monthly call review; Priority support)
+
+FAQ:
+- Q: Will it sound like a robot reading a script?
+  A: No, and the reason is engineering rather than voice choice: streaming speech-to-speech with barge-in support, so the caller can interrupt and be heard mid-sentence. Latency is the thing that makes a voice agent feel artificial, and it is budgeted for from the first prototype.
+- Q: What happens when it cannot handle the call?
+  A: It transfers warm. The human picks up with the transcript, the caller's intent, and whatever the agent already retrieved, instead of asking the caller to start again.
+- Q: Can it actually do things, or only talk?
+  A: It calls your real APIs: book the slot, check the order, update the record, raise the ticket. Anything irreversible or financial sits behind a scoped permission or a confirmation step defined in the spec.
+- Q: Which languages does it handle?
+  A: English out of the box, plus other languages the chosen speech and model providers support. I have specifically worked on Urdu and Roman Urdu handling, which most default configurations get wrong.
+- Q: Do I need a new phone number?
+  A: Not necessarily. The agent can sit on a new number, or on your existing one through your telephony provider with a routing rule that hands specific call types to the agent.
+
+## Projects
+
+### Digital FTE Dashboard
+
+URL: https://awaisniaz.online/projects/digital-fte-dashboard
+Year: 2025–2026
+Category: Dashboard
+Client: Enterprise clients (Digital FTE program)
+
+A real-time analytics dashboard tracking digital FTE performance, agent activity, and operational metrics across multiple clients. Features interactive charts, Oracle & Odoo integrations, and approval workflow tracking.
+
+The Problem:
+Operations teams managing Digital FTEs across multiple clients had no single view of agent activity, approvals, or system health. Performance data lived in separate tools, Oracle for ERP records and Odoo for invoicing, so reviewing and approving agent work meant switching between several dashboards.
+
+The Solution:
+Built a real-time analytics dashboard that consolidates FTE performance, agent activity, and operational metrics in one interface. Integrated Oracle and Odoo data sources so ERP and invoicing records flow in automatically, and added an approval workflow that lets managers review and approve agent actions without leaving the platform.
+
+Tech Stack: Next.js, TypeScript, Oracle, Odoo, REST APIs, Analytics
+
+Results & Impact:
+Gave operations leadership a single pane of glass for Digital FTE oversight, removing the need to cross-reference multiple tools for day-to-day approvals and monitoring.
+
+Role: Architected the data layer and dashboard, wiring the Oracle and Odoo integrations and the approval workflow end-to-end.
+
+### KSOR
+
+URL: https://awaisniaz.online/projects/ksor-knowledge-system-of-record
+Year: 2026
+Category: AI Tool
+Live: https://ksor-site-one.vercel.app/
+Source: https://github.com/Awais68/KSOR
+
+KSOR is a Knowledge System of Record built as a Forward Deployed Engineer product: a company's knowledge lives as governed markdown, and an MCP server lets Claude, ChatGPT and other AI agents answer from that record with citations. When the record does not cover a question, the agent declines instead of guessing.
+
+The Problem:
+Teams deploying AI agents had no single source of truth the agents were allowed to answer from. Knowledge sat in scattered docs with no ownership or approval state, so an agent could repeat a draft, an outdated policy, or simply invent an answer.
+
+The Solution:
+Built KSOR as a repository with two halves: governed markdown under knowledge/ and the serving code under system/. A governance file (.ksor/governance.yaml) defines audiences and approvers, and only approved documents are served. An MCP server acts as the agent door, so Claude, ChatGPT and any MCP-capable client answer from the record with citations and decline when the record is silent. A human docs site renders the same record with a governance ladder, never publishes drafts, and exposes llms.txt for AI crawlers.
+
+Tech Stack: MCP, TypeScript, JavaScript, Markdown, YAML, llms.txt
+
+Results & Impact:
+Gives AI agents one governed, citable source to answer from, with an explicit refusal path instead of hallucinated answers. Released publicly with the source on GitHub.
+
+Role: Product design and engineering as a Forward Deployed Engineer product: governance model, MCP server and docs site.
+
+### Axiomra
+
+URL: https://awaisniaz.online/projects/axiomra
+Year: 2026
+Category: AI Tool
+Client: Axiomra (USA)
+Live: https://axiomra.co/
+
+Axiomra.co is the website for a US-based custom AI development company, built as client work. It pairs a Three.js and GSAP animated front end with an AI chat assistant, WhatsApp contact, and an Express + MongoDB backend that captures leads and powers an admin panel.
+
+The Problem:
+A US AI development company needed a site that showed its technical depth at first glance and turned visitors into qualified leads. Contact requests had to be captured reliably and reviewed by the team, not lost in an inbox.
+
+The Solution:
+Built a React 18 + Vite single-page site with Tailwind, Framer Motion, GSAP and a Three.js scene via React Three Fiber, plus an AI chat assistant and a WhatsApp button. An Express + Mongoose API on Vercel serverless functions stores contact-form leads in MongoDB, sends email notifications, and serves a JWT-protected admin panel. The build runs a CSP check and generates the sitemap automatically.
+
+Tech Stack: React 18, Vite, Tailwind CSS, Three.js, GSAP, Framer Motion, Express, MongoDB, Vercel
+
+Results & Impact:
+Delivered the live axiomra.co site with lead capture, email alerts and an admin panel in production for a US client.
+
+Role: Full-stack engineering: front end, 3D and motion, API, database and deployment. Client work; source is private.
+
+### Upwork Automation
+
+URL: https://awaisniaz.online/projects/upwork-automation
+Year: 2026
+Category: AI Tool
+Client: Private client
+
+A private Upwork automation system that finds jobs, verifies clients, scores fit, writes and improves proposals, and tracks everything on a read-only dashboard. Every client-facing action waits for a typed human approval.
+
+The Problem:
+Winning work on Upwork meant reading hundreds of listings, checking whether each client was real, and writing a tailored proposal by hand. Full automation was not an option: a bad send wastes Connects and can put the account at risk.
+
+The Solution:
+Built a three-layer system. A rules layer gives the LLM agents written doctrine for job gates, fit scoring, the proposal writer and humanizer, and the approval grammar. An enforcement layer of 14 stdlib-only Python guards runs scoring, injection and scam scanning, a contact-info firewall, a Connects budget, a letter-overlap check and a hash-chained ledger. A Next.js 15 + React 19 dashboard reads a Neon mirror and cannot submit proposals or spend Connects; client-facing writes need a typed approval such as APPROVE <preview_id>.
+
+Tech Stack: Python, LLM agents, Next.js 15, React 19, Neon Postgres
+
+Results & Impact:
+Turns job discovery, client verification and proposal drafting into a reviewed queue while keeping a human on every outbound message.
+
+Role: Architecture and engineering of the agents, guard layer and dashboard. Private client work: no public link or source.
+
+### SN Collections
+
+URL: https://awaisniaz.online/projects/sn-collections
+Year: 2026
+Category: Ecommerce
+Live: https://sn-collections-e-commerce.vercel.app/
+Source: https://github.com/Awais68/e-commerce-with-support-agent
+
+SN Collections is a luxury fashion e-commerce store with a built-in AI customer support agent that answers from live order, stock and payment data around the clock. Checkout supports Stripe card payments and cash on delivery.
+
+The Problem:
+A fashion store's customers kept asking the same questions about orders, stock and payments, and answers depended on someone being online. Checkout also had to serve both card buyers and customers who only pay on delivery.
+
+The Solution:
+Built a Next.js + TypeScript storefront with Stripe checkout and webhook confirmation, NayaPay transaction support, and cash-on-delivery orders. A Customer Agent page lets shoppers ask the agent, which answers from live order, stock and payment data, open a ticket, or track an existing ticket. Accounts hold orders and addresses, and internal APIs handle order lookup, cancellation and dispatch.
+
+Tech Stack: Next.js, TypeScript, Stripe, AI Agent, Tailwind CSS
+
+Results & Impact:
+Shipped a live store where routine order and stock questions are answered by the agent at any hour, with ticket escalation for the rest and three payment paths at checkout.
+
+Role: Full-stack engineering: storefront, payments, support agent and order APIs.
+
+### Customer Support Agent
+
+URL: https://awaisniaz.online/projects/customer-support-agent
+Year: 2025–2026
+Category: AI Tool
+
+A support agent grounded in the client's help centre and past tickets. It resolves routine requests end to end through scoped API permissions instead of only explaining the fix, and escalates the rest with the full context already attached.
+
+The Problem:
+A support team answered the same routine requests by hand, re-reading the help centre and past tickets for every one. Anything that needed an actual change, such as a record updated or a status corrected, meant leaving the ticket and doing it in another system, and escalations reached the next tier as a raw transcript with no context attached.
+
+The Solution:
+Built a support agent with retrieval over the real help centre and ticket history, so every answer is grounded in the client's own material and carries its source. Routine requests are resolved end to end through a scoped, permissioned tool layer that performs the change instead of describing it, with anything outside the written boundary stopped at an escalation gate that hands the human the reasoning, the sources, and the record rather than a transcript.
+
+Tech Stack: Next.js, TypeScript, RAG, Qdrant, OpenAI, Tool Calling
+
+Results & Impact:
+Took the repeatable part of the support queue off the team: routine tickets are resolved in place, and the ones that still need a person arrive with context already assembled.
+
+Role: Designed the retrieval pipeline, the permissioned tool layer, and the escalation boundary. Private client work.
+
+### AI Chatbot Builder
+
+URL: https://awaisniaz.online/projects/ai-chatbot-builder
+Category: AI Tool
+
+An AI chatbot SaaS platform enabling agencies to embed branded assistants on client sites with custom knowledge bases. Features RAG-powered responses, Qdrant vector storage, and comprehensive analytics.
+
+The Problem:
+Agencies wanted to embed branded AI assistants on client sites but lacked a platform to manage per-client knowledge bases and measure how the assistants actually performed.
+
+The Solution:
+Built an AI chatbot SaaS platform that lets agencies deploy branded assistants with custom knowledge bases. RAG-powered responses backed by Qdrant vector storage keep answers grounded in each client's content, and comprehensive analytics show usage and performance.
+
+Tech Stack: Next.js, TypeScript, RAG, Qdrant, Vector DB, OpenAI
+
+Results & Impact:
+Gave agencies a managed path to branded assistants: custom knowledge per client, grounded answers, and usage analytics in one product.
+
+Role: Full-stack: the RAG pipeline, vector storage layer, and analytics.
+
+### Task Automation Engine
+
+URL: https://awaisniaz.online/projects/task-automation-engine
+Year: 2025
+Category: AI Tool
+Source: https://github.com/Awais68
+
+An intelligent task automation engine that processes, validates, and routes incoming work items automatically using AI. Features Redpanda event streaming, smart task lists, and auto-generated workflows.
+
+The Problem:
+Incoming work items arrived unstructured, requiring manual triage, validation, and routing before anyone could act on them, a bottleneck that grew with volume.
+
+The Solution:
+Built an AI task automation engine that processes, validates, and routes incoming work items automatically. Redpanda provides event streaming for the intake pipeline, with smart task lists and auto-generated workflows carrying each item from arrival to assignment.
+
+Tech Stack: Python, AI, Redpanda, Event Streaming, OpenAI
+
+Results & Impact:
+Automated the intake-to-routing pipeline, removing the manual triage step between incoming work and an actionable queue.
+
+Role: AI and backend engineering: event pipeline, routing logic, and workflow generation. Private client work.
+
+### OpenAI Workflow Automation
+
+URL: https://awaisniaz.online/projects/openai-workflow-automation
+Category: AI Tool
+
+An OpenAI-powered workflow engine that automates complex multi-step processes with rule-based routing, decision steps, and direct integration with external APIs and services.
+
+The Problem:
+Complex multi-step business processes relied on manual hand-offs between tools, with no intelligent routing or decision-making along the way.
+
+The Solution:
+Built an OpenAI-powered workflow engine that automates complex multi-step processes. It handles intelligent routing and decision-making at each step and integrates with external APIs and services so the workflow runs inside the tools the business already uses.
+
+Tech Stack: OpenAI, Python, API Integration, Workflow Engine
+
+Results & Impact:
+Converted manual process chains into automated workflows that route themselves and make decisions at every step.
+
+Role: Architecture and implementation of the workflow engine.
+
+### GTM100 Campaign Manager
+
+URL: https://awaisniaz.online/projects/gtm100-campaign-manager
+Category: AI Tool
+Source: https://github.com/Awais68
+
+AI-powered go-to-market campaign manager that automates multi-channel campaign execution, tracking, and optimization with intelligent audience targeting and performance analytics.
+
+The Problem:
+A marketing team ran go-to-market campaigns across multiple channels without automated execution or centralized tracking, so campaign status had to be assembled by hand.
+
+The Solution:
+Built an AI-powered go-to-market campaign manager that automates multi-channel campaign execution, tracking, and optimization, with intelligent audience targeting and performance analytics feeding back into the next run.
+
+Tech Stack: AI, Next.js, TypeScript, Marketing Automation, Analytics
+
+Results & Impact:
+Automated multi-channel campaign operations and consolidated tracking so campaigns run and report with far less manual coordination.
+
+Role: AI and full-stack engineering. Private client work, with implementation details shared under NDA.
+
+### AI Chatbot (Chainlit)
+
+URL: https://awaisniaz.online/projects/ai-chatbot-chainlit
+Year: 2025
+Category: AI Tool
+Live: https://chatbot-chainlit-gbyv.onrender.com/
+Source: https://github.com/Awais68
+
+Intelligent conversational AI chatbot with natural language processing and contextual responses.
+
+The Problem:
+Users needed an intelligent conversational AI assistant that could understand natural language, maintain context across conversations, and provide relevant, helpful responses.
+
+The Solution:
+Built an AI chatbot using Chainlit framework with Python, implementing NLP capabilities for natural language understanding and contextual response generation.
+
+Tech Stack: Python, Chainlit, AI/ML, NLP
+
+Results & Impact:
+Delivered an NLP-powered conversational AI chatbot capable of intelligent, contextual interactions.
+
+Role: Full-stack AI development with Chainlit and Python.
+
+### AI Recipe Generator
+
+URL: https://awaisniaz.online/projects/ai-recipe-generator
+Year: 2025
+Category: AI Tool
+Live: https://java-s-lq3y.vercel.app/
+Source: https://github.com/Awais68
+
+Smart recipe platform with AI-powered recipe generation, chef profiles, and interactive cooking assistant.
+
+The Problem:
+Home cooks and food enthusiasts needed an intelligent platform for discovering and generating recipes with AI assistance and chef expertise.
+
+The Solution:
+Built an AI-powered recipe platform featuring 150+ chef profiles, 2.5K+ recipes, AI recipe generation, and an interactive cooking assistant.
+
+Tech Stack: Next.js, AI/ML, TypeScript, Tailwind CSS
+
+Results & Impact:
+Created a comprehensive recipe platform with 150+ chefs, 2.5K+ recipes, and AI-powered generation capabilities.
+
+Role: Full-stack development with AI/ML integration.
+
+### Nora Fatehi
+
+URL: https://awaisniaz.online/projects/nora-fatehi-movie-booking
+Year: 2026
+Category: Platform
+Live: https://nora-fatehi.vercel.app/
+Source: https://github.com/Awais68/nora-fatehi
+
+A fan movie website for Nora Fatehi with ticket booking: pick a city and seats for films now showing, reserve early access to upcoming releases with live countdowns, and apply promo codes at checkout.
+
+The Problem:
+Fans had to jump between ticketing sites, trailers and social posts to follow one artist's films. There was no single place to see what is showing, what is coming, and book a seat.
+
+The Solution:
+Built a Next.js + TypeScript site with a Now Showing section that books by city and seat through a booking modal, a Coming Soon section with countdowns plus Notify Me and Book Early Access, and an offers ticker whose promo codes apply at checkout. Performance videos, a filterable filmography and a gallery round it out. Pricing is demo pricing.
+
+Tech Stack: Next.js, TypeScript, Tailwind CSS, Framer Motion
+
+Results & Impact:
+Delivered a working booking flow from film selection to seat choice and checkout, with reservations for upcoming releases, deployed live.
+
+Role: Design and full-stack implementation.
+
+### Leather ERP
+
+URL: https://awaisniaz.online/projects/leather-erp
+Year: 2026
+Category: Dashboard
+
+An ERP system for managing a leather company's operations: raw hides and materials, production, stock and orders in one place instead of spreadsheets.
+
+The Problem:
+A leather company tracked materials, production and orders across separate spreadsheets and notebooks, so stock levels and order status were hard to see at any moment.
+
+The Solution:
+Building an ERP that brings inventory, production and order management for the leather business into one application, deployed on Vercel.
+
+Tech Stack: ERP, Dashboard, Vercel
+
+Results & Impact:
+Moves the company's day-to-day operations into a single system. Private client work; no public link.
+
+Role: ERP design and development. Private client work.
+
+### E-Commerce Storefront
+
+URL: https://awaisniaz.online/projects/e-commerce-storefront
+Year: 2024
+Category: Ecommerce
+Client: Retail client
+Live: https://final-hackathon-pink.vercel.app/
+Source: https://github.com/Awais68
+
+A modern e-commerce storefront with product catalog, shopping cart, checkout flow, and order management. Built for fast page loads and a checkout that does not lose people halfway through.
+
+The Problem:
+An online store needed a fast, modern storefront with a complete shopping journey (browsing, cart, and checkout) plus a manageable way to handle incoming orders after launch.
+
+The Solution:
+Built a performant storefront with a product catalog, shopping cart, checkout flow, and order management on the admin side. Chose Next.js for server rendering so pages load quickly and the store stays fast as the catalog grows.
+
+Tech Stack: Next.js, TypeScript, React, Tailwind CSS, Node.js
+
+Results & Impact:
+Delivered a full purchase funnel from catalog browsing through order management, replacing a fragmented shopping experience with one coherent store.
+
+Role: Designed and implemented the frontend and order flow end-to-end.
+
+### One Sight Analytics Dashboard
+
+URL: https://awaisniaz.online/projects/one-sight-analytics-dashboard
+Category: Dashboard
+Client: Business operations team
+Live: https://ecommerce-git-main-hamzajiis-projects.vercel.app/
+Source: https://github.com/Awais68
+
+Admin analytics dashboard providing one-sight visibility into sales metrics, customer insights, inventory forecasting, and business performance tracking.
+
+The Problem:
+Business operators lacked a unified view of sales, customers, and inventory, which made it hard to forecast stock and track performance in a single place.
+
+The Solution:
+Developed an admin analytics dashboard that pulls sales metrics, customer insights, inventory forecasting, and performance tracking into one 'one-sight' view, so decisions no longer require stitching together separate reports.
+
+Tech Stack: Next.js, TypeScript, React, Tailwind CSS, Analytics
+
+Results & Impact:
+Centralized the data behind business decisions, giving operators one place to review sales and inventory rather than multiple spreadsheets and tools.
+
+Role: Built the dashboard, its visualizations, and the admin interface.
+
+### Azure Cloud Dashboard
+
+URL: https://awaisniaz.online/projects/azure-cloud-dashboard
+Category: DevOps
+
+Azure cloud infrastructure monitoring and management dashboard with resource tracking, performance metrics, and deployment oversight.
+
+The Problem:
+A cloud environment needed visibility into resource usage, deployments, and performance so the team could monitor and manage its infrastructure centrally instead of relying on ad-hoc console checks.
+
+The Solution:
+Built an Azure cloud monitoring and management dashboard covering resource tracking, performance metrics, and deployment oversight, giving the team one place to understand infrastructure health.
+
+Tech Stack: Azure, React, TypeScript, REST APIs
+
+Results & Impact:
+Provided centralized visibility over cloud resources and deployments, making infrastructure status far easier to review at a glance.
+
+Role: Implemented the dashboard and its Azure integrations.
+
+### Grafana Monitoring Stack
+
+URL: https://awaisniaz.online/projects/grafana-monitoring-stack
+Category: DevOps
+
+Comprehensive monitoring stack using Grafana for real-time observability, infrastructure metrics, and custom dashboarding for cloud environments.
+
+The Problem:
+Cloud infrastructure had no unified observability layer, making it difficult to spot performance issues across environments in real time.
+
+The Solution:
+Deployed a Grafana-based monitoring stack with custom dashboards for real-time observability of infrastructure metrics across cloud environments, so the team can watch system health without manual polling.
+
+Tech Stack: Grafana, Azure Cloud, Observability, Custom Dashboards
+
+Results & Impact:
+Established real-time observability for the platform, turning scattered environment checks into one set of always-on dashboards.
+
+Role: Set up the monitoring stack and configured the dashboards.
+
+### Docker & Kubernetes Ops
+
+URL: https://awaisniaz.online/projects/docker-kubernetes-ops
+Category: DevOps
+
+Container orchestration and operations management with Docker and Kubernetes, featuring automated deployments, scaling, and cluster monitoring.
+
+The Problem:
+Application deployments were manual and hard to scale, with no containerization strategy in place for the workloads the team was shipping.
+
+The Solution:
+Introduced Docker and Kubernetes for container orchestration, with automated deployments, horizontal scaling, and cluster monitoring, making the environment reproducible and the pipeline repeatable.
+
+Tech Stack: Docker, Kubernetes, CI/CD, Cluster Monitoring
+
+Results & Impact:
+Automated the deployment pipeline and enabled horizontal scaling, replacing manual, error-prone releases with containerized, monitored workloads.
+
+Role: Implemented the containerization strategy and the surrounding ops workflows.
+
+### Ronin E-Warranty System & Management Dashboard
+
+URL: https://awaisniaz.online/projects/ronin-e-warranty-management-dashboard
+Category: Platform
+Client: Warranty operations team
+
+A unified Ronin platform combining digital warranty management with a comprehensive operations dashboard. Features automated claims processing, verification workflows, real-time monitoring, agent performance tracking, and a customer self-service portal.
+
+The Problem:
+A warranty provider handled claims and verification manually, with no way to monitor agent performance or let customers track their own warranty requests once submitted.
+
+The Solution:
+Built a unified Ronin platform combining digital warranty management with a comprehensive operations dashboard. Automated claims processing and verification workflows cut manual review, while real-time monitoring and agent performance tracking gave the operations team oversight, and a customer self-service portal let customers follow their claims.
+
+Tech Stack: Next.js, TypeScript, AI, Tailwind CSS, REST APIs
+
+Results & Impact:
+Turned a manual warranty workflow into an automated, monitored platform with self-service for customers and full visibility for operations.
+
+Role: Full-stack: platform architecture, claims and verification workflows, and the monitoring dashboards.
+
+### Widget OS Dashboard
+
+URL: https://awaisniaz.online/projects/widget-os-dashboard
+Category: Dashboard
+
+A widget-based operating system dashboard for managing micro-applications, user settings, and system resources. Includes a drag-and-drop widget creator for fully customized workspace layouts.
+
+The Problem:
+Teams managing many micro-applications needed a workspace that adapts to each user instead of a fixed, one-size-fits-all dashboard layout.
+
+The Solution:
+Built a widget-based operating system dashboard where users manage micro-applications, settings, and system resources. A drag-and-drop widget creator lets each user compose a fully customized workspace layout rather than working inside a rigid grid.
+
+Tech Stack: Next.js, TypeScript, React, Tailwind CSS, Drag & Drop
+
+Results & Impact:
+Gave users a genuinely customizable workspace, replacing a fixed dashboard with a layout each operator can shape to their own workflow.
+
+Role: Full-stack implementation including the drag-and-drop widget engine.
+
+### Al-Quran Learning Platform
+
+URL: https://awaisniaz.online/projects/al-quran-learning-platform
+Year: 2025–2026
+Category: Platform
+Client: Islamic education provider
+Live: https://alquraninstituteonline.com/
+Source: https://github.com/Awais68
+
+An interactive Quran learning platform with AI-powered student progress tracking, personalized learning paths, teacher dashboards, and integrated payment processing for course enrollment.
+
+The Problem:
+An Islamic education provider needed a digital learning platform where students could track progress, teachers could manage classes, and course enrollment could be paid for online.
+
+The Solution:
+Built an interactive Quran learning platform with AI-powered student progress tracking and personalized learning paths, plus teacher dashboards for class management and integrated payment processing for course enrollment.
+
+Tech Stack: Next.js, TypeScript, AI, Tailwind CSS, Payment Processing
+
+Results & Impact:
+Closed the loop from enrollment to learning: students get progress tracking and tailored paths, teachers get dashboards, and the provider gets online payments.
+
+Role: Full-stack: student and teacher dashboards, learning paths, and payments.
+
+### Odoo Integration Hub
+
+URL: https://awaisniaz.online/projects/odoo-integration-hub
+Year: 2025–2026
+Category: Platform
+Client: Digital FTE operations team
+
+Custom Odoo integration platform connecting ERP systems with external services. Features automated invoicing, product catalog management, recipe management, and bi-directional data sync with third-party platforms.
+
+The Problem:
+An ERP team ran Odoo in isolation. Invoicing, product catalogs, and recipes were managed by hand and didn't sync with the external services the business actually worked in.
+
+The Solution:
+Built a custom Odoo integration hub connecting ERP systems to external services. Automated invoicing, product catalog management, and recipe management, with bi-directional data sync so changes in Odoo propagate to connected platforms and vice versa.
+
+Tech Stack: Odoo, ERP, Next.js, REST APIs, Bi-directional Sync
+
+Results & Impact:
+Replaced manual data entry with automated, two-way sync between Odoo and the external platforms the team used daily.
+
+Role: Designed and built the integration layer and the sync workflows.
+
+### Obsidian Plugin Suite
+
+URL: https://awaisniaz.online/projects/obsidian-plugin-suite
+Category: Platform
+
+A suite of productivity plugins for Obsidian, enhancing note-taking with automation workflows, smart templates, and intelligent organization features for power users.
+
+The Problem:
+Power users of Obsidian wanted note-taking to handle repetitive workflows automatically instead of relying on manual templates and tagging every time.
+
+The Solution:
+Created a suite of Obsidian plugins adding automation workflows, smart templates, and intelligent organization features, so the mechanics of maintaining a vault become automated.
+
+Tech Stack: TypeScript, Obsidian API, Plugin SDK
+
+Results & Impact:
+Extended Obsidian into an automation-friendly workspace where repetitive note workflows run with less manual upkeep.
+
+Role: Plugin design and development across the suite.
+
+### Jewelry Vara E-Commerce
+
+URL: https://awaisniaz.online/projects/jewelry-vara-e-commerce
+Category: Ecommerce
+Client: Jewelry brand
+
+A premium jewelry e-commerce storefront with elegant product showcasing, custom catalog layouts, high-resolution hero imagery, and a checkout that stays out of the way.
+
+The Problem:
+A jewelry brand needed a premium online storefront that presented products as hero imagery, with a catalog layout elegant enough to match the brand.
+
+The Solution:
+Built a premium jewelry storefront with custom catalog layouts, high-resolution hero imagery, and a checkout built around the product as the hero of every page.
+
+Tech Stack: Next.js, TypeScript, Tailwind CSS, E-commerce
+
+Results & Impact:
+Delivered a high-end brand presentation that makes the product imagery the centerpiece of the shopping experience.
+
+Role: Frontend design and implementation of the storefront.
+
+### Personal Portfolio
+
+URL: https://awaisniaz.online/projects/personal-portfolio
+Year: 2026
+Category: Personal
+Live: /
+Source: https://github.com/Awais68
+
+This site is a spec-driven personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion. It showcases AI agent development, SaaS products, and full-stack engineering expertise.
+
+The Problem:
+I needed a site that demonstrated spec-driven development, AI agent work, and SaaS builds: a portfolio that itself demonstrates the process, not just the output.
+
+The Solution:
+This site is a spec-driven personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion, structured so every page is written as a small spec before implementation.
+
+Tech Stack: Next.js 16, TypeScript, Tailwind CSS v4, Framer Motion
+
+Results & Impact:
+The site you're reading: a living case study of spec-driven development and the Operations Deck design system.
+
+Role: Design, architecture, and full implementation.
+
+### School LMS Platform
+
+URL: https://awaisniaz.online/projects/school-lms-platform
+Year: 2025
+Category: Platform
+Live: https://school-lms-frontend-ten.vercel.app/
+Source: https://github.com/Awais68
+
+Comprehensive Learning Management System with course enrollment, faculty management, and multi-subject curriculum.
+
+The Problem:
+Educational institutions needed a comprehensive LMS to manage course enrollment, faculty, and multi-subject curriculum with certification programs.
+
+The Solution:
+Built a full-featured School LMS platform with course management, faculty administration, student enrollment, and certification tracking across 8+ subjects.
+
+Tech Stack: Next.js, React, Tailwind CSS, TypeScript
+
+Results & Impact:
+Delivered a complete LMS supporting 8+ subjects with certification programs, streamlining educational operations.
+
+Role: Full-stack development of the LMS platform.
+
+### E-commerce Marketplace
+
+URL: https://awaisniaz.online/projects/ecommerce-marketplace
+Year: 2025
+Category: Ecommerce
+
+Modern shopping platform with product catalog, cart functionality, and responsive design for fashion retail.
+
+The Problem:
+A fashion retail client needed a modern, full-featured e-commerce marketplace with product catalog, shopping cart, and responsive design.
+
+The Solution:
+Built a complete e-commerce marketplace with product catalog, cart functionality, checkout flow, and responsive design optimized for fashion retail.
+
+Tech Stack: Next.js, React, Tailwind CSS, TypeScript
+
+Results & Impact:
+Delivered a full-stack shopping experience with modern UI/UX for fashion e-commerce.
+
+Role: Full-stack e-commerce development. Private client work.
+
+### Physical AI Robotics Book
+
+URL: https://awaisniaz.online/projects/physical-ai-robotics-book
+Year: 2025
+Category: Platform
+Live: https://awais68.github.io/physical-AI-Homanoid-Book/
+Source: https://github.com/Awais68/physical-AI-Homanoid-Book
+
+Educational documentation platform for AI and humanoid robotics with comprehensive learning modules.
+
+The Problem:
+AI and robotics learners lacked a structured, accessible documentation platform covering humanoid robotics fundamentals through advanced concepts in a cohesive learning path.
+
+The Solution:
+Built a comprehensive educational platform using Docusaurus with 8 structured modules covering AI fundamentals, robotics kinematics, sensor integration, control systems, and humanoid robot architecture. Deployed on GitHub Pages for free, universal access.
+
+Tech Stack: Docusaurus, React, Markdown, GitHub Pages
+
+Results & Impact:
+Delivered 8 comprehensive learning modules providing a complete educational pathway from AI basics to humanoid robotics implementation.
+
+Role: Designed curriculum structure, built the documentation platform, and authored technical content.
+
+### Blue Sea Chat App
+
+URL: https://awaisniaz.online/projects/blue-sea-chat-app-2
+Year: 2025
+Category: Platform
+Live: https://blue-sea-chat-application.vercel.app/
+Source: https://github.com/Awais68
+
+Real-time chat and messaging platform with instant communication and modern UI.
+
+The Problem:
+Teams and communities needed a modern, real-time messaging platform that supports instant communication with a clean, responsive interface.
+
+The Solution:
+Built a real-time chat application using Next.js and WebSocket for instant message delivery. Includes real-time messaging and a consistent experience on desktop and mobile.
+
+Tech Stack: Next.js, WebSocket, TypeScript, Real-time
+
+Results & Impact:
+Delivered a fully functional real-time chat platform with instant messaging capabilities and modern design.
+
+Role: Full-stack development including WebSocket integration and real-time features.
+
+### SkinTone For Glow SkinCare
+
+URL: https://awaisniaz.online/projects/skintone-glow-skincare
+Year: 2026
+Category: Ecommerce
+
+A skincare brand storefront built around full-bleed product photography: a single-scroll landing experience with collection, ingredient, impact, and review sections feeding one cart.
+
+The Problem:
+A skincare brand needed a storefront that sold on brand feel rather than a product grid. The existing plan was a conventional catalogue page, which buried the ingredient story and the social proof that the buying decision actually rests on.
+
+The Solution:
+Built a single-scroll storefront where the hero is full-bleed imagery with an overlay nav, and the rest of the page is ordered as the buyer reads it: collection, why the brand, impact, ingredients, then reviews. Cart state persists across every section so a product can be added from wherever it is discovered.
+
+Tech Stack: Next.js, TypeScript, Tailwind CSS, Framer Motion
+
+Results & Impact:
+Delivered a storefront that leads with brand imagery and keeps the ingredient and review sections on the same scroll as the buy action, instead of behind separate pages.
+
+Role: Design and frontend implementation of the storefront.
+
+## Case studies
+
+### Digital FTE Dashboard
+
+URL: https://awaisniaz.online/projects/digital-fte-dashboard
+
+- Client: Enterprise Digital FTE program
+- Scope: Data layer + dashboard + approvals
+- Integrations: Oracle ERP, Odoo invoicing
+
+Highlights:
+- Oracle + Odoo data consolidated into one real-time view
+- Approval workflow for agent actions inside the platform
+- Interactive charts for FTE performance and agent activity
+
+I mapped every manual cross-tool check into a single data contract, then built one dashboard that reads from both Oracle and Odoo and layered an approval workflow on top, so managers review agent work in place instead of switching tools.
+
+### Al-Quran Learning Platform
+
+URL: https://awaisniaz.online/projects/al-quran-learning-platform
+
+- Client: Islamic education provider
+- Scope: Learning platform + payments
+- Surfaces: Students, teachers, provider
+
+Highlights:
+- AI-powered progress tracking and personalized learning paths
+- Teacher dashboards for class management
+- Integrated online payment processing for enrollment
+
+I designed the platform around three actors (student, teacher, and provider) and built each a focused surface, connecting progress data to learning paths and wiring enrollment through online payments so the whole journey stayed in one product.
+
+### Ronin E-Warranty & Management Dashboard
+
+URL: https://awaisniaz.online/projects/ronin-e-warranty-management-dashboard
+
+- Client: Warranty operations team
+- Scope: Claims automation + ops dashboard + portal
+- Surfaces: Operations, agents, customers
+
+Highlights:
+- Automated claims processing and verification workflows
+- Real-time agent performance monitoring
+- Customer self-service portal for warranty tracking
+
+I treated the warranty flow as a pipeline of capture, verify, process, and notify, automated the verification steps, then exposed the same pipeline to customers through a self-service portal while giving operations a live monitoring view.
+
+### Odoo Integration Hub
+
+URL: https://awaisniaz.online/projects/odoo-integration-hub
+
+- Client: Digital FTE operations team
+- Scope: Integration layer + sync workflows
+- Sync: Bi-directional, Odoo ↔ external
+
+Highlights:
+- Automated invoicing and product catalog management
+- Bi-directional sync with external platforms
+- Recipe management in a single integration layer
+
+Instead of patching Odoo with scripts, I built a dedicated integration hub with bi-directional sync so data written in Odoo propagates to external platforms and back, replacing manual re-entry with a single source of truth.
+
+### Physical AI Robotics Book
+
+URL: https://awaisniaz.online/projects/physical-ai-robotics-book
+
+- Platform: Docusaurus on GitHub Pages
+- Modules: 8 comprehensive learning modules
+- Audience: AI & robotics learners
+
+Highlights:
+- 8 structured modules from AI fundamentals to humanoid robotics
+- Free deployment on GitHub Pages for universal access
+- Comprehensive curriculum covering kinematics, sensors, control systems
+
+I structured the learning path as a progressive curriculum where each module builds on the previous one, and chose Docusaurus for its excellent documentation features and free GitHub Pages hosting, making the content accessible to learners worldwide.
+
+### Task Automation Engine
+
+URL: https://awaisniaz.online/projects/task-automation-engine
+
+- Client: Private client work
+- Scope: Event pipeline + routing + workflows
+- Transport: Redpanda event streaming
+
+Highlights:
+- AI-driven intake, validation, and routing of work items
+- Redpanda event streaming for the intake pipeline
+- Auto-generated workflows and smart task lists
+
+I designed the intake as an event stream: work items land on Redpanda, get processed and validated by AI, and flow into smart task lists with generated workflows, removing the manual triage bottleneck that slowed the team as volume grew.
+
+### Customer Support Agent
+
+URL: https://awaisniaz.online/projects/customer-support-agent
+
+- Client: Private client work
+- Scope: Retrieval + tool layer + escalation gate
+- Grounding: Help centre + ticket history
+
+Highlights:
+- Answers grounded in the client's own help centre and tickets, with sources
+- Resolves routine requests through scoped API permissions, not just replies
+- Escalations carry reasoning and records instead of a raw transcript
+
+I split the queue into what an agent can own and what it must hand back, then wrote that boundary down before building. Retrieval keeps every answer tied to the client's real material, a permissioned tool layer executes the routine change in place, and anything past the boundary stops at an escalation gate that arrives already explained.
+
+## Experience
+
+### Agentic AI Engineer, Freelance (Current)
+
+Architecting and deploying production-grade autonomous AI agents for enterprise business workflows. Specializing in OpenAI Agents SDK, persistent memory management, multi-tool orchestration, and human-in-the-loop guardrails. Responsible for the end-to-end agent lifecycle, from spec design and prototype iteration to monitored production deployment.
+
+### SAP B1 Frontend Developer, SuperNova Solutions (Apr 2025 – May 2026)
+
+Engineered responsive frontend interfaces for SAP Business One ERP integrations. Built real-time dashboards, interactive data visualizations, and reporting tools that streamlined enterprise resource planning workflows. Collaborated with cross-functional teams to deliver feature-ready modules on tight business timelines.
+
+### Full Stack Developer, SaylaniTech (Jan 2025 – May 2025)
+
+Delivered full-stack web applications using modern JavaScript ecosystems, including Next.js and Node.js. Owned the complete feature lifecycle: database schema design, API development, frontend implementation, and production deployment, all with type-safe, maintainable code.
+
+### Full Stack Engineer, 3ACE (UK Based) (Jun 2024 – Dec 2024)
+
+Developed and maintained production web applications for UK-based clients in a fully remote, cross-functional environment. Contributed across the entire stack: frontend interfaces, backend services, API integrations, and cloud infrastructure on AWS, delivering reliable features through agile sprints.
+
+## Certifications
+
+- Web and Mobile App Development, Saylani Mass Training Programme (SMIT) (Jan 2024 – Oct 2024): Ten-month full-time programme covering web and mobile application development, completed as part of Batch 11.
+- Start Writing Prompts like a Pro, Google · Coursera (Jan 2026): Google-authored course on structuring prompts for large language models, delivered through Coursera. Verify: https://coursera.org/verify/K8C4BQBBNI75
+- Communication Skills, SuperNova Solutions · Talent Management (May 2026): Talent Management programme module on professional communication in a delivery team.
+- Presentation Skills, SuperNova Solutions · Talent Management (May 2026): Talent Management programme module on presenting work to stakeholders.
+- Decision Making, SuperNova Solutions · Talent Management (May 2026): Talent Management programme module on structured decision making under constraints.
+- Introduction to Hygiene at Work Place, SuperNova Solutions · Talent Management (May 2026): Talent Management programme module on workplace health and hygiene standards.
+
+## FAQ
+
+- Q: What services do you offer?
+  A: I'm a Full-Stack Developer and Agentic AI Engineer, and my work splits into two lanes: AI systems and web products. I build Digital FTEs (autonomous AI employees), custom agents and workflow automation, Next.js SaaS applications, CMS and e-commerce storefronts, and APIs and integrations, plus technical consulting and MVP builds. Every engagement starts with a written spec you approve before any code is written.
+- Q: What is your tech stack?
+  A: I build end to end with Next.js, React, and TypeScript, using Tailwind CSS for interfaces, Node.js and Python for backend and AI work, and PostgreSQL or MongoDB for data. For AI agents I work with the OpenAI Agents SDK, RAG and vector search, and I deploy on Docker, AWS, Vercel, and similar infrastructure.
+- Q: Do you work with international clients?
+  A: Yes. I work remotely with clients worldwide. I've shipped production applications for UK-based clients in fully remote, cross-functional teams, and I currently build AI agents for international teams. I handle time-zone differences with a few overlapping hours and clear async updates.
+- Q: What is your typical project process?
+  A: Every engagement follows the same four steps: Discovery, Specification, Development, and Delivery. We start with a call to understand your goals and constraints, then I write a detailed spec covering features, data model, edge cases, and success criteria, which you approve before any code exists. Development runs against that approved spec with regular check-ins, and delivery includes deployed, tested code and documentation.
+- Q: How long does a project usually take?
+  A: It depends on scope, but typical timelines are 1–3 weeks for an automation or integration, 2–6 weeks for an AI agent, 4–6 weeks for a SaaS MVP, and 8–12 weeks for a full production SaaS. The spec stage is what keeps timelines honest. Once we agree on scope, I commit to a firm delivery date.
+- Q: Do you provide ongoing support and maintenance?
+  A: Yes. Most projects ship with a support window, and I offer retainer plans for ongoing development, maintenance, monitoring, and new features. For AI agents specifically, a retainer is usually the right fit, because agents are live systems that need continuous tuning and oversight rather than a one-time handoff.
+- Q: Are you available for full-time or contract roles?
+  A: I currently take on contract projects and retainers, and I'm open to senior contract or full-time roles when the scope and timezone fit, particularly roles that combine AI agent engineering with full-stack product work. I work as an Agentic AI Engineer while running client projects through my agency, ASNEXA Technologies.
+- Q: How can someone hire you?
+  A: The fastest way is to message me through the contact page, and I reply within 24 hours. From there we book a short discovery call, I write a spec, and you approve it before any code is written. You can also email me at awaisniaz720@gmail.com or message me on LinkedIn.

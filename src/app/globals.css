@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Tailwind's automatic source detection walks the whole project, and
+   `portfolio/` is kept here as the original copy of the ported site — an
+   untracked directory is not an ignored one, so without this it would be
+   scanned too and every class in the old tree would land in this bundle.
+   Restricting detection to src/ keeps the CSS to what this app actually
+   renders. Widen it if app code ever moves outside src/. */
+@source "../../src";
+
+/* Scoped design system for every page ported from the portfolio. See pf.css. */
+@import "./pf.css";
+
 @theme {
   --color-lav: #f3eeff;
   --color-lav-2: #e9e1ff;
@@ -401,6 +412,29 @@ html[data-motion="on"] .logo-float {
   animation: hero-bar linear forwards;
 }
 
+/* Hero copy: each slide's headline and subhead rise in as the photo behind
+   them cross-fades. The lines are keyed by slide in HeroStage, so React
+   remounts them and the animation replays. Gated on data-motion like every
+   other decorative movement here — with motion off the hero does not rotate
+   on its own, and copy switched by hand appears without a flourish. */
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.45em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+html[data-motion="on"] .hero-copy {
+  animation: hero-copy-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Second line and subhead follow the first, so the slide reads top-down. */
+html[data-motion="on"] .hero-copy--late {
+  animation-delay: 90ms;
+}
+
 /* Footer social buttons: brand colour fills in on hover/focus. */
 .social {
   transition:
@@ -658,7 +692,7 @@ html[data-motion="on"] .marquee__track {
      --on-accent                                 type on an accent fill
      --border --border-strong --raise --raise-2  hairlines and lift layers
      --glass-bg --glass-border-flat              the liquid-glass material
-     --shadow-glass --shadow-lift                elevation
+     --shadow-glass --shadow-lift --shadow-nav    elevation
      --grid-line --noise                         background fields
      --scrim --scrim-strong --photo-wash         the photo treatment
      --three-*                                   the WebGL scene's palette
@@ -723,6 +757,7 @@ html[data-motion="on"] .marquee__track {
 
   --shadow-glass: 0 24px 60px -28px rgb(56 30 140 / 0.3);
   --shadow-lift: 0 36px 72px -32px rgb(56 30 140 / 0.4);
+  --shadow-nav: 0 18px 44px -30px rgb(56 30 140 / 0.38);
   --shadow-accent: 0 18px 40px -18px rgb(90 51 214 / 0.45);
 
   --grid-line: rgb(25 18 48 / 0.06);
@@ -794,6 +829,7 @@ html[data-motion="on"] .marquee__track {
 
   --shadow-glass: 0 30px 60px -30px rgb(0 0 0 / 0.7);
   --shadow-lift: 0 40px 80px -36px rgb(0 0 0 / 0.8);
+  --shadow-nav: 0 22px 48px -30px rgb(0 0 0 / 0.85);
   --shadow-accent: 0 18px 40px -18px rgb(124 92 255 / 0.75);
 
   --grid-line: rgb(255 255 255 / 0.04);
@@ -997,6 +1033,98 @@ html[data-motion="on"] .marquee__track {
     box-shadow:
       inset 0 1px 0 var(--glass-inset),
       var(--shadow-thin, none);
+  }
+
+  /* Floating navigation bar.
+
+     The gloss is structural, never a painted ramp: a bright 1px inset along
+     the top edge, a darker hairline along the bottom, saturated backdrop blur
+     and a deep, soft lift shadow. It gains opacity once the page scrolls or a
+     menu opens, so over a hero it stays airy and over content it stays legible. */
+  .nav-bar {
+    position: relative;
+    background: var(--glass-bg-thin);
+    border: 1px solid var(--glass-border-flat);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 var(--glass-inset),
+      inset 0 -1px 0 var(--border),
+      var(--shadow-nav);
+    transition:
+      background-color 0.35s var(--ease-out-soft),
+      border-color 0.35s var(--ease-out-soft),
+      box-shadow 0.35s var(--ease-out-soft);
+  }
+  .nav-bar[data-raised="true"] {
+    background: var(--glass-bg);
+    box-shadow:
+      inset 0 1px 0 var(--glass-inset),
+      inset 0 -1px 0 var(--glass-inset),
+      var(--shadow-glass);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav-bar {
+      background: var(--glass-opaque);
+    }
+  }
+
+  /* A hairline that slides out under the label of the hovered / open trigger. */
+  .nav-trigger {
+    position: relative;
+    isolation: isolate;
+  }
+  .nav-trigger::after {
+    content: "";
+    position: absolute;
+    left: 0.95rem;
+    right: 0.95rem;
+    bottom: 0.4rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: var(--accent-soft);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition:
+      transform 0.3s var(--ease-out-soft),
+      opacity 0.3s var(--ease-out-soft);
+  }
+  .nav-trigger:hover::after,
+  .nav-trigger[aria-expanded="true"]::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  /* Dropdown / mega panel. Opaque so the page's own headings cannot read
+     through it; the sheen and lift shadow do the gloss work. */
+  .nav-panel {
+    background: var(--glass-panel-bg);
+    border: 1px solid var(--glass-border-flat);
+    box-shadow:
+      inset 0 1px 0 var(--glass-panel-sheen),
+      inset 0 -1px 0 var(--glass-inset),
+      var(--shadow-lift);
+    animation: nav-panel-in 0.24s var(--ease-out-soft) both;
+    transform-origin: top center;
+  }
+  @keyframes nav-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem) scale(0.995);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-panel {
+      animation: none;
+    }
+  }
+  html[data-motion="off"] .nav-panel {
+    animation: none;
   }
 }
 
@@ -1391,9 +1519,86 @@ html[data-motion="off"] .tile-art img {
   will-change: transform;
 }
 
+/* ---------- Editorial image reveal (<ClipReveal>) ----------
+   The clipped start state is only applied to images still below the fold at
+   hydration, so nothing on screen is ever clipped after the fact. */
+.clip-reveal[data-clip] {
+  transition: clip-path 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.clip-reveal[data-clip] img {
+  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.clip-reveal[data-clip="hold"] {
+  clip-path: polygon(8% 14%, 62% 4%, 92% 30%, 84% 92%, 26% 86%, 2% 58%);
+}
+.clip-reveal[data-clip="hold"] img {
+  transform: scale(1.12);
+}
+.clip-reveal[data-clip="in"] {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 100%);
+}
+.clip-reveal[data-clip="in"] img {
+  transform: none;
+}
+
+/* ---------- Entrances ----------
+   MotionProvider used to tween these with GSAP. They are plain transitions
+   now: the provider only flips `data-fx` from "hold" to "in", so the whole
+   entrance runs on the compositor and no tween engine has to ship.
+
+   `hold` is applied at hydration and ONLY to elements still below the fold,
+   so nothing visible flashes out, and no element the visitor can see is
+   hidden behind JavaScript. Without JS, or with motion off, no attribute is
+   ever set and every one of these is simply visible. */
+[data-fx] {
+  transition:
+    opacity 0.9s var(--ease-out-soft),
+    transform 0.9s var(--ease-out-soft);
+}
+[data-reveal][data-fx="hold"] {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0);
+}
+[data-hero-in][data-fx="hold"],
+[data-stagger-item][data-fx="hold"] {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+}
+[data-fx="in"] {
+  opacity: 1;
+  transform: none;
+}
+/* Split headings rise out of their own clipped line box; opacity stays at 1
+   so the glyphs never fade, they only travel. */
+.split-line > span[data-fx] {
+  transition: transform 1.05s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.split-line > span[data-fx="hold"] {
+  transform: translate3d(0, 115%, 0);
+}
+
+/* ---------- Continuous float ----------
+   Was an infinite GSAP tween per element; a keyframe animation does the same
+   job on the compositor, costs no JavaScript, and stops on its own when the
+   motion preference is off. */
+html[data-motion="on"] [data-float] {
+  animation: fx-float 3.6s ease-in-out infinite alternate;
+}
+html[data-motion="on"] [data-float]:nth-of-type(2n) {
+  animation-duration: 4.4s;
+}
+@keyframes fx-float {
+  to {
+    transform: translate3d(0, -12px, 0) rotate(3deg);
+  }
+}
+
 /* ---------- Magnetic button ---------- */
-.magnetic {
+.magnetic,
+[data-fx-magnetic="on"] {
   transition: transform 0.35s var(--ease-out-soft);
+}
+.magnetic {
   will-change: transform;
 }
 

@@ -7,7 +7,7 @@ export function Sweep({ children, dark = false }: { children: React.ReactNode; d
   const reduce = useReducedMotion();
   return (
     <motion.span
-      className={`sweep box-decoration-clone px-1 ${dark ? "[background-color:#6d4fe0]" : ""}`}
+      className={`sweep box-decoration-clone px-1 ${dark ? "text-accent-2-soft" : ""}`}
       initial={{ backgroundSize: "0% 0.32em" }}
       whileInView={{ backgroundSize: "100% 0.32em" }}
       viewport={{ once: true, amount: 0.8 }}

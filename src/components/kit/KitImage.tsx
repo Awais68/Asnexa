@@ -1,4 +1,4 @@
-import { Photo, PhotoCredit } from "@/components/Photo";
+import { Photo } from "@/components/Photo";
 import { photo } from "@/lib/photos";
 import type { ImageSlot } from "@/content/ds/kit-types";
 
@@ -63,9 +63,6 @@ export function KitImage({
       )}
       {treatment !== "none" && (
         <div aria-hidden="true" className={treatment === "duotone" ? "duotone" : "duotone duotone-soft"} />
-      )}
-      {credit && record && (
-        <PhotoCredit photo={record} className="absolute bottom-2 right-3 text-[0.65rem] text-faint" />
       )}
       {slot.caption && (
         <figcaption className="absolute inset-x-0 bottom-0 bg-scrim-strong px-5 pb-4 pt-4 text-sm text-on-photo">

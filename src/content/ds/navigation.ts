@@ -33,13 +33,17 @@ export const menus: SiteMenu[] = [
     intro: "Applied AI and the product engineering that puts it to work.",
     groups: [
       {
+        // Order is deliberate: the agent work leads, because it is the core
+        // of the company. See src/pf/data/capabilities.ts, which the About
+        // page renders from the same priority.
         heading: "Agentic systems",
         links: [
+          { label: "Digital FTE (AI Employee)", href: "/services/ai-agent-development", hint: "An AI employee that owns a role", ready: true },
           { label: "Enterprise AI Development", href: "/services/enterprise-ai", hint: "Governance, integration, operating model", ready: true },
           { label: "AI Voice Agents", href: "/services/ai-voice-agents", hint: "Inbound and outbound call handling", ready: true },
-          { label: "AI Chatbots", href: "/services/ai-chatbots", hint: "Scoped conversational flows" },
-          { label: "RAG Assistants", href: "/services/rag-chatbots", hint: "Answers from your approved sources" },
-          { label: "Multi-Agent Orchestration", href: "/services/agent-orchestration", hint: "Planner, tools, handoff rules" },
+          { label: "RAG Chatbot Development", href: "/services/rag-chatbot-development", hint: "Answers from your approved sources", ready: true },
+          { label: "Generative AI Development", href: "/services/generative-ai-development", hint: "Custom LLM applications", ready: true },
+          { label: "Custom Agents & Automation", href: "/services/custom-agents-automation", hint: "Planner, tools, handoff rules", ready: true },
         ],
       },
       {
@@ -47,17 +51,19 @@ export const menus: SiteMenu[] = [
         links: [
           { label: "MLOps & Evaluation", href: "/services/mlops", hint: "Pipelines, evals, drift monitoring" },
           { label: "Data & Retrieval Engineering", href: "/services/data-engineering", hint: "Ingestion, chunking, vector stores" },
-          { label: "MCP & Systems Integration", href: "/services/mcp-integrations", hint: "Tools, APIs, webhooks" },
-          { label: "AI Workflow Automation", href: "/services/ai-automation", hint: "Back-office process automation" },
+          { label: "API Development & Integration", href: "/services/api-development-integration", hint: "Tools, APIs, webhooks", ready: true },
+          { label: "AI Workflow Automation", href: "/services/custom-agents-automation", hint: "Back-office process automation", ready: true },
           { label: "Model Observability", href: "/services/observability", hint: "Traces, cost and quality telemetry" },
         ],
       },
       {
         heading: "Product & advisory",
         links: [
-          { label: "Web Development", href: "/services/web-development" },
+          { label: "Web Development", href: "/services/nextjs-saas-development", hint: "Next.js products built to carry traffic", ready: true },
+          { label: "CMS & E-commerce", href: "/services/cms-ecommerce", hint: "Storefronts and editorial platforms", ready: true },
+          { label: "Technical Consulting & MVP", href: "/services/technical-consulting-mvp", hint: "Spec, architecture, first build", ready: true },
+          // No page yet; the nav says so rather than linking into a 404.
           { label: "Mobile App Development", href: "/services/mobile-app-development" },
-          { label: "AI Strategy & Consulting", href: "/services/ai-consulting" },
           { label: "AI Readiness Assessment", href: "/services/ai-readiness" },
         ],
       },
@@ -115,13 +121,24 @@ export const menus: SiteMenu[] = [
           { label: "Reference Architecture", href: "/platform/architecture" },
           { label: "Security & Governance", href: "/platform/security" },
           { label: "Evaluation Framework", href: "/platform/evaluation" },
-          { label: "Technology Stack", href: "/platform/stack" },
+          { label: "Technology Stack", href: "/platform/stack", hint: "What we build with, and why", ready: true },
+        ],
+      },
+      {
+        heading: "Products",
+        links: [
+          { label: "Digital FTE", href: "/services/ai-agent-development", hint: "AI employee that owns a role", ready: true },
+          { label: "Customer Support Agent", href: "/projects/customer-support-agent", hint: "Cited first-line support", ready: true },
+          { label: "Tenancy MCP", href: "/services/custom-agents-automation", hint: "MCP server for tenancy data", ready: true },
+          { label: "Lead Generation GTM", href: "/projects/task-automation-engine", hint: "Source, enrich, first reply", ready: true },
+          { label: "LinkedIn Automation", href: "/services/custom-agents-automation", hint: "Drafted, you approve the send", ready: true },
         ],
       },
       {
         heading: "Company",
         links: [
-          { label: "About ASNEXA", href: "/company/about", hint: "Who we are, and what we turn down", ready: true },
+          { label: "About AsNexa", href: "/about", hint: "The company, and what we turn down", ready: true },
+          { label: "About (phase one)", href: "/company/about", hint: "Earlier about page", ready: true },
           { label: "How We Work", href: "/company/process" },
           { label: "Careers", href: "/company/careers", hint: "Three open roles, two in the pipeline", ready: true },
           { label: "Contact", href: "/contact", hint: "Book a call, or build a brief", ready: true },
@@ -130,6 +147,10 @@ export const menus: SiteMenu[] = [
       {
         heading: "Resources",
         links: [
+          { label: "Blog", href: "/blog", hint: "Write-ups, published on Medium", ready: true },
+          { label: "Portfolio", href: "/projects", hint: "Shipped work, with the problem stated", ready: true },
+          { label: "Case Studies", href: "/case-studies", hint: "Longer form, one system each", ready: true },
+          { label: "Skills & Stack", href: "/skills", hint: "What we build with, and what we turn down", ready: true },
           { label: "Insights", href: "/insights", hint: "Six pieces, all in draft", ready: true },
           { label: "Case Snapshots", href: "/work", hint: "Illustrative scenarios, labelled", ready: true },
           { label: "Design System", href: "/design-system", hint: "Internal component reference", ready: true },
@@ -143,11 +164,22 @@ export const footerColumns: SiteGroup[] = [
   {
     heading: "Services",
     links: [
+      { label: "Digital FTE (AI Employee)", href: "/services/ai-agent-development", ready: true },
       { label: "Enterprise AI Development", href: "/services/enterprise-ai", ready: true },
       { label: "AI Voice Agents", href: "/services/ai-voice-agents", ready: true },
-      { label: "RAG Assistants", href: "/services/rag-chatbots" },
-      { label: "MLOps & Evaluation", href: "/services/mlops" },
-      { label: "AI Workflow Automation", href: "/services/ai-automation" },
+      { label: "RAG Chatbot Development", href: "/services/rag-chatbot-development", ready: true },
+      { label: "Web Development", href: "/services/nextjs-saas-development", ready: true },
+      { label: "All services", href: "/services", ready: true },
+    ],
+  },
+  {
+    heading: "Products",
+    links: [
+      { label: "Digital FTE", href: "/services/ai-agent-development", ready: true },
+      { label: "Customer Support Agent", href: "/projects/customer-support-agent", ready: true },
+      { label: "Tenancy MCP", href: "/services/custom-agents-automation", ready: true },
+      { label: "Lead Generation GTM", href: "/projects/task-automation-engine", ready: true },
+      { label: "LinkedIn Automation", href: "/services/custom-agents-automation", ready: true },
     ],
   },
   {
@@ -161,18 +193,19 @@ export const footerColumns: SiteGroup[] = [
     ],
   },
   {
-    heading: "Platform",
+    heading: "Work & writing",
     links: [
-      { label: "Reference Architecture", href: "/platform/architecture" },
-      { label: "Security & Governance", href: "/platform/security" },
-      { label: "Evaluation Framework", href: "/platform/evaluation" },
-      { label: "Technology Stack", href: "/platform/stack" },
+      { label: "Portfolio", href: "/projects", ready: true },
+      { label: "Case Studies", href: "/case-studies", ready: true },
+      { label: "Blog", href: "/blog", ready: true },
+      { label: "Skills & Stack", href: "/skills", ready: true },
+      { label: "Case snapshots", href: "/work", ready: true },
     ],
   },
   {
     heading: "Company",
     links: [
-      { label: "About", href: "/company/about", ready: true },
+      { label: "About", href: "/about", ready: true },
       { label: "How We Work", href: "/company/process" },
       { label: "Careers", href: "/company/careers", ready: true },
       { label: "Insights", href: "/insights", ready: true },

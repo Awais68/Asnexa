@@ -1,0 +1,73 @@
+# Awais Niaz
+
+> Full-Stack & Agentic AI Engineer serving clients worldwide, building autonomous AI agents, Digital FTEs, and production SaaS with Next.js, TypeScript, and the OpenAI Agents SDK. 3+ years, 31 projects shipped.
+
+Awais Niaz is a Full-Stack & Agentic AI Engineer working with teams worldwide. Over 3+ years, he has delivered 31 projects spanning autonomous AI agents, Digital FTEs (AI Employees), and SaaS applications built with Next.js, TypeScript, Python, and the OpenAI Agents SDK. He currently architects production-grade autonomous agents at Botsfy, specializing in persistent memory management, multi-tool orchestration, and human-in-the-loop guardrails. His earlier work includes full-stack applications for UK-based clients at 3ACE, ERP frontends at SuperNova Solutions, and web products at SaylaniTech. He founded ASNEXA Technologies, an agency focused on AI-powered products and automation systems. He works with founders and operations teams to turn manual, repetitive workflows into self-running systems that keep working after everyone logs off.
+
+- Role: Full-Stack Developer & AI Agent Engineer
+- Location: Pakistan (PKT), working with clients worldwide
+- Availability: Available for AI Agent & SaaS projects
+- Email: awaisniaz720@gmail.com
+- LinkedIn: https://www.linkedin.com/in/awaisniaz-dev/
+- GitHub: https://github.com/Awais68
+
+## Key pages
+
+- [Home](https://awaisniaz.online): Full-Stack & Agentic AI Engineer serving clients worldwide, building autonomous AI agents, Digital FTEs, and production SaaS with Next.js, TypeScript, and the OpenAI Agents SDK. 3+ years, 31 projects shipped.
+- [About](https://awaisniaz.online/about): Background, experience and certifications of Awais Niaz.
+- [Services](https://awaisniaz.online/services): All 9 services with scope, process and pricing.
+- [Projects](https://awaisniaz.online/projects): 31 shipped projects, each with a problem, solution, stack and results write-up.
+- [Case Studies](https://awaisniaz.online/case-studies): 7 in-depth case studies.
+- [Skills](https://awaisniaz.online/skills): Technology stack grouped by area, with where each tool is used.
+- [Contact](https://awaisniaz.online/contact): Email awaisniaz720@gmail.com; replies within 24 hours.
+
+## Services
+
+- [Digital FTE (AI Employee) Development](https://awaisniaz.online/services/ai-agent-development): Autonomous AI agents that handle business operations 24/7.
+- [Custom Agents & Automation](https://awaisniaz.online/services/custom-agents-automation): Agents powered by modern agent frameworks, wired into your real tools and workflows.
+- [Next.js SaaS Development](https://awaisniaz.online/services/nextjs-saas-development): Full-stack SaaS products built with a spec-driven process, from MVP to production scale.
+- [CMS & E-commerce](https://awaisniaz.online/services/cms-ecommerce): Custom storefronts and content platforms tailored to how your business actually runs.
+- [Technical Consulting & MVP](https://awaisniaz.online/services/technical-consulting-mvp): Spec-first consulting, rapid MVP builds, and architecture reviews for early-stage products.
+- [API Development & Integration](https://awaisniaz.online/services/api-development-integration): APIs and integrations that connect your product to the tools your users already rely on.
+- [Generative AI Development](https://awaisniaz.online/services/generative-ai-development): Custom LLM applications, RAG systems, and AI-powered products built for production.
+- [RAG Chatbot Development](https://awaisniaz.online/services/rag-chatbot-development): Chatbots that answer from your own documents and cite the passage they used, instead of guessing.
+- [Voice AI Agents](https://awaisniaz.online/services/voice-ai-agents): Phone and in-app voice agents that hold a real conversation, take the action, and hand off cleanly.
+
+## Projects
+
+- [Digital FTE Dashboard](https://awaisniaz.online/projects/digital-fte-dashboard): A real-time analytics dashboard tracking digital FTE performance, agent activity, and operational metrics across multiple clients. Features interactive charts, Oracle & Odoo integrations, and approval workflow tracking.
+- [KSOR](https://awaisniaz.online/projects/ksor-knowledge-system-of-record): KSOR is a Knowledge System of Record built as a Forward Deployed Engineer product: a company's knowledge lives as governed markdown, and an MCP server lets Claude, ChatGPT and other AI agents answer from that record with citations. When the record does not cover a question, the agent declines instead of guessing.
+- [Axiomra](https://awaisniaz.online/projects/axiomra): Axiomra.co is the website for a US-based custom AI development company, built as client work. It pairs a Three.js and GSAP animated front end with an AI chat assistant, WhatsApp contact, and an Express + MongoDB backend that captures leads and powers an admin panel.
+- [Upwork Automation](https://awaisniaz.online/projects/upwork-automation): A private Upwork automation system that finds jobs, verifies clients, scores fit, writes and improves proposals, and tracks everything on a read-only dashboard. Every client-facing action waits for a typed human approval.
+- [SN Collections](https://awaisniaz.online/projects/sn-collections): SN Collections is a luxury fashion e-commerce store with a built-in AI customer support agent that answers from live order, stock and payment data around the clock. Checkout supports Stripe card payments and cash on delivery.
+- [Customer Support Agent](https://awaisniaz.online/projects/customer-support-agent): A support agent grounded in the client's help centre and past tickets. It resolves routine requests end to end through scoped API permissions instead of only explaining the fix, and escalates the rest with the full context already attached.
+- [AI Chatbot Builder](https://awaisniaz.online/projects/ai-chatbot-builder): An AI chatbot SaaS platform enabling agencies to embed branded assistants on client sites with custom knowledge bases. Features RAG-powered responses, Qdrant vector storage, and comprehensive analytics.
+- [Task Automation Engine](https://awaisniaz.online/projects/task-automation-engine): An intelligent task automation engine that processes, validates, and routes incoming work items automatically using AI. Features Redpanda event streaming, smart task lists, and auto-generated workflows.
+- [OpenAI Workflow Automation](https://awaisniaz.online/projects/openai-workflow-automation): An OpenAI-powered workflow engine that automates complex multi-step processes with rule-based routing, decision steps, and direct integration with external APIs and services.
+- [GTM100 Campaign Manager](https://awaisniaz.online/projects/gtm100-campaign-manager): AI-powered go-to-market campaign manager that automates multi-channel campaign execution, tracking, and optimization with intelligent audience targeting and performance analytics.
+- [AI Chatbot (Chainlit)](https://awaisniaz.online/projects/ai-chatbot-chainlit): Intelligent conversational AI chatbot with natural language processing and contextual responses.
+- [AI Recipe Generator](https://awaisniaz.online/projects/ai-recipe-generator): Smart recipe platform with AI-powered recipe generation, chef profiles, and interactive cooking assistant.
+- [Nora Fatehi](https://awaisniaz.online/projects/nora-fatehi-movie-booking): A fan movie website for Nora Fatehi with ticket booking: pick a city and seats for films now showing, reserve early access to upcoming releases with live countdowns, and apply promo codes at checkout.
+- [Leather ERP](https://awaisniaz.online/projects/leather-erp): An ERP system for managing a leather company's operations: raw hides and materials, production, stock and orders in one place instead of spreadsheets.
+- [E-Commerce Storefront](https://awaisniaz.online/projects/e-commerce-storefront): A modern e-commerce storefront with product catalog, shopping cart, checkout flow, and order management. Built for fast page loads and a checkout that does not lose people halfway through.
+- [One Sight Analytics Dashboard](https://awaisniaz.online/projects/one-sight-analytics-dashboard): Admin analytics dashboard providing one-sight visibility into sales metrics, customer insights, inventory forecasting, and business performance tracking.
+- [Azure Cloud Dashboard](https://awaisniaz.online/projects/azure-cloud-dashboard): Azure cloud infrastructure monitoring and management dashboard with resource tracking, performance metrics, and deployment oversight.
+- [Grafana Monitoring Stack](https://awaisniaz.online/projects/grafana-monitoring-stack): Comprehensive monitoring stack using Grafana for real-time observability, infrastructure metrics, and custom dashboarding for cloud environments.
+- [Docker & Kubernetes Ops](https://awaisniaz.online/projects/docker-kubernetes-ops): Container orchestration and operations management with Docker and Kubernetes, featuring automated deployments, scaling, and cluster monitoring.
+- [Ronin E-Warranty System & Management Dashboard](https://awaisniaz.online/projects/ronin-e-warranty-management-dashboard): A unified Ronin platform combining digital warranty management with a comprehensive operations dashboard. Features automated claims processing, verification workflows, real-time monitoring, agent performance tracking, and a customer self-service portal.
+- [Widget OS Dashboard](https://awaisniaz.online/projects/widget-os-dashboard): A widget-based operating system dashboard for managing micro-applications, user settings, and system resources. Includes a drag-and-drop widget creator for fully customized workspace layouts.
+- [Al-Quran Learning Platform](https://awaisniaz.online/projects/al-quran-learning-platform): An interactive Quran learning platform with AI-powered student progress tracking, personalized learning paths, teacher dashboards, and integrated payment processing for course enrollment.
+- [Odoo Integration Hub](https://awaisniaz.online/projects/odoo-integration-hub): Custom Odoo integration platform connecting ERP systems with external services. Features automated invoicing, product catalog management, recipe management, and bi-directional data sync with third-party platforms.
+- [Obsidian Plugin Suite](https://awaisniaz.online/projects/obsidian-plugin-suite): A suite of productivity plugins for Obsidian, enhancing note-taking with automation workflows, smart templates, and intelligent organization features for power users.
+- [Jewelry Vara E-Commerce](https://awaisniaz.online/projects/jewelry-vara-e-commerce): A premium jewelry e-commerce storefront with elegant product showcasing, custom catalog layouts, high-resolution hero imagery, and a checkout that stays out of the way.
+- [Personal Portfolio](https://awaisniaz.online/projects/personal-portfolio): This site is a spec-driven personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion. It showcases AI agent development, SaaS products, and full-stack engineering expertise.
+- [School LMS Platform](https://awaisniaz.online/projects/school-lms-platform): Comprehensive Learning Management System with course enrollment, faculty management, and multi-subject curriculum.
+- [E-commerce Marketplace](https://awaisniaz.online/projects/ecommerce-marketplace): Modern shopping platform with product catalog, cart functionality, and responsive design for fashion retail.
+- [Physical AI Robotics Book](https://awaisniaz.online/projects/physical-ai-robotics-book): Educational documentation platform for AI and humanoid robotics with comprehensive learning modules.
+- [Blue Sea Chat App](https://awaisniaz.online/projects/blue-sea-chat-app-2): Real-time chat and messaging platform with instant communication and modern UI.
+- [SkinTone For Glow SkinCare](https://awaisniaz.online/projects/skintone-glow-skincare): A skincare brand storefront built around full-bleed product photography: a single-scroll landing experience with collection, ingredient, impact, and review sections feeding one cart.
+
+## Optional
+
+- [Full content for LLMs](https://awaisniaz.online/llms-full.txt): every service, project, case study and article on this site as plain text.
+- [Sitemap](https://awaisniaz.online/sitemap.xml)

@@ -46,19 +46,81 @@ export const socials = [
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/asnexa" },
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/asnexa" },
   { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@asnexa" },
-  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@asnexa" },
   { id: "dribbble", label: "Dribbble", href: "https://dribbble.com/asnexa" },
-  { id: "behance", label: "Behance", href: "https://www.behance.net/asnexa" },
+  { id: "behance", label: "Behance", href: "https://www.behance.net/" },
 ] as const;
 
+/**
+ * One hero slide: a photo key from the manifest, and the copy that belongs
+ * with it. Headline and subhead change with the picture, so each slide makes
+ * one point rather than the photo changing under a fixed sentence.
+ */
+export type HeroSlide = {
+  /** Key in content/photos.json. A missing key drops the slide, not the page. */
+  key: string;
+  /** Short label under the progress bars. */
+  caption: string;
+  lineOne: string;
+  lineTwo: string;
+  subhead: string;
+};
+
+/**
+ * The hero.
+ *
+ * Positioning, in order: agentic AI is the company. The first slide is the
+ * one that server-renders — so it carries the core claim and the <h1> that
+ * search engines read — and the next three stay inside the agent work (voice,
+ * retrieval, automation). Web and mobile engineering comes last and is framed
+ * as what the agents run inside, which is the role it plays here: supporting,
+ * not the headline.
+ */
 export const hero = {
-  eyebrow: "Applied AI studio · Web & mobile engineering",
-  lineOne: "AI agents for the work",
-  lineTwo: "that never stops.",
-  subhead:
-    "We design and ship voice agents, chatbots, RAG assistants and automations, then build the web and mobile products around them. For teams anywhere in the world.",
+  eyebrow: "Agentic AI studio · Web & mobile in support",
   primaryCta: { label: "Start a Project", href: "#start" },
   secondaryCta: { label: "See it working", href: "#demo" },
+  slides: [
+    {
+      key: "hero-code",
+      caption: "Agentic AI",
+      lineOne: "AI agents that own",
+      lineTwo: "the work, end to end.",
+      subhead:
+        "AsNexa is an agentic AI studio. We design, build and run autonomous agents that carry real work on your behalf — and the web and mobile products they run inside.",
+    },
+    {
+      key: "hero-voice",
+      caption: "Voice agents",
+      lineOne: "Voice agents that",
+      lineTwo: "answer every call.",
+      subhead:
+        "Inbound and outbound calls handled end to end, with handoff rules that pass a caller to your team — and a short summary with them.",
+    },
+    {
+      key: "service-rag-chatbots",
+      caption: "RAG assistants",
+      lineOne: "Assistants that answer",
+      lineTwo: "from your own sources.",
+      subhead:
+        "Retrieval systems that answer from your approved documents, cite them where available, and say when the answer is not in there.",
+    },
+    {
+      key: "service-ai-automation",
+      caption: "Automation",
+      lineOne: "Automations that run",
+      lineTwo: "the work that repeats.",
+      subhead:
+        "Agentic workflows wired into the tools you already use through APIs, webhooks and MCP servers, with a person in the loop wherever that matters.",
+    },
+    {
+      key: "service-web-development",
+      caption: "Web & mobile",
+      lineOne: "And the product",
+      lineTwo: "the agent lives in.",
+      subhead:
+        "Web and mobile engineering in support of the agents: the dashboards, apps and portals your team and your customers actually touch.",
+    },
+  ] satisfies HeroSlide[],
 };
 
 export const processSteps = [

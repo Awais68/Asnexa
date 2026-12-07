@@ -22,7 +22,17 @@ import { ThemeProvider as NextThemes } from "next-themes";
  */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
-    <NextThemes attribute="data-theme" defaultTheme="system" enableSystem enableColorScheme={false}>
+    // Two attributes, one source of truth. `data-theme` is what the Asnexa
+    // token blocks in globals.css are keyed to; `class` is what the portfolio
+    // token blocks in pf.css use (`.light [data-pf]`). Writing both keeps the
+    // single toggle authoritative across the whole site instead of leaving the
+    // ported pages stuck on one theme.
+    <NextThemes
+      attribute={["data-theme", "class"]}
+      defaultTheme="system"
+      enableSystem
+      enableColorScheme={false}
+    >
       {children}
     </NextThemes>
   );

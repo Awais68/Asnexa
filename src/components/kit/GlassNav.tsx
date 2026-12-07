@@ -23,6 +23,7 @@ export function GlassNav() {
   const [scrolled, setScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
   const triggers = useRef<Record<string, HTMLButtonElement | null>>({});
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const baseId = useId();
 
@@ -32,6 +33,32 @@ export function GlassNav() {
       return null;
     });
   }, []);
+
+  /* Pointer-open with a short grace period, so crossing the gap between a
+     trigger and the panel (or between two triggers) never closes the menu
+     mid-move. Touch pointers are ignored: on a phone a tap would otherwise
+     open on `pointerenter` and immediately close again on `click`. */
+  const cancelHoverClose = useCallback(() => {
+    if (hoverTimer.current) {
+      clearTimeout(hoverTimer.current);
+      hoverTimer.current = null;
+    }
+  }, []);
+
+  const openOnHover = useCallback(
+    (id: string) => {
+      cancelHoverClose();
+      setOpen((current) => (current === id ? current : id));
+    },
+    [cancelHoverClose],
+  );
+
+  const closeHoverSoon = useCallback(() => {
+    cancelHoverClose();
+    hoverTimer.current = setTimeout(() => setOpen(null), 140);
+  }, [cancelHoverClose]);
+
+  useEffect(() => cancelHoverClose, [cancelHoverClose]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -80,9 +107,10 @@ export function GlassNav() {
   return (
     <header
       ref={header}
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "lglass-thin !rounded-none border-x-0 border-t-0" : "border-b border-transparent"
-      }`}
+      className="sticky top-0 z-50 px-3 pt-2 sm:px-5"
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") closeHoverSoon();
+      }}
       onBlur={(e) => {
         if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) close(false);
       }}
@@ -90,13 +118,17 @@ export function GlassNav() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="shell flex h-[var(--header-h)] items-center justify-between gap-4">
-        <Link href="/" aria-label="ASNEXA Technologies home" className="shrink-0 rounded-lg">
+      <div
+        className="nav-bar mx-auto flex h-[var(--header-h)] max-w-[1500px] items-center justify-between gap-3 rounded-[1.4rem] px-2.5 sm:px-4"
+        data-raised={scrolled || !!open}
+        onPointerEnter={cancelHoverClose}
+      >
+        <Link href="/" aria-label="ASNEXA Technologies home" className="shrink-0 rounded-xl px-1.5">
           <Logo />
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5 rounded-full p-1">
             {menus.map((m) => {
               const on = open === m.id;
               return (
@@ -108,15 +140,21 @@ export function GlassNav() {
                     type="button"
                     aria-expanded={on}
                     aria-controls={`${baseId}-${m.id}`}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") openOnHover(m.id);
+                    }}
+                    onFocus={() => cancelHoverClose()}
                     onClick={() => setOpen(on ? null : m.id)}
-                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors ${
-                      on ? "bg-raise-2 text-text" : "text-muted hover:bg-raise hover:text-text"
+                    className={`nav-trigger inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold tracking-[-0.01em] transition-[background-color,color] duration-300 ${
+                      on
+                        ? "bg-raise-2 text-text"
+                        : "text-muted hover:bg-raise hover:text-text"
                     }`}
                   >
                     {m.label}
                     <ChevronDown
                       aria-hidden="true"
-                      className={`size-4 transition-transform duration-300 ${on ? "rotate-180" : ""}`}
+                      className={`size-3.5 opacity-70 transition-transform duration-300 ${on ? "rotate-180" : ""}`}
                     />
                   </button>
                 </li>
@@ -125,7 +163,7 @@ export function GlassNav() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {/* Wrapped rather than given `hidden sm:inline-flex` directly: both
               components set their own display utility, and which one wins is
               decided by Tailwind's output order, not by class order. A wrapper
@@ -153,75 +191,85 @@ export function GlassNav() {
 
       {/* Desktop mega panel */}
       {active && (
-        <div
-          id={`${baseId}-${active.id}`}
-          className="lglass-panel absolute inset-x-0 top-full hidden border-t border-line !rounded-none lg:block"
-        >
-          <div className="shell grid gap-8 py-10 lg:grid-cols-[1fr_auto]">
-            <div>
-              <p className="max-w-xl text-sm text-faint">{active.intro}</p>
-              <div className="mt-6 grid gap-8 sm:grid-cols-3">
-                {active.groups.map((g) => (
-                  <div key={g.heading}>
-                    <p className="font-mono text-eyebrow uppercase text-accent">{g.heading}</p>
-                    <ul className="mt-3 space-y-1">
-                      {g.links.map((l) => (
-                        <li key={l.label}>
-                          <NavItem link={l} onNavigate={() => close(false)} />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+        <div className="absolute inset-x-0 top-full hidden px-3 pt-2 sm:px-5 lg:block">
+          <div
+            id={`${baseId}-${active.id}`}
+            className="nav-panel mx-auto max-w-[1500px] overflow-hidden rounded-[1.4rem] px-6 py-7"
+            onPointerEnter={cancelHoverClose}
+          >
+            <div className="grid gap-8 lg:grid-cols-[1fr_auto]">
+              <div>
+                <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+                  <p className="font-display text-2xl font-medium leading-none tracking-[-0.02em] text-text">
+                    {active.label}
+                  </p>
+                  <p className="max-w-md text-sm leading-relaxed text-faint">{active.intro}</p>
+                </div>
+                <div className="mt-6 grid gap-8 sm:grid-cols-3">
+                  {active.groups.map((g) => (
+                    <div key={g.heading}>
+                      <p className="font-mono text-eyebrow uppercase text-accent">{g.heading}</p>
+                      <ul className="mt-3 space-y-0.5">
+                        {g.links.map((l) => (
+                          <li key={l.label}>
+                            <NavItem link={l} onNavigate={() => close(false)} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-            {active.featured && (
-              <Link
-                href={active.featured.href}
-                onClick={() => close(false)}
-                className="lglass-thin glass-distort group relative isolate flex w-full max-w-xs flex-col justify-end rounded-glass bg-raise p-6 lg:w-72"
-              >
-                <p className="font-mono text-eyebrow uppercase text-accent">{active.featured.eyebrow}</p>
-                <p className="mt-2 font-display text-2xl font-medium leading-tight text-text">
-                  {active.featured.title}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-faint">{active.featured.text}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-soft">
-                  {active.featured.cta}
-                  <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
-                    →
+              {active.featured && (
+                <Link
+                  href={active.featured.href}
+                  onClick={() => close(false)}
+                  className="lglass-thin glass-distort group relative isolate flex w-full max-w-xs flex-col justify-end rounded-2xl bg-raise p-6 lg:w-72"
+                >
+                  <p className="font-mono text-eyebrow uppercase text-accent">{active.featured.eyebrow}</p>
+                  <p className="mt-2 font-display text-2xl font-medium leading-tight text-text">
+                    {active.featured.title}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-faint">{active.featured.text}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent-soft">
+                    {active.featured.cta}
+                    <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
                   </span>
-                </span>
-              </Link>
-            )}
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       )}
 
       {/* Mobile drawer */}
       {drawer && (
-        <div className="lglass-panel absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-line !rounded-none lg:hidden">
-          <nav aria-label="Mobile" className="shell space-y-6 py-8">
-            {menus.map((m) => (
-              <div key={m.id}>
-                <p className="font-mono text-eyebrow uppercase text-accent">{m.label}</p>
-                <ul className="mt-3 space-y-1">
-                  {m.groups.flatMap((g) => g.links).map((l) => (
-                    <li key={l.label}>
-                      <NavItem link={l} onNavigate={() => setDrawer(false)} />
-                    </li>
-                  ))}
-                </ul>
+        <div className="absolute inset-x-0 top-full px-3 pt-2 sm:px-5 lg:hidden">
+          <div className="nav-panel mx-auto max-h-[calc(100dvh-var(--header-h)-1rem)] max-w-[1500px] overflow-y-auto rounded-[1.4rem]">
+            <nav aria-label="Mobile" className="space-y-6 px-5 py-6">
+              {menus.map((m) => (
+                <div key={m.id}>
+                  <p className="font-mono text-eyebrow uppercase text-accent">{m.label}</p>
+                  <ul className="mt-3 space-y-0.5">
+                    {m.groups.flatMap((g) => g.links).map((l) => (
+                      <li key={l.label}>
+                        <NavItem link={l} onNavigate={() => setDrawer(false)} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <div className="flex items-center justify-between gap-4 border-t border-line pt-5">
+                <span className="font-mono text-eyebrow uppercase text-accent">Theme</span>
+                <ThemeToggle />
               </div>
-            ))}
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-eyebrow uppercase text-accent">Theme</span>
-              <ThemeToggle />
-            </div>
-            <Button href={primaryCta.href} size="lg" className="w-full">
-              {primaryCta.label}
-            </Button>
-          </nav>
+              <Button href={primaryCta.href} size="lg" className="w-full">
+                {primaryCta.label}
+              </Button>
+            </nav>
+          </div>
         </div>
       )}
     </header>
@@ -231,7 +279,7 @@ export function GlassNav() {
 function NavItem({ link, onNavigate }: { link: SiteLink; onNavigate: () => void }) {
   if (link.ready === false || link.ready === undefined) {
     return (
-      <span className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm text-faint">
+      <span className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm text-faint opacity-70">
         {link.label}
         <span className="rounded-full border border-line-strong px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.14em]">
           Soon
@@ -243,9 +291,19 @@ function NavItem({ link, onNavigate }: { link: SiteLink; onNavigate: () => void 
     <Link
       href={link.href}
       onClick={onNavigate}
-      className="flex min-h-11 flex-col justify-center rounded-xl px-3 transition-colors hover:bg-raise-2"
+      className="group flex min-h-11 flex-col justify-center rounded-xl px-3 transition-colors hover:bg-raise-2"
     >
-      <span className="text-sm font-medium text-text">{link.label}</span>
+      <span className="flex items-center justify-between gap-3">
+        <span className="text-sm font-medium text-text transition-colors group-hover:text-accent-soft">
+          {link.label}
+        </span>
+        <span
+          aria-hidden="true"
+          className="-translate-x-1 text-sm text-accent opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+        >
+          →
+        </span>
+      </span>
       {link.hint && <span className="text-xs text-faint">{link.hint}</span>}
     </Link>
   );

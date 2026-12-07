@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft } from "lucide-react";
-import { Photo, PhotoCredit } from "./Photo";
+import { Photo } from "./Photo";
 import { Logo } from "./Logo";
 import type { PhotoRecord } from "@/lib/photos";
 
@@ -78,9 +78,6 @@ export function IndustryWelcome({ name, photo }: { name: string; photo: PhotoRec
         </h1>
       </div>
 
-      {photo && (
-        <PhotoCredit photo={photo} className="absolute bottom-4 right-5 text-[0.7rem] text-white/50 sm:right-10" />
-      )}
     </main>
   );
 }
