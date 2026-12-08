@@ -36,18 +36,23 @@ export function contentSecurityPolicy(opts: { enforce: boolean }) {
       "'unsafe-inline'",
       ...(isDev ? ["'unsafe-eval'"] : []),
       "https://www.googletagmanager.com",
+      // Cloudflare Web Analytics beacon, injected by the edge.
+      "https://static.cloudflareinsights.com",
       ...VERCEL_LIVE,
     ],
     "style-src": ["'self'", "'unsafe-inline'", ...VERCEL_LIVE],
     // Project images set in the admin panel may come from any HTTPS host.
     "img-src": ["'self'", "data:", "blob:", "https:"],
     "font-src": ["'self'", "data:", ...VERCEL_LIVE],
-    // The browser calls the Express API for public data and GA for analytics.
+    // The browser calls the Express API for public data and GA and Cloudflare
+    // Web Analytics for analytics.
     // Groq is called server-side only, so it is not listed.
     "connect-src": [
       "'self'",
       backend,
       ...GA,
+      // The Web Analytics beacon reports to cloudflareinsights.com/cdn-cgi/rum.
+      "https://cloudflareinsights.com",
       ...VERCEL_LIVE,
       ...(isDev ? ["ws:"] : []),
     ],
