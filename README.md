@@ -20,6 +20,12 @@ Secrets go in `.dev.vars` (gitignored; read by `wrangler dev`/`preview` and,
 via `next.config.ts`, by `next dev`) and in production via
 `npx wrangler secret put <NAME>`.
 
+`npm run build`, `deploy`, `preview` and `upload` start with
+`scripts/check-env-files.mjs`, which fails the build if the repo root holds any
+`.env*` file other than `.env.example` and `.env.production`, or if
+`.env.production` has a key that is not `NEXT_PUBLIC_*`. See
+`docs/SECRETS-INCIDENTS.md`.
+
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical tags, OG URLs, sitemap, robots and JSON-LD. | `https://asnexatech.com` |
