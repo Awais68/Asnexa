@@ -4,8 +4,8 @@
  * and writes src/content/photos.json. Runs at authoring time, never at request
  * time, so the site makes zero Unsplash API calls while serving pages.
  *
- *   node --env-file=.env scripts/unsplash-sync.mjs           # fill missing slots
- *   node --env-file=.env scripts/unsplash-sync.mjs --refresh  # re-resolve all
+ *   node --env-file=.dev.vars scripts/unsplash-sync.mjs           # fill missing slots
+ *   node --env-file=.dev.vars scripts/unsplash-sync.mjs --refresh  # re-resolve all
  *
  * Pin a specific photo for a slot with { "query": "...", "id": "<photo id>" }.
  * The script respects the hourly rate limit: it saves progress and stops when
@@ -22,7 +22,7 @@ const OUT = `${root}src/content/photos.json`;
 const KEY = process.env.UNSPLASH_ACCESS_KEY;
 const UTM = "utm_source=asnexa_website&utm_medium=referral";
 if (!KEY) {
-  console.error("UNSPLASH_ACCESS_KEY is not set. Run with: node --env-file=.env scripts/unsplash-sync.mjs");
+  console.error("UNSPLASH_ACCESS_KEY is not set. Run with: node --env-file=.dev.vars scripts/unsplash-sync.mjs");
   process.exit(1);
 }
 

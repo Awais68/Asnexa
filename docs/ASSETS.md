@@ -20,7 +20,7 @@ The four screencasts and the hub-and-spoke JPG were used only as design directio
 Hero carousel, industry tiles/pages and service cards use free Unsplash photos.
 
 - Slots and search queries: `scripts/unsplash-queries.json`. Resolved photos (id, photographer, links): `src/content/photos.json`.
-- Refresh: `node --env-file=.env scripts/unsplash-sync.mjs` (add `--refresh` to re-pick everything, or pin a photo with `"id"` on a slot). It respects the 50/hour demo rate limit and resumes where it stopped.
+- Refresh: `node --env-file=.dev.vars scripts/unsplash-sync.mjs` (add `--refresh` to re-pick everything, or pin a photo with `"id"` on a slot). It respects the 50/hour demo rate limit and resumes where it stopped.
 - `UNSPLASH_ACCESS_KEY` is used only by that script. Pages never call the API; images load from Unsplash's CDN (`images.unsplash.com`) at the size each screen needs, as AVIF/WebP.
 - Each photo's download endpoint is pinged once (`tracked: true`), and visible credits ("Photo by … on Unsplash") appear on the hero, the Chatbot/RAG panel, industry pages and the homepage principle section, per the API guidelines.
 - The script stops when the hourly quota runs low and saves its progress; re-run it to finish. Slots resolved but not yet download-pinged keep `tracked: false`, so a later run picks them up.

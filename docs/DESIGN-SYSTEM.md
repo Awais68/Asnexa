@@ -287,7 +287,7 @@ attribution, so no Unsplash API call happens while serving a page. Add a slot
 to `scripts/unsplash-queries.json` and re-run the script:
 
 ```bash
-node --env-file=.env scripts/unsplash-sync.mjs
+node --env-file=.dev.vars scripts/unsplash-sync.mjs
 ```
 
 Every photo goes through `<KitImage>`, which applies the token-driven photo

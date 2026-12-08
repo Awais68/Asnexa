@@ -11,11 +11,18 @@ npm run dev          # http://localhost:3000
 npm run build && npm run start
 ```
 
-No API keys are needed. Optional environment variables are listed in `.env.example`:
+No API keys are needed. Optional environment variables are listed in `.env.example`.
+
+**Where values go.** OpenNext compiles every `.env*` file into the worker
+bundle, so `.env*` files hold public build values only: `.env.production`
+(committed) sets `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ALLOW_INDEXING`.
+Secrets go in `.dev.vars` (gitignored; read by `wrangler dev`/`preview` and,
+via `next.config.ts`, by `next dev`) and in production via
+`npx wrangler secret put <NAME>`.
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Approved production origin. Turns on canonical URL, absolute OG URLs, sitemap entries and the Organization `url`/`logo`. | unset |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical tags, OG URLs, sitemap, robots and JSON-LD. | `https://asnexatech.com` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `true` **only** on the approved production deployment. Otherwise robots.txt disallows everything and pages send `noindex`. | `false` |
 | `NEXT_PUBLIC_PRIVACY_URL` | Approved privacy policy URL. Until it is set, the footer shows "Privacy Policy · Planned" with no link. | unset |
 
