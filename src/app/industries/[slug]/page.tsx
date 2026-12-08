@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/pf/lib/seo";
 import { notFound } from "next/navigation";
 import { industries } from "@/content/industries";
 import { company } from "@/content/site";
@@ -40,11 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
     title: ind.metaTitle,
     description: desc,
     alternates: { canonical: `/industries/${ind.slug}` },
-    openGraph: {
-      url: `/industries/${ind.slug}`,
-      title: `${ind.metaTitle} | ${company.name}`,
-      description: desc,
-    },
+    ...socialMetadata(`/industries/${ind.slug}`, `${ind.metaTitle} | ${company.name}`, desc),
   };
 }
 

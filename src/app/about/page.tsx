@@ -17,7 +17,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "AsNexa Technologies \u2014 an applied AI studio founded by Awais Niaz. Who we are, how we build AI agents and voice agents, and where our clients are.",
   path: "/about",
-  type: "profile",
+  // A company page, not a person's profile (og:type "profile" is for people).
+  type: "website",
 });
 
 export default function AboutPage() {

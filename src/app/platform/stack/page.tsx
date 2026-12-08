@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/pf/lib/seo";
 import { company } from "@/content/site";
 import { techCategories } from "@/content/technology";
 import {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   title: pageTitle,
   description,
   alternates: { canonical: "/platform/stack" },
-  openGraph: { url: "/platform/stack", title, description },
+  ...socialMetadata("/platform/stack", title, description),
 };
 
 const total = techCategories.reduce((n, c) => n + c.items.length, 0);

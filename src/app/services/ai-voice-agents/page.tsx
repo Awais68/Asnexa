@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/pf/lib/seo";
 import Link from "next/link";
 import { Check, Phone } from "lucide-react";
 import { company } from "@/content/site";
@@ -58,8 +59,7 @@ export const metadata: Metadata = {
   title: pageTitle,
   description,
   alternates: { canonical: "/services/ai-voice-agents" },
-  openGraph: { url: "/services/ai-voice-agents", title, description, type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  ...socialMetadata("/services/ai-voice-agents", title, description),
 };
 
 /* ── structured data ──────────────────────────────────────────────────────── */

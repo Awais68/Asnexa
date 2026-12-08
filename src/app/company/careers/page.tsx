@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/pf/lib/seo";
 import { MapPin } from "lucide-react";
 import { company } from "@/content/site";
 import {
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   title: pageTitle,
   description,
   alternates: { canonical: "/company/careers" },
-  openGraph: { url: "/company/careers", title, description },
+  ...socialMetadata("/company/careers", title, description),
 };
 
 /**

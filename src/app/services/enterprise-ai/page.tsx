@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/pf/lib/seo";
 import { company } from "@/content/site";
 import { enterpriseFaqs, enterpriseHero } from "@/content/enterprise-ai";
 import { photo } from "@/lib/photos";
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   title: pageTitle,
   description,
   alternates: { canonical: PATH },
-  openGraph: { url: PATH, title, description },
+  ...socialMetadata(PATH, title, description),
 };
 
 const serviceJsonLd = graph(

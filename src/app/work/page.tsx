@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/pf/lib/seo";
 import { Info } from "lucide-react";
 import { company } from "@/content/site";
 import {
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   title: pageTitle,
   description,
   alternates: { canonical: "/work" },
-  openGraph: { url: "/work", title, description },
+  ...socialMetadata("/work", title, description),
 };
 
 /** One snapshot. The `basis` line is rendered on every card, by construction. */

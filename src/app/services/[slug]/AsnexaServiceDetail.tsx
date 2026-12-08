@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { socialMetadata } from "@/pf/lib/seo";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { company } from "@/content/site";
@@ -35,7 +36,7 @@ export function asnexaServiceMeta(slug: string) {
     title: pageTitle,
     description: page.seoDescription ?? page.description,
     alternates: { canonical: path },
-    openGraph: { url: path, title, description: page.seoDescription ?? page.description },
+    ...socialMetadata(path, title, page.seoDescription ?? page.description),
   };
 }
 
