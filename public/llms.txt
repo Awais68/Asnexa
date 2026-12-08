@@ -18,7 +18,7 @@ AsNexa Technologies is an applied AI studio. We scope each system around one bus
 - [Services](https://asnexatech.com/services): All 16 services with scope and process.
 - [Industries](https://asnexatech.com/#industries): 14 industries we build AI systems for.
 - [Work](https://asnexatech.com/work): How we deliver: discovery, build, launch and operate.
-- [Projects](https://asnexatech.com/projects): 31 shipped projects, each with problem, solution, stack and results.
+- [Projects](https://asnexatech.com/projects): 30 shipped projects, each with problem, solution, stack and results.
 - [Insights](https://asnexatech.com/insights): Notes on building and running AI agents in production.
 - [Blog](https://asnexatech.com/blog): Articles, published on Medium.
 - [Careers](https://asnexatech.com/company/careers): Open roles and how we hire.
@@ -88,7 +88,6 @@ AsNexa Technologies is an applied AI studio. We scope each system around one bus
 - [Odoo Integration Hub](https://asnexatech.com/projects/odoo-integration-hub): An Odoo integration hub that syncs ERP data both ways with external platforms and automates invoicing, product catalogues and recipe management.
 - [Obsidian Plugin Suite](https://asnexatech.com/projects/obsidian-plugin-suite): A suite of Obsidian plugins that adds automation workflows, smart templates and organisation tools for power users of the note-taking app. Built by AsNexa.
 - [Jewelry Vara E-Commerce](https://asnexatech.com/projects/jewelry-vara-e-commerce): A premium jewellery storefront with custom catalogue layouts, high-resolution hero imagery and a checkout that stays out of the way. Built by AsNexa.
-- [Personal Portfolio](https://asnexatech.com/projects/personal-portfolio): The founder's spec-driven portfolio site, built with Next.js 16, Tailwind CSS v4 and Framer Motion to present AI agent, SaaS and full-stack work.
 - [School LMS Platform](https://asnexatech.com/projects/school-lms-platform): A school learning management system with course enrolment, faculty management and a multi-subject curriculum. An education platform built by AsNexa.
 - [E-commerce Marketplace](https://asnexatech.com/projects/ecommerce-marketplace): A fashion retail marketplace with product catalogue, cart and a responsive design that works on any screen. An e-commerce build by AsNexa Technologies.
 - [Physical AI Robotics Book](https://asnexatech.com/projects/physical-ai-robotics-book): An open learning platform for physical AI and humanoid robotics: eight modules from AI basics to kinematics, sensors and control, on Docusaurus.

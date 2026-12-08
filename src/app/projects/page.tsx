@@ -8,7 +8,7 @@ import { Reveal } from "@/pf/components/reveal";
 import { GradientText } from "@/pf/components/gradient-text";
 import { CtaBand } from "@/pf/components/cta-band";
 import { SignalWaveBackdrop } from "@/pf/components/three/lazy-scenes";
-import { projects, projectCategories, profile } from "@/pf/data/site";
+import { projects, projectCategories, profile, caseStudies } from "@/pf/data/site";
 import { projectCount } from "@/pf/data/projects";
 import { absoluteUrl } from "@/pf/lib/site-url";
 import { breadcrumbNode, collectionPageNode, graph } from "@/pf/lib/schema";
@@ -93,7 +93,7 @@ export default async function ProjectsPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/case-studies"
+                  href="/projects?filter=case-studies"
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--color-border)] px-6 font-mono text-xs uppercase tracking-wider transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                 >
                   Read the case studies
@@ -123,7 +123,7 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <Projects projects={projectCards} full />
+      <Projects projects={projectCards} full caseStudySlugs={caseStudies.map((c) => c.slug)} />
 
       <CtaBand
         heading="Want one of these built for you?"

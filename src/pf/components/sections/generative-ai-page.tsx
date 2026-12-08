@@ -620,7 +620,7 @@ function FaqAndCta() {
                   Book a consultation
                 </Button>
               </Magnetic>
-              <Link href="/case-studies">
+              <Link href="/projects?filter=case-studies">
                 <Button variant="outline" size="lg">
                   See the case studies
                 </Button>

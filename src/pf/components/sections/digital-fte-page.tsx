@@ -1114,7 +1114,7 @@ function FaqAndCta() {
                   Book a free scoping call
                 </Button>
               </Magnetic>
-              <Link href="/case-studies">
+              <Link href="/projects?filter=case-studies">
                 <Button variant="outline" size="lg">
                   See the case studies
                 </Button>

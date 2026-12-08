@@ -150,8 +150,8 @@ export const menus: SiteMenu[] = [
         links: [
           { label: "Blog", href: "/blog", hint: "Write-ups, published on Medium", ready: true },
           { label: "Portfolio", href: "/projects", hint: "Shipped work, with the problem stated", ready: true },
-          { label: "Case Studies", href: "/case-studies", hint: "Longer form, one system each", ready: true },
-          { label: "Skills & Stack", href: "/skills", hint: "What we build with, and what we turn down", ready: true },
+          { label: "Case Studies", href: "/projects?filter=case-studies", hint: "Longer form, one system each", ready: true },
+          { label: "Tech Stack", href: "/platform/stack", hint: "What we build with, grouped by job", ready: true },
           { label: "Insights", href: "/insights", hint: "Six pieces, all in draft", ready: true },
           { label: "Case Snapshots", href: "/work", hint: "Illustrative scenarios, labelled", ready: true },
           { label: "Design System", href: "/design-system", hint: "Internal component reference", ready: true },
@@ -195,9 +195,8 @@ export const footerColumns: SiteGroup[] = [
     heading: "Work & writing",
     links: [
       { label: "Portfolio", href: "/projects", ready: true },
-      { label: "Case Studies", href: "/case-studies", ready: true },
+      { label: "Case Studies", href: "/projects?filter=case-studies", ready: true },
       { label: "Blog", href: "/blog", ready: true },
-      { label: "Skills & Stack", href: "/skills", ready: true },
       { label: "Platform stack", href: "/platform/stack", ready: true },
       { label: "Case snapshots", href: "/work", ready: true },
     ],

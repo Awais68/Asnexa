@@ -154,7 +154,7 @@ ${d.faqs.map((f) => `Q: ${f.q} A: ${f.a}`).join("\n")}`
       section(
         `site:case-study:${c.slug}`,
         `${c.title}: case study`,
-        projectSlugs.has(c.slug) ? `/projects/${c.slug}` : "/case-studies",
+        projectSlugs.has(c.slug) ? `/projects/${c.slug}` : "/projects?filter=case-studies",
         `${c.title}: Case Study`,
         `${c.category}${c.year ? ` · ${c.year}` : ""}
 Tech stack: ${c.stack.join(", ")}
@@ -208,8 +208,8 @@ Industries served: ${industries.join(", ")}`
     ...section(
       "site:skills",
       "Core skills and primary stack",
-      "/skills",
-      "Skills & Stack",
+      "/platform/stack",
+      "Tech Stack",
       `${skillsDetailed.map((s) => `${s.name}: ${s.description}`).join("\n")}
 Primary stack: ${techStack.map((t) => t.name).join(", ")}
 Full tools list: ${Array.from(new Set([...skillsRow1, ...skillsRow2].map((s) => s.name))).join(", ")}`
@@ -338,16 +338,16 @@ function fromSkills(): KnowledgeSection[] {
       section(
         `skills:${g.id}`,
         `Stack: ${g.label}`,
-        "/skills",
-        "Skills & Stack",
+        "/platform/stack",
+        "Tech Stack",
         `${g.title}. ${g.copy}\n${g.items.map((i) => `- ${i.name}: ${i.use}`).join("\n")}`
       )
     ),
     ...section(
       "skills:in-practice",
       "Stack combinations used in shipped work",
-      "/skills",
-      "Skills & Stack",
+      "/platform/stack",
+      "Tech Stack",
       skills.stackInPractice
         .map((s) => `${s.title}: ${s.copy} Stack: ${s.stack.join(", ")}. Example: ${s.caseLabel} (/projects/${s.caseSlug})`)
         .join("\n")
@@ -355,8 +355,8 @@ function fromSkills(): KnowledgeSection[] {
     ...section(
       "skills:boundaries",
       "What Awais does not take on",
-      "/skills",
-      "Skills & Stack",
+      "/platform/stack",
+      "Tech Stack",
       `${flatten(skills.skillsHero)}\n${skills.stackBoundaries.map((b) => `- ${b.title}: ${b.copy}`).join("\n")}`
     ),
   ];

@@ -291,7 +291,7 @@ export function RoiCalculator() {
                   </m.button>
                 </Magnetic>
                 <Link
-                  href="/case-studies"
+                  href="/projects?filter=case-studies"
                   className="inline-flex h-12 items-center rounded-full border border-[var(--color-border)] px-6 font-mono text-xs uppercase tracking-wider text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                 >
                   See real numbers

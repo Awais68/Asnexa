@@ -138,7 +138,7 @@ export function Footer() {
               </li>
             ))}
             <li className="pt-2">
-              <FooterLink href="/case-studies">Case studies</FooterLink>
+              <FooterLink href="/projects?filter=case-studies">Case studies</FooterLink>
             </li>
             <li>
               <FooterLink href="/blog">Writing</FooterLink>

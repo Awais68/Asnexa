@@ -50,7 +50,6 @@ export const projectCategories = [
   "Ecommerce",
   "Dashboard",
   "DevOps",
-  "Personal",
 ];
 
 // EDIT ME: swap these placeholders for your own real work. `href` is the live
@@ -665,28 +664,6 @@ const projectList: Project[] = [
       "Delivered a high-end brand presentation that makes the product imagery the centerpiece of the shopping experience.",
     role: "Frontend design and implementation of the storefront.",
     images: ["Jewelry Vara Hero.png"],
-  },
-{
-    slug: "personal-portfolio",
-    seoDescription:
-      "The founder's spec-driven portfolio site, built with Next.js 16, Tailwind CSS v4 and Framer Motion to present AI agent, SaaS and full-stack work.",
-    year: "2026",
-    title: "Personal Portfolio",
-    category: "Personal",
-    tags: ["Next.js", "Tailwind", "Framer Motion"],
-    description:
-      "This site is a spec-driven personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion. It showcases AI agent development, SaaS products, and full-stack engineering expertise.",
-    href: "/",
-    github: "https://github.com/Awais68",
-    stack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Framer Motion"],
-    problem:
-      "I needed a site that demonstrated spec-driven development, AI agent work, and SaaS builds: a portfolio that itself demonstrates the process, not just the output.",
-    solution:
-      "This site is a spec-driven personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion, structured so every page is written as a small spec before implementation.",
-    results:
-      "The site you're reading: a living case study of spec-driven development and the Operations Deck design system.",
-    role: "Design, architecture, and full implementation.",
-    images: ["/images/portfolio.png"],
   },
   {
     slug: "ai-chatbot-chainlit",

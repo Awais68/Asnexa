@@ -65,6 +65,12 @@ const nextConfig: NextConfig = {
         destination: "/projects/movie-ticket-booking",
         statusCode: 301,
       },
+      // Merged pages: /skills into the stack page, the case-studies timeline
+      // into the portfolio's "Case studies" filter, and the founder's old
+      // portfolio project into /about.
+      { source: "/skills", destination: "/platform/stack", statusCode: 301 },
+      { source: "/case-studies", destination: "/projects?filter=case-studies", statusCode: 301 },
+      { source: "/projects/personal-portfolio", destination: "/about", statusCode: 301 },
       ...Object.entries(SERVICE_SLUG_REDIRECTS).map(([from, to]) => ({
         source: `/services/${from}`,
         destination: `/services/${to}`,
