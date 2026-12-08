@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/pf/lib/seo";
+import Image from "next/image";
 import Link from "next/link";
 import { Check, Phone } from "lucide-react";
 import { company } from "@/content/site";
 import { serviceBySlug } from "@/content/services";
 import { photo } from "@/lib/photos";
 import { providerOrganization } from "@/pf/lib/schema";
+import { SERVICE_COVERS, serviceShareImagePath } from "@/pf/data/service-share-images";
 import {
   Accordion,
   Button,
@@ -59,7 +61,10 @@ export const metadata: Metadata = {
   title: pageTitle,
   description,
   alternates: { canonical: "/services/ai-voice-agents" },
-  ...socialMetadata("/services/ai-voice-agents", title, description),
+  ...socialMetadata("/services/ai-voice-agents", title, description, {
+    url: serviceShareImagePath("ai-voice-agents"),
+    alt: "Zara, the AI voice receptionist AsNexa built for Hashmani Hospital",
+  }),
 };
 
 /* ── structured data ──────────────────────────────────────────────────────── */
@@ -131,6 +136,8 @@ function BreadcrumbJsonLd() {
  * Both collapse to normal flow below 768px, and neither is applied to a
  * container of body text — only to the floated figure the copy flows past.
  */
+const cover = SERVICE_COVERS["ai-voice-agents"];
+
 export default function VoiceAgentsPage() {
   const floorPhoto = photo("voice-floor");
   const stackPhoto = photo("voice-telephony");
@@ -173,6 +180,26 @@ export default function VoiceAgentsPage() {
                 </li>
               </ol>
             </nav>
+
+            {/* cover — Zara, the voice receptionist we delivered */}
+            <Section labelledBy="zara-h">
+              <SectionHeader
+                id="zara-h"
+                eyebrow="Built and running"
+                title="Zara, the AI receptionist we built for a hospital in Karachi"
+                intro="Zara answers inbound patient calls for Hashmani Hospital, places outbound appointment reminders and books into a live Google Calendar, using eight function tools for patient lookup, rescheduling and FAQs."
+              />
+              <figure className="mt-12">
+                <Image
+                  src={cover.src}
+                  width={cover.width}
+                  height={cover.height}
+                  alt={cover.alt}
+                  sizes="(min-width: 1280px) 1200px, 100vw"
+                  className="h-auto w-full rounded-2xl border border-line"
+                />
+              </figure>
+            </Section>
 
             {/* 3 — the figures we design against */}
             <Section labelledBy="figures-h" tone="raised">
