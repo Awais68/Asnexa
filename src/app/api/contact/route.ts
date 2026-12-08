@@ -32,9 +32,16 @@ const BACKEND_URL = (process.env.NEXT_PUBLIC_API_URL || "")
 
 /**
  * Each submission sends an email and stores a lead, so cap it well below
- * anything a real visitor needs: 5 per IP per 10 minutes.
+ * anything a real visitor needs: 5 per IP per 10 minutes. The Workers binding
+ * can only count per 10 s or 60 s, so it enforces 5 per 60 s across isolates;
+ * the 10-minute window is enforced by Upstash when configured, else per isolate.
  */
-const isRateLimited = createRateLimiter({ name: "contact", limit: 5, windowMs: 10 * 60_000 });
+const isRateLimited = createRateLimiter({
+  name: "contact",
+  limit: 5,
+  windowMs: 10 * 60_000,
+  binding: { name: "CONTACT_RATE_LIMITER", periodSeconds: 60 },
+});
 
 const MAX = {
   name: 120,

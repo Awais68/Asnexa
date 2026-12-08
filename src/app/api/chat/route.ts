@@ -47,8 +47,14 @@ function secondsUntilUtcMidnight(now = new Date()) {
 // ── Per-IP rate limit ─────────────────────────────────────────
 // The endpoint is public and spends a shared provider quota, so one visitor
 // must not be able to exhaust it. The daily token budget (chat-budget.ts)
-// caps everyone together.
-const isRateLimited = createRateLimiter({ name: "chat", limit: 12, windowMs: 60_000 });
+// caps everyone together. 20 per minute: the Workers binding shares the count
+// across isolates; Upstash (when configured) or memory backs it up.
+const isRateLimited = createRateLimiter({
+  name: "chat",
+  limit: 20,
+  windowMs: 60_000,
+  binding: { name: "CHAT_RATE_LIMITER", periodSeconds: 60 },
+});
 /**
  * Leads saved per IP. The model decides when to call capture_lead, so a
  * prompt-injected conversation could otherwise fill /admin/leads.
