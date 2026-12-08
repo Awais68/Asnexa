@@ -5,9 +5,9 @@ import { LocationMap } from "@/pf/components/sections/location-map";
 import { Faq } from "@/pf/components/sections/faq";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact",
+  title: "Contact Us: Book a Free AI Consultation",
   description:
-    "Book a free consultation with Awais Niaz, a Full-Stack & Agentic AI Engineer serving clients worldwide: AI agents, Digital FTEs, and Next.js SaaS builds, scoped spec-first.",
+    "Book a free 30-minute consultation with AsNexa Technologies. We scope your AI agent, chatbot or automation and reply within 1 business day.",
   path: "/contact",
 });
 

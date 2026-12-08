@@ -18,7 +18,7 @@ import { profile } from "@/pf/data/site";
 export const metadata: Metadata = buildPageMetadata({
   title: "Services",
   description:
-    "AI agent development, Digital FTEs, workflow automation, Next.js SaaS, and API development by Awais Niaz, Full-Stack & Agentic AI Engineer serving clients worldwide.",
+    "AI agents, Digital FTEs, voice agents, RAG chatbots, workflow automation and Next.js SaaS from AsNexa Technologies, scoped spec-first for teams worldwide.",
   path: "/services",
 });
 
@@ -57,7 +57,7 @@ export default function ServicesPage() {
                 </Link>
                 <Link href="/contact#consultation-form">
                   <Button variant="outline" size="lg">
-                    Book my Free Consultation
+                    Book a Free Consultation
                   </Button>
                 </Link>
               </div>

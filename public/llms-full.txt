@@ -76,7 +76,7 @@ URL: https://asnexatech.com/services/custom-agents-automation
 
 Your Workflows, Running Themselves
 
-Task-specific agents and automations wired into the tools you already use. From n8n workflows to bespoke agents, I connect the moving parts of your business so routine work happens without anyone touching it.
+Task-specific agents and automations wired into the tools you already use. From n8n workflows to bespoke agents, we connect the moving parts of your business so routine work happens without anyone touching it.
 
 Included:
 - Workflow mapping & spec
@@ -101,9 +101,9 @@ FAQ:
 - Q: Which tools can you connect?
   A: Anything with an API or a webhook: CRMs, spreadsheets, email, chat, payment providers, and internal tools.
 - Q: What if a workflow breaks?
-  A: Every automation ships with retries and alerting, so a failure reaches me before it reaches your customer. Retainer clients get priority on fixes.
+  A: Every automation ships with retries and alerting, so a failure reaches us before it reaches your customer. Retainer clients get priority on fixes.
 - Q: Can you work with my existing n8n setup?
-  A: Yes. I can extend your existing instance or stand up a new one, whichever is cleaner for your setup.
+  A: Yes. We can extend your existing instance or stand up a new one, whichever is cleaner for your setup.
 
 ### Next.js SaaS Development
 
@@ -170,9 +170,9 @@ How it works:
 
 FAQ:
 - Q: Which CMS do you use?
-  A: Usually Sanity, though I can work with whichever headless CMS your team already knows.
+  A: Usually Sanity, though we can work with whichever headless CMS your team already knows.
 - Q: Can my team edit content themselves?
-  A: Yes. That is the point of a headless CMS, and I set up editing workflows your non-technical team can use without a developer.
+  A: Yes. That is the point of a headless CMS, and we set up editing workflows your non-technical team can use without a developer.
 - Q: Do you migrate from an existing store?
   A: Yes, content and catalog migration can be scoped into the build.
 
@@ -198,7 +198,7 @@ Tech: Next.js, TypeScript, OpenAI Agents SDK, Figma, Notion
 
 How it works:
 1. Intro call: We talk through the idea, constraints, and goals.
-2. Review: I assess the current state, market, and technical options.
+2. Review: We assess the current state, market, and technical options.
 3. Spec: You get a written spec and architecture recommendation.
 4. MVP: An optional rapid MVP validates the core assumption.
 5. Roadmap: A prioritized plan for what to build next, and why.
@@ -207,7 +207,7 @@ FAQ:
 - Q: Is a call enough to get value?
   A: Often yes for a single specific decision. Bigger questions are better handled as a spec engagement.
 - Q: Do you build the MVP yourself?
-  A: Yes. MVP sprints are built by me directly against the approved spec.
+  A: Yes. MVP sprints are built by our engineers directly against the approved spec.
 - Q: Can this roll into a full build?
   A: Yes, consulting fees can carry over as credit into a follow-on SaaS build.
 
@@ -240,7 +240,7 @@ How it works:
 
 FAQ:
 - Q: REST or GraphQL?
-  A: It depends on who consumes it. I recommend one or the other after looking at how the API will actually be used.
+  A: It depends on who consumes it. We recommend one or the other after looking at how the API will actually be used.
 - Q: Do you document the API?
   A: Yes. OpenAPI/Swagger documentation is part of every API build.
 - Q: Can you integrate a service I don't see listed?
@@ -252,7 +252,7 @@ URL: https://asnexatech.com/services/generative-ai-development
 
 Custom LLM Applications & RAG Systems for Production
 
-Custom LLM applications, RAG systems, and AI-powered products built for production. From fine-tuned models to multi-agent workflows, I build generative AI systems that solve real business problems, not demos. Every engagement starts with a written spec so you know exactly what the system will and won't do before a line of code exists.
+Custom LLM applications, RAG systems, and AI-powered products built for production. From fine-tuned models to multi-agent workflows, we build generative AI systems that solve real business problems, not demos. Every engagement starts with a written spec so you know exactly what the system will and won't do before a line of code exists.
 
 Included:
 - LLM fine-tuning & custom model training
@@ -275,11 +275,11 @@ How it works:
 
 FAQ:
 - Q: Do you fine-tune models or just use APIs?
-  A: Both. For most use cases, RAG with strong prompts and evals outperforms fine-tuning at lower cost. I'll recommend the right approach after discovery.
+  A: Both. For most use cases, RAG with strong prompts and evals outperforms fine-tuning at lower cost. We'll recommend the right approach after discovery.
 - Q: How do you handle hallucinations and accuracy?
   A: RAG with citation-backed responses, automated evaluation frameworks, confidence scoring, and human-in-the-loop guardrails for sensitive outputs.
 - Q: Can you work with my private/on-prem data?
-  A: Yes. I architect for private deployment (VPC, on-prem, or edge) using open-source models (Llama, Mistral) or private endpoints for proprietary models.
+  A: Yes. We architect for private deployment (VPC, on-prem, or edge) using open-source models (Llama, Mistral) or private endpoints for proprietary models.
 - Q: What's the difference between this and the AI Agent service?
   A: Digital FTEs are autonomous employees for operations. Generative AI Development builds custom LLM-powered products, RAG systems, and multi-modal applications: the underlying AI capability layer.
 
@@ -488,7 +488,7 @@ FAQ:
 
 ## Industries
 
-### Healthcare
+### AI Appointment Routing for Healthcare
 
 URL: https://asnexatech.com/industries/healthcare
 
@@ -510,7 +510,7 @@ Guardrail: Gives no medical advice. Clinical questions always go to your staff.
 
 Related services: AI Voice Agents (https://asnexatech.com/services/ai-voice-agents), AI Automation (https://asnexatech.com/services/ai-automation)
 
-### Legal
+### AI Intake Triage for Legal Teams
 
 URL: https://asnexatech.com/industries/legal
 
@@ -532,7 +532,7 @@ Guardrail: Gives no legal advice. Every inquiry is reviewed by your team.
 
 Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), AI Automation (https://asnexatech.com/services/ai-automation)
 
-### Real Estate
+### AI Lead Follow-Up for Real Estate
 
 URL: https://asnexatech.com/industries/real-estate
 
@@ -540,7 +540,7 @@ Example use case: Lead follow-up. Replies to listing inquiries out of hours, ask
 
 Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), AI Automation (https://asnexatech.com/services/ai-automation)
 
-### Sports
+### AI Event-Day Fan Support for Sports Venues
 
 URL: https://asnexatech.com/industries/sports
 
@@ -548,7 +548,7 @@ Example use case: Event-day support. Answers fan questions about gates, parking 
 
 Related services: RAG Chatbots (https://asnexatech.com/services/rag-chatbots), AI Chatbots (https://asnexatech.com/services/ai-chatbots)
 
-### Transportation
+### AI Shipment Updates and Dispatch for Transportation
 
 URL: https://asnexatech.com/industries/transportation
 
@@ -568,7 +568,7 @@ Outcomes we design for:
 
 Related services: AI Automation (https://asnexatech.com/services/ai-automation), AI Voice Agents (https://asnexatech.com/services/ai-voice-agents), AI Chatbots (https://asnexatech.com/services/ai-chatbots)
 
-### Travel & Tourism
+### AI Booking Requests for Travel & Tourism
 
 URL: https://asnexatech.com/industries/travel-tourism
 
@@ -576,7 +576,7 @@ Example use case: Booking requests. Captures trip requests (dates, party size, p
 
 Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), AI Voice Agents (https://asnexatech.com/services/ai-voice-agents)
 
-### Retail
+### AI Order Support and Shopping Help for Retail
 
 URL: https://asnexatech.com/industries/retail
 
@@ -596,7 +596,7 @@ Outcomes we design for:
 
 Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), AI Automation (https://asnexatech.com/services/ai-automation), RAG Chatbots (https://asnexatech.com/services/rag-chatbots)
 
-### Finance
+### AI Client Onboarding and Document Intelligence for Finance
 
 URL: https://asnexatech.com/industries/finance
 
@@ -618,7 +618,7 @@ Guardrail: Gives no financial advice. Human review stays in the loop.
 
 Related services: AI Automation (https://asnexatech.com/services/ai-automation), RAG Chatbots (https://asnexatech.com/services/rag-chatbots), AI Chatbots (https://asnexatech.com/services/ai-chatbots)
 
-### Insurance
+### AI Claims Intake and Policy Support for Insurance
 
 URL: https://asnexatech.com/industries/insurance
 
@@ -640,7 +640,7 @@ Guardrail: Gives no legal or coverage advice. Licensed agents handle decisions.
 
 Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), RAG Chatbots (https://asnexatech.com/services/rag-chatbots), AI Voice Agents (https://asnexatech.com/services/ai-voice-agents)
 
-### Education
+### AI Enrollment Answers for Education
 
 URL: https://asnexatech.com/industries/education
 
@@ -648,7 +648,7 @@ Example use case: Enrollment questions. Answers program and admissions questions
 
 Related services: RAG Chatbots (https://asnexatech.com/services/rag-chatbots)
 
-### Manufacturing
+### AI Maintenance Request Intake for Manufacturing
 
 URL: https://asnexatech.com/industries/manufacturing
 
@@ -656,7 +656,7 @@ Example use case: Maintenance request intake. Turns floor reports into structure
 
 Related services: AI Automation (https://asnexatech.com/services/ai-automation), MCP Integrations (https://asnexatech.com/services/mcp-integrations)
 
-### Hospitality
+### AI Guest Request Handling for Hospitality
 
 URL: https://asnexatech.com/industries/hospitality
 
@@ -664,7 +664,7 @@ Example use case: Guest requests. Handles reservation questions and routes in-st
 
 Related services: AI Voice Agents (https://asnexatech.com/services/ai-voice-agents), AI Chatbots (https://asnexatech.com/services/ai-chatbots)
 
-### Construction
+### AI Daily Site Reports for Construction
 
 URL: https://asnexatech.com/industries/construction
 
@@ -672,7 +672,7 @@ Example use case: Daily site reports. Collects site updates from crews by form o
 
 Related services: AI Automation (https://asnexatech.com/services/ai-automation)
 
-### Professional Services
+### AI Client Onboarding for Professional Services
 
 URL: https://asnexatech.com/industries/professional-services
 
@@ -915,17 +915,17 @@ Tech stack: Next.js, AI/ML, TypeScript, Tailwind CSS
 Results:
 Created a comprehensive recipe platform with 150+ chefs, 2.5K+ recipes, and AI-powered generation capabilities.
 
-### Nora Fatehi
+### Movie Ticket Booking
 
-URL: https://asnexatech.com/projects/nora-fatehi-movie-booking
+URL: https://asnexatech.com/projects/movie-ticket-booking
 Year: 2026
 Category: Platform
 Live: https://nora-fatehi.vercel.app/
 
-A fan movie website for Nora Fatehi with ticket booking: pick a city and seats for films now showing, reserve early access to upcoming releases with live countdowns, and apply promo codes at checkout.
+A movie website with ticket booking: pick a city and seats for films now showing, reserve early access to upcoming releases with live countdowns, and apply promo codes at checkout.
 
 The problem:
-Fans had to jump between ticketing sites, trailers and social posts to follow one artist's films. There was no single place to see what is showing, what is coming, and book a seat.
+Moviegoers had to jump between ticketing sites, trailers and social posts to follow a film slate. There was no single place to see what is showing, what is coming, and book a seat.
 
 The solution:
 Built a Next.js + TypeScript site with a Now Showing section that books by city and seat through a booking modal, a Coming Soon section with countdowns plus Notify Me and Book Early Access, and an offers ticker whose promo codes apply at checkout. Performance videos, a filterable filmography and a gallery round it out. Pricing is demo pricing.
@@ -1285,18 +1285,18 @@ Delivered a storefront that leads with brand imagery and keeps the ingredient an
 ## FAQ
 
 - Q: What services do you offer?
-  A: I'm a Full-Stack Developer and Agentic AI Engineer, and my work splits into two lanes: AI systems and web products. I build Digital FTEs (autonomous AI employees), custom agents and workflow automation, Next.js SaaS applications, CMS and e-commerce storefronts, and APIs and integrations, plus technical consulting and MVP builds. Every engagement starts with a written spec you approve before any code is written.
+  A: AsNexa Technologies is an applied AI studio, and our work splits into two lanes: AI systems and web products. We build Digital FTEs (autonomous AI employees), custom agents and workflow automation, Next.js SaaS applications, CMS and e-commerce storefronts, and APIs and integrations, plus technical consulting and MVP builds. Every engagement starts with a written spec you approve before any code is written.
 - Q: What is your tech stack?
-  A: I build end to end with Next.js, React, and TypeScript, using Tailwind CSS for interfaces, Node.js and Python for backend and AI work, and PostgreSQL or MongoDB for data. For AI agents I work with the OpenAI Agents SDK, RAG and vector search, and I deploy on Docker, AWS, Vercel, and similar infrastructure.
+  A: We build end to end with Next.js, React, and TypeScript, using Tailwind CSS for interfaces, Node.js and Python for backend and AI work, and PostgreSQL or MongoDB for data. For AI agents we work with the OpenAI Agents SDK, RAG and vector search, and we deploy on Docker, AWS, Vercel, and similar infrastructure.
 - Q: Do you work with international clients?
-  A: Yes. I work remotely with clients worldwide. I've shipped production applications for UK-based clients in fully remote, cross-functional teams, and I currently build AI agents for international teams. I handle time-zone differences with a few overlapping hours and clear async updates.
+  A: Yes. We work remotely with clients worldwide. We have shipped production applications for UK-based clients in fully remote, cross-functional teams, and we build AI agents for international teams today. We handle time-zone differences with a few overlapping hours and clear async updates.
 - Q: What is your typical project process?
-  A: Every engagement follows the same four steps: Discovery, Specification, Development, and Delivery. We start with a call to understand your goals and constraints, then I write a detailed spec covering features, data model, edge cases, and success criteria, which you approve before any code exists. Development runs against that approved spec with regular check-ins, and delivery includes deployed, tested code and documentation.
+  A: Every engagement follows the same four steps: Discovery, Specification, Development, and Delivery. We start with a call to understand your goals and constraints, then we write a detailed spec covering features, data model, edge cases, and success criteria, which you approve before any code exists. Development runs against that approved spec with regular check-ins, and delivery includes deployed, tested code and documentation.
 - Q: How long does a project usually take?
-  A: It depends on scope, but typical timelines are 1–3 weeks for an automation or integration, 2–6 weeks for an AI agent, 4–6 weeks for a SaaS MVP, and 8–12 weeks for a full production SaaS. The spec stage is what keeps timelines honest. Once we agree on scope, I commit to a firm delivery date.
+  A: It depends on scope, but typical timelines are 1–3 weeks for an automation or integration, 2–6 weeks for an AI agent, 4–6 weeks for a SaaS MVP, and 8–12 weeks for a full production SaaS. The spec stage is what keeps timelines honest. Once we agree on scope, we commit to a firm delivery date.
 - Q: Do you provide ongoing support and maintenance?
-  A: Yes. Most projects ship with a support window, and I offer retainer plans for ongoing development, maintenance, monitoring, and new features. For AI agents specifically, a retainer is usually the right fit, because agents are live systems that need continuous tuning and oversight rather than a one-time handoff.
-- Q: Are you available for full-time or contract roles?
-  A: I currently take on contract projects and retainers, and I'm open to senior contract or full-time roles when the scope and timezone fit, particularly roles that combine AI agent engineering with full-stack product work. I work as an Agentic AI Engineer while running client projects through my agency, ASNEXA Technologies.
-- Q: How can someone hire you?
-  A: The fastest way is to message me through the contact page, and I reply within 24 hours. From there we book a short discovery call, I write a spec, and you approve it before any code is written. You can also email me at asnexatechnologies@gmail.com or message me on LinkedIn.
+  A: Yes. Most projects ship with a support window, and we offer retainer plans for ongoing development, maintenance, monitoring, and new features. For AI agents specifically, a retainer is usually the right fit, because agents are live systems that need continuous tuning and oversight rather than a one-time handoff.
+- Q: Do you take on fixed-scope projects and retainers?
+  A: Both. We take on fixed-scope builds against an approved spec, and monthly retainers for systems that need ongoing tuning, monitoring and new features. AsNexa Technologies is an applied AI studio founded by Awais Niaz, who leads the engineering on every engagement.
+- Q: How do we start a project with you?
+  A: The fastest way is to send us a message through the contact page; we reply within 1 business day. From there we book a short discovery call, we write a spec, and you approve it before any code is written. You can also email us at asnexatechnologies@gmail.com.

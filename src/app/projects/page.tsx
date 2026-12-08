@@ -9,13 +9,31 @@ import { GradientText } from "@/pf/components/gradient-text";
 import { CtaBand } from "@/pf/components/cta-band";
 import { SignalWaveBackdrop } from "@/pf/components/three/lazy-scenes";
 import { projects, projectCategories, profile } from "@/pf/data/site";
+import { projectCount } from "@/pf/data/projects";
+import { absoluteUrl } from "@/pf/lib/site-url";
+import { breadcrumbNode, collectionPageNode, graph } from "@/pf/lib/schema";
+import { LdScript } from "@/pf/components/JsonLd";
+
+const description = `${projectCount} projects shipped by AsNexa Technologies: AI agents, Digital FTEs, SaaS platforms, dashboards and e-commerce, each with problem, build and outcome.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Portfolio",
-  description:
-    "Explore production web apps, AI agents, Digital FTEs, and SaaS products built by Awais Niaz, a Full-Stack & Agentic AI Engineer serving clients worldwide.",
+  description,
   path: "/projects",
 });
+
+const jsonLd = graph(
+  collectionPageNode({
+    path: "/projects",
+    name: "Portfolio | AsNexa Technologies",
+    description,
+    items: projects.map((p) => ({ name: p.title, url: absoluteUrl(`/projects/${p.slug}`) })),
+  }),
+  breadcrumbNode([
+    ["Home", "/"],
+    ["Portfolio", "/projects"],
+  ])
+);
 
 /** Headline numbers derived from the real project list, nothing invented. */
 const liveCount = projects.filter((p) => p.href && p.href !== "#").length;
@@ -37,6 +55,7 @@ export default async function ProjectsPage() {
 
   return (
     <>
+      <LdScript data={jsonLd} />
       {/* Hero: a work index, not a brochure header */}
       <section className="bg-dot-grid relative overflow-hidden pt-32 pb-14">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--color-accent)]/10 via-transparent to-transparent" />

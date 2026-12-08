@@ -170,7 +170,7 @@ const nextjsSaas: ServicePageContent = {
     highlight: "The product is where it falls over.",
     intro:
       "Getting a screen on the internet is easy now. What breaks teams is everything after: the second customer with different requirements, the first refund, the first data export request, the first engineer who has to read the code.",
-    listTitle: "The problems I get called in to fix:",
+    listTitle: "The problems we get called in to fix:",
     items: [
       {
         title: "No spec, so scope moves every week",
@@ -194,7 +194,7 @@ const nextjsSaas: ServicePageContent = {
       },
     ],
     closing:
-      "I build the opposite of that: a written spec you sign off on, a data model that assumes multiple tenants from day one, typed contracts between server and client, and CI with preview deploys from the first week — so the product is boring to operate long after launch.",
+      "We build the opposite of that: a written spec you sign off on, a data model that assumes multiple tenants from day one, typed contracts between server and client, and CI with preview deploys from the first week — so the product is boring to operate long after launch.",
     image: `${IMG}/ai-software-development.jpg`,
     imageAlt:
       "Engineer reviewing a typed Next.js codebase and deployment pipeline on screen",
@@ -289,7 +289,7 @@ const nextjsSaas: ServicePageContent = {
     title: "Every layer of the stack, chosen for a reason",
     highlight: "chosen for a reason",
     intro:
-      "I stay on mainstream, well-maintained tooling so the product is still supportable in three years by an engineer who has never met me.",
+      "We stay on mainstream, well-maintained tooling so the product is still supportable in three years by an engineer who has never met us.",
     groups: [
       {
         name: "Framework & UI",
@@ -354,7 +354,7 @@ const nextjsSaas: ServicePageContent = {
     title: "The surfaces that make a SaaS a business",
     highlight: "a business",
     intro:
-      "Beyond the marketing site and the main app, a working SaaS needs a handful of unglamorous surfaces. These are the ones I build every time.",
+      "Beyond the marketing site and the main app, a working SaaS needs a handful of unglamorous surfaces. These are the ones we build every time.",
     items: [
       {
         title: "Multi-tenant application core",
@@ -436,10 +436,10 @@ const nextjsSaas: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real projects. Real builds.",
-    title: "SaaS and platform work I have shipped",
-    highlight: "I have shipped",
+    title: "SaaS and platform work we have shipped",
+    highlight: "we have shipped",
     intro:
-      "Each of these started with a written spec and ended with a system someone is still operating. Problem, solution, and my role on every one.",
+      "Each of these started with a written spec and ended with a system someone is still operating. Problem, solution, and our role on every one.",
   },
   industries: {
     eyebrow: "Where these products run",
@@ -519,7 +519,7 @@ const nextjsSaas: ServicePageContent = {
     steps: [
       {
         title: "Discovery call",
-        copy: "We go through the idea, the users, the constraints, and the deadline. If Next.js is the wrong answer for what you described, I say so on this call rather than after invoicing you.",
+        copy: "We go through the idea, the users, the constraints, and the deadline. If Next.js is the wrong answer for what you described, we say so on this call rather than after invoicing you.",
         outputs: ["Problem statement", "Constraint list", "Honest fit assessment"],
       },
       {
@@ -555,7 +555,7 @@ const nextjsSaas: ServicePageContent = {
     ],
   },
   why: {
-    eyebrow: "Why work with me",
+    eyebrow: "Why work with us",
     title: "One engineer who owns the whole build",
     highlight: "owns the whole build",
     intro:
@@ -571,7 +571,7 @@ const nextjsSaas: ServicePageContent = {
       },
       {
         title: "Built to be handed over",
-        copy: "Conventional structure, no clever abstractions, and documentation aimed at the next engineer. Your code should not depend on me being available.",
+        copy: "Conventional structure, no clever abstractions, and documentation aimed at the next engineer. Your code should not depend on us being available.",
       },
       {
         title: "Honest about scope",
@@ -636,7 +636,7 @@ const customAgents: ServicePageContent = {
     highlight: "They quit over the handoffs.",
     intro:
       "Most teams are not slow because the work is hard. They are slow because a person is the glue between six systems that were never introduced to each other.",
-    listTitle: "The problems I get called in to fix:",
+    listTitle: "The problems we get called in to fix:",
     items: [
       {
         title: "Copy-paste between systems",
@@ -660,7 +660,7 @@ const customAgents: ServicePageContent = {
       },
     ],
     closing:
-      "I map the workflow first, write down every trigger, branch, and exception, and then build automation that logs each run, retries what is transient, and escalates to a human on what is not. When something does break, you get an alert with the context, not a customer complaint.",
+      "We map the workflow first, write down every trigger, branch, and exception, and then build automation that logs each run, retries what is transient, and escalates to a human on what is not. When something does break, you get an alert with the context, not a customer complaint.",
     image: `${IMG}/workflow-automation.jpg`,
     imageAlt:
       "Operations team reviewing an automated workflow connecting several business systems",
@@ -755,7 +755,7 @@ const customAgents: ServicePageContent = {
     title: "The layers that decide whether an automation is trusted",
     highlight: "whether an automation is trusted",
     intro:
-      "Anyone can wire two APIs together. Reliability comes from the layers underneath — and those are where I spend the time.",
+      "Anyone can wire two APIs together. Reliability comes from the layers underneath — and those are where we spend the time.",
     groups: [
       {
         name: "Orchestration",
@@ -818,7 +818,7 @@ const customAgents: ServicePageContent = {
     title: "The workflows that pay for themselves first",
     highlight: "pay for themselves first",
     intro:
-      "These are the processes I am asked for most often, and the ones where automation shows up in a calendar within the first month.",
+      "These are the processes we are asked for most often, and the ones where automation shows up in a calendar within the first month.",
     items: [
       {
         title: "Inbox, ticket & message triage",
@@ -900,10 +900,10 @@ const customAgents: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real automations. Still running.",
-    title: "Automation and agent work I have shipped",
-    highlight: "I have shipped",
+    title: "Automation and agent work we have shipped",
+    highlight: "we have shipped",
     intro:
-      "Each of these replaced a manual process with a monitored one. Problem, solution, and my role on every build.",
+      "Each of these replaced a manual process with a monitored one. Problem, solution, and our role on every build.",
   },
   industries: {
     eyebrow: "Where these automations run",
@@ -1019,7 +1019,7 @@ const customAgents: ServicePageContent = {
     ],
   },
   why: {
-    eyebrow: "Why work with me",
+    eyebrow: "Why work with us",
     title: "Automations built to be trusted, not just to run",
     highlight: "not just to run",
     intro:
@@ -1099,7 +1099,7 @@ const cmsEcommerce: ServicePageContent = {
     highlight: "The funnel is where the money leaks.",
     intro:
       "Most underperforming stores do not have a design problem. They have a content model that cannot express the catalogue, and a checkout that fails quietly on the cases that matter.",
-    listTitle: "The problems I get called in to fix:",
+    listTitle: "The problems we get called in to fix:",
     items: [
       {
         title: "Every content change needs a developer",
@@ -1123,7 +1123,7 @@ const cmsEcommerce: ServicePageContent = {
       },
     ],
     closing:
-      "I model the catalogue and content properly first, build the storefront server-rendered and cached, and wire checkout with the failure states designed rather than discovered — then hand your team an editing experience that does not require a deploy.",
+      "We model the catalogue and content properly first, build the storefront server-rendered and cached, and wire checkout with the failure states designed rather than discovered — then hand your team an editing experience that does not require a deploy.",
     image: `${IMG}/custom-software-development-services.jpg`,
     imageAlt:
       "Team reviewing an online storefront, product catalogue and checkout analytics",
@@ -1218,7 +1218,7 @@ const cmsEcommerce: ServicePageContent = {
     title: "The layers a storefront is actually made of",
     highlight: "actually made of",
     intro:
-      "Headless means you choose each layer. These are the ones I build on, picked for editor experience and long-term maintenance rather than novelty.",
+      "Headless means you choose each layer. These are the ones we build on, picked for editor experience and long-term maintenance rather than novelty.",
     groups: [
       {
         name: "Content & CMS",
@@ -1281,7 +1281,7 @@ const cmsEcommerce: ServicePageContent = {
     title: "The surfaces that decide whether a store works",
     highlight: "whether a store works",
     intro:
-      "Every commerce build comes down to the same handful of screens. These are the ones I spend the most time on.",
+      "Every commerce build comes down to the same handful of screens. These are the ones we spend the most time on.",
     items: [
       {
         title: "Product and category experiences",
@@ -1363,10 +1363,10 @@ const cmsEcommerce: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real storefronts. Real catalogues.",
-    title: "Commerce and content work I have shipped",
-    highlight: "I have shipped",
+    title: "Commerce and content work we have shipped",
+    highlight: "we have shipped",
     intro:
-      "Storefronts, marketplaces, and the operational systems behind them. Problem, solution, and my role on every build.",
+      "Storefronts, marketplaces, and the operational systems behind them. Problem, solution, and our role on every build.",
   },
   industries: {
     eyebrow: "Where these storefronts run",
@@ -1482,7 +1482,7 @@ const cmsEcommerce: ServicePageContent = {
     ],
   },
   why: {
-    eyebrow: "Why work with me",
+    eyebrow: "Why work with us",
     title: "A storefront your team owns after launch",
     highlight: "your team owns after launch",
     intro:
@@ -1514,7 +1514,7 @@ const cmsEcommerce: ServicePageContent = {
   },
   bottomCta: {
     title: "Outgrown your current storefront?",
-    copy: "Tell me what you sell and where the current setup gets in the way. You will get an honest read on whether replatforming is worth it, and what it would take.",
+    copy: "Tell us what you sell and where the current setup gets in the way. You will get an honest read on whether replatforming is worth it, and what it would take.",
     label: "Talk about your storefront",
   },
 };
@@ -1544,7 +1544,7 @@ const consultingMvp: ServicePageContent = {
     ],
   },
   tooling: {
-    label: "Advice grounded in stacks I actually ship on",
+    label: "Advice grounded in stacks we actually ship on",
     items: [
       "Next.js 16",
       "TypeScript",
@@ -1563,7 +1563,7 @@ const consultingMvp: ServicePageContent = {
     highlight: "They were just the wrong build.",
     intro:
       "The expensive mistake is rarely bad code. It is six months of good code aimed at an assumption nobody tested, on a stack chosen by whoever was available.",
-    listTitle: "The problems I get called in to fix:",
+    listTitle: "The problems we get called in to fix:",
     items: [
       {
         title: "A feature list instead of a hypothesis",
@@ -1587,7 +1587,7 @@ const consultingMvp: ServicePageContent = {
       },
     ],
     closing:
-      "I start by writing down the riskiest assumption and the smallest thing that would test it, then recommend a stack sized for that — including saying when the answer is an off-the-shelf tool rather than a build. You leave with a document you can hand to any developer, not a dependency on me.",
+      "We start by writing down the riskiest assumption and the smallest thing that would test it, then recommend a stack sized for that — including saying when the answer is an off-the-shelf tool rather than a build. You leave with a document you can hand to any developer, not a dependency on us.",
     image: `${IMG}/ai-consulting.jpg`,
     imageAlt:
       "Technical consulting session mapping product architecture and roadmap options",
@@ -1679,10 +1679,10 @@ const consultingMvp: ServicePageContent = {
   },
   expertise: {
     eyebrow: "Where the advice comes from",
-    title: "Recommendations grounded in systems I have shipped",
-    highlight: "systems I have shipped",
+    title: "Recommendations grounded in systems we have shipped",
+    highlight: "systems we have shipped",
     intro:
-      "I only advise on stacks I have run in production. Where a question falls outside that, I say so rather than improvising.",
+      "We only advise on stacks we have run in production. Where a question falls outside that, we say so rather than improvising.",
     groups: [
       {
         name: "Product & delivery",
@@ -1742,8 +1742,8 @@ const consultingMvp: ServicePageContent = {
   },
   capabilities: {
     eyebrow: "What you walk away with",
-    title: "Deliverables you own, not a dependency on me",
-    highlight: "not a dependency on me",
+    title: "Deliverables you own, not a dependency on us",
+    highlight: "not a dependency on us",
     intro:
       "Every engagement produces artefacts you can hand to an agency, an in-house team, or an investor.",
     items: [
@@ -1827,13 +1827,13 @@ const consultingMvp: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real builds behind the advice",
-    title: "Products I have specced and shipped",
+    title: "Products we have specced and shipped",
     highlight: "specced and shipped",
     intro:
-      "The recommendations come from systems that are running, not from a framework deck. Problem, solution, and my role on each.",
+      "The recommendations come from systems that are running, not from a framework deck. Problem, solution, and our role on each.",
   },
   industries: {
-    eyebrow: "Who I work with",
+    eyebrow: "Who we work with",
     title: "Stages where a technical counterpart pays for itself",
     highlight: "pays for itself",
     intro:
@@ -1910,7 +1910,7 @@ const consultingMvp: ServicePageContent = {
     steps: [
       {
         title: "Intro call",
-        copy: "Free, thirty minutes. The idea, the constraints, the deadline, and the budget reality. If I am not the right person for it, that gets said here.",
+        copy: "Free, thirty minutes. The idea, the constraints, the deadline, and the budget reality. If we are not the right team for it, that gets said here.",
         outputs: ["Fit assessment", "Scope sketch", "Next-step recommendation"],
       },
       {
@@ -1946,7 +1946,7 @@ const consultingMvp: ServicePageContent = {
     ],
   },
   why: {
-    eyebrow: "Why work with me",
+    eyebrow: "Why work with us",
     title: "An engineer who will talk you out of work",
     highlight: "talk you out of work",
     intro:
@@ -1958,7 +1958,7 @@ const consultingMvp: ServicePageContent = {
       },
       {
         title: "Advice from a builder",
-        copy: "I ship the stacks I recommend. Estimates come from having done the work, not from a spreadsheet of industry averages.",
+        copy: "We ship the stacks we recommend. Estimates come from having done the work, not from a spreadsheet of industry averages.",
       },
       {
         title: "Costs modelled, not hand-waved",
@@ -2027,7 +2027,7 @@ const apiDevelopment: ServicePageContent = {
     highlight: "Nobody changed anything.",
     intro:
       "Integrations rarely fail loudly. They drift: a field is renamed, a rate limit tightens, a webhook is retried, and the mismatch surfaces weeks later as bad data nobody can trace.",
-    listTitle: "The problems I get called in to fix:",
+    listTitle: "The problems we get called in to fix:",
     items: [
       {
         title: "No contract, so both sides guessed",
@@ -2051,7 +2051,7 @@ const apiDevelopment: ServicePageContent = {
       },
     ],
     closing:
-      "I design the contract first, generate types and documentation from it, make every write idempotent and every failure observable, and version the API so a change can ship without breaking whoever integrated last quarter.",
+      "We design the contract first, generate types and documentation from it, make every write idempotent and every failure observable, and version the API so a change can ship without breaking whoever integrated last quarter.",
     image: `${IMG}/ai-integration.jpg`,
     imageAlt:
       "Engineer reviewing API request logs and integration traffic between systems",
@@ -2211,7 +2211,7 @@ const apiDevelopment: ServicePageContent = {
     title: "The pieces that make an integration dependable",
     highlight: "an integration dependable",
     intro:
-      "These are the components I build on almost every API engagement, and the ones missing from most of the integrations I am asked to repair.",
+      "These are the components we build on almost every API engagement, and the ones missing from most of the integrations we are asked to repair.",
     items: [
       {
         title: "A contract that generates everything else",
@@ -2293,10 +2293,10 @@ const apiDevelopment: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real integrations. Real systems.",
-    title: "API and integration work I have shipped",
-    highlight: "I have shipped",
+    title: "API and integration work we have shipped",
+    highlight: "we have shipped",
     intro:
-      "ERP hubs, workflow APIs, and the plumbing behind them. Problem, solution, and my role on every build.",
+      "ERP hubs, workflow APIs, and the plumbing behind them. Problem, solution, and our role on every build.",
   },
   industries: {
     eyebrow: "Where these APIs run",
@@ -2412,7 +2412,7 @@ const apiDevelopment: ServicePageContent = {
     ],
   },
   why: {
-    eyebrow: "Why work with me",
+    eyebrow: "Why work with us",
     title: "APIs written for the engineer who inherits them",
     highlight: "the engineer who inherits them",
     intro:
@@ -2432,7 +2432,7 @@ const apiDevelopment: ServicePageContent = {
       },
       {
         title: "Built for handover",
-        copy: "Conventional structure, generated docs, and a Postman collection. Your next engineer does not need me to explain it.",
+        copy: "Conventional structure, generated docs, and a Postman collection. Your next engineer does not need us to explain it.",
       },
     ],
     stats: [
@@ -2492,8 +2492,8 @@ const generativeAi: ServicePageContent = {
     title: "The demo works. Production is a different problem.",
     highlight: "Production is a different problem.",
     intro:
-      "Almost every stalled generative AI project I have looked at failed for the same handful of reasons, and none of them were about model quality.",
-    listTitle: "The problems I get called in to fix:",
+      "Almost every stalled generative AI project we have looked at failed for the same handful of reasons, and none of them were about model quality.",
+    listTitle: "The problems we get called in to fix:",
     items: [
       {
         title: "No evaluation, so no way to tell if it got worse",
@@ -2517,7 +2517,7 @@ const generativeAi: ServicePageContent = {
       },
     ],
     closing:
-      "I build the opposite: a scored evaluation set before launch, citations on every retrieved answer, a token cost model, tool permissions scoped per action, and approval gates on anything irreversible — so the system can be trusted with real work rather than demoed to a board.",
+      "We build the opposite: a scored evaluation set before launch, citations on every retrieved answer, a token cost model, tool permissions scoped per action, and approval gates on anything irreversible — so the system can be trusted with real work rather than demoed to a board.",
     image: `${IMG}/genai-human-robot-desk.png`,
     imageAlt:
       "Team reviewing generative AI output alongside an AI assistant at a desk",
@@ -2612,7 +2612,7 @@ const generativeAi: ServicePageContent = {
     title: "The layers where accuracy is won or lost",
     highlight: "accuracy is won or lost",
     intro:
-      "I stay on mainstream, well-maintained tooling so the system is still supportable in three years, by someone who is not me.",
+      "We stay on mainstream, well-maintained tooling so the system is still supportable in three years, by someone who is not us.",
     groups: [
       {
         name: "Models & providers",
@@ -2758,10 +2758,10 @@ const generativeAi: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real systems. Real data.",
-    title: "Generative AI work I have shipped",
-    highlight: "I have shipped",
+    title: "Generative AI work we have shipped",
+    highlight: "we have shipped",
     intro:
-      "Assistants, retrieval systems, and agent workflows running against real content. Problem, solution, and my role on each.",
+      "Assistants, retrieval systems, and agent workflows running against real content. Problem, solution, and our role on each.",
   },
   industries: {
     eyebrow: "Where these systems run",
@@ -2877,7 +2877,7 @@ const generativeAi: ServicePageContent = {
     ],
   },
   why: {
-    eyebrow: "Why work with me",
+    eyebrow: "Why work with us",
     title: "GenAI systems that keep working after the launch post",
     highlight: "after the launch post",
     intro:
@@ -2958,7 +2958,7 @@ const ragChatbot: ServicePageContent = {
     title: "The problem was never the model. It was the retrieval.",
     highlight: "It was the retrieval.",
     intro:
-      "Nearly every abandoned internal chatbot I have been asked to look at failed in one of these five ways, and none of them are fixed by switching to a better model.",
+      "Nearly every abandoned internal chatbot we have been asked to look at failed in one of these five ways, and none of them are fixed by switching to a better model.",
     listTitle: "What actually goes wrong:",
     items: [
       {
@@ -2983,7 +2983,7 @@ const ragChatbot: ServicePageContent = {
       },
     ],
     closing:
-      "I build the opposite: ingestion tuned per source type, hybrid retrieval with re-ranking, citations on every answer, a scored evaluation set written before the bot exists, and a confidence floor that escalates to a human rather than inventing an answer.",
+      "We build the opposite: ingestion tuned per source type, hybrid retrieval with re-ranking, citations on every answer, a scored evaluation set written before the bot exists, and a confidence floor that escalates to a human rather than inventing an answer.",
     image: `${IMG}/rag-as-a-service.jpg`,
     imageAlt:
       "A retrieval pipeline turning company documents into citation-backed answers",
@@ -3068,7 +3068,7 @@ const ragChatbot: ServicePageContent = {
     title: "Retrieval quality is the whole game",
     highlight: "the whole game",
     intro:
-      "Model choice matters less than most teams expect. Almost every quality gap I have closed on a RAG system was closed in the retrieval layer.",
+      "Model choice matters less than most teams expect. Almost every quality gap we have closed on a RAG system was closed in the retrieval layer.",
     groups: [
       {
         name: "Retrieval & indexing",
@@ -3210,10 +3210,10 @@ const ragChatbot: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real corpora. Real questions.",
-    title: "Retrieval systems I have shipped",
-    highlight: "I have shipped",
+    title: "Retrieval systems we have shipped",
+    highlight: "we have shipped",
     intro:
-      "Assistants running against real help centres, ticket histories, and product content. Problem, architecture, and my role on each.",
+      "Assistants running against real help centres, ticket histories, and product content. Problem, architecture, and our role on each.",
   },
   industries: {
     eyebrow: "Where these bots run",
@@ -3329,7 +3329,7 @@ const ragChatbot: ServicePageContent = {
     ],
   },
   why: {
-    eyebrow: "Why work with me",
+    eyebrow: "Why work with us",
     title: "A bot your team still trusts in month three",
     highlight: "still trusts in month three",
     intro:
@@ -3361,7 +3361,7 @@ const ragChatbot: ServicePageContent = {
   },
   bottomCta: {
     title: "Have a knowledge base your team keeps re-reading by hand?",
-    copy: "Tell me what it contains and the questions people keep asking it. You will get an honest read on whether retrieval can answer them today, what content would need writing first, and roughly what the build looks like.",
+    copy: "Tell us what it contains and the questions people keep asking it. You will get an honest read on whether retrieval can answer them today, what content would need writing first, and roughly what the build looks like.",
     label: "Talk about your RAG chatbot",
   },
 };
@@ -3434,7 +3434,7 @@ const voiceAgents: ServicePageContent = {
       },
     ],
     closing:
-      "I build against the opposite constraints: a latency budget set before the architecture, barge-in support so the caller can interrupt, tool calling into the systems that make the call useful, warm transfer with the transcript attached, and per-call tracing from the first production call.",
+      "We build against the opposite constraints: a latency budget set before the architecture, barge-in support so the caller can interrupt, tool calling into the systems that make the call useful, warm transfer with the transcript attached, and per-call tracing from the first production call.",
     image: `${IMG}/voice-assistant-services.jpg`,
     imageAlt:
       "A voice AI agent handling a live customer call while acting on backend systems",
@@ -3660,10 +3660,10 @@ const voiceAgents: ServicePageContent = {
   ],
   work: {
     eyebrow: "Conversational systems in production",
-    title: "Agent work I have shipped",
-    highlight: "I have shipped",
+    title: "Agent work we have shipped",
+    highlight: "we have shipped",
     intro:
-      "Assistants and autonomous agents running against real queues, real tools, and real escalation paths. Problem, architecture, and my role on each.",
+      "Assistants and autonomous agents running against real queues, real tools, and real escalation paths. Problem, architecture, and our role on each.",
   },
   industries: {
     eyebrow: "Where voice agents earn their place",
@@ -3682,7 +3682,7 @@ const voiceAgents: ServicePageContent = {
           "Outbound reminder calls",
         ],
         image: `${IMG}/voice-appointments-zara.png`,
-        alt: "Zara, the AI voice receptionist I built, booking appointments through a live Google Calendar integration",
+        alt: "Zara, the AI voice receptionist we built, booking appointments through a live Google Calendar integration",
       },
       {
         name: "Customer support & order status",
@@ -3779,7 +3779,7 @@ const voiceAgents: ServicePageContent = {
     ],
   },
   why: {
-    eyebrow: "Why work with me",
+    eyebrow: "Why work with us",
     title: "Voice agents that survive contact with real callers",
     highlight: "real callers",
     intro:
@@ -3811,7 +3811,7 @@ const voiceAgents: ServicePageContent = {
   },
   bottomCta: {
     title: "Have a phone line eating hours that nobody enjoys?",
-    copy: "Tell me what the calls are and what a good outcome looks like. You will get an honest read on which call types a voice agent can take today, which ones it should not, and what the build looks like.",
+    copy: "Tell us what the calls are and what a good outcome looks like. You will get an honest read on which call types a voice agent can take today, which ones it should not, and what the build looks like.",
     label: "Talk about your voice agent",
   },
 };

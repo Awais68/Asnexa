@@ -370,6 +370,8 @@ export type ServiceDetail = {
 export const serviceDetails: ServiceDetail[] = [
   {
     slug: "ai-agent-development",
+    seoDescription:
+      "Digital FTEs are AI employees that own a role end to end. We build them on OpenAI Agents SDK, LangGraph and n8n, scoped, permissioned and supervised.",
     title: "Digital FTE (AI Employee) Development",
     subtitle: "Transform How You Work with AI Employees That Never Sleep",
     description:
@@ -474,10 +476,12 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "custom-agents-automation",
+    seoDescription:
+      "Task-specific AI agents and automations wired into the tools you already use, from n8n workflows to bespoke agents, so routine work runs on its own.",
     title: "Custom Agents & Automation",
     subtitle: "Your Workflows, Running Themselves",
     description:
-      "Task-specific agents and automations wired into the tools you already use. From n8n workflows to bespoke agents, I connect the moving parts of your business so routine work happens without anyone touching it.",
+      "Task-specific agents and automations wired into the tools you already use. From n8n workflows to bespoke agents, we connect the moving parts of your business so routine work happens without anyone touching it.",
     icon: "workflow",
     accent: "blue",
     included: [
@@ -562,16 +566,18 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         q: "What if a workflow breaks?",
-        a: "Every automation ships with retries and alerting, so a failure reaches me before it reaches your customer. Retainer clients get priority on fixes.",
+        a: "Every automation ships with retries and alerting, so a failure reaches us before it reaches your customer. Retainer clients get priority on fixes.",
       },
       {
         q: "Can you work with my existing n8n setup?",
-        a: "Yes. I can extend your existing instance or stand up a new one, whichever is cleaner for your setup.",
+        a: "Yes. We can extend your existing instance or stand up a new one, whichever is cleaner for your setup.",
       },
     ],
   },
   {
     slug: "nextjs-saas-development",
+    seoDescription:
+      "Full-stack SaaS built with Next.js and TypeScript, from MVP to production. You approve a written spec before any code, then we ship on maintainable infra.",
     title: "Next.js SaaS Development",
     subtitle: "Production SaaS, Spec-First",
     description:
@@ -671,6 +677,8 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "cms-ecommerce",
+    seoDescription:
+      "Custom storefronts and headless CMS builds shaped around how your business runs: fast, performance-tuned commerce your team can edit without code.",
     title: "CMS & E-commerce",
     subtitle: "Storefronts Built Around Your Business",
     description:
@@ -751,11 +759,11 @@ export const serviceDetails: ServiceDetail[] = [
     faqs: [
       {
         q: "Which CMS do you use?",
-        a: "Usually Sanity, though I can work with whichever headless CMS your team already knows.",
+        a: "Usually Sanity, though we can work with whichever headless CMS your team already knows.",
       },
       {
         q: "Can my team edit content themselves?",
-        a: "Yes. That is the point of a headless CMS, and I set up editing workflows your non-technical team can use without a developer.",
+        a: "Yes. That is the point of a headless CMS, and we set up editing workflows your non-technical team can use without a developer.",
       },
       {
         q: "Do you migrate from an existing store?",
@@ -765,6 +773,8 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "technical-consulting-mvp",
+    seoDescription:
+      "Spec-first technical consulting, architecture reviews and rapid MVP builds for early-stage products: a clear plan and a working MVP before a full build.",
     title: "Technical Consulting & MVP",
     subtitle: "From Idea to Validated Build",
     description:
@@ -790,7 +800,7 @@ export const serviceDetails: ServiceDetail[] = [
       {
         title: "Review",
         description:
-          "I assess the current state, market, and technical options.",
+          "We assess the current state, market, and technical options.",
       },
       {
         title: "Spec",
@@ -847,7 +857,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         q: "Do you build the MVP yourself?",
-        a: "Yes. MVP sprints are built by me directly against the approved spec.",
+        a: "Yes. MVP sprints are built by our engineers directly against the approved spec.",
       },
       {
         q: "Can this roll into a full build?",
@@ -857,6 +867,8 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "api-development-integration",
+    seoDescription:
+      "REST and GraphQL APIs, third-party integrations and webhooks that connect your product to the tools your users rely on, documented and built to last.",
     title: "API Development & Integration",
     subtitle: "Connect Everything, Cleanly",
     description:
@@ -938,7 +950,7 @@ export const serviceDetails: ServiceDetail[] = [
     faqs: [
       {
         q: "REST or GraphQL?",
-        a: "It depends on who consumes it. I recommend one or the other after looking at how the API will actually be used.",
+        a: "It depends on who consumes it. We recommend one or the other after looking at how the API will actually be used.",
       },
       {
         q: "Do you document the API?",
@@ -952,10 +964,12 @@ export const serviceDetails: ServiceDetail[] = [
 },
 {
   slug: "generative-ai-development",
+  seoDescription:
+    "Custom LLM applications, RAG systems and multi-agent workflows built for production, each starting from a written spec of what it will and won't do.",
   title: "Generative AI Development",
   subtitle: "Custom LLM Applications & RAG Systems for Production",
   description:
-    "Custom LLM applications, RAG systems, and AI-powered products built for production. From fine-tuned models to multi-agent workflows, I build generative AI systems that solve real business problems, not demos. Every engagement starts with a written spec so you know exactly what the system will and won't do before a line of code exists.",
+    "Custom LLM applications, RAG systems, and AI-powered products built for production. From fine-tuned models to multi-agent workflows, we build generative AI systems that solve real business problems, not demos. Every engagement starts with a written spec so you know exactly what the system will and won't do before a line of code exists.",
   icon: "sparkles",
   accent: "emerald",
   included: [
@@ -1043,7 +1057,7 @@ export const serviceDetails: ServiceDetail[] = [
   faqs: [
     {
       q: "Do you fine-tune models or just use APIs?",
-      a: "Both. For most use cases, RAG with strong prompts and evals outperforms fine-tuning at lower cost. I'll recommend the right approach after discovery.",
+      a: "Both. For most use cases, RAG with strong prompts and evals outperforms fine-tuning at lower cost. We'll recommend the right approach after discovery.",
     },
     {
       q: "How do you handle hallucinations and accuracy?",
@@ -1051,7 +1065,7 @@ export const serviceDetails: ServiceDetail[] = [
     },
     {
       q: "Can you work with my private/on-prem data?",
-      a: "Yes. I architect for private deployment (VPC, on-prem, or edge) using open-source models (Llama, Mistral) or private endpoints for proprietary models.",
+      a: "Yes. We architect for private deployment (VPC, on-prem, or edge) using open-source models (Llama, Mistral) or private endpoints for proprietary models.",
     },
     {
       q: "What's the difference between this and the AI Agent service?",
@@ -1277,7 +1291,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         q: "Which languages does it handle?",
-        a: "English out of the box, plus other languages the chosen speech and model providers support. I have specifically worked on Urdu and Roman Urdu handling, which most default configurations get wrong.",
+        a: "English out of the box, plus other languages the chosen speech and model providers support. We have specifically worked on Urdu and Roman Urdu handling, which most default configurations get wrong.",
       },
       {
         q: "Do I need a new phone number?",
@@ -1292,7 +1306,7 @@ export const process = [
     step: "01",
     title: "Discovery",
     description:
-      "We discuss your project, goals, and constraints. I give you honest technical options, not a sales pitch.",
+      "We discuss your project, goals, and constraints. You get honest technical options, not a sales pitch.",
   },
   {
     step: "02",
@@ -1310,7 +1324,7 @@ export const process = [
     step: "04",
     title: "Delivery",
     description:
-      "Deployed, tested, and handed off with documentation, so your team isn't locked to me.",
+      "Deployed, tested, and handed off with documentation, so your team isn't locked to us.",
   },
 ];
 
@@ -1737,35 +1751,35 @@ export const testimonials: Testimonial[] = [
 export const faqs = [
   {
     q: "What services do you offer?",
-    a: "I'm a Full-Stack Developer and Agentic AI Engineer, and my work splits into two lanes: AI systems and web products. I build Digital FTEs (autonomous AI employees), custom agents and workflow automation, Next.js SaaS applications, CMS and e-commerce storefronts, and APIs and integrations, plus technical consulting and MVP builds. Every engagement starts with a written spec you approve before any code is written.",
+    a: "AsNexa Technologies is an applied AI studio, and our work splits into two lanes: AI systems and web products. We build Digital FTEs (autonomous AI employees), custom agents and workflow automation, Next.js SaaS applications, CMS and e-commerce storefronts, and APIs and integrations, plus technical consulting and MVP builds. Every engagement starts with a written spec you approve before any code is written.",
   },
   {
     q: "What is your tech stack?",
-    a: "I build end to end with Next.js, React, and TypeScript, using Tailwind CSS for interfaces, Node.js and Python for backend and AI work, and PostgreSQL or MongoDB for data. For AI agents I work with the OpenAI Agents SDK, RAG and vector search, and I deploy on Docker, AWS, Vercel, and similar infrastructure.",
+    a: "We build end to end with Next.js, React, and TypeScript, using Tailwind CSS for interfaces, Node.js and Python for backend and AI work, and PostgreSQL or MongoDB for data. For AI agents we work with the OpenAI Agents SDK, RAG and vector search, and we deploy on Docker, AWS, Vercel, and similar infrastructure.",
   },
   {
     q: "Do you work with international clients?",
-    a: "Yes. I work remotely with clients worldwide. I've shipped production applications for UK-based clients in fully remote, cross-functional teams, and I currently build AI agents for international teams. I handle time-zone differences with a few overlapping hours and clear async updates.",
+    a: "Yes. We work remotely with clients worldwide. We have shipped production applications for UK-based clients in fully remote, cross-functional teams, and we build AI agents for international teams today. We handle time-zone differences with a few overlapping hours and clear async updates.",
   },
   {
     q: "What is your typical project process?",
-    a: "Every engagement follows the same four steps: Discovery, Specification, Development, and Delivery. We start with a call to understand your goals and constraints, then I write a detailed spec covering features, data model, edge cases, and success criteria, which you approve before any code exists. Development runs against that approved spec with regular check-ins, and delivery includes deployed, tested code and documentation.",
+    a: "Every engagement follows the same four steps: Discovery, Specification, Development, and Delivery. We start with a call to understand your goals and constraints, then we write a detailed spec covering features, data model, edge cases, and success criteria, which you approve before any code exists. Development runs against that approved spec with regular check-ins, and delivery includes deployed, tested code and documentation.",
   },
   {
     q: "How long does a project usually take?",
-    a: "It depends on scope, but typical timelines are 1–3 weeks for an automation or integration, 2–6 weeks for an AI agent, 4–6 weeks for a SaaS MVP, and 8–12 weeks for a full production SaaS. The spec stage is what keeps timelines honest. Once we agree on scope, I commit to a firm delivery date.",
+    a: "It depends on scope, but typical timelines are 1–3 weeks for an automation or integration, 2–6 weeks for an AI agent, 4–6 weeks for a SaaS MVP, and 8–12 weeks for a full production SaaS. The spec stage is what keeps timelines honest. Once we agree on scope, we commit to a firm delivery date.",
   },
   {
     q: "Do you provide ongoing support and maintenance?",
-    a: "Yes. Most projects ship with a support window, and I offer retainer plans for ongoing development, maintenance, monitoring, and new features. For AI agents specifically, a retainer is usually the right fit, because agents are live systems that need continuous tuning and oversight rather than a one-time handoff.",
+    a: "Yes. Most projects ship with a support window, and we offer retainer plans for ongoing development, maintenance, monitoring, and new features. For AI agents specifically, a retainer is usually the right fit, because agents are live systems that need continuous tuning and oversight rather than a one-time handoff.",
   },
   {
-    q: "Are you available for full-time or contract roles?",
-    a: "I currently take on contract projects and retainers, and I'm open to senior contract or full-time roles when the scope and timezone fit, particularly roles that combine AI agent engineering with full-stack product work. I work as an Agentic AI Engineer while running client projects through my agency, ASNEXA Technologies.",
+    q: "Do you take on fixed-scope projects and retainers?",
+    a: "Both. We take on fixed-scope builds against an approved spec, and monthly retainers for systems that need ongoing tuning, monitoring and new features. AsNexa Technologies is an applied AI studio founded by Awais Niaz, who leads the engineering on every engagement.",
   },
   {
-    q: "How can someone hire you?",
-    a: "The fastest way is to message me through the contact page, and I reply within 24 hours. From there we book a short discovery call, I write a spec, and you approve it before any code is written. You can also email me at asnexatechnologies@gmail.com or message me on LinkedIn.",
+    q: "How do we start a project with you?",
+    a: "The fastest way is to send us a message through the contact page; we reply within 1 business day. From there we book a short discovery call, we write a spec, and you approve it before any code is written. You can also email us at asnexatechnologies@gmail.com.",
   },
 ];
 
@@ -2252,7 +2266,7 @@ export const skillsDetailed = [
 
 // EDIT ME: the scramble-in statement shown between the hero and comparison table.
 export const heroStatement =
-  "Most agencies sell hours. I ship systems that keep working after everyone logs off.";
+  "Most agencies sell hours. We ship systems that keep working after everyone logs off.";
 
 // EDIT ME: the icon-chip grid at the top of /skills. `icon` maps to lucide via
 // iconMap in src/lib/icons.ts; `tint` picks a brand-ish tile background.

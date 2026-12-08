@@ -10,7 +10,7 @@ export function WhatsDifferent() {
     <section className="py-24">
       <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-10">
         <SectionHeading
-          eyebrow="Why work with me"
+          eyebrow="Why work with us"
           title="What's Different"
           gradientWord="Different"
           description="How a spec-driven, AI-first approach changes what you get out of an engagement."

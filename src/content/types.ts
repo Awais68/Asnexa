@@ -86,11 +86,11 @@ export interface Industry {
   palette: { from: string; to: string; accent: string };
   futureRoute: `/industries/${string}`;
   /** The page's H1. Must name the industry, e.g. "AI Lead Follow-Up for Real Estate". */
-  h1?: string;
+  h1: string;
   /** Page part of <title>; the layout template appends the brand. 8–43 chars. */
-  metaTitle?: string;
+  metaTitle: string;
   /** Meta description, 120–160 chars. */
-  seoDescription?: string;
+  seoDescription: string;
   /** Rich detail-page content. */
   headline?: string;
   subhead?: string;

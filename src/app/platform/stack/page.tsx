@@ -16,7 +16,7 @@ import { Technology } from "@/components/sections/Technology";
 const pageTitle = "Technology Stack";
 const title = `${pageTitle} | ${company.name}`;
 const description =
-  "The tools AsNexa Technologies builds with, grouped by the job each one does: agent frameworks and LLMs, retrieval and data, web and mobile, infrastructure. Chosen per project, not collected.";
+  "The tools AsNexa Technologies builds with, grouped by job: agent frameworks and LLMs, retrieval and data, web and mobile, and infrastructure.";
 
 export const metadata: Metadata = {
   title: pageTitle,

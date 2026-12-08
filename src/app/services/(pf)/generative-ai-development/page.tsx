@@ -9,14 +9,13 @@ import { breadcrumbNode, graph, serviceNode } from "@/pf/lib/schema";
 
 const PATH = "/services/generative-ai-development";
 
+const service = serviceDetails.find((s) => s.slug === "generative-ai-development")!;
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Generative AI Development",
-  description:
-    "Custom LLM applications, RAG systems, and AI-powered products built for production. From fine-tuned models to multi-agent workflows, all spec-driven GenAI development.",
+  description: service.seoDescription ?? service.description,
   path: PATH,
 });
-
-const service = serviceDetails.find((s) => s.slug === "generative-ai-development")!;
 const content = getServicePage("generative-ai-development")!;
 
 // No pricing is rendered on this page, so the schema carries no offers.

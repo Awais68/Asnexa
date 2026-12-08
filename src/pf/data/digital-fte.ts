@@ -54,7 +54,7 @@ export const fteProblem = {
   eyebrow: "Where the payroll hours actually go",
   title: "Your team is not slow. The handoffs are.",
   description:
-    "Every operations team I have looked at loses the same hours in the same four places, and none of them are the part of the job you hired that person for.",
+    "Every operations team we have looked at loses the same hours in the same four places, and none of them are the part of the job you hired that person for.",
   image: "/agentic-ai/enterprise-ai-strategy.jpg",
   imageAlt:
     "An operations team standing over a connected map of the systems their work passes between",
@@ -150,7 +150,7 @@ export const fteLoop = {
 export const fteEngineering = {
   eyebrow: "How it is actually engineered",
   title: "Loop, harness, and graph engineering: the three layers that decide reliability",
-  copy: "Picking a good model is the easy part, and it is not where agents fail. What separates a demo from something an operations lead will sign off on is the engineering around the model: how often it is allowed to think again, what it is handed and what it may touch, and whether its control flow is written down or improvised. These are the three layers I build every Digital FTE on.",
+  copy: "Picking a good model is the easy part, and it is not where agents fail. What separates a demo from something an operations lead will sign off on is the engineering around the model: how often it is allowed to think again, what it is handed and what it may touch, and whether its control flow is written down or improvised. These are the three layers we build every Digital FTE on.",
   image: "/agentic-ai/hero-agent-graph.jpg",
   imageAlt:
     "A branching agent graph showing steps, conditions, and state moving between them",
@@ -175,7 +175,7 @@ export const fteEngineering = {
       image: "/engineering/harness-engineering.jpg",
       imageAlt:
         "Diagram contrasting prompt engineering, context engineering, and harness engineering",
-      copy: "The harness is everything that is not the model: which records get assembled into context, what the tool schemas look like, which credentials the call runs under, how the output is validated before it is trusted, and what gets written to the trace. Most production failures I have debugged were harness failures (a stale record, a loose tool contract, an unvalidated field) rather than reasoning failures.",
+      copy: "The harness is everything that is not the model: which records get assembled into context, what the tool schemas look like, which credentials the call runs under, how the output is validated before it is trusted, and what gets written to the trace. Most production failures we have debugged were harness failures (a stale record, a loose tool contract, an unvalidated field) rather than reasoning failures.",
       points: [
         "Context assembled from systems of record, not pasted history",
         "Typed tool schemas with validation on the way in and the way out",
@@ -373,7 +373,7 @@ export const fteIndustries = {
 
 export const fteStack = {
   title: "The runtime behind the role",
-  copy: "Chosen for boring reasons: everything here is something I have run in production and can hand over without a translation layer.",
+  copy: "Chosen for boring reasons: everything here is something we have run in production and can hand over without a translation layer.",
   image: "/agentic-ai/agent-runtime-infra.jpg",
   imageAlt:
     "Server infrastructure running the agent runtime behind the role",
@@ -473,7 +473,7 @@ export const fteDifferentiators = [
     copy: "Codebase, prompts, evaluation set, and infrastructure access hand over on delivery. No vendor lock, no black box.",
   },
   {
-    title: "I will tell you when it is the wrong answer",
+    title: "We will tell you when it is the wrong answer",
     copy: "If a scheduled job, a better form, or a smaller script solves your problem, you hear that on the first call rather than after the invoice.",
   },
 ];
@@ -507,7 +507,7 @@ export const fteFaqs = [
   },
   {
     q: "Do I own the agent when it is delivered?",
-    a: "Yes. You own the full codebase, prompts, evaluation set, and infrastructure access on delivery. The system keeps running whether or not I am on the call.",
+    a: "Yes. You own the full codebase, prompts, evaluation set, and infrastructure access on delivery. The system keeps running whether or not we are on the call.",
   },
   {
     q: "Does my data leave my environment?",
@@ -527,6 +527,6 @@ export const fteFaqs = [
   },
   {
     q: "What if the workflow does not justify an agent?",
-    a: "Then I say so on the first call. Some problems are a scheduled job, a better form, or a fixed integration. I would rather lose the scope than sell an agent that cannot pay for itself.",
+    a: "Then we say so on the first call. Some problems are a scheduled job, a better form, or a fixed integration. We would rather lose the scope than sell an agent that cannot pay for itself.",
   },
 ];

@@ -33,7 +33,7 @@ import {
 const pageTitle = "Insights";
 const title = `${pageTitle} | ${company.name}`;
 const description =
-  "Long, specific writing on evaluation sets, retrieval failures, refusal design, voice handoffs and what a resolved case actually costs — from the people doing the engineering.";
+  "Specific writing on evaluation sets, retrieval failures, refusal design, voice handoffs and what a resolved case costs, from the engineers doing the work.";
 
 export const metadata: Metadata = {
   title: pageTitle,

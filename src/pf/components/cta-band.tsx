@@ -7,7 +7,7 @@ import { Reveal } from "@/pf/components/reveal";
 
 /**
  * "Ready to Start Your Project?" CTA band, reused across the /services overview page
- * and every /services/[slug] detail page. Book my Free Consultation + Email Me.
+ * and every /services/[slug] detail page. Book a Free Consultation + Email Us.
  */
 export function CtaBand({
   heading = "Ready to Start Your Project?",
@@ -42,14 +42,14 @@ export function CtaBand({
         <Reveal delay={0.1}>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link href="/contact" className={buttonVariants({ size: "lg" })}>
-              Book my Free Consultation
+              Book a Free Consultation
             </Link>
             <a
               href={`mailto:${profile.email}?subject=Project%20Inquiry&body=Hi%20AsNexa%20team%2C%0A%0A`}
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               <Mail className="h-4 w-4" />
-              Email Me
+              Email Us
             </a>
           </div>
         </Reveal>

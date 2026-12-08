@@ -165,7 +165,7 @@ function CtaButtons({ label }: { label: string }) {
         className={buttonVariants({ variant: "outline", size: "lg" })}
       >
         <Mail className="h-4 w-4" />
-        Email me
+        Email us
       </a>
     </div>
   );

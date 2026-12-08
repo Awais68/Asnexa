@@ -6,6 +6,8 @@
  * those as labelled-but-inert items with a "Soon" badge rather than linking
  * into a 404 — so the map can be complete long before all 30+ pages are.
  */
+import { industries } from "@/content/industries";
+
 export interface SiteLink {
   label: string;
   href: string;
@@ -168,6 +170,9 @@ export const footerColumns: SiteGroup[] = [
       { label: "AI Voice Agents", href: "/services/ai-voice-agents", ready: true },
       { label: "RAG Chatbots", href: "/services/rag-chatbots", ready: true },
       { label: "Web Development", href: "/services/nextjs-saas-development", ready: true },
+      { label: "Generative AI Development", href: "/services/generative-ai-development", ready: true },
+      { label: "CMS & E-commerce", href: "/services/cms-ecommerce", ready: true },
+      { label: "API Development & Integration", href: "/services/api-development-integration", ready: true },
       { label: "All services", href: "/services", ready: true },
     ],
   },
@@ -182,14 +187,9 @@ export const footerColumns: SiteGroup[] = [
     ],
   },
   {
+    // Every industry page, so each one is linked from every page of the site.
     heading: "Industries",
-    links: [
-      { label: "Healthcare", href: "/industries/healthcare" },
-      { label: "Financial Services", href: "/industries/finance" },
-      { label: "Manufacturing", href: "/industries/manufacturing" },
-      { label: "Transportation & Logistics", href: "/industries/transportation" },
-      { label: "Retail & E-commerce", href: "/industries/retail" },
-    ],
+    links: industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}`, ready: true })),
   },
   {
     heading: "Work & writing",
@@ -198,6 +198,7 @@ export const footerColumns: SiteGroup[] = [
       { label: "Case Studies", href: "/case-studies", ready: true },
       { label: "Blog", href: "/blog", ready: true },
       { label: "Skills & Stack", href: "/skills", ready: true },
+      { label: "Platform stack", href: "/platform/stack", ready: true },
       { label: "Case snapshots", href: "/work", ready: true },
     ],
   },

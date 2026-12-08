@@ -20,8 +20,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const PROMISES = [
   {
     icon: Clock3,
-    title: "Reply in one business day",
-    body: "Every message is read by me, not a funnel. You get a real answer, including when the honest answer is “this isn't a fit”.",
+    title: "Reply within 1 business day",
+    body: "Every message is read by a person on our team, not a funnel. You get a real answer, including when the honest answer is “this isn't a fit”.",
   },
   {
     icon: FileText,
@@ -31,7 +31,7 @@ const PROMISES = [
   {
     icon: ShieldCheck,
     title: "No pitch deck, no lock-in",
-    body: "The consultation is 30 minutes of scoping. If an off-the-shelf tool solves it cheaper, I will tell you that instead of selling a build.",
+    body: "The consultation is 30 minutes of scoping. If an off-the-shelf tool solves it cheaper, we will tell you that instead of selling a build.",
   },
 ];
 
@@ -92,7 +92,7 @@ function IntroPanel() {
       </span>
 
       <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
-        Book my Free
+        Book a Free
         <br />
         <span className="text-[var(--color-accent)]">Consultation</span>
       </h1>
@@ -100,7 +100,7 @@ function IntroPanel() {
       <p className="mt-6 max-w-lg text-base leading-relaxed text-[var(--color-text-muted)]">
         Thirty minutes to work out what should be automated, what it realistically
         costs, and whether AI is even the right answer for it. No slides, no
-        obligation. You leave with a plan whether or not you hire me.
+        obligation. You leave with a plan whether or not you hire us.
       </p>
 
       <LocalTime />
@@ -108,7 +108,7 @@ function IntroPanel() {
       {/* Direct channels, for people who would rather skip the form */}
       <div className="mt-10">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-text-faint)]">
-          Or reach me directly
+          Or reach us directly
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <ChannelCard
@@ -294,7 +294,7 @@ function ConsultationForm() {
                 Request received
               </h2>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--color-text-muted)]">
-                I&apos;ll reply to your email within one business day with a
+                We&apos;ll reply to your email within 1 business day with a
                 couple of time slots and a first read on the problem.
               </p>
               <button
@@ -429,7 +429,7 @@ function ConsultationForm() {
                       </>
                     ) : (
                       <>
-                        Book my Free Consultation
+                        Book a Free Consultation
                         <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </>
                     )}

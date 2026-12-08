@@ -10,14 +10,13 @@ import { breadcrumbNode, graph, offersFromTiers, serviceNode } from "@/pf/lib/sc
 
 const PATH = "/services/ai-agent-development";
 
+const service = serviceDetails.find((s) => s.slug === "ai-agent-development")!;
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Digital FTE (AI Employee) Development",
-  description:
-    "Digital FTEs are AI employees that own a role end to end. They observe, decide, act in your systems, and log every step. Scoped, permissioned, and supervised builds on OpenAI Agents SDK, LangGraph, and n8n.",
+  description: service.seoDescription ?? service.description,
   path: PATH,
 });
-
-const service = serviceDetails.find((s) => s.slug === "ai-agent-development")!;
 
 // The pricing tiers render on this page (DigitalFtePageContent), so the
 // offers match what a visitor sees.

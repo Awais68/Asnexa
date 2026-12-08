@@ -8,6 +8,10 @@ import { IndustryDetail } from "@/components/IndustryDetail";
 import { HeroSection } from "@/components/archetypes";
 import { industryHero } from "@/content/hero";
 import type { HeroContent } from "@/components/archetypes/types";
+import { serviceBySlug } from "@/content/services";
+import { SERVICE_SLUG_REDIRECTS } from "@/pf/lib/service-redirects";
+import { breadcrumbNode, graph, serviceNode } from "@/pf/lib/schema";
+import { LdScript } from "@/pf/components/JsonLd";
 
 const aliases: Record<string, string> = {
   "financial-services": "finance",
@@ -30,15 +34,15 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   const { slug } = await params;
   const ind = resolveIndustry(slug);
   if (!ind) return {};
-  const desc = ind.headline ?? `${ind.useCase.title}: ${ind.useCase.description}`;
+  const desc = ind.seoDescription;
   return {
     // The layout's title template appends the brand.
-    title: ind.name,
+    title: ind.metaTitle,
     description: desc,
     alternates: { canonical: `/industries/${ind.slug}` },
     openGraph: {
       url: `/industries/${ind.slug}`,
-      title: `${ind.name} | ${company.name}`,
+      title: `${ind.metaTitle} | ${company.name}`,
       description: desc,
     },
   };
@@ -55,15 +59,48 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
      show the same silhouette. */
   const hero: HeroContent = {
     eyebrow: `Industry / ${ind.name}`,
-    titleLines: [ind.headline ?? ind.useCase.title],
-    lead: ind.subhead ?? ind.useCase.description,
+    // The H1 names the industry; the tagline leads the paragraph under it.
+    titleLines: [ind.h1],
+    lead: [ind.headline, ind.subhead ?? ind.useCase.description].filter(Boolean).join(" "),
     primary: { label: "Start a project", href: "/#start" },
     secondary: { label: "Explore capabilities", href: "#capabilities" },
     media: industryHero(ind.slug),
   };
 
+  const path = `/industries/${ind.slug}`;
+  const related = ind.services
+    .map((slug) => serviceBySlug(SERVICE_SLUG_REDIRECTS[slug] ?? slug))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const jsonLd = graph(
+    serviceNode({
+      path,
+      name: ind.h1,
+      description: `${ind.useCase.title}: ${ind.useCase.description}`,
+      serviceType: related.map((s) => s.name).join(", ") || "Applied AI",
+      audience: `${ind.name} businesses`,
+      extra: {
+        category: ind.name,
+        ...(related.length
+          ? {
+              isRelatedTo: related.map((s) => ({
+                "@type": "Service",
+                name: s.name,
+                url: `${company.siteUrl}/services/${s.slug}`,
+              })),
+            }
+          : {}),
+      },
+    }),
+    breadcrumbNode([
+      ["Home", "/"],
+      ["Industries", "/#industries"],
+      [ind.name, path],
+    ])
+  );
+
   return (
     <>
+      <LdScript data={jsonLd} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

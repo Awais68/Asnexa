@@ -58,7 +58,7 @@ const fontVariables = [
   pfBody.variable,
 ].join(" ");
 
-const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation Studio";
+const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation";
 
 export const metadata: Metadata = {
   // Every relative canonical / og:url / og:image resolves against this.

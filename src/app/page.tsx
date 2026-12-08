@@ -21,13 +21,15 @@ import { HashOpener } from "@/components/HashOpener";
 import { homeCta, homeFaqs } from "@/content/pages/home";
 import { JsonLd } from "@/pf/components/JsonLd";
 
-const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation Studio";
+const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation";
+const description =
+  "AsNexa Technologies \u2014 an applied AI studio founded by Awais Niaz. We build AI agents, voice agents, RAG chatbots and automations for teams worldwide.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
-  description: company.description,
+  description,
   alternates: { canonical: "/" },
-  openGraph: { url: "/", title, description: company.description },
+  openGraph: { url: "/", title, description },
 };
 
 export default function Home() {

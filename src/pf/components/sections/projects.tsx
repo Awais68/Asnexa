@@ -55,6 +55,11 @@ export function Projects({
 
   const shown = filtered.slice(0, visible);
   const remaining = filtered.length - shown.length;
+  const shownSlugs = new Set(shown.map((p) => p.slug));
+  // On /projects every card is in the server HTML, so crawlers and no-JS
+  // readers get all the links; the filter and "Load more" only toggle which
+  // ones are displayed. The home teaser keeps rendering just its slice.
+  const rows = full ? projects : shown;
 
   function selectCategory(cat: string) {
     setActive(cat);
@@ -117,11 +122,12 @@ export function Projects({
 
           <div className="mt-16 flex flex-col gap-24 lg:mt-20 lg:gap-32">
             <AnimatePresence mode="popLayout" initial={false}>
-              {shown.map((project, i) => (
+              {rows.map((project) => (
                 <ShowcaseRow
                   key={project.slug}
                   project={project}
-                  index={i}
+                  index={Math.max(filtered.indexOf(project), 0)}
+                  hidden={!shownSlugs.has(project.slug)}
                 />
               ))}
             </AnimatePresence>
@@ -175,9 +181,12 @@ function highlightsFor(project: ProjectCardData) {
 function ShowcaseRow({
   project,
   index,
+  hidden = false,
 }: {
   project: ProjectCardData;
   index: number;
+  /** In the HTML but not displayed (filtered out, or past "Load more"). */
+  hidden?: boolean;
 }) {
   const flip = index % 2 === 1;
   const hasLive = !!project.href && project.href !== "#" && !project.isPrivate;
@@ -203,7 +212,11 @@ function ShowcaseRow({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.2 } }}
-      className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16"
+      hidden={hidden}
+      className={cn(
+        "grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16",
+        hidden && "!hidden",
+      )}
     >
       {/* Copy */}
       <m.div

@@ -61,6 +61,8 @@ export const projectCategories = [
 const projectList: Project[] = [
   {
     slug: "ksor-knowledge-system-of-record",
+    seoDescription:
+      "KSOR keeps company knowledge as governed markdown and serves it to AI agents over MCP, with citations, and declines when the record has no answer.",
     title: "KSOR",
     subtitle: "Knowledge System of Record for AI agents",
     category: "AI Tool",
@@ -90,6 +92,8 @@ const projectList: Project[] = [
   },
   {
     slug: "axiomra",
+    seoDescription:
+      "Website for Axiomra, a US custom AI company: a Three.js and GSAP front end, an AI chat assistant, and an Express and MongoDB backend that captures leads.",
     title: "Axiomra",
     subtitle: "Custom AI development agency website",
     category: "AI Tool",
@@ -126,6 +130,8 @@ const projectList: Project[] = [
   },
   {
     slug: "upwork-automation",
+    seoDescription:
+      "A private Upwork automation that finds jobs, vets clients, scores fit and drafts proposals. Every client-facing action waits for a typed human approval.",
     title: "Upwork Automation",
     subtitle: "Human-approved proposal and client pipeline",
     category: "AI Tool",
@@ -152,6 +158,8 @@ const projectList: Project[] = [
   },
   {
     slug: "sn-collections",
+    seoDescription:
+      "A luxury fashion store with an AI support agent that answers from live order, stock and payment data, plus Stripe and cash-on-delivery checkout.",
     title: "SN Collections",
     subtitle: "Luxury fashion store with a 24/7 support agent",
     category: "Ecommerce",
@@ -180,13 +188,15 @@ const projectList: Project[] = [
     ],
   },
   {
-    slug: "nora-fatehi-movie-booking",
-    title: "Nora Fatehi",
+    slug: "movie-ticket-booking",
+    seoDescription:
+      "A movie ticket booking site: choose a city and seats for films now showing, reserve early access to upcoming releases, and apply promo codes at checkout.",
+    title: "Movie Ticket Booking",
     subtitle: "Movie site with ticket booking and reservations",
     category: "Platform",
     tags: ["Next.js", "Booking", "Entertainment"],
     description:
-      "A fan movie website for Nora Fatehi with ticket booking: pick a city and seats for films now showing, reserve early access to upcoming releases with live countdowns, and apply promo codes at checkout.",
+      "A movie website with ticket booking: pick a city and seats for films now showing, reserve early access to upcoming releases with live countdowns, and apply promo codes at checkout.",
     href: "https://nora-fatehi.vercel.app/",
     github: "https://github.com/Awais68/nora-fatehi",
     year: "2026",
@@ -197,20 +207,22 @@ const projectList: Project[] = [
       { value: "Promo", label: "Codes at checkout" },
     ],
     problem:
-      "Fans had to jump between ticketing sites, trailers and social posts to follow one artist's films. There was no single place to see what is showing, what is coming, and book a seat.",
+      "Moviegoers had to jump between ticketing sites, trailers and social posts to follow a film slate. There was no single place to see what is showing, what is coming, and book a seat.",
     solution:
       "Built a Next.js + TypeScript site with a Now Showing section that books by city and seat through a booking modal, a Coming Soon section with countdowns plus Notify Me and Book Early Access, and an offers ticker whose promo codes apply at checkout. Performance videos, a filterable filmography and a gallery round it out. Pricing is demo pricing.",
     results:
       "Delivered a working booking flow from film selection to seat choice and checkout, with reservations for upcoming releases, deployed live.",
     role: "Design and full-stack implementation.",
     images: [
-      "/images/projects/showcase/nora-fatehi-home.jpg",
-      "/images/projects/showcase/nora-fatehi-now-showing.jpg",
-      "/images/projects/showcase/nora-fatehi-coming-soon.jpg",
+      "/images/projects/showcase/movie-booking-home.jpg",
+      "/images/projects/showcase/movie-booking-now-showing.jpg",
+      "/images/projects/showcase/movie-booking-coming-soon.jpg",
     ],
   },
   {
     slug: "leather-erp",
+    seoDescription:
+      "An ERP for a leather manufacturer that tracks raw hides, materials, production, stock and orders in one system, replacing the spreadsheets the team ran on.",
     title: "Leather ERP",
     subtitle: "ERP for a leather manufacturing company",
     category: "Dashboard",
@@ -239,6 +251,8 @@ const projectList: Project[] = [
   },
   {
     slug: "digital-fte-dashboard",
+    seoDescription:
+      "A real-time dashboard we built to track Digital FTE performance, agent activity and approvals across clients, with Oracle and Odoo data in one view.",
     title: "Digital FTE Dashboard",
     subtitle: "Real-time oversight for AI employees",
     highlights: [
@@ -281,6 +295,8 @@ const projectList: Project[] = [
   
   {
     slug: "e-commerce-storefront",
+    seoDescription:
+      "An e-commerce storefront for a retail client with catalogue, cart, checkout and order management, built for fast page loads and a checkout people finish.",
     year: "2024",
     title: "E-Commerce Storefront",
     category: "Ecommerce",
@@ -302,6 +318,8 @@ const projectList: Project[] = [
   },
   {
     slug: "one-sight-analytics-dashboard",
+    seoDescription:
+      "An admin analytics dashboard that puts sales, customer insight, inventory forecasts and business performance in one view for an operations team.",
     title: "One Sight Analytics Dashboard",
     category: "Dashboard",
     tags: ["Next.js", "Analytics", "Dashboard", "Admin"],
@@ -322,6 +340,8 @@ const projectList: Project[] = [
   },
   {
     slug: "azure-cloud-dashboard",
+    seoDescription:
+      "An Azure monitoring and management dashboard that tracks cloud resources, performance metrics and deployments in one place. A DevOps build by AsNexa.",
     title: "Azure Cloud Dashboard",
     category: "DevOps",
     tags: ["Azure", "Cloud", "Infrastructure", "DevOps"],
@@ -341,6 +361,8 @@ const projectList: Project[] = [
   
   {
     slug: "grafana-monitoring-stack",
+    seoDescription:
+      "A Grafana monitoring stack for real-time observability: infrastructure metrics, alerting and custom dashboards for cloud environments. Built by AsNexa.",
     title: "Grafana Monitoring Stack",
     category: "DevOps",
     tags: ["Grafana", "Monitoring", "Observability", "Analytics"],
@@ -359,6 +381,8 @@ const projectList: Project[] = [
   },
   {
     slug: "docker-kubernetes-ops",
+    seoDescription:
+      "Container operations on Docker and Kubernetes with automated deployments, scaling and cluster monitoring. A DevOps case study from AsNexa Technologies.",
     title: "Docker & Kubernetes Ops",
     category: "DevOps",
     tags: ["Docker", "Kubernetes", "DevOps", "Containerization"],
@@ -377,6 +401,9 @@ const projectList: Project[] = [
   },
   {
     slug: "ronin-e-warranty-management-dashboard",
+    seoDescription:
+      "A warranty platform for Ronin with automated claims and verification, live agent monitoring, and a self-service portal where customers track claims.",
+    metaTitle: "Ronin E-Warranty & Management Dashboard",
     title: "Ronin E-Warranty System & Management Dashboard",
     category: "Platform",
     tags: ["Next.js", "AI", "Management", "Warranty", "Claims", "Portal"],
@@ -402,6 +429,8 @@ const projectList: Project[] = [
   },
   {
     slug: "widget-os-dashboard",
+    seoDescription:
+      "A widget-based dashboard for managing micro-apps, user settings and system resources, with a drag-and-drop widget builder for custom workspace layouts.",
     title: "Widget OS Dashboard",
     category: "Dashboard",
     tags: ["Next.js", "SaaS", "Platform", "Customization"],
@@ -424,6 +453,8 @@ const projectList: Project[] = [
   },
   {
     slug: "al-quran-learning-platform",
+    seoDescription:
+      "A Quran learning platform with AI progress tracking, personalised learning paths, teacher dashboards and online payments for enrolment. Built by AsNexa.",
     year: "2025–2026",
     title: "Al-Quran Learning Platform",
     category: "Platform",
@@ -455,6 +486,8 @@ const projectList: Project[] = [
   },
   {
     slug: "odoo-integration-hub",
+    seoDescription:
+      "An Odoo integration hub that syncs ERP data both ways with external platforms and automates invoicing, product catalogues and recipe management.",
     title: "Odoo Integration Hub",
     category: "Platform",
     tags: ["Odoo", "ERP", "Integration", "Invoicing"],
@@ -481,6 +514,8 @@ const projectList: Project[] = [
   },
   {
     slug: "obsidian-plugin-suite",
+    seoDescription:
+      "A suite of Obsidian plugins that adds automation workflows, smart templates and organisation tools for power users of the note-taking app. Built by AsNexa.",
     title: "Obsidian Plugin Suite",
     category: "Platform",
     tags: ["Productivity", "Plugin", "Tools"],
@@ -499,6 +534,8 @@ const projectList: Project[] = [
   },
   {
     slug: "gtm100-campaign-manager",
+    seoDescription:
+      "An AI go-to-market campaign manager that runs multi-channel campaigns, targets audiences and tracks performance from one dashboard. Case study by AsNexa.",
     title: "GTM100 Campaign Manager",
     subtitle: "AI go-to-market campaign automation",
     highlights: [
@@ -525,6 +562,8 @@ const projectList: Project[] = [
   },
   {
     slug: "ai-chatbot-builder",
+    seoDescription:
+      "A chatbot SaaS that lets agencies embed branded assistants on client sites, answering from custom knowledge bases with RAG and Qdrant vector search.",
     title: "AI Chatbot Builder",
     subtitle: "Branded RAG assistants for agencies",
     highlights: [
@@ -548,6 +587,8 @@ const projectList: Project[] = [
   },
   {
     slug: "task-automation-engine",
+    seoDescription:
+      "An AI task engine that validates and routes incoming work automatically, built on Redpanda event streaming with smart task lists and generated workflows.",
     year: "2025",
     title: "Task Automation Engine",
     subtitle: "AI intake, validation and routing",
@@ -580,6 +621,8 @@ const projectList: Project[] = [
   },
   {
     slug: "openai-workflow-automation",
+    seoDescription:
+      "An OpenAI-powered workflow engine that runs multi-step processes with rule-based routing, decision steps and direct calls to external APIs and services.",
     title: "OpenAI Workflow Automation",
     subtitle: "Multi-step processes with AI decision steps",
     highlights: [
@@ -604,6 +647,8 @@ const projectList: Project[] = [
   },
   {
     slug: "jewelry-vara-e-commerce",
+    seoDescription:
+      "A premium jewellery storefront with custom catalogue layouts, high-resolution hero imagery and a checkout that stays out of the way. Built by AsNexa.",
     title: "Jewelry Vara E-Commerce",
     category: "Ecommerce",
     tags: ["Next.js", "E-commerce", "UI/UX", "Storefront"],
@@ -623,6 +668,8 @@ const projectList: Project[] = [
   },
 {
     slug: "personal-portfolio",
+    seoDescription:
+      "The founder's spec-driven portfolio site, built with Next.js 16, Tailwind CSS v4 and Framer Motion to present AI agent, SaaS and full-stack work.",
     year: "2026",
     title: "Personal Portfolio",
     category: "Personal",
@@ -643,6 +690,8 @@ const projectList: Project[] = [
   },
   {
     slug: "ai-chatbot-chainlit",
+    seoDescription:
+      "A conversational AI chatbot built on Chainlit that keeps context across a conversation and answers in natural language. A compact build by AsNexa Technologies.",
     title: "AI Chatbot (Chainlit)",
     category: "AI Tool",
     tags: ["Python", "Chainlit", "AI/ML", "NLP"],
@@ -665,6 +714,8 @@ const projectList: Project[] = [
   },
   {
     slug: "school-lms-platform",
+    seoDescription:
+      "A school learning management system with course enrolment, faculty management and a multi-subject curriculum. An education platform built by AsNexa.",
     title: "School LMS Platform",
     category: "Platform",
     tags: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Education"],
@@ -685,6 +736,8 @@ const projectList: Project[] = [
   },
   {
     slug: "ai-recipe-generator",
+    seoDescription:
+      "A recipe platform that generates recipes with AI, hosts chef profiles and offers an interactive cooking assistant. A consumer AI build by AsNexa Technologies.",
     title: "AI Recipe Generator",
     category: "AI Tool",
     tags: ["Next.js", "AI/ML", "TypeScript", "Tailwind CSS"],
@@ -707,6 +760,8 @@ const projectList: Project[] = [
   },
   {
     slug: "ecommerce-marketplace",
+    seoDescription:
+      "A fashion retail marketplace with product catalogue, cart and a responsive design that works on any screen. An e-commerce build by AsNexa Technologies.",
     title: "E-commerce Marketplace",
     category: "Ecommerce",
     tags: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
@@ -728,6 +783,8 @@ const projectList: Project[] = [
   },
   {
     slug: "physical-ai-robotics-book",
+    seoDescription:
+      "An open learning platform for physical AI and humanoid robotics: eight modules from AI basics to kinematics, sensors and control, on Docusaurus.",
     title: "Physical AI Robotics Book",
     category: "Platform",
     tags: ["Docusaurus", "React", "Markdown", "GitHub Pages", "Education"],
@@ -750,6 +807,8 @@ const projectList: Project[] = [
   },
   {
     slug: "customer-support-agent",
+    seoDescription:
+      "A support agent grounded in the help centre and past tickets. It resolves routine requests through scoped APIs and escalates the rest with full context.",
     title: "Customer Support Agent",
     subtitle: "Grounded support agent that resolves, not just replies",
     highlights: [
@@ -782,6 +841,8 @@ const projectList: Project[] = [
   },
   {
     slug: "blue-sea-chat-app-2",
+    seoDescription:
+      "Blue Sea, a real-time chat and messaging app with instant delivery and a clean modern interface. A real-time web build by AsNexa Technologies.",
     title: "Blue Sea Chat App",
     category: "Platform",
     tags: ["Next.js", "WebSocket", "TypeScript", "Real-time"],
@@ -802,6 +863,8 @@ const projectList: Project[] = [
   },
   {
     slug: "skintone-glow-skincare",
+    seoDescription:
+      "A skincare storefront built around full-bleed product photography: one scroll through collection, ingredients, impact and reviews into a single cart.",
     title: "SkinTone For Glow SkinCare",
     category: "Ecommerce",
     tags: ["Next.js", "E-commerce", "Storefront", "UI/UX"],
@@ -837,7 +900,7 @@ const leadOrder = [
   "gtm100-campaign-manager",
   "ai-chatbot-chainlit",
   "ai-recipe-generator",
-  "nora-fatehi-movie-booking",
+  "movie-ticket-booking",
   "leather-erp",
 ];
 

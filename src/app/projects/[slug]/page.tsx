@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cover = project.images?.[0];
 
   return buildPageMetadata({
-    title: `${project.title} — Case Study`,
-    description: project.problem ?? project.description,
+    title: project.metaTitle ?? `${project.title} — Case Study`,
+    description: project.seoDescription ?? project.description,
     path: `/projects/${project.slug}`,
     type: "article",
     ...(cover

@@ -13,9 +13,9 @@ import { WhereWeWork } from "@/pf/components/sections/where-we-work";
 import { JsonLd } from "@/pf/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About",
+  title: "About Our Applied AI Studio",
   description:
-    "AsNexa Technologies is an agent company: Forward Deployed Engineers, Digital FTEs, voice agents and RAG systems, plus the web and mobile products they run inside.",
+    "AsNexa Technologies \u2014 an applied AI studio founded by Awais Niaz. Who we are, how we build AI agents and voice agents, and where our clients are.",
   path: "/about",
   type: "profile",
 });

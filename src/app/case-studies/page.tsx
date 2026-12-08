@@ -20,7 +20,7 @@ const studyCount = COUNT_WORDS[caseStudies.length] ?? String(caseStudies.length)
 export const metadata: Metadata = buildPageMetadata({
   title: "Case Studies",
   description:
-    "Deep-dive case studies of AI agents, Digital FTEs, dashboards, and SaaS builds by Awais Niaz: the problem, the solution, key highlights, and how each one was solved.",
+    "In-depth case studies from AsNexa Technologies: AI agents, Digital FTEs, dashboards and SaaS builds, with the problem, the solution and how we solved it.",
   path: "/case-studies",
 });
 

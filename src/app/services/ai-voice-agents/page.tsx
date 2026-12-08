@@ -52,7 +52,7 @@ import {
 const pageTitle = "AI Voice Agents";
 const title = `${pageTitle} | ${company.name}`;
 const description =
-  "Voice agents that answer on the first ring, complete the task the caller rang about and hand the rest to a person with the context attached. Inbound and outbound, every call transcribed, with the boundary written down before go-live.";
+  "AI voice agents that answer on the first ring, finish the task the caller rang about and hand the rest to a person with context. Every call transcribed.";
 
 export const metadata: Metadata = {
   title: pageTitle,

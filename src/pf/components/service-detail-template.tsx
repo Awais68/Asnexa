@@ -197,7 +197,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceDetail }) {
           </Reveal>
           <Reveal delay={0.05}>
             <p className="mx-auto mt-4 max-w-xl text-center text-[var(--color-text-muted)]">
-              Transparent pricing tailored to your needs. Book my free
+              Transparent pricing tailored to your needs. Book a free
               consultation for a custom quote.
             </p>
           </Reveal>

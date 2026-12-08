@@ -194,6 +194,36 @@ export function breadcrumbNode(trail: [string, string][]) {
   };
 }
 
+/** A CollectionPage whose main entity is an ordered list of links. */
+export function collectionPageNode(input: {
+  path: string;
+  name: string;
+  description: string;
+  items: { name: string; url: string }[];
+}) {
+  const url = absoluteUrl(input.path);
+  return {
+    "@type": "CollectionPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: input.items.length,
+      itemListElement: input.items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        url: item.url,
+      })),
+    },
+  };
+}
+
 /** Wraps nodes in one @graph document. */
 export function graph(...nodes: unknown[]) {
   return { "@context": "https://schema.org", "@graph": nodes };

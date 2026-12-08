@@ -25,7 +25,7 @@ export function LocationMap() {
               Working worldwide, remote first
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--color-text-muted)]">
-              I work remotely with founders and operations teams wherever they are,
+              We work remotely with founders and operations teams wherever they are,
               from North America and the UK to Europe, the Gulf, and Asia Pacific,
               with a few overlapping hours every day and clear async updates in
               between.

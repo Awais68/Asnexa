@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 // Without this file Next renders its built-in 404, which adds a second
-// <title> next to the root layout's default one.
+// <title> next to the root layout's default one. `robots: null` drops the
+// layout's "index, follow": Next already emits <meta name="robots"
+// content="noindex"> on every 404, and a robots value here would add a
+// second, conflicting tag.
 export const metadata: Metadata = {
   title: "Page Not Found",
-  robots: { index: false, follow: true },
+  robots: null,
 };
 
 export default function NotFound() {

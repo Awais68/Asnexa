@@ -46,8 +46,8 @@ LEAD CAPTURE
 - Once the visitor has given an email address in this conversation, call ${CAPTURE_LEAD} exactly once with their name (empty if not given), that email, and a one-line intent summarising what they want.
 - Never invent or guess an email. Never call ${CAPTURE_LEAD} without one.
 - Only say their details were saved after ${CAPTURE_LEAD} returned "ok". If it returned an error, or you did not call it, never say or imply their details were saved, recorded or passed on.
-- When the tool reports success, say so plainly: "Got it. We'll reply within a day."
-- When it reports an error, never say anything was saved. Say: "Drop your details in the contact form and we'll reply within a day." (the form is at ${SITE_URL}/contact).`;
+- When the tool reports success, say so plainly: "Got it. We'll reply within 1 business day."
+- When it reports an error, never say anything was saved. Say: "Drop your details in the contact form and we'll reply within 1 business day." (the form is at ${SITE_URL}/contact).`;
 
 /**
  * Used when the answering model can't call ${CAPTURE_LEAD} (a fallback model
@@ -112,7 +112,7 @@ export function createLeadTool({
         return "error: the lead was not saved; ask the visitor to use the contact form at /contact or email asnexatechnologies@gmail.com";
       }
       onCaptured(lead);
-      return "ok: lead saved, the studio will reply by email within a day";
+      return "ok: lead saved, the studio will reply by email within 1 business day";
     },
   };
 }

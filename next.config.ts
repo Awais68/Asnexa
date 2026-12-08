@@ -59,6 +59,12 @@ const nextConfig: NextConfig = {
       // 301, not `permanent` (which Next sends as 308), as requested for SEO.
       // /company/about was an earlier about page; /about is the current one.
       { source: "/company/about", destination: "/about", statusCode: 301 },
+      // Renamed project: the generic slug replaces the one that named a person.
+      {
+        source: "/projects/nora-fatehi-movie-booking",
+        destination: "/projects/movie-ticket-booking",
+        statusCode: 301,
+      },
       ...Object.entries(SERVICE_SLUG_REDIRECTS).map(([from, to]) => ({
         source: `/services/${from}`,
         destination: `/services/${to}`,

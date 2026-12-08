@@ -10,7 +10,7 @@ const PATH = "/skills";
 export const metadata: Metadata = buildPageMetadata({
   title: "Skills & Technologies",
   description:
-    "The stack behind every Awais Niaz build: AI agents, Next.js, TypeScript, Python, PostgreSQL, and the infrastructure that keeps it running, with what each tool is actually used for.",
+    "The stack behind AsNexa Technologies builds: AI agents, Next.js, TypeScript, Python, PostgreSQL and the infrastructure that runs them, and what each is for.",
   path: PATH,
 });
 

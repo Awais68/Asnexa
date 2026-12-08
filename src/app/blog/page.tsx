@@ -8,13 +8,31 @@ import { BlogMarquee } from "@/pf/components/sections/blog-marquee";
 import { Medium } from "@/pf/lib/brand-icons";
 import { externalPosts, MEDIUM_URL } from "@/pf/data/blog-external";
 import { CtaBand } from "@/pf/components/cta-band";
+import { breadcrumbNode, collectionPageNode, graph } from "@/pf/lib/schema";
+import { LdScript } from "@/pf/components/JsonLd";
+
+const description =
+  "Articles from AsNexa Technologies on AI agents, workflow automation, n8n, Next.js SaaS, and shipping autonomous systems to production. Published on Medium.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Blog",
-  description:
-    "Articles from AsNexa Technologies on AI agents, workflow automation, n8n, Next.js SaaS, and shipping autonomous systems to production. Published on Medium.",
+  title: "Blog: Notes on Building AI Agents",
+  description,
   path: "/blog",
 });
+
+// The posts live on Medium, so the list items point there.
+const jsonLd = graph(
+  collectionPageNode({
+    path: "/blog",
+    name: "Blog | AsNexa Technologies",
+    description,
+    items: externalPosts.map((p) => ({ name: p.title, url: p.href })),
+  }),
+  breadcrumbNode([
+    ["Home", "/"],
+    ["Blog", "/blog"],
+  ])
+);
 
 /**
  * The articles live on Medium, so this page is an index rather than a reader:
@@ -28,6 +46,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function BlogPage() {
   return (
     <>
+      <LdScript data={jsonLd} />
       <section className="bg-dot-grid relative overflow-hidden pt-36 pb-14">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--color-accent)]/10 via-transparent to-transparent" />
         <div className="relative mx-auto max-w-4xl px-6 text-center">

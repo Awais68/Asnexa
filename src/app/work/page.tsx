@@ -33,7 +33,7 @@ import {
 const pageTitle = "Case snapshots";
 const title = `${pageTitle} | ${company.name}`;
 const description =
-  "Six applied-AI workflows worked through end to end: the constraint, the approach, what we would measure and what the system is not allowed to decide. Written by AsNexa as illustrative scenarios.";
+  "Six applied AI workflows worked through end to end: the constraint, our approach, what we'd measure, and what the system may not decide. Illustrative.";
 
 export const metadata: Metadata = {
   title: pageTitle,

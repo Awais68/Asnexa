@@ -36,7 +36,7 @@ export const genaiChallenges = {
   eyebrow: "Why most GenAI pilots stall",
   title: "The demo works. Production is a different problem.",
   description:
-    "Almost every stalled generative AI project I have looked at failed for the same handful of reasons, and none of them are about model quality.",
+    "Almost every stalled generative AI project we have looked at failed for the same handful of reasons, and none of them are about model quality.",
   image: "/agentic-ai/genai-human-robot-desk.png",
   imageAlt:
     "Team reviewing generative AI output next to a humanoid assistant at a desk",
@@ -191,7 +191,7 @@ export const genaiIndustries = {
 
 export const genaiStack = {
   title: "The stack behind it",
-  copy: "Chosen for boring reasons: everything here is something I have run in production and can hand over without a translation layer.",
+  copy: "Chosen for boring reasons: everything here is something we have run in production and can hand over without a translation layer.",
   image: "/agentic-ai/deployment-infrastructure.jpg",
   imageAlt: "Production deployment infrastructure running AI workloads",
   groups: [
@@ -227,7 +227,7 @@ export const genaiApproach = [
   },
   {
     title: "Handover",
-    copy: "Documentation, runbooks, and a walkthrough so your team owns it rather than depending on me.",
+    copy: "Documentation, runbooks, and a walkthrough so your team owns it rather than depending on us.",
   },
 ];
 
@@ -246,7 +246,7 @@ export const genaiDifferentiators = [
   },
   {
     title: "Built to hand over",
-    copy: "Documented, containerised, and versioned, so the system keeps running whether or not I am on the call.",
+    copy: "Documented, containerised, and versioned, so the system keeps running whether or not we are on the call.",
   },
 ];
 

@@ -207,7 +207,7 @@ export function ConsultationModal() {
                     {[
                       "A written scope you own, before any code",
                       "Honest build vs. buy recommendation",
-                      "Reply within one business day",
+                      "Reply within 1 business day",
                     ].map((line) => (
                       <li
                         key={line}
@@ -238,7 +238,7 @@ export function ConsultationModal() {
                       Request received
                     </h3>
                     <p className="mt-2 max-w-xs text-sm text-[var(--color-text-muted)]">
-                      I&apos;ll reply to your email within one business day with
+                      We&apos;ll reply to your email within 1 business day with
                       a couple of time slots.
                     </p>
                     <button
@@ -357,7 +357,7 @@ export function ConsultationModal() {
                             </>
                           ) : (
                             <>
-                              Book my slot
+                              Book a slot
                               <ArrowRight className="h-4 w-4" />
                             </>
                           )}
