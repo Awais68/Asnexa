@@ -25,8 +25,11 @@ import { SectionHeading } from "@/pf/components/section-heading";
 const MIN_CARDS = 4;
 
 function Card({ post, duplicate }: { post: ExternalPost; duplicate?: boolean }) {
+  // A repeated card carries no heading, so each article is one h3 on the page.
+  const Title = duplicate ? "p" : "h3";
   return (
     <a
+      aria-hidden={duplicate || undefined}
       href={post.href}
       target="_blank"
       rel="noopener noreferrer"
@@ -65,9 +68,9 @@ function Card({ post, duplicate }: { post: ExternalPost; duplicate?: boolean }) 
             </span>
           ))}
         </div>
-        <h3 className="mt-3 font-display text-lg font-semibold leading-snug transition-colors group-hover:text-[var(--color-accent)]">
+        <Title className="mt-3 font-display text-lg font-semibold leading-snug transition-colors group-hover:text-[var(--color-accent)]">
           {post.title}
-        </h3>
+        </Title>
         <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
           {post.excerpt}
         </p>
@@ -103,7 +106,8 @@ export function BlogMarquee() {
       >
         <div className="pf-blog-track">
           {row.map((post, i) => (
-            <Card key={`a-${i}`} post={post} />
+            // Past externalPosts.length the row is padRow filler: a repeat.
+            <Card key={`a-${i}`} post={post} duplicate={i >= externalPosts.length} />
           ))}
           {/* Second copy: makes the -50% translate land on a matching card. */}
           <div className="flex gap-7" aria-hidden="true">

@@ -176,6 +176,9 @@ export function HeroStage({
         <span key={`l1-${active}`} className="hero-copy block">
           {slide.lineOne}
         </span>
+        {/* Both lines are block-level, so this space never shows; it keeps
+            the heading's text "own the" rather than "ownthe" for crawlers. */}
+        {" "}
         <span key={`l2-${active}`} className="hero-copy hero-copy--late block italic text-lilac-2">
           {slide.lineTwo}
         </span>

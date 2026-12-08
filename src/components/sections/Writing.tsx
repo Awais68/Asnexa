@@ -45,7 +45,12 @@ export function Writing() {
       <div className="marquee mt-12 [mask-image:linear-gradient(to_right,transparent,#000_5rem,#000_calc(100%-5rem),transparent)]">
         <ul className="marquee__track gap-6 pr-6" aria-label="Articles on Medium">
           {items.map((post, i) => {
-            const duplicate = i >= posts.length;
+            // Only the real articles count: padded fillers (padRow) and the
+            // loop copy repeat one of them, so they are hidden from assistive
+            // tech, kept out of the tab order, and carry no heading — search
+            // engines and screen readers see each article exactly once.
+            const duplicate = i >= externalPosts.length;
+            const Title = duplicate ? "p" : "h3";
             return (
               <li key={`${post.href}-${i}`} aria-hidden={duplicate || undefined}>
                 <a
@@ -81,9 +86,9 @@ export function Writing() {
                         </span>
                       ))}
                     </div>
-                    <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-text transition-colors group-hover:text-accent">
+                    <Title className="mt-3 font-display text-lg font-semibold leading-snug text-text transition-colors group-hover:text-accent">
                       {post.title}
-                    </h3>
+                    </Title>
                     <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
                       {post.excerpt}
                     </p>
