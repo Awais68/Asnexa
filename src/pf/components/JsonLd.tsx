@@ -2,13 +2,7 @@ import { faqs } from "@/pf/data/site";
 import { SITE_URL } from "@/pf/lib/site-url";
 import { serializeJsonLd } from "@/pf/lib/json-ld";
 import { certifications } from "@/pf/data/certifications";
-import {
-  ORG_ID,
-  breadcrumbNode,
-  founderPerson,
-  graph,
-  organizationNode,
-} from "@/pf/lib/schema";
+import { ORG_ID, breadcrumbNode, founderPerson, graph } from "@/pf/lib/schema";
 
 export function FaqJsonLd({ path }: { path: string }) {
   const data = {
@@ -48,15 +42,16 @@ export function LdScript({ data }: { data: unknown }) {
 }
 
 /**
- * The entity graph: Organization "AsNexa Technologies" with its founder, and
- * the founder Person in full. Rendered on / and /about.
+ * The founder Person in full, rendered on / and /about. The Organization and
+ * WebSite nodes it references come from the root layout's site graph
+ * (schema.ts siteGraph), so they are not repeated here.
  *
  * `page: "about"` adds an AboutPage whose mainEntity is the Organization, a
  * breadcrumb, and the founder's credentials (mirroring /about#certifications).
  */
 export function JsonLd({ page = "home" }: { page?: "home" | "about" }) {
   const person = founderPerson();
-  const nodes: unknown[] = [organizationNode()];
+  const nodes: unknown[] = [];
 
   if (page === "about") {
     nodes.push(
@@ -89,14 +84,7 @@ export function JsonLd({ page = "home" }: { page?: "home" | "about" }) {
       }
     );
   } else {
-    nodes.push(person, {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      name: "AsNexa Technologies",
-      url: SITE_URL,
-      inLanguage: "en",
-      publisher: { "@id": ORG_ID },
-    });
+    nodes.push(person);
   }
 
   return <LdScript data={graph(...nodes)} />;

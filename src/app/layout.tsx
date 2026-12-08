@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import { company } from "@/content/site";
 import { ThemeProvider } from "@/components/kit/ThemeProvider";
+import { DEFAULT_OG_IMAGE } from "@/pf/lib/seo";
+import { siteGraph } from "@/pf/lib/schema";
+import { serializeJsonLd } from "@/pf/lib/json-ld";
 import "./globals.css";
 
 /* ── Asnexa home-page families ───────────────────────────── */
@@ -66,7 +69,7 @@ export const metadata: Metadata = {
   // Pages set only their own part ("About"); the template adds the brand once.
   // A page whose title already carries the brand must use { absolute }.
   title: { default: title, template: `%s | ${company.name}` },
-  description: company.description,
+  description: company.metaDescription,
   applicationName: company.name,
   alternates: { canonical: "/" },
   openGraph: {
@@ -74,13 +77,15 @@ export const metadata: Metadata = {
     url: "/",
     siteName: company.name,
     title,
-    description: company.description,
+    description: company.metaDescription,
     locale: "en_US",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: company.description,
+    description: company.metaDescription,
+    images: [DEFAULT_OG_IMAGE.url],
   },
   // Private previews stay out of search indexes until release is approved.
   robots: company.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
@@ -119,6 +124,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
       </head>
       <body className="min-h-dvh">
+        {/* Site-wide structured data: Organization + WebSite, once per page. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteGraph()) }} />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

@@ -14,6 +14,8 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const ORG_NAME = "AsNexa Technologies";
 export const ORG_EMAIL = "asnexatechnologies@gmail.com";
+/** The enquiry contact for ContactPoint, as supplied for publication. */
+export const CONTACT_EMAIL = "founder@asnexatech.com";
 export const ORG_LOGO = `${SITE_URL}/brand/asnexa-mark-256.png`;
 export const ORG_DESCRIPTION =
   "AsNexa Technologies is an applied AI studio founded by Awais Niaz. We build voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that run them.";
@@ -84,7 +86,7 @@ export function organizationNode() {
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        email: ORG_EMAIL,
+        email: CONTACT_EMAIL,
         url: absoluteUrl("/contact"),
         availableLanguage: ["English"],
         areaServed: "Worldwide",
@@ -95,6 +97,28 @@ export function organizationNode() {
     areaServed: "Worldwide",
     sameAs: ORG_SAME_AS,
   };
+}
+
+/** The WebSite node; its publisher is the Organization. */
+export function websiteNode() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: ORG_NAME,
+    url: SITE_URL,
+    description: ORG_DESCRIPTION,
+    inLanguage: "en",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+/**
+ * The site-wide graph: Organization + WebSite, rendered once by the root
+ * layout on every page. Page-level graphs (Service, Person, BreadcrumbList,
+ * FAQPage…) point at these by @id instead of repeating them.
+ */
+export function siteGraph() {
+  return graph(organizationNode(), websiteNode());
 }
 
 /**
