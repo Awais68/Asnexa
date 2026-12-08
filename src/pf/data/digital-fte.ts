@@ -32,7 +32,7 @@ export const fteHero = {
   },
   stats: [
     { value: "24/7", label: "Shift coverage, no rota" },
-    { value: "3+", label: "Years building production systems" },
+    { value: "5+", label: "Years building production systems" },
     { value: String(projectCount), label: "Projects shipped end to end" },
   ],
   /** Frameworks the runtime is actually built on. Matches `tech` in site.ts. */

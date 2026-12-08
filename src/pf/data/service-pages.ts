@@ -146,7 +146,7 @@ const nextjsSaas: ServicePageContent = {
       "Full-stack SaaS products built with Next.js 16, TypeScript, and Postgres. Auth, billing, multi-tenancy, and the admin surfaces your team will actually live in — specified in writing before a line of code exists, then shipped in reviewable slices you can follow week to week.",
     stats: [
       { value: "12+", label: "Products shipped end to end" },
-      { value: "3+", label: "Years building production software" },
+      { value: "5+", label: "Years building production software" },
       { value: "100%", label: "Engagements start with a written spec" },
     ],
   },
@@ -580,7 +580,7 @@ const nextjsSaas: ServicePageContent = {
     ],
     stats: [
       { value: String(projectCount), label: "Projects shipped end to end" },
-      { value: "3+", label: "Years in production software" },
+      { value: "5+", label: "Years in production software" },
       { value: "2", label: "Concurrent senior engineering roles" },
       { value: "100%", label: "Builds handed over documented" },
     ],
@@ -612,7 +612,7 @@ const customAgents: ServicePageContent = {
       "Task-specific agents and automations wired into the tools you already run. Triggers, actions, retries, approvals, and alerting — designed against a written workflow map, so routine work happens without anyone touching it and every run can be explained afterwards.",
     stats: [
       { value: "24/7", label: "Workflows run unattended" },
-      { value: "3+", label: "Years building automation systems" },
+      { value: "5+", label: "Years building automation systems" },
       { value: "100%", label: "Runs logged and replayable" },
     ],
   },
@@ -1044,7 +1044,7 @@ const customAgents: ServicePageContent = {
     ],
     stats: [
       { value: String(projectCount), label: "Projects shipped end to end" },
-      { value: "3+", label: "Years building automation" },
+      { value: "5+", label: "Years building automation" },
       { value: "24/7", label: "Unattended operation" },
       { value: "100%", label: "Workflows ship with alerting" },
     ],
@@ -1076,7 +1076,7 @@ const cmsEcommerce: ServicePageContent = {
       "Headless commerce and content platforms built on Next.js. A modelled catalogue, a checkout that survives real payment edge cases, and an editing experience your marketing team can use without opening a ticket.",
     stats: [
       { value: "12+", label: "Products shipped end to end" },
-      { value: "3+", label: "Years building commerce and content" },
+      { value: "5+", label: "Years building commerce and content" },
       { value: "100%", label: "Storefronts editable without a developer" },
     ],
   },
@@ -1507,7 +1507,7 @@ const cmsEcommerce: ServicePageContent = {
     ],
     stats: [
       { value: String(projectCount), label: "Projects shipped end to end" },
-      { value: "3+", label: "Years building commerce and content" },
+      { value: "5+", label: "Years building commerce and content" },
       { value: "0", label: "Deploys to publish content" },
       { value: "100%", label: "Builds handed over documented" },
     ],
@@ -1538,7 +1538,7 @@ const consultingMvp: ServicePageContent = {
     description:
       "Spec-first consulting, architecture reviews, and rapid MVP builds for early-stage products. You get a written technical plan, a costed roadmap, and — if it makes sense — a working MVP that tests the riskiest assumption first.",
     stats: [
-      { value: "3+", label: "Years shipping production systems" },
+      { value: "5+", label: "Years shipping production systems" },
       { value: String(projectCount), label: "Projects delivered end to end" },
       { value: "1", label: "Written spec before any build" },
     ],
@@ -1970,7 +1970,7 @@ const consultingMvp: ServicePageContent = {
       },
     ],
     stats: [
-      { value: "3+", label: "Years shipping production systems" },
+      { value: "5+", label: "Years shipping production systems" },
       { value: String(projectCount), label: "Projects delivered end to end" },
       { value: "1 wk", label: "Typical time to a written plan" },
       { value: "100%", label: "Deliverables you keep and own" },
@@ -2003,7 +2003,7 @@ const apiDevelopment: ServicePageContent = {
       "REST and GraphQL APIs, third-party integrations, and webhook infrastructure designed contract-first. Versioning, authentication, rate limiting, idempotency, and generated documentation — so the integration still works after both sides ship changes.",
     stats: [
       { value: "12+", label: "Systems integrated end to end" },
-      { value: "3+", label: "Years building production APIs" },
+      { value: "5+", label: "Years building production APIs" },
       { value: "100%", label: "Endpoints documented from the contract" },
     ],
   },
@@ -2437,7 +2437,7 @@ const apiDevelopment: ServicePageContent = {
     ],
     stats: [
       { value: "12+", label: "Systems integrated end to end" },
-      { value: "3+", label: "Years building production APIs" },
+      { value: "5+", label: "Years building production APIs" },
       { value: "100%", label: "Writes safe to retry" },
       { value: "0", label: "Undocumented endpoints shipped" },
     ],
@@ -2468,7 +2468,7 @@ const generativeAi: ServicePageContent = {
     description:
       "Custom LLM applications, RAG pipelines, copilots, and multi-agent workflows — designed against a written spec, evaluated on your own data, cost-modelled before launch, and shipped with the monitoring needed to keep them honest.",
     stats: [
-      { value: "3+", label: "Years building production software" },
+      { value: "5+", label: "Years building production software" },
       { value: String(projectCount), label: "Projects shipped end to end" },
       { value: "100%", label: "Systems ship with an evaluation set" },
     ],
@@ -2902,7 +2902,7 @@ const generativeAi: ServicePageContent = {
     ],
     stats: [
       { value: String(projectCount), label: "Projects shipped end to end" },
-      { value: "3+", label: "Years in production software" },
+      { value: "5+", label: "Years in production software" },
       { value: "100%", label: "Systems ship with an eval set" },
       { value: "0", label: "Unscoped tool permissions" },
     ],
@@ -3354,7 +3354,7 @@ const ragChatbot: ServicePageContent = {
     ],
     stats: [
       { value: String(projectCount), label: "Projects shipped end to end" },
-      { value: "3+", label: "Years in production software" },
+      { value: "5+", label: "Years in production software" },
       { value: "100%", label: "Answers carry a citation" },
       { value: "1", label: "Eval set before any launch" },
     ],
@@ -3386,7 +3386,7 @@ const voiceAgents: ServicePageContent = {
       "Phone and in-app voice agents built on low-latency speech pipelines. They hold a real conversation, call your booking, CRM, and order systems to actually do the thing, and transfer to a human with the full context the moment the call goes outside their scope.",
     stats: [
       { value: "24/7", label: "Call coverage, no rota" },
-      { value: "3+", label: "Years building production systems" },
+      { value: "5+", label: "Years building production systems" },
       { value: "0", label: "Unscoped write permissions" },
     ],
   },
@@ -3804,7 +3804,7 @@ const voiceAgents: ServicePageContent = {
     ],
     stats: [
       { value: String(projectCount), label: "Projects shipped end to end" },
-      { value: "3+", label: "Years in production software" },
+      { value: "5+", label: "Years in production software" },
       { value: "100%", label: "Calls traced and transcribed" },
       { value: "0", label: "Blind transfers by design" },
     ],

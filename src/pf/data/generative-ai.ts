@@ -16,7 +16,7 @@ export const genaiHero = {
   imageAlt:
     "Generative AI workspace producing text, images, and structured output from a single prompt",
   stats: [
-    { value: "3+", label: "Years building production software" },
+    { value: "5+", label: "Years building production software" },
     { value: String(projectCount), label: "Projects shipped end to end" },
     { value: "100%", label: "Engagements start with a written spec" },
   ],
