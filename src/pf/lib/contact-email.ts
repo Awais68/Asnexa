@@ -20,12 +20,12 @@ type ContactMessage = {
 
 /**
  * The visitor-controlled parts of the notification email. Every field is
- * escaped for HTML, and replyTo is an address object so a crafted name cannot
- * add recipients.
+ * escaped for HTML and the subject is kept on one line. Reply-to is set by the
+ * caller from the validated address alone, so a crafted name cannot add
+ * recipients.
  */
 export function buildContactEmail({ name, email, subject, message }: ContactMessage) {
   return {
-    replyTo: { name: oneLine(name), address: email },
     subject: `Portfolio Contact: ${oneLine(subject)}`,
     text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`,
     html: `

@@ -1,4 +1,3 @@
-import nodemailer from "nodemailer";
 import { after } from "next/server";
 import { recordLead } from "@/pf/lib/leads";
 import { clientIp, createRateLimiter, rateLimitResponse } from "@/pf/lib/rate-limit";
@@ -8,15 +7,16 @@ import { buildContactEmail } from "@/pf/lib/contact-email";
 /**
  * Contact endpoint powering the contact console and the consultation modal.
  *
- * Sends the message straight from this app over SMTP, so delivery no longer
- * depends on the separate Express backend being awake. Credentials come from
- * EMAIL_USER / EMAIL_PASSWORD (a Gmail app password) and never reach the
- * browser. Set CONTACT_MIRROR_TO_BACKEND=true to also store the message in the
- * Express backend's admin inbox (off by default, the backend sends its own
- * email on POST /messages, which would arrive as a duplicate).
+ * Sends the message through Resend's REST API (RESEND_API_KEY, a worker
+ * secret) from SENDER_EMAIL (a plain var in wrangler.jsonc), with reply-to set
+ * to the visitor. The email is the primary record of an enquiry: when the send
+ * fails the route answers 502 and logs the visitor's name and email (never the
+ * message body) so the enquiry can be recovered from Cloudflare logs.
  *
- * Every valid submission is also saved as a lead for /admin/leads, even when
- * the email fails, so an enquiry is never lost to an SMTP outage.
+ * The submission is also saved as a lead for /admin/leads when MONGODB_URI is
+ * set. Set CONTACT_MIRROR_TO_BACKEND=true to also store it in the Express
+ * backend's admin inbox (off by default: the backend sends its own email on
+ * POST /messages, which would arrive as a duplicate).
  */
 
 export const runtime = "nodejs";
@@ -44,29 +44,52 @@ const MAX = {
   budget: 80,
 } as const;
 
-/** App passwords are shown as "abcd efgh ijkl mnop", strip spaces and quotes. */
-function normalizePassword(pw?: string): string {
-  return (pw || "").replace(/^["']+|["']+$/g, "").replace(/\s+/g, "");
-}
-
 function field(body: Record<string, unknown>, key: keyof typeof MAX): string {
   const raw = body[key];
   return typeof raw === "string" ? raw.trim().slice(0, MAX[key]) : "";
 }
 
-function transporter() {
-  return nodemailer.createTransport({
-    host: env.EMAIL_HOST || "smtp.gmail.com",
-    port: Number(env.EMAIL_PORT || 465),
-    secure: Number(env.EMAIL_PORT || 465) === 465,
-    auth: {
-      user: env.EMAIL_USER,
-      pass: normalizePassword(env.EMAIL_PASSWORD),
-    },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 20000,
-  });
+type ResendResult = { ok: true; id: string } | { ok: false; error: string };
+
+/** One POST to https://api.resend.com/emails, bounded so it cannot hang the request. */
+async function sendViaResend(email: {
+  from: string;
+  to: string;
+  replyTo: string;
+  subject: string;
+  text: string;
+  html: string;
+}): Promise<ResendResult> {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: email.from,
+        to: [email.to],
+        reply_to: email.replyTo,
+        subject: email.subject,
+        text: email.text,
+        html: email.html,
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    const payload = (await res.json().catch(() => null)) as
+      | { id?: string; message?: string; name?: string }
+      | null;
+    if (!res.ok || !payload?.id) {
+      return {
+        ok: false,
+        error: `HTTP ${res.status} ${payload?.name ?? ""} ${payload?.message ?? ""}`.trim(),
+      };
+    }
+    return { ok: true, id: payload.id };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? `${err.name}: ${err.message}` : String(err) };
+  }
 }
 
 /** Mirror to the Express backend so the admin inbox keeps a record. */
@@ -134,27 +157,36 @@ export async function POST(req: Request) {
     })
   );
 
-  if (!env.EMAIL_USER || !env.EMAIL_PASSWORD) {
-    console.error("EMAIL_USER / EMAIL_PASSWORD not set, contact send disabled");
+  if (!env.RESEND_API_KEY || !env.SENDER_EMAIL) {
+    console.error(
+      "[contact] RESEND_API_KEY / SENDER_EMAIL not set, enquiry NOT emailed",
+      JSON.stringify({ name, email })
+    );
     return Response.json(
       { error: "Email is not configured on the server." },
       { status: 503 }
     );
   }
 
-  try {
-    await transporter().sendMail({
-      from: `"Awais Niaz Portfolio" <${env.EMAIL_FROM || env.EMAIL_USER}>`,
-      to: CONTACT_TO,
-      ...buildContactEmail({ name, email, subject, message }),
-    });
-  } catch (err) {
-    console.error("Contact email send failed:", err);
+  const result = await sendViaResend({
+    from: env.SENDER_EMAIL,
+    to: CONTACT_TO,
+    replyTo: email,
+    ...buildContactEmail({ name, email, subject, message }),
+  });
+
+  if (!result.ok) {
+    console.error(
+      "[contact] Resend send failed, enquiry NOT emailed",
+      JSON.stringify({ name, email, error: result.error })
+    );
     return Response.json(
       { error: "Could not send the message right now." },
       { status: 502 }
     );
   }
+
+  console.log("[contact] sent", JSON.stringify({ resendId: result.id }));
 
   await mirrorToBackend({ name, email, subject, message });
 

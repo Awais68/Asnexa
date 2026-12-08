@@ -19,6 +19,9 @@
   "images": {
     "binding": "IMAGES"
   },
+  "vars": {
+    "SENDER_EMAIL": "AsNexa Website <noreply@mail.asnexatech.com>"
+  },
   "observability": {
     "enabled": true
   }

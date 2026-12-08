@@ -49,11 +49,11 @@ const schema = z
     ADMIN_API_KEY: optional,
     CHAT_MIN_MATCH_SCORE: optional,
 
-    EMAIL_USER: optional,
-    EMAIL_PASSWORD: optional,
-    EMAIL_FROM: optional,
-    EMAIL_HOST: optional,
-    EMAIL_PORT: optional,
+    // Contact form email via Resend. RESEND_API_KEY is a worker secret;
+    // SENDER_EMAIL is a plain var in wrangler.jsonc on a domain verified in
+    // the same Resend account, e.g. "AsNexa Website <noreply@mail.asnexatech.com>".
+    RESEND_API_KEY: optional,
+    SENDER_EMAIL: optional,
     CONTACT_TO_EMAIL: optional,
     CONTACT_MIRROR_TO_BACKEND: optional,
 

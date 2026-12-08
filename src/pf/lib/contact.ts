@@ -1,7 +1,7 @@
 /**
  * Contact form transport.
  *
- * Posts to this app's own /api/contact route, which sends the email over SMTP
+ * Posts to this app's own /api/contact route, which sends the email through Resend
  * with server-side credentials. Nothing here depends on the Express backend
  * being awake, so a cold Render instance no longer breaks the contact form.
  */
