@@ -16,7 +16,7 @@ export type Project = {
   description: string;
   /** Meta description, 120–160 chars. Falls back to `description`. */
   seoDescription?: string;
-  /** Page part of <title> when "<title> — Case Study" would not fit 65 chars. */
+  /** Page part of <title>. Defaults to "<title> — Case Study" when that fits 60 chars with the brand, else the bare title. */
   metaTitle?: string;
   /** Live link to the deployed product (omitted for private client work). */
   href?: string;
@@ -403,7 +403,7 @@ const projectList: Project[] = [
     slug: "ronin-e-warranty-management-dashboard",
     seoDescription:
       "A warranty platform for Ronin with automated claims and verification, live agent monitoring, and a self-service portal where customers track claims.",
-    metaTitle: "Ronin E-Warranty & Management Dashboard",
+    metaTitle: "Ronin E-Warranty Management Dashboard",
     title: "Ronin E-Warranty System & Management Dashboard",
     category: "Platform",
     tags: ["Next.js", "AI", "Management", "Warranty", "Claims", "Portal"],

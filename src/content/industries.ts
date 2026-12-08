@@ -127,7 +127,7 @@ export const industries: Industry[] = [
     palette: { from: "#E2ECFF", to: "#EFE6FF", accent: "#1F4FA8" },
     futureRoute: "/industries/transportation",
     h1: "AI Shipment Updates and Dispatch for Transportation",
-    metaTitle: "AI for Transportation: Shipment Updates",
+    metaTitle: "AI Shipment Updates for Transportation",
     seoDescription:
       "We build AI for transport and logistics teams that looks up shipment status, flags delays to dispatch and keeps customers updated by voice and chat.",
     headline: "Keep every shipment moving with intelligent coordination.",
@@ -160,7 +160,7 @@ export const industries: Industry[] = [
     palette: { from: "#E0F3FA", to: "#EDE5FF", accent: "#16627A" },
     futureRoute: "/industries/travel-tourism",
     h1: "AI Booking Requests for Travel & Tourism",
-    metaTitle: "AI Booking Requests for Travel & Tourism",
+    metaTitle: "AI Booking Requests: Travel & Tourism",
     seoDescription:
       "We build assistants for travel companies that capture trip requests (dates, party size, preferences) and hand your agents a tidy brief to quote.",
   },
@@ -180,7 +180,7 @@ export const industries: Industry[] = [
     palette: { from: "#FFE9F1", to: "#ECE4FF", accent: "#9C2C5A" },
     futureRoute: "/industries/retail",
     h1: "AI Order Support and Shopping Help for Retail",
-    metaTitle: "AI Order Support & Shopping Help for Retail",
+    metaTitle: "AI Order & Shopping Support for Retail",
     seoDescription:
       "We build AI for retailers that handles order status, returns and product questions around the clock, and escalates complex cases to your team.",
     headline: "Retail experiences that convert and support at scale.",
@@ -298,7 +298,7 @@ export const industries: Industry[] = [
     palette: { from: "#ECEDEF", to: "#E7E1FF", accent: "#3D4451" },
     futureRoute: "/industries/manufacturing",
     h1: "AI Maintenance Request Intake for Manufacturing",
-    metaTitle: "AI Maintenance Intake for Manufacturing",
+    metaTitle: "Manufacturing AI: Maintenance Intake",
     seoDescription:
       "We build AI for manufacturers that turns shop-floor reports into structured maintenance tickets and looks up part numbers from your catalogue.",
   },
@@ -316,7 +316,7 @@ export const industries: Industry[] = [
     palette: { from: "#FBEADF", to: "#EBE3FF", accent: "#8A4B22" },
     futureRoute: "/industries/hospitality",
     h1: "AI Guest Request Handling for Hospitality",
-    metaTitle: "AI Guest Request Handling for Hospitality",
+    metaTitle: "AI Guest Requests for Hospitality",
     seoDescription:
       "We build voice and chat agents for hotels and venues that answer reservation questions and route in-stay guest requests to the right team.",
   },
@@ -352,7 +352,7 @@ export const industries: Industry[] = [
     palette: { from: "#E8E6F5", to: "#E4DCFF", accent: "#3B3470" },
     futureRoute: "/industries/professional-services",
     h1: "AI Client Onboarding for Professional Services",
-    metaTitle: "AI Onboarding for Professional Services",
+    metaTitle: "Professional Services AI Onboarding",
     seoDescription:
       "We build AI onboarding for agencies and consultancies that sends welcome steps, collects kickoff details and sets up project records in your tools.",
   },

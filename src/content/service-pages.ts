@@ -66,7 +66,7 @@ export const servicePages: Record<string, ServicePageData> = {
       "Conversational AI chatbots that qualify leads, answer set FAQs, collect requests and guide visitors to the next step, on your website and messaging apps.",
     // Distinct intent from /services/rag-chatbots: scripted lead and FAQ
     // conversations, not answers retrieved from documents.
-    metaTitle: "AI Chatbots for Lead Qualification & FAQs",
+    metaTitle: "AI Chatbots: Lead Qualification & FAQs",
     headline: "AI Chatbots for",
     headlineAccent: "lead qualification and FAQs.",
     description:

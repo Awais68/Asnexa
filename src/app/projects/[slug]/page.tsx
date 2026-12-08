@@ -10,6 +10,16 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+// The root layout appends " | AsNexa Technologies" (22 chars); titles stay
+// within 60, so the page part gets 38.
+const TITLE_PART_MAX = 38;
+
+/** "<title> — Case Study" when it fits, else the bare project title. */
+function caseStudyTitle(title: string) {
+  const withSuffix = `${title} — Case Study`;
+  return withSuffix.length <= TITLE_PART_MAX ? withSuffix : title;
+}
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -27,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const localCover = cover && !/^(https?:)?\/\//.test(cover);
 
   return buildPageMetadata({
-    title: project.metaTitle ?? `${project.title} — Case Study`,
+    title: project.metaTitle ?? caseStudyTitle(project.title),
     description: project.seoDescription ?? project.description,
     path: `/projects/${project.slug}`,
     type: "article",
