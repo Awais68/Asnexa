@@ -1,7 +1,6 @@
 import { faqs } from "@/pf/data/site";
 import { SITE_URL } from "@/pf/lib/site-url";
 import { serializeJsonLd } from "@/pf/lib/json-ld";
-import { certifications } from "@/pf/data/certifications";
 import { ORG_ID, breadcrumbNode, founderPerson, graph } from "@/pf/lib/schema";
 
 export function FaqJsonLd({ path }: { path: string }) {
@@ -46,33 +45,22 @@ export function LdScript({ data }: { data: unknown }) {
  * WebSite nodes it references come from the root layout's site graph
  * (schema.ts siteGraph), so they are not repeated here.
  *
- * `page: "about"` adds an AboutPage whose mainEntity is the Organization, a
- * breadcrumb, and the founder's credentials (mirroring /about#certifications).
+ * `page: "about"` renders only an AboutPage whose mainEntity is the
+ * Organization, plus a breadcrumb: no founder Person on the company page.
  */
 export function JsonLd({ page = "home" }: { page?: "home" | "about" }) {
-  const person = founderPerson();
   const nodes: unknown[] = [];
 
   if (page === "about") {
+    // /about is a company page: it describes the Organization only.
     nodes.push(
-      {
-        ...person,
-        hasCredential: certifications.map((c) => ({
-          "@type": "EducationalOccupationalCredential",
-          name: c.title,
-          credentialCategory: "certificate",
-          ...(c.credentialId ? { identifier: c.credentialId } : {}),
-          ...(c.verifyUrl ? { url: c.verifyUrl } : {}),
-          recognizedBy: { "@type": "Organization", name: c.issuer },
-        })),
-      },
       {
         "@type": "AboutPage",
         "@id": `${SITE_URL}/about#webpage`,
         url: `${SITE_URL}/about`,
         name: "About AsNexa Technologies",
         description:
-          "AsNexa Technologies — an applied AI studio founded by Awais Niaz. Who we are, how we work and where our clients are.",
+          "AsNexa Technologies — an applied AI studio. Who we are, how we work and where our clients are.",
         inLanguage: "en",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: { "@id": ORG_ID },
@@ -84,7 +72,7 @@ export function JsonLd({ page = "home" }: { page?: "home" | "about" }) {
       }
     );
   } else {
-    nodes.push(person);
+    nodes.push(founderPerson());
   }
 
   return <LdScript data={graph(...nodes)} />;

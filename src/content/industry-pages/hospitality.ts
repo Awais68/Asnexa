@@ -1,0 +1,103 @@
+import type { IndustryPageContent } from "./types";
+
+export const hospitality: IndustryPageContent = {
+  slug: "hospitality",
+  noun: "hospitality",
+  heroEyebrow: "AI for hotels and restaurants",
+  heroLead:
+    "Assistants that handle reservation questions and route in-stay requests to the right team, so guests are looked after at any hour.",
+  heroAlt: "A hotel lobby",
+  intro: {
+    title: "Hospitality software that answers every guest and",
+    highlight: "gets each request to the right team",
+    paragraphs: [
+      "Guests call and message about bookings, check-in times, towels and table changes at every hour of the day. We build assistants that answer reservation questions from your systems, take in-stay requests and route each one to housekeeping, maintenance, the restaurant or the front desk.",
+      "Your team still looks after the guest. The assistant handles the routine, tracks every request until it's done and passes complaints and special requests to a manager straight away.",
+    ],
+    alt: "Guests at a hotel reception",
+  },
+  impact: {
+    title: "What a hospitality assistant is",
+    highlight: "built to deliver",
+    intro: "Targets we design and test against, measured against your own guest data in the pilot.",
+    stats: [
+      { value: "24/7", label: "Guest requests captured", note: "By phone, chat and messaging, by design." },
+      { value: "< 30s", label: "Request to the right team", note: "Design target from guest message to team queue, measured in the pilot." },
+      { value: 100, suffix: "%", label: "Requests tracked to done", note: "Every request has an owner and a closed time." },
+    ],
+  },
+  solutions: [
+    {
+      title: "Reservations and table bookings",
+      body: "Availability, booking changes and cancellations handled by phone, chat and messaging, straight into your reservation system.",
+      points: [
+        { title: "Availability answers", body: "From your live system" },
+        { title: "Booking changes", body: "Dates, times and party size" },
+        { title: "Deposits and policies", body: "Explained clearly" },
+        { title: "Waitlist", body: "Cancellations offered on" },
+      ],
+      alt: "A restaurant host taking a reservation by phone",
+    },
+    {
+      title: "In-stay guest requests",
+      body: "Towels, late checkout, room service and repairs requested by message and routed to the right team, with the guest kept updated.",
+      points: [
+        { title: "Request capture", body: "By message, app or phone" },
+        { title: "Team routing", body: "Housekeeping, maintenance, F&B" },
+        { title: "Status updates", body: "Guests told when it's done" },
+        { title: "Manager alerts", body: "Complaints escalated at once" },
+      ],
+      alt: "Room service being delivered in a hotel",
+    },
+    {
+      title: "Digital concierge",
+      body: "Local recommendations, amenities and hotel information answered from your own guides, in the guest's language.",
+      points: [
+        { title: "Hotel information", body: "Hours, amenities and policies" },
+        { title: "Local guides", body: "Your recommendations, not the internet's" },
+        { title: "Multilingual", body: "Guests answered in their language" },
+        { title: "Upsells", body: "Spa, dining and experiences offered" },
+      ],
+      alt: "A concierge desk in a hotel",
+    },
+    {
+      title: "Operations and housekeeping",
+      body: "Room status, housekeeping schedules and maintenance tickets coordinated in one place, with daily summaries for managers.",
+      points: [
+        { title: "Room status", body: "Clean, dirty and inspected" },
+        { title: "Task assignment", body: "By floor and shift" },
+        { title: "Maintenance tickets", body: "Logged and tracked" },
+        { title: "Daily summary", body: "Written for managers" },
+      ],
+      alt: "Housekeeping preparing a hotel room",
+    },
+  ],
+  builds: [
+    { label: "Ops dashboard", title: "The property at a glance", body: "Open requests, response times, room status and guest feedback on one dashboard for the duty manager.", bullets: ["Open requests by team", "Response times", "Daily summary"], screen: "dashboard" },
+    { label: "Request queue", title: "Every request matched to a team", body: "Guest requests matched to housekeeping, maintenance or F&B, with an owner and a target time.", bullets: ["Routing by request type", "Owner per request", "Escalation on delay"], screen: "matching" },
+    { label: "Integrations", title: "Connected to PMS and POS", body: "Property management, reservation and point-of-sale systems connected through logged APIs and webhooks.", bullets: ["PMS and booking sync", "Delivery log", "Retries and alerts"], screen: "api" },
+    { label: "Guest guide", title: "Hotel information kept current", body: "Amenities, menus and local guides managed in an editor your team controls. The assistant answers from the latest version.", bullets: ["Edit without a developer", "Approval before publishing", "Version history"], screen: "cms" },
+  ],
+  benefits: [
+    { title: "Faster guest service", body: "Requests reach the right team in seconds and are tracked to done." },
+    { title: "Fewer missed calls", body: "Reservation questions are answered at any hour." },
+    { title: "More direct bookings", body: "Guests book with you instead of through a third party." },
+    { title: "Higher ancillary revenue", body: "Dining, spa and experiences offered at the right moment." },
+    { title: "Better reviews", body: "Problems are caught and fixed during the stay." },
+    { title: "Staff focused on guests", body: "Less time on the phone, more time in person." },
+  ],
+  who: [
+    { title: "Hotel managers", body: "Every request visible and tracked across the property.", alt: "A hotel manager in a lobby" },
+    { title: "Restaurant owners", body: "Bookings and questions handled while the kitchen is busy.", alt: "A restaurant owner" },
+    { title: "Hospitality groups", body: "Service and booking data across every property.", alt: "A hospitality team briefing" },
+  ],
+  faqs: [
+    { q: "Which property management systems do you support?", a: "Any PMS with a usable API or integration partner. We confirm the path during scoping." },
+    { q: "Can it take payments?", a: "It can send secure payment links from your payment provider. It never handles card details in the conversation." },
+    { q: "How are complaints handled?", a: "Complaints and sensitive requests go to a manager immediately, with the guest's details and the conversation attached." },
+    { q: "Does it work on WhatsApp?", a: "Yes. We connect the assistant to WhatsApp, SMS, web chat and phone." },
+    { q: "How long does a first release take?", a: "A guest request assistant for one property typically takes four to six weeks from the approved spec." },
+  ],
+  projects: ["customer-support-agent", "movie-ticket-booking", "digital-fte-dashboard", "ai-chatbot-builder"],
+  cta: { title: "Look after every guest, at any hour", body: "Tell us which requests keep your front desk busiest. We'll come back with a spec and a first release for one property." },
+};

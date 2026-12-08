@@ -149,7 +149,7 @@ export function Projects({
                 className="group inline-flex min-h-11 items-center gap-3 rounded-full border border-[var(--color-border)] py-2 pl-6 pr-2 font-mono text-xs uppercase tracking-wider transition-colors hover:border-[var(--color-accent)]"
               >
                 View full portfolio · {projects.length}
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] transition-transform duration-300 group-hover:translate-x-0.5">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--color-accent-fill)] text-[var(--color-on-accent)] transition-transform duration-300 group-hover:translate-x-0.5">
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>
@@ -281,7 +281,7 @@ function ShowcaseRow({
             className="group inline-flex min-h-11 items-center gap-3 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] py-1.5 pl-5 pr-1.5 text-sm font-medium transition-colors hover:border-[var(--color-accent)]"
           >
             {project.hasCaseStudy ? "Read case study" : "Visit project"}
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] transition-transform duration-300 group-hover:rotate-45">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--color-accent-fill)] text-[var(--color-on-accent)] transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </Link>
@@ -341,7 +341,7 @@ function ShowcaseRow({
             </span>
           )}
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-          <span className="absolute bottom-4 right-4 grid h-11 w-11 translate-y-3 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="absolute bottom-4 right-4 grid h-11 w-11 translate-y-3 place-items-center rounded-full bg-[var(--color-accent-fill)] text-[var(--color-on-accent)] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
             <ArrowUpRight className="h-5 w-5" />
           </span>
         </Link>

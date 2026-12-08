@@ -25,12 +25,15 @@ export function SectionHeader({
   className?: string;
 }) {
   const Heading = as;
-  const centered = align === "center";
+  // `align` is kept for API compatibility. Section headings now always sit
+  // flush left in a wide measure: centred, narrow heading blocks made every
+  // page read as a template.
+  void align;
 
   return (
     <div
       data-reveal
-      className={`max-w-3xl ${centered ? "mx-auto text-center" : ""} ${className}`}
+      className={`max-w-5xl ${className}`}
       data-split={split ? "" : undefined}
     >
       {eyebrow && (
@@ -44,7 +47,7 @@ export function SectionHeader({
       >
         {split && typeof title === "string" ? <SplitText text={title} /> : title}
       </Heading>
-      {intro && <p className="mt-5 text-lg leading-relaxed text-pretty text-muted">{intro}</p>}
+      {intro && <p className="mt-5 max-w-3xl text-lg leading-relaxed text-pretty text-muted">{intro}</p>}
     </div>
   );
 }

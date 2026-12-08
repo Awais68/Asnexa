@@ -27,6 +27,46 @@ import {
 } from "@/pf/components/motion/gsap-fx";
 import { openConsultation } from "@/pf/lib/consultation";
 
+/**
+ * Hero artwork per service. The square used to be a live WebGL scene; it now
+ * shows a photograph, and a page without an entry here keeps the scene. The
+ * images marked TODO in Prompt.md are stand-ins until bespoke art lands.
+ */
+const HERO_ART: Record<string, { src: string; alt: string }> = {
+  "nextjs-saas-development": {
+    src: "/agentic-ai/web-app-development-services.webp",
+    alt: "Production SaaS dashboard built with Next.js",
+  },
+  "custom-agents-automation": {
+    src: "/agentic-ai/robot-chat-laptop.webp",
+    alt: "AI agent assisting a person working at a laptop",
+  },
+  "cms-ecommerce": {
+    src: "/agentic-ai/headless-cms-editor.jpg",
+    alt: "Headless CMS editor beside a live storefront preview",
+  },
+  "technical-consulting-mvp": {
+    src: "/agentic-ai/ai-poc-mvp.jpg",
+    alt: "Team scoping an AI proof of concept into an MVP",
+  },
+  "api-development-integration": {
+    src: "/agentic-ai/ai-integration.jpg",
+    alt: "Systems connected through APIs and integrations",
+  },
+  "generative-ai-development": {
+    src: "/agentic-ai/genai-hand-hologram.webp",
+    alt: "Generative AI capabilities floating above an open hand",
+  },
+  "rag-chatbot-development": {
+    src: "/agentic-ai/humanoid-ai-laptop.webp",
+    alt: "AI assistant answering questions from a knowledge base",
+  },
+  "voice-ai-agents": {
+    src: "/agentic-ai/voice-assistant-services.jpg",
+    alt: "Voice AI agent handling a spoken conversation",
+  },
+};
+
 // WebGL only makes sense in the browser, and the hero must not block first paint.
 const ServiceScene = dynamic(() => import("@/pf/components/three/service-scene"), {
   ssr: false,
@@ -56,7 +96,7 @@ function SectionHead({
   align?: "left" | "center";
 }) {
   return (
-    <div className={cn(align === "center" && "mx-auto max-w-3xl text-center")}>
+    <div className={cn("max-w-5xl")} data-align={align}>
       <GsapReveal y={14}>
         <Eyebrow>{eyebrow}</Eyebrow>
       </GsapReveal>
@@ -182,6 +222,7 @@ function Hero({
   accent: string;
 }) {
   const { hero, scene } = content;
+  const art = HERO_ART[content.slug];
   return (
     <section className="relative overflow-hidden border-b border-[var(--color-border)]">
       <div className="mx-auto max-w-[1560px] px-6 pb-16 pt-20 sm:px-8 lg:px-12 lg:pb-24 lg:pt-28">
@@ -218,13 +259,20 @@ function Hero({
           <GsapReveal y={30} delay={0.12}>
             <div className="relative">
               <div className="relative aspect-square overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)]">
-                <ServiceScene
-                  variant={scene}
-                  accent={accent}
-                  className="absolute inset-0"
-                />
-                <span className="pointer-events-none absolute bottom-4 left-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-faint)]">
-                  {hero.badge} · live render
+                {art ? (
+                  <Image
+                    src={art.src}
+                    alt={art.alt}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 680px, 100vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <ServiceScene variant={scene} accent={accent} className="absolute inset-0" />
+                )}
+                <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
+                  {hero.badge}
                 </span>
               </div>
 
@@ -479,7 +527,7 @@ function Expertise({
 
           {expertise.groups.map((g) => (
             <TabsContent key={g.name} value={g.name} className="mt-10">
-              <div className="mx-auto max-w-3xl text-center">
+              <div className="max-w-5xl">
                 <p className="text-[var(--color-text-muted)]">{g.copy}</p>
               </div>
               <div className="mt-8 flex flex-wrap justify-center gap-2">

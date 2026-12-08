@@ -244,6 +244,6 @@ export const workCta = {
   accent: "does not fit any of these.",
   body:
     "The interesting conversations start where a snapshot stops matching. Describe what you are actually dealing with and we will tell you which parts of this transfer.",
-  primary: { label: "Start a project", href: "/contact" },
+  primary: { label: "Request a Consultancy Session", href: "/contact" },
   secondary: { label: "Read how we work", href: "/about" },
 };

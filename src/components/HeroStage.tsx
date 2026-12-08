@@ -1,56 +1,46 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Photo } from "@/components/Photo";
 import { usePrefs } from "@/lib/prefs";
-import type { PhotoRecord } from "@/lib/photos";
+import type { HeroSlide } from "@/content/site";
 
 /**
- * How long one slide holds. Short on purpose — the brief asked for a hero that
- * moves on in about two seconds — with the cross-fade and the copy transition
- * kept well under it, or a slide would still be arriving as the next one left.
+ * How long one slide holds: five seconds, long enough to read the headline
+ * and the subhead, with the cross-fade and the copy transition well under it.
  */
-const SLIDE_MS = 2400;
-const FADE_MS = 650;
+const SLIDE_MS = 5000;
+const FADE_MS = 900;
+
+export type HeroStageSlide = HeroSlide;
 
 /**
- * Unsplash attribution, required by their API guidelines for every photo we
- * show. Inlined rather than imported: the shared `PhotoCredit` export was
- * removed from components/Photo.tsx while this was being written, and the
- * licence obligation does not go away with it.
+ * One slide's picture. Phones get a portrait crop centred on the subject
+ * (`-m.webp`); tablets and desktops pick the landscape file by width. A plain
+ * <picture> rather than next/image, because the crop itself changes with the
+ * viewport (art direction), which `srcSet` alone cannot express.
  */
-function Credit({ photo, className = "" }: { photo: PhotoRecord; className?: string }) {
+function HeroPicture({ slide, priority }: { slide: HeroSlide; priority: boolean }) {
+  const base = `/images/hero/${slide.image}`;
   return (
-    <span className={className}>
-      Photo by{" "}
-      <a
-        href={photo.authorUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline-offset-2 hover:underline"
-      >
-        {photo.author}
-      </a>{" "}
-      on{" "}
-      <a
-        href="https://unsplash.com/?utm_source=asnexa_website&utm_medium=referral"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline-offset-2 hover:underline"
-      >
-        Unsplash
-      </a>
-    </span>
+    <picture>
+      <source media="(max-width: 767px)" srcSet={`${base}-m.webp`} type="image/webp" />
+      <source
+        media="(min-width: 768px)"
+        srcSet={`${base}-960.webp 960w, ${base}-1600.webp ${slide.width}w`}
+        sizes="100vw"
+        type="image/webp"
+      />
+      <img
+        src={`${base}-1600.webp`}
+        alt=""
+        decoding="async"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        className="absolute inset-0 size-full object-cover object-center"
+      />
+    </picture>
   );
 }
-
-export type HeroStageSlide = {
-  photo: PhotoRecord;
-  caption: string;
-  lineOne: string;
-  lineTwo: string;
-  subhead: string;
-};
 
 /**
  * The hero's moving half: cross-fading photos with a slow zoom, and the
@@ -144,7 +134,7 @@ export function HeroStage({
       <div ref={stage} className="absolute inset-0 -z-10 overflow-hidden bg-plum" aria-hidden="true">
         {slides.slice(0, mounted).map((s, i) => (
           <div
-            key={s.photo.id}
+            key={s.image}
             className={`absolute inset-0 transition-opacity ease-in-out ${i === active ? "opacity-100" : "opacity-0"}`}
             style={{ transitionDuration: `${FADE_MS}ms` }}
           >
@@ -152,15 +142,16 @@ export function HeroStage({
             <div
               key={i === active || i === prev ? `on-${i}-${i === active ? active : prev}` : "off"}
               className={`absolute inset-0 ${i === active || i === prev ? "kenburns" : ""}`}
-              // The shared keyframes run 9s; at this cadence the zoom has to
-              // finish inside one slide or it never reads as movement.
+              // The zoom runs for the whole time the slide is on screen.
               style={{ animationDuration: `${SLIDE_MS + FADE_MS}ms` }}
             >
-              <Photo photo={s.photo} sizes="100vw" preload={i === 0} alt="" />
+              <HeroPicture slide={s} priority={i === 0} />
             </div>
           </div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#120a22]/92 via-[#120a22]/70 to-[#120a22]/25" />
+        {/* Phones: the copy covers the whole frame, so the scrim is even.
+            Wider screens: dark behind the copy, clear over the subject. */}
+        <div className="absolute inset-0 bg-[#120a22]/72 md:bg-transparent md:bg-gradient-to-r md:from-[#120a22]/92 md:via-[#120a22]/65 md:to-[#120a22]/15" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#120a22]/70 to-transparent" />
       </div>
 
@@ -196,7 +187,7 @@ export function HeroStage({
         <div className="flex items-center gap-2" role="group" aria-label="Hero slide">
           {slides.map((s, i) => (
             <button
-              key={s.photo.id}
+              key={s.image}
               type="button"
               aria-label={`Show slide ${i + 1}: ${s.caption}`}
               aria-pressed={i === active}

@@ -77,7 +77,7 @@ export default function StackPage() {
               title="Tell us the problem,"
               accent="not the tool list."
               body="Bring the workflow that is costing you time. We will come back with the shortest stack that solves it, and what we would leave out."
-              primary={{ label: "Start a project", href: "/contact" }}
+              primary={{ label: "Request a Consultancy Session", href: "/contact" }}
               secondary={{ label: "See the services", href: "/services" }}
               footnote="Tool examples are illustrative, not a claim of partnership or certification."
             />

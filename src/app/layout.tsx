@@ -1,22 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono, Manrope, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { company } from "@/content/site";
 import { ThemeProvider } from "@/components/kit/ThemeProvider";
+import { SiteWidgets } from "@/pf/components/site-widgets";
 import { DEFAULT_OG_IMAGE } from "@/pf/lib/seo";
 import { siteGraph } from "@/pf/lib/schema";
 import { serializeJsonLd } from "@/pf/lib/json-ld";
 import "./globals.css";
 
-/* ── Asnexa home-page families ───────────────────────────── */
-const display = Fraunces({
-  variable: "--font-fraunces",
+/* ── Type ───────────────────────────────────────────────────
+   One pairing for the whole site, both from Adobe's Source superfamily:
+   drawn by type designers for long reading, with the irregular, calligraphic
+   detail that the stock "startup" pairings (Inter, Manrope, Space Grotesk,
+   Fraunces) smooth away. Serif for headings, sans for UI and body.
+   The ported portfolio pages read the same two variables (see pf.css), so
+   every route shares one voice. */
+const display = Source_Serif_4({
+  variable: "--font-serif-display",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
+  axes: ["opsz"],
   display: "swap",
 });
-const body = Manrope({
-  variable: "--font-manrope",
+const body = Source_Sans_3({
+  variable: "--font-sans-body",
   subsets: ["latin"],
   display: "swap",
 });
@@ -27,39 +34,7 @@ const mono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-/* ── Families for the pages ported from the portfolio. The scoped token
-      block in pf.css points --font-display / -sans / -mono at these inside
-      the [data-pf] subtree, so both type systems coexist. ─────────────── */
-/* `preload: false`: these three are declared here because `[data-pf]` can
-   appear under any route (ported pages, /services/[slug], error pages), but
-   the Asnexa pages never render a glyph in them. Without the flag Next emits
-   a <link rel="preload"> for each on EVERY page, and those requests compete
-   with the hero photograph for the first round trips. The files are still
-   self-hosted and still fetched the moment a pf page needs them. */
-const pfDisplay = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-});
-const pfBody = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-});
-/* The pf deck's mono is the same family as the Asnexa one. It used to be a
-   second JetBrains_Mono() call, which downloaded and preloaded an identical
-   woff2 under a second hash; pf.css now points --font-mono at
-   --font-jetbrains instead. */
-
-const fontVariables = [
-  display.variable,
-  body.variable,
-  mono.variable,
-  pfDisplay.variable,
-  pfBody.variable,
-].join(" ");
+const fontVariables = [display.variable, body.variable, mono.variable].join(" ");
 
 const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation";
 
@@ -126,7 +101,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         {/* Site-wide structured data: Organization + WebSite, once per page. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteGraph()) }} />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <SiteWidgets />
+        </ThemeProvider>
       </body>
     </html>
   );

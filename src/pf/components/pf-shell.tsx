@@ -1,6 +1,5 @@
 import { GlassNav, SiteFooter, SvgDefs } from "@/components/kit";
 import { MotionProvider } from "@/pf/components/motion-provider";
-import { DeferredWidgets } from "@/pf/components/deferred-widgets";
 import { OutboundLinkTracker } from "@/pf/components/outbound-link-tracker";
 import { SmoothAnchors } from "@/pf/components/smooth-anchors";
 
@@ -20,6 +19,9 @@ import { SmoothAnchors } from "@/pf/components/smooth-anchors";
  * hero spacing exactly as authored while the bar itself looks and behaves the
  * same as on the home page.
  *
+ * The floating widgets (assistant, WhatsApp) are not mounted here: the root
+ * layout renders them once for every route via <SiteWidgets>.
+ *
  * The `data-pf` attribute is what scopes the portfolio design system: every
  * token in pf.css is declared on `[data-pf]`, so the violet-on-near-black deck
  * applies to the page body and nowhere else.
@@ -38,7 +40,6 @@ export function PfShell({ children }: { children: React.ReactNode }) {
           <main id="main" className="flex-1">
             {children}
           </main>
-          <DeferredWidgets />
         </MotionProvider>
       </div>
       <SiteFooter />

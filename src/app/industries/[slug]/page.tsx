@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { socialMetadata } from "@/pf/lib/seo";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { industries } from "@/content/industries";
 import { company } from "@/content/site";
-import { photo } from "@/lib/photos";
-import { GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
-import { IndustryDetail } from "@/components/IndustryDetail";
-import { HeroSection } from "@/components/archetypes";
-import { industryHero } from "@/content/hero";
-import type { HeroContent } from "@/components/archetypes/types";
+import { FaqJsonLd, GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
+import { IndustryTemplate } from "@/components/industry/IndustryTemplate";
+import { industryPage } from "@/content/industry-pages";
 import { serviceBySlug } from "@/content/services";
 import { SERVICE_SLUG_REDIRECTS } from "@/pf/lib/service-redirects";
 import { breadcrumbNode, graph, serviceNode } from "@/pf/lib/schema";
@@ -25,8 +22,11 @@ function resolveIndustry(slug: string) {
   return industries.find((i) => i.slug === real);
 }
 
+/** Verticals with their own static route (src/app/industries/<slug>/page.tsx). */
+const BESPOKE = new Set(["finance", "transportation"]);
+
 export function generateStaticParams() {
-  const base = industries.map((i) => ({ slug: i.slug }));
+  const base = industries.filter((i) => !BESPOKE.has(i.slug)).map((i) => ({ slug: i.slug }));
   const extra = Object.keys(aliases).map((slug) => ({ slug }));
   return [...base, ...extra];
 }
@@ -49,20 +49,10 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   const { slug } = await params;
   const ind = resolveIndustry(slug);
   if (!ind) notFound();
-  const p = photo(`industry-${ind.slug}`) ?? photo(`industry-${slug}`);
-
-  /* The vertical's own copy, handed to the shared hero system. The crop comes
-     from the industry's position in the list, so neighbouring verticals never
-     show the same silhouette. */
-  const hero: HeroContent = {
-    eyebrow: `Industry / ${ind.name}`,
-    // The H1 names the industry; the tagline leads the paragraph under it.
-    titleLines: [ind.h1],
-    lead: [ind.headline, ind.subhead ?? ind.useCase.description].filter(Boolean).join(" "),
-    primary: { label: "Start a project", href: "/#start" },
-    secondary: { label: "Explore capabilities", href: "#capabilities" },
-    media: industryHero(ind.slug),
-  };
+  // An alias of a bespoke vertical (e.g. financial-services) goes to its page.
+  if (BESPOKE.has(ind.slug)) permanentRedirect(`/industries/${ind.slug}`);
+  const page = industryPage(ind.slug);
+  if (!page) notFound();
 
   const path = `/industries/${ind.slug}`;
   const related = ind.services
@@ -98,6 +88,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   return (
     <>
       <LdScript data={jsonLd} />
+      <FaqJsonLd items={page.faqs} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -106,10 +97,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         <GlassNav />
         <MotionProvider>
           <main id="main" tabIndex={-1} className="outline-none">
-            <div className="theme-dark bg-[#0d1020] text-white">
-              <HeroSection hero={hero} headingId="industry-hero-title" />
-              <IndustryDetail industry={ind} photo={p ?? null} />
-            </div>
+            <IndustryTemplate industry={ind} page={page} />
           </main>
         </MotionProvider>
         <SiteFooter />

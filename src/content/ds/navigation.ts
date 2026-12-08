@@ -86,10 +86,10 @@ export const menus: SiteMenu[] = [
       {
         heading: "Regulated",
         links: [
-          { label: "Healthcare", href: "/industries/healthcare" },
-          { label: "Financial Services", href: "/industries/finance" },
+          { label: "Healthcare", href: "/industries/healthcare", ready: true },
+          { label: "Financial Services", href: "/industries/finance", ready: true },
           { label: "Insurance", href: "/industries/insurance" },
-          { label: "Legal", href: "/industries/legal" },
+          { label: "Legal", href: "/industries/legal", ready: true },
         ],
       },
       {
@@ -99,6 +99,7 @@ export const menus: SiteMenu[] = [
           { label: "Transportation & Logistics", href: "/industries/transportation" },
           { label: "Construction", href: "/industries/construction" },
           { label: "Retail & E-commerce", href: "/industries/retail" },
+          { label: "Fashion", href: "/industries/fashion", ready: true },
         ],
       },
       {
@@ -161,6 +162,17 @@ export const menus: SiteMenu[] = [
   },
 ];
 
+/**
+ * Top-level links that sit beside the mega menus in the bar: the pages a
+ * visitor most often wants without opening a panel.
+ */
+export const directLinks: SiteLink[] = [
+  { label: "Portfolio", href: "/projects", ready: true },
+  { label: "Case Studies", href: "/case-studies", ready: true },
+  { label: "Blog", href: "/blog", ready: true },
+  { label: "Digital FTE (AI Employee)", href: "/services/ai-agent-development", ready: true },
+];
+
 export const footerColumns: SiteGroup[] = [
   {
     heading: "Services",
@@ -220,4 +232,4 @@ export const footerColumns: SiteGroup[] = [
  * footer. Points at /contact, whose brief builder keeps the `#start` id — so
  * the older `/#start` links on the phase-one pages still land on a brief form.
  */
-export const primaryCta = { label: "Start a project", href: "/contact" };
+export const primaryCta = { label: "Request a Consultancy Session", href: "/contact" };

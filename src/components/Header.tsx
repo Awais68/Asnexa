@@ -457,9 +457,9 @@ function Drawer({
           <a
             href="#start"
             onClick={go("#start")}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-violet font-semibold text-white"
+            className="border-run flex min-h-12 items-center justify-center gap-2 rounded-full bg-violet font-semibold text-white"
           >
-            Start a Project
+            Request a Consultancy Session
             <ArrowRight aria-hidden="true" className="size-4" />
           </a>
         </div>

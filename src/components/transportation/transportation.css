@@ -1,0 +1,140 @@
+/*
+ * Transportation page shapes. Clip-path and shape-outside appear ONLY on the
+ * hero and decorative bands, never on body copy (solution cards, services,
+ * FAQ). Each one switches on only at the breakpoint where it has room; below
+ * that the element hides or falls back to a plain block, so small screens get
+ * ordinary, readable text.
+ */
+
+/* ── 5. Organic SVG: external SVG for shape-outside, inline SVG clipPath for
+      clip-path, same path, so the lead wraps the blob's exact outline. ──── */
+.tr-blob {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .tr-blob {
+    display: block;
+    position: relative;
+    float: right;
+    width: 15rem;
+    height: 16.25rem;
+    margin: 0 0 0.5rem 0;
+    shape-outside: url("/industries/transportation/route-blob.svg");
+    shape-image-threshold: 0.5;
+    shape-margin: 1.1rem;
+    clip-path: url("#tr-blob-clip");
+    background: #ffb547;
+  }
+  /* The photo sits inside the amber fill, clipped by the same path scaled in,
+     so the fill reads as a rim that follows the outline the text wraps. */
+  .tr-blob-inner {
+    position: absolute;
+    inset: 4px;
+    clip-path: url("#tr-blob-clip");
+    overflow: hidden;
+  }
+}
+
+/* ── 1. Circle float: shape-outside: circle(50%) on a decorative band ───── */
+.tr-circle {
+  display: none;
+}
+@media (min-width: 900px) {
+  .tr-circle {
+    display: block;
+    position: relative;
+    float: left;
+    width: 200px;
+    height: 200px;
+    margin-right: 0.5rem;
+    shape-outside: circle(50%);
+    shape-margin: 10px;
+    clip-path: circle(50%);
+    overflow: hidden;
+  }
+}
+@media (min-width: 1200px) {
+  .tr-circle {
+    width: 15rem;
+    height: 15rem;
+  }
+}
+
+/* ── 3. Inverted clip-path: the frame is the rectangle minus a road-sign
+      arrow, so the photo shows only through the sign and the copy sits in it. */
+.tr-invert-frame {
+  --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 4% 6%, 96% 6%, 96% 94%, 4% 94%, 4% 6%);
+  position: absolute;
+  inset: 0;
+  background: #060a16;
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .tr-invert-frame {
+    --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 5% 14%, 62% 14%, 74% 50%, 62% 86%, 5% 86%, 5% 14%);
+  }
+}
+.tr-invert-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 900px) {
+  .tr-invert-edge {
+    display: block;
+  }
+}
+
+/* ── 2. Polygon float with matching shape-outside + clip-path (final CTA) ── */
+.tr-chevron {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .tr-chevron {
+    --chev: polygon(0 0, 62% 0, 100% 50%, 62% 100%, 0 100%, 34% 50%);
+    display: block;
+    float: left;
+    width: 9rem;
+    height: 11rem;
+    margin-right: 0.5rem;
+    shape-outside: var(--chev);
+    shape-margin: 1rem;
+    clip-path: var(--chev);
+    background: #ffb547;
+  }
+}
+
+/* ── Decorative frames (no text wrap) ───────────────────────────────────── */
+.tr-lane-frame {
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+.tr-ticket {
+  clip-path: polygon(0 0, 100% 0, 100% calc(50% - 0.7rem), calc(100% - 0.7rem) 50%, 100% calc(50% + 0.7rem), 100% 100%, 0 100%, 0 calc(50% + 0.7rem), 0.7rem 50%, 0 calc(50% - 0.7rem));
+}
+.tr-notch {
+  clip-path: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%);
+}
+.tr-seam-top {
+  clip-path: polygon(0 2.5rem, 100% 0, 100% 100%, 0 100%);
+  margin-top: -2.5rem;
+  padding-top: 2.5rem;
+}
+
+/* Dashed road marking that scrolls along a route line. */
+.tr-road {
+  background-image: repeating-linear-gradient(90deg, #ffb547 0 18px, transparent 18px 34px);
+  background-size: 34px 2px;
+  animation: tr-road 1.6s linear infinite;
+}
+@keyframes tr-road {
+  to {
+    background-position: 34px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr-road {
+    animation: none;
+  }
+}

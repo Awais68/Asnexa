@@ -298,7 +298,7 @@ export const demoHeroes: Record<"A" | "B" | "C" | "D" | "E" | "F", HeroContent> 
     titleLines: ["Agents that act", "inside your"],
     accentLine: "actual systems.",
     lead: "We design the decision first and the model second: which tools the agent may call, what it may do alone, and the point at which it has to stop and ask a person.",
-    primary: { label: "Start a project", href: "/#start" },
+    primary: { label: "Request a Consultancy Session", href: "/#start" },
     secondary: { label: "See the architecture", href: "/design-system" },
     chips: ["Tool schemas", "Handoff rules", "Audit trails"],
     image: { photoKey: "service-ai-automation", alt: "Team mapping a workflow with sticky notes on a glass wall" },

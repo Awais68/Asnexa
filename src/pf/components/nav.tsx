@@ -37,7 +37,7 @@ export function Nav() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden flex-1 items-center justify-center gap-6 lg:flex xl:gap-8">
+        <div className="hidden flex-1 items-center justify-center gap-4 lg:flex xl:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -53,12 +53,9 @@ export function Nav() {
         <div className="hidden items-center gap-3 lg:flex">
           <Link
             href="/contact#consultation-form"
-            className="whitespace-nowrap rounded-md bg-[var(--color-accent)] px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-wide text-[var(--color-on-accent)] transition-opacity hover:opacity-90"
+            className="border-run whitespace-nowrap rounded-md bg-[var(--color-accent-fill)] px-3.5 py-2.5 font-mono text-[10px] font-medium uppercase tracking-wide text-[var(--color-on-accent)] transition-[opacity,transform] hover:-translate-y-px xl:px-4 xl:text-[11px]"
           >
-            {/* Full label once there is room; a trimmed one keeps the nav
-                from wrapping between the lg and xl breakpoints. */}
-            <span className="hidden xl:inline">Request a Consultancy Session</span>
-            <span className="xl:hidden">Request Consultancy</span>
+            Request a Consultancy Session
           </Link>
           <ThemeToggle />
         </div>
@@ -103,7 +100,7 @@ export function Nav() {
               <Link
                 href="/contact#consultation-form"
                 onClick={() => setOpen(false)}
-                className="mt-2 flex min-h-11 items-center justify-center rounded-md bg-[var(--color-accent)] px-5 text-center font-mono text-xs font-medium uppercase tracking-wide text-[var(--color-on-accent)] transition-opacity hover:opacity-90"
+                className="border-run mt-2 flex min-h-11 items-center justify-center rounded-md bg-[var(--color-accent-fill)] px-5 text-center font-mono text-xs font-medium uppercase tracking-wide text-[var(--color-on-accent)] transition-opacity hover:opacity-90"
               >
                 Request a Consultancy Session
               </Link>

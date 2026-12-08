@@ -1,61 +1,49 @@
-import { MapPin } from "lucide-react";
-import { Github, Linkedin, Twitter, Instagram, Facebook, Medium } from "@/pf/lib/brand-icons";
-import { profile, socialLinks } from "@/pf/data/site";
+import { Globe2, Layers, ShieldCheck } from "lucide-react";
+import { company } from "@/content/site";
+import { projectCount } from "@/pf/data/projects";
 import { Reveal } from "@/pf/components/reveal";
 
-const socialIconMap: Record<string, typeof Github> = {
-  "in/awaisniaz-dev": Linkedin,
-  "@Awais68": Github,
-  "@AwaisNiaz1709": Twitter,
-  "@awaisshaikh0002": Instagram,
-  "Awais Shaikh": Facebook,
-  "@asnexatechnologies": Medium,
-};
+/**
+ * The company, in its own voice. /about is about AsNexa as a team, so this
+ * block carries no founder biography and no personal social handles.
+ */
+const facts = [
+  { icon: Layers, label: "Projects shipped", value: `${projectCount}+` },
+  { icon: ShieldCheck, label: "Years building software", value: "5+" },
+  { icon: Globe2, label: "Remote, for clients", value: "Worldwide" },
+];
 
 export function AboutBio() {
   return (
     <section className="py-10 lg:py-14">
-      <div className="mx-auto max-w-4xl px-6 sm:px-8">
+      <div className="mx-auto max-w-4xl px-6 text-center sm:px-8">
         <Reveal>
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-accent)]">
-            Bio
+            Who we are
           </p>
         </Reveal>
         <Reveal delay={0.05}>
-          <p className="mb-4 inline-flex items-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-soft)] px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">
-            <MapPin className="h-3.5 w-3.5 text-[var(--color-accent)]" />
-            Based in {profile.location}
-          </p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <p className="text-justify text-lg leading-relaxed text-[var(--color-text-muted)] lg:text-xl">
-            {profile.bioLong}
+          <p className="text-lg leading-relaxed text-[var(--color-text-muted)] lg:text-xl">
+            {company.description} We design, build and operate autonomous agents, Digital FTEs
+            and the SaaS products they live inside, with SOPs, tools and defined outputs on every
+            engagement, so the systems keep working after everyone logs off.
           </p>
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="mt-6 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-5">
-            <p className="mb-4 font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)]">
-              Find me online
-            </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              {socialLinks.map(({ label, handle, href }) => {
-                const Icon = socialIconMap[handle];
-                return (
-                  <a
-                    key={href}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex min-h-11 items-center gap-2 text-sm text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)]"
-                    aria-label={`${label} (${handle}), opens in a new tab`}
-                  >
-                    <Icon className="h-4 w-4 text-[var(--color-accent)]" />
-                    <span className="group-hover:underline">{label}</span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
+          <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {facts.map(({ icon: Icon, label, value }) => (
+              <div
+                key={label}
+                className="border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-5"
+              >
+                <Icon aria-hidden="true" className="mx-auto h-5 w-5 text-[var(--color-accent)]" />
+                <dd className="mt-3 font-display text-2xl font-semibold">{value}</dd>
+                <dt className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[var(--color-text-faint)]">
+                  {label}
+                </dt>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </div>
     </section>

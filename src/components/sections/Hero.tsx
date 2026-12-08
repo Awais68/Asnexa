@@ -1,18 +1,7 @@
 import { hero } from "@/content/site";
-import { photo } from "@/lib/photos";
 import { HeroStage } from "@/components/HeroStage";
 import { MotionToggle } from "@/components/MotionToggle";
 import { CtaButton } from "@/components/ui/CtaButton";
-
-/**
- * A slide only exists if its photo is in the manifest — a missing key drops
- * that slide rather than rendering a hole, and slide one (the agentic AI
- * claim) is the first key in content/site.ts, so it stays the LCP image.
- */
-const slides = hero.slides.flatMap((s) => {
-  const p = photo(s.key);
-  return p ? [{ ...s, photo: p }] : [];
-});
 
 /**
  * Photo-led hero. The eyebrow and the CTAs are plain server-rendered HTML and
@@ -23,12 +12,26 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="px-3 pb-6 pt-2 sm:px-5">
       <div className="on-dark relative isolate mx-auto max-w-[1500px] overflow-hidden rounded-[2rem] text-white">
-        <div className="relative px-6 pb-8 pt-16 sm:px-12 sm:pt-24 lg:px-16 lg:pb-10 lg:pt-32">
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.8rem] font-semibold tracking-wide text-white/90 backdrop-blur">
-            <span className="size-1.5 rounded-full bg-lilac" aria-hidden="true" />
-            {hero.eyebrow}
+        <div className="relative flex min-h-[44rem] flex-col justify-start lg:justify-center px-6 pb-10 pt-20 sm:min-h-[48rem] sm:px-12 sm:pt-28 lg:min-h-[52rem] lg:px-16 lg:pb-12 lg:pt-36">
+          <p className="hero-eyebrow inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1.5 self-start rounded-full py-1.5 pl-2 pr-2 text-white sm:pr-4 backdrop-blur-md">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em]">
+              <span className="relative flex size-2" aria-hidden="true">
+                <span className="hero-eyebrow-ping absolute inset-0 rounded-full bg-lilac-2" />
+                <span className="relative size-2 rounded-full bg-lilac-2" />
+              </span>
+              {hero.eyebrow}
+            </span>
+            {hero.eyebrowTags.map((tag) => (
+              <span
+                key={tag}
+                className="hidden items-center gap-3 text-[0.8rem] font-medium tracking-wide text-white/85 sm:inline-flex"
+              >
+                <span className="size-1 rounded-full bg-white/40" aria-hidden="true" />
+                {tag}
+              </span>
+            ))}
           </p>
-          <HeroStage slides={slides}>
+          <HeroStage slides={hero.slides}>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <CtaButton tone="light" href={hero.primaryCta.href}>
                 {hero.primaryCta.label}

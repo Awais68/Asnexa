@@ -20,7 +20,7 @@ export function Solutions({ photo }: { photo: PhotoRecord | null }) {
     <section id="solutions" aria-labelledby="ent-solutions" className="relative overflow-hidden bg-[var(--navy-2)] py-20 sm:py-28">
       <div aria-hidden="true" className="ent-grid absolute inset-0 opacity-60" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div data-reveal className="mx-auto max-w-3xl text-center">
+        <div data-reveal className="max-w-5xl">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-soft">What we do</p>
           <h2 id="ent-solutions" className="mt-3 font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl">
             Enterprise AI <em className="text-accent-soft">service lines</em>

@@ -87,7 +87,7 @@ export default async function ProjectsPage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 font-mono text-xs uppercase tracking-wider text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-hover)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-accent-fill)] px-6 font-mono text-xs uppercase tracking-wider text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-fill-hover)]"
                 >
                   Get Your Project Done
                   <ArrowRight className="h-4 w-4" />

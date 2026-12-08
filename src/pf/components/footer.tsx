@@ -181,7 +181,7 @@ function CtaRow() {
         <Magnetic strength={0.28}>
           <Link
             href="/contact"
-            className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--color-accent)] px-7 font-mono text-xs uppercase tracking-wider text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-hover)]"
+            className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--color-accent-fill)] px-7 font-mono text-xs uppercase tracking-wider text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-fill-hover)]"
           >
             Get Your Project Done
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

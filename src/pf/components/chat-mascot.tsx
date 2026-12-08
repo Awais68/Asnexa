@@ -9,10 +9,12 @@ import { useEffect, useRef } from "react";
 // Layers, outermost first: walk (horizontal travel) > float (idle bob) >
 // jump (one-shot actions) > breath (idle scale) > body, arm, face.
 
-// Eyes: a light tint of the mark's purple. The accent itself (#7c6cff) and
-// accent-hover only reach 3.4:1 / 4.3:1 on the visor's lightest pixels;
-// this is 6.6:1.
-const EYE = "#d4afff";
+// The sprites are stored purple; SHELL turns the shell a bright, shining
+// blue at render time (purple ~275deg -> blue ~212deg). Hue-rotate leaves the
+// white body panels and the dark visor alone, so only the shell changes.
+const SHELL = "hue-rotate(-62deg) saturate(1.35) brightness(1.08)";
+// Eyes: a pale sky-blue that stays high-contrast on the dark visor.
+const EYE = "#cdeeff";
 
 const W = 408;
 const H = 612;
@@ -81,7 +83,6 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export function ChatMascot({ className = "w-20" }: { className?: string }) {
   const walkRef = useRef<HTMLDivElement>(null);
   const floatRef = useRef<HTMLDivElement>(null);
-  const shadowRef = useRef<HTMLDivElement>(null);
   const jumpRef = useRef<HTMLDivElement>(null);
   const breathRef = useRef<HTMLDivElement>(null);
   const armRef = useRef<HTMLImageElement>(null);
@@ -91,7 +92,6 @@ export function ChatMascot({ className = "w-20" }: { className?: string }) {
   useEffect(() => {
     const walk = walkRef.current!;
     const float = floatRef.current!;
-    const shadow = shadowRef.current!;
     const jump = jumpRef.current!;
     const breath = breathRef.current!;
     const arm = armRef.current!;
@@ -116,7 +116,6 @@ export function ChatMascot({ className = "w-20" }: { className?: string }) {
     // Idle loops.
     const loop = { iterations: Infinity, easing: "ease-in-out" };
     play(float, [{ transform: "translateY(0)" }, { transform: "translateY(-1.6%)" }, { transform: "translateY(0)" }], { ...loop, duration: 3200 });
-    play(shadow, [{ transform: "scaleX(1)", opacity: 0.9 }, { transform: "scaleX(.88)", opacity: 0.65 }, { transform: "scaleX(1)", opacity: 0.9 }], { ...loop, duration: 3200 });
     play(breath, [{ transform: "scale(1,1)" }, { transform: "scale(1.008,1.014)" }, { transform: "scale(1,1)" }], { ...loop, duration: 2600 });
 
     // Random blinks, occasionally a double blink.
@@ -186,16 +185,11 @@ export function ChatMascot({ className = "w-20" }: { className?: string }) {
       className={`relative ${className}`}
       style={{ aspectRatio: `${W} / ${H}` }}
     >
-      <div
-        ref={shadowRef}
-        className="pointer-events-none absolute bottom-0 left-[18%] right-[18%] h-[3%]"
-        style={{ background: "radial-gradient(closest-side, rgba(0,0,0,.35), transparent)" }}
-      />
       <div ref={floatRef} className={layer}>
         <div ref={jumpRef} className={layer} style={{ transformOrigin: "50% 92%" }}>
           <div ref={breathRef} className={layer} style={{ transformOrigin: "50% 92%" }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- layered sprite, next/image wrappers break the stacking */}
-            <img src="/mascot/body.webp" alt="" draggable={false} className={layer} />
+            <img src="/mascot/body.webp" alt="" draggable={false} className={layer} style={{ filter: SHELL }} />
             {/* eslint-disable-next-line @next/next/no-img-element -- see above */}
             <img
               ref={armRef}
@@ -203,12 +197,12 @@ export function ChatMascot({ className = "w-20" }: { className?: string }) {
               alt=""
               draggable={false}
               className={layer}
-              style={{ transformOrigin: "70.6% 56.4%" }}
+              style={{ transformOrigin: "70.6% 56.4%", filter: SHELL }}
             />
             <svg
               viewBox={`0 0 ${W} ${H}`}
               className={layer}
-              style={{ filter: "drop-shadow(0 0 3px #d4afff) drop-shadow(0 0 7px #a838f0)" }}
+              style={{ filter: "drop-shadow(0 0 3px #cdeeff) drop-shadow(0 0 7px #1e9bff)" }}
             >
               <g ref={lookRef}>
                 <g

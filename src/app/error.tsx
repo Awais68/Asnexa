@@ -35,7 +35,7 @@ export default function Error({
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => unstable_retry()}
-            className="rounded-lg bg-[var(--color-accent)] px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--color-on-accent)] transition-opacity hover:opacity-90"
+            className="rounded-lg bg-[var(--color-accent-fill)] px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[var(--color-on-accent)] transition-opacity hover:opacity-90"
           >
             Try again
           </button>

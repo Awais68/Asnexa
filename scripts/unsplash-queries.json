@@ -181,5 +181,626 @@
   },
   "voice-handoff": {
     "query": "support agent helping customer desk"
+  },
+  "fin-trading": {
+    "query": "stock market candlestick chart on dark screen",
+    "id": "fiXLQXAhCfk"
+  },
+  "fin-payments": {
+    "query": "person paying with credit card terminal",
+    "id": "tgquMvhNLc4"
+  },
+  "fin-accounting": {
+    "query": "calculator and papers in a folder",
+    "id": "_1QHMYHNeN0"
+  },
+  "fin-tax": {
+    "query": "calculator and tax forms",
+    "id": "X2soeHdvkLY"
+  },
+  "fin-mobile-banking": {
+    "query": "banking app on smartphone",
+    "id": "9XrefmwkHCs"
+  },
+  "fin-wealth": {
+    "query": "stacks of coins increasing in height",
+    "id": "894I850Hyl0"
+  },
+  "fin-lending": {
+    "query": "two businessmen signing a document",
+    "id": "FKnEYIEVOyI"
+  },
+  "fin-smb": {
+    "query": "calculator next to a laptop",
+    "id": "8wLZi9OhsWU"
+  },
+  "fin-onboarding": {
+    "query": "hands signing a document on a desk",
+    "id": "WTgGFO_gGW8"
+  },
+  "industry-fashion": {
+    "query": "fashion boutique clothes hangers rack"
+  },
+  "ind-fashion-intro": {
+    "query": "clothing rack boutique warm light"
+  },
+  "ind-fashion-sol-1": {
+    "query": "fashion designer tablet clothing rack"
+  },
+  "ind-fashion-sol-2": {
+    "query": "woman shopping bags street style"
+  },
+  "ind-fashion-sol-3": {
+    "query": "garment factory sewing workers"
+  },
+  "ind-fashion-sol-4": {
+    "query": "flat lay clothes accessories knit"
+  },
+  "ind-fashion-who-1": {
+    "query": "fashion designer sketching studio"
+  },
+  "ind-fashion-who-2": {
+    "query": "clothing store front window"
+  },
+  "ind-fashion-who-3": {
+    "query": "business team meeting sticky notes"
+  },
+  "ind-healthcare-intro": {
+    "query": "clinic reception nurse computer"
+  },
+  "ind-healthcare-sol-1": {
+    "query": "doctor appointment calendar laptop"
+  },
+  "ind-healthcare-sol-2": {
+    "query": "patient phone call nurse headset"
+  },
+  "ind-healthcare-sol-3": {
+    "query": "medical records tablet doctor"
+  },
+  "ind-healthcare-sol-4": {
+    "query": "hospital corridor staff walking"
+  },
+  "ind-healthcare-who-1": {
+    "query": "clinic manager desk"
+  },
+  "ind-healthcare-who-2": {
+    "query": "nurse smiling patient"
+  },
+  "ind-healthcare-who-3": {
+    "query": "healthcare executives meeting"
+  },
+  "ind-legal-intro": {
+    "query": "lawyer reviewing documents desk"
+  },
+  "ind-legal-sol-1": {
+    "query": "legal consultation client meeting"
+  },
+  "ind-legal-sol-2": {
+    "query": "law firm laptop contract"
+  },
+  "ind-legal-sol-3": {
+    "query": "paralegal organizing files"
+  },
+  "ind-legal-sol-4": {
+    "query": "courthouse columns"
+  },
+  "ind-legal-who-1": {
+    "query": "attorney office portrait"
+  },
+  "ind-legal-who-2": {
+    "query": "small law firm team"
+  },
+  "ind-legal-who-3": {
+    "query": "legal operations meeting"
+  },
+  "ind-real-estate-intro": {
+    "query": "real estate agent showing house"
+  },
+  "ind-real-estate-sol-1": {
+    "query": "modern apartment interior living room"
+  },
+  "ind-real-estate-sol-2": {
+    "query": "couple house keys new home"
+  },
+  "ind-real-estate-sol-3": {
+    "query": "property listing laptop agent"
+  },
+  "ind-real-estate-sol-4": {
+    "query": "house viewing open home"
+  },
+  "ind-real-estate-who-1": {
+    "query": "real estate agent phone office"
+  },
+  "ind-real-estate-who-2": {
+    "query": "property manager building"
+  },
+  "ind-real-estate-who-3": {
+    "query": "brokerage team meeting"
+  },
+  "ind-sports-intro": {
+    "query": "sports stadium fans seats"
+  },
+  "ind-sports-sol-1": {
+    "query": "stadium entrance gate crowd"
+  },
+  "ind-sports-sol-2": {
+    "query": "fans smartphone stadium"
+  },
+  "ind-sports-sol-3": {
+    "query": "sports venue parking lot"
+  },
+  "ind-sports-sol-4": {
+    "query": "match day ticket scanning"
+  },
+  "ind-sports-who-1": {
+    "query": "stadium operations staff"
+  },
+  "ind-sports-who-2": {
+    "query": "football club staff office"
+  },
+  "ind-sports-who-3": {
+    "query": "sports executives meeting"
+  },
+  "ind-transportation-intro": {
+    "query": "logistics warehouse trucks loading"
+  },
+  "ind-transportation-sol-1": {
+    "query": "truck driver dispatch tablet"
+  },
+  "ind-transportation-sol-2": {
+    "query": "delivery van parcel courier"
+  },
+  "ind-transportation-sol-3": {
+    "query": "shipping containers port"
+  },
+  "ind-transportation-sol-4": {
+    "query": "fleet trucks highway"
+  },
+  "ind-transportation-who-1": {
+    "query": "dispatcher control room screens"
+  },
+  "ind-transportation-who-2": {
+    "query": "warehouse manager forklift"
+  },
+  "ind-transportation-who-3": {
+    "query": "logistics team meeting"
+  },
+  "ind-travel-tourism-intro": {
+    "query": "travel agent planning trip map"
+  },
+  "ind-travel-tourism-sol-1": {
+    "query": "traveler booking laptop passport"
+  },
+  "ind-travel-tourism-sol-2": {
+    "query": "hotel reception check in"
+  },
+  "ind-travel-tourism-sol-3": {
+    "query": "tour group guide city"
+  },
+  "ind-travel-tourism-sol-4": {
+    "query": "airplane window view travel"
+  },
+  "ind-travel-tourism-who-1": {
+    "query": "travel agency office"
+  },
+  "ind-travel-tourism-who-2": {
+    "query": "tour operator guide"
+  },
+  "ind-travel-tourism-who-3": {
+    "query": "travel company team meeting"
+  },
+  "ind-retail-intro": {
+    "query": "retail store shelves shopping"
+  },
+  "ind-retail-sol-1": {
+    "query": "online shopping laptop checkout"
+  },
+  "ind-retail-sol-2": {
+    "query": "customer service returns counter"
+  },
+  "ind-retail-sol-3": {
+    "query": "shop assistant tablet store"
+  },
+  "ind-retail-sol-4": {
+    "query": "parcel packages e-commerce warehouse"
+  },
+  "ind-retail-who-1": {
+    "query": "store manager shop floor"
+  },
+  "ind-retail-who-2": {
+    "query": "small business owner shop"
+  },
+  "ind-retail-who-3": {
+    "query": "ecommerce team office"
+  },
+  "ind-finance-intro": {
+    "query": "financial analyst charts office"
+  },
+  "ind-finance-sol-1": {
+    "query": "bank customer onboarding documents"
+  },
+  "ind-finance-sol-2": {
+    "query": "accountant invoices calculator"
+  },
+  "ind-finance-sol-3": {
+    "query": "mobile banking app phone"
+  },
+  "ind-finance-sol-4": {
+    "query": "financial advisor client meeting"
+  },
+  "ind-finance-who-1": {
+    "query": "bank branch staff"
+  },
+  "ind-finance-who-2": {
+    "query": "fintech startup team"
+  },
+  "ind-finance-who-3": {
+    "query": "finance executives boardroom"
+  },
+  "ind-insurance-intro": {
+    "query": "insurance agent client consultation"
+  },
+  "ind-insurance-sol-1": {
+    "query": "car accident claim photo phone"
+  },
+  "ind-insurance-sol-2": {
+    "query": "insurance policy documents signing"
+  },
+  "ind-insurance-sol-3": {
+    "query": "home damage inspection"
+  },
+  "ind-insurance-sol-4": {
+    "query": "call center agent headset"
+  },
+  "ind-insurance-who-1": {
+    "query": "claims adjuster inspection"
+  },
+  "ind-insurance-who-2": {
+    "query": "insurance broker office"
+  },
+  "ind-insurance-who-3": {
+    "query": "insurance team meeting"
+  },
+  "ind-education-intro": {
+    "query": "university campus students walking"
+  },
+  "ind-education-sol-1": {
+    "query": "student laptop library studying"
+  },
+  "ind-education-sol-2": {
+    "query": "admissions office advisor student"
+  },
+  "ind-education-sol-3": {
+    "query": "online learning video class"
+  },
+  "ind-education-sol-4": {
+    "query": "graduation ceremony caps"
+  },
+  "ind-education-who-1": {
+    "query": "university admissions staff"
+  },
+  "ind-education-who-2": {
+    "query": "teacher classroom"
+  },
+  "ind-education-who-3": {
+    "query": "school leadership meeting"
+  },
+  "ind-manufacturing-intro": {
+    "query": "factory floor machinery workers"
+  },
+  "ind-manufacturing-sol-1": {
+    "query": "maintenance technician repairing machine"
+  },
+  "ind-manufacturing-sol-2": {
+    "query": "industrial spare parts shelves"
+  },
+  "ind-manufacturing-sol-3": {
+    "query": "factory worker tablet production line"
+  },
+  "ind-manufacturing-sol-4": {
+    "query": "quality inspection manufacturing"
+  },
+  "ind-manufacturing-who-1": {
+    "query": "plant manager factory"
+  },
+  "ind-manufacturing-who-2": {
+    "query": "maintenance engineer helmet"
+  },
+  "ind-manufacturing-who-3": {
+    "query": "manufacturing operations meeting"
+  },
+  "ind-hospitality-intro": {
+    "query": "hotel lobby reception guests"
+  },
+  "ind-hospitality-sol-1": {
+    "query": "restaurant reservation phone host"
+  },
+  "ind-hospitality-sol-2": {
+    "query": "hotel room service"
+  },
+  "ind-hospitality-sol-3": {
+    "query": "concierge desk hotel"
+  },
+  "ind-hospitality-sol-4": {
+    "query": "housekeeping hotel room"
+  },
+  "ind-hospitality-who-1": {
+    "query": "hotel manager lobby"
+  },
+  "ind-hospitality-who-2": {
+    "query": "restaurant owner"
+  },
+  "ind-hospitality-who-3": {
+    "query": "hospitality team briefing"
+  },
+  "ind-construction-intro": {
+    "query": "construction site crew helmets"
+  },
+  "ind-construction-sol-1": {
+    "query": "construction worker phone site"
+  },
+  "ind-construction-sol-2": {
+    "query": "site manager blueprints tablet"
+  },
+  "ind-construction-sol-3": {
+    "query": "building materials delivery site"
+  },
+  "ind-construction-sol-4": {
+    "query": "construction safety inspection"
+  },
+  "ind-construction-who-1": {
+    "query": "construction foreman site"
+  },
+  "ind-construction-who-2": {
+    "query": "project manager construction office"
+  },
+  "ind-construction-who-3": {
+    "query": "construction company meeting"
+  },
+  "ind-professional-services-intro": {
+    "query": "consultants meeting office"
+  },
+  "ind-professional-services-sol-1": {
+    "query": "client kickoff meeting agency"
+  },
+  "ind-professional-services-sol-2": {
+    "query": "project management board laptop"
+  },
+  "ind-professional-services-sol-3": {
+    "query": "accountant consulting client"
+  },
+  "ind-professional-services-sol-4": {
+    "query": "welcome onboarding handshake office"
+  },
+  "ind-professional-services-who-1": {
+    "query": "agency founder office"
+  },
+  "ind-professional-services-who-2": {
+    "query": "consulting team workshop"
+  },
+  "ind-professional-services-who-3": {
+    "query": "professional services partners meeting"
+  },
+  "fin-sec-banking": {
+    "query": "bank building columns"
+  },
+  "fin-sec-fintech": {
+    "query": "fintech payment app smartphone"
+  },
+  "fin-sec-lending": {
+    "query": "house keys mortgage contract"
+  },
+  "fin-sec-wealth": {
+    "query": "financial advisor meeting client"
+  },
+  "fin-sec-corporate": {
+    "query": "finance team office meeting charts"
+  },
+  "fin-ch-compliance": {
+    "query": "compliance documents checklist desk"
+  },
+  "fin-ch-fraud": {
+    "query": "credit card security padlock"
+  },
+  "fin-ch-onboarding": {
+    "query": "passport identity documents"
+  },
+  "fin-ch-legacy": {
+    "query": "server room data center"
+  },
+  "fin-ch-data": {
+    "query": "data spreadsheet on computer screen"
+  },
+  "ind-healthcare-sol-5": {
+    "query": "doctor clinic technology tablet",
+    "id": "6qN9yEK5k9U"
+  },
+  "ind-healthcare-sol-6": {
+    "query": "doctor clinic technology tablet",
+    "id": "8Ls2cnZwAaM"
+  },
+  "ind-healthcare-craft": {
+    "query": "doctor clinic technology tablet",
+    "id": "EXOkTjoKkoU"
+  },
+  "mkt-intro": {
+    "query": "marketing team strategy whiteboard sticky notes"
+  },
+  "mkt-blob": {
+    "query": "creative director reviewing campaign mood board"
+  },
+  "mkt-ch-roi": {
+    "query": "marketing analytics dashboard laptop charts"
+  },
+  "mkt-ch-reporting": {
+    "query": "spreadsheet report laptop office late"
+  },
+  "mkt-ch-personalise": {
+    "query": "woman shopping online smartphone"
+  },
+  "mkt-ch-content": {
+    "query": "content creator camera studio filming"
+  },
+  "mkt-ch-tracking": {
+    "query": "business graph analysis desk paper"
+  },
+  "mkt-ch-insights": {
+    "query": "team meeting presentation data screen"
+  },
+  "mkt-ch-email": {
+    "query": "email inbox laptop screen"
+  },
+  "mkt-sol-automation": {
+    "query": "marketing automation workflow laptop"
+  },
+  "mkt-sol-bidding": {
+    "query": "digital advertising billboard city night"
+  },
+  "mkt-sol-email": {
+    "query": "newsletter design laptop desk"
+  },
+  "mkt-sol-social": {
+    "query": "social media apps smartphone screen"
+  },
+  "mkt-sol-crm": {
+    "query": "customer support team office headset"
+  },
+  "mkt-sol-agency": {
+    "query": "creative agency team brainstorming"
+  },
+  "mkt-who-agency": {
+    "query": "advertising agency office team"
+  },
+  "mkt-who-crm": {
+    "query": "businessman working laptop phone cafe"
+  },
+  "mkt-who-pmm": {
+    "query": "product manager presentation startup"
+  },
+  "mkt-sec-social": {
+    "query": "social media manager phone ring light"
+  },
+  "mkt-sec-influencer": {
+    "query": "influencer recording video ring light"
+  },
+  "mkt-sec-email": {
+    "query": "woman typing laptop home office"
+  },
+  "mkt-sec-content": {
+    "query": "writer notebook coffee laptop blog"
+  },
+  "mkt-sec-seo": {
+    "query": "google search laptop screen"
+  },
+  "mkt-sec-ppc": {
+    "query": "online ads analytics monitor"
+  },
+  "mkt-eng-strategy": {
+    "query": "strategy workshop sticky notes wall"
+  },
+  "mkt-eng-build": {
+    "query": "software developer coding monitors"
+  },
+  "mkt-eng-integrate": {
+    "query": "network cables server connections"
+  },
+  "mkt-eng-data": {
+    "query": "data visualization screen dark"
+  },
+  "mkt-eng-scale": {
+    "query": "rocket launch night sky"
+  },
+  "mkt-cta-mid": {
+    "query": "megaphone colorful wall"
+  },
+  "mkt-cta-final": {
+    "query": "city lights long exposure night traffic"
+  },
+  "tr-hero": {
+    "query": "highway night light trails aerial"
+  },
+  "tr-hero-inset": {
+    "query": "container ship aerial ocean"
+  },
+  "tr-intro": {
+    "query": "semi trucks depot sunrise"
+  },
+  "tr-ch-visibility": {
+    "query": "logistics control room monitors"
+  },
+  "tr-ch-fuel": {
+    "query": "truck diesel fuel station"
+  },
+  "tr-ch-empty": {
+    "query": "empty truck trailers parking lot"
+  },
+  "tr-ch-drivers": {
+    "query": "truck driver cab steering wheel"
+  },
+  "tr-ch-paper": {
+    "query": "shipping paperwork clipboard warehouse"
+  },
+  "tr-ch-lastmile": {
+    "query": "courier delivering package door"
+  },
+  "tr-sol-tms": {
+    "query": "logistics manager laptop warehouse"
+  },
+  "tr-sol-fleet": {
+    "query": "fleet of trucks parked aerial"
+  },
+  "tr-sol-freight": {
+    "query": "air cargo plane loading"
+  },
+  "tr-sol-port": {
+    "query": "container terminal cranes port"
+  },
+  "tr-sol-transit": {
+    "query": "city bus public transport street"
+  },
+  "tr-sol-micro": {
+    "query": "electric scooters sharing street"
+  },
+  "tr-sol-ride": {
+    "query": "taxi city street night"
+  },
+  "tr-sol-rail": {
+    "query": "freight train railway"
+  },
+  "tr-svc-custom": {
+    "query": "software developer multiple monitors code"
+  },
+  "tr-svc-mvp": {
+    "query": "product team sketching wireframes whiteboard"
+  },
+  "tr-svc-integration": {
+    "query": "gps navigation tablet vehicle dashboard"
+  },
+  "tr-svc-legacy": {
+    "query": "data center server corridor"
+  },
+  "tr-band": {
+    "query": "highway interchange aerial night"
+  },
+  "tr-circle": {
+    "query": "cargo ship port aerial sunset"
+  },
+  "tr-sec-carriers": {
+    "query": "semi truck highway mountains"
+  },
+  "tr-sec-shippers": {
+    "query": "warehouse pallets shelves forklift"
+  },
+  "tr-sec-lastmile": {
+    "query": "delivery van city street"
+  },
+  "tr-sec-transit": {
+    "query": "train station platform commuters"
+  },
+  "tr-sec-aviation": {
+    "query": "airport tarmac aircraft ground crew"
+  },
+  "tr-final": {
+    "query": "road at dusk truck headlights"
   }
 }

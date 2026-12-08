@@ -43,24 +43,41 @@ export const company = {
 };
 
 /**
- * Social profiles shown in the footer. Only profiles the owner has confirmed
- * belong here: an unverified handle may belong to someone else or 404.
- * Removed until confirmed: linkedin.com/company/asnexa, x.com/asnexa,
- * github.com/asnexa, instagram.com/asnexa, facebook.com/asnexa,
- * youtube.com/@asnexa, dribbble.com/asnexa, behance.net (no profile path).
+ * Social profiles shown in the footer: the founder's own, confirmed profiles
+ * (the same URLs as `profile.social` in src/pf/data/site.ts, copied rather
+ * than imported so this module does not pull the project list into every
+ * bundle). Unconfirmed company handles (linkedin.com/company/asnexa,
+ * x.com/asnexa, github.com/asnexa, …) stay out: they may belong to someone
+ * else or 404.
  */
 export const socials = [
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/awaisniaz-dev/" },
+  { id: "github", label: "GitHub", href: "https://github.com/Awais68" },
+  { id: "x", label: "X", href: "https://x.com/AwaisNiaz1709" },
   { id: "medium", label: "Medium", href: "https://medium.com/@asnexatechnologies" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/awaisshaikh0002/" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/awais.shaikh.662440/" },
+  { id: "upwork", label: "Upwork", href: "https://www.upwork.com/freelancers/~01d046da6d1f21cfd6" },
+  { id: "fiverr", label: "Fiverr", href: "https://www.fiverr.com/funterboy809" },
 ] as const;
 
 /**
- * One hero slide: a photo key from the manifest, and the copy that belongs
- * with it. Headline and subhead change with the picture, so each slide makes
- * one point rather than the photo changing under a fixed sentence.
+ * One hero slide: a local image set in public/images/hero/ and the copy that
+ * belongs with it. Headline and subhead change with the picture, so each slide
+ * makes one point rather than the photo changing under a fixed sentence.
+ *
+ * Each image ships three files: `<image>-960.webp` and `<image>-1600.webp`
+ * (landscape, for tablets and desktops) and `<image>-m.webp`, a portrait crop
+ * centred on the subject so phones get the people and robots, not a sliver of
+ * wall.
  */
 export type HeroSlide = {
-  /** Key in content/photos.json. A missing key drops the slide, not the page. */
-  key: string;
+  /** Base name of the image set in public/images/hero/. */
+  image: string;
+  /** Real pixel width of the `-1600` file (some sources are narrower). */
+  width: number;
+  /** Describes the picture for anyone who cannot see it. */
+  alt: string;
   /** Short label under the progress bars. */
   caption: string;
   lineOne: string;
@@ -73,18 +90,21 @@ export type HeroSlide = {
  *
  * Positioning, in order: agentic AI is the company. The first slide is the
  * one that server-renders — so it carries the core claim and the <h1> that
- * search engines read — and the next three stay inside the agent work (voice,
- * retrieval, automation). Web and mobile engineering comes last and is framed
- * as what the agents run inside, which is the role it plays here: supporting,
- * not the headline.
+ * search engines read — and the slides after it stay inside the agent work
+ * (teammates, voice, front desk, retrieval, automation). Web and mobile
+ * engineering comes last and is framed as what the agents run inside.
  */
 export const hero = {
-  eyebrow: "Agentic AI studio · Web & mobile in support",
-  primaryCta: { label: "Start a Project", href: "#start" },
+  eyebrow: "Agentic AI Studio",
+  /** Short proof points shown beside the eyebrow. */
+  eyebrowTags: ["Autonomous agents", "Voice & chat", "Web & mobile"],
+  primaryCta: { label: "Request a Consultancy Session", href: "#start" },
   secondaryCta: { label: "See it working", href: "#demo" },
   slides: [
     {
-      key: "hero-code",
+      image: "agentic-ai",
+      width: 1600,
+      alt: "Humanoid AI agents working with holographic documents in a bright office",
       caption: "Agentic AI",
       lineOne: "AI agents that own",
       lineTwo: "the work, end to end.",
@@ -92,7 +112,19 @@ export const hero = {
         "AsNexa is an agentic AI studio. We design, build and run autonomous agents that carry real work on your behalf — and the web and mobile products they run inside.",
     },
     {
-      key: "hero-voice",
+      image: "ai-teammates",
+      width: 1344,
+      alt: "A professional and a humanoid robot working side by side at a desk",
+      caption: "Digital teammates",
+      lineOne: "Digital teammates",
+      lineTwo: "beside your people.",
+      subhead:
+        "Agents that take on the repeatable part of a role — triage, data entry, follow-ups — so your team spends its time on the work that needs a person.",
+    },
+    {
+      image: "voice-agents",
+      width: 1344,
+      alt: "A support agent with a headset beside a holographic AI voice assistant",
       caption: "Voice agents",
       lineOne: "Voice agents that",
       lineTwo: "answer every call.",
@@ -100,7 +132,19 @@ export const hero = {
         "Inbound and outbound calls handled end to end, with handoff rules that pass a caller to your team — and a short summary with them.",
     },
     {
-      key: "service-rag-chatbots",
+      image: "front-desk",
+      width: 1600,
+      alt: "A friendly robot receptionist greeting visitors at an office front desk",
+      caption: "Front desk",
+      lineOne: "Agents that greet",
+      lineTwo: "every customer.",
+      subhead:
+        "Chat and front-desk agents that welcome, qualify and book — on your site, on WhatsApp and at the counter — day and night.",
+    },
+    {
+      image: "rag-assistants",
+      width: 1344,
+      alt: "A woman at her desk consulting a glowing AI knowledge assistant",
       caption: "RAG assistants",
       lineOne: "Assistants that answer",
       lineTwo: "from your own sources.",
@@ -108,7 +152,9 @@ export const hero = {
         "Retrieval systems that answer from your approved documents, cite them where available, and say when the answer is not in there.",
     },
     {
-      key: "service-ai-automation",
+      image: "automation",
+      width: 1600,
+      alt: "Robots moving tasks along an automated workflow while a person approves on a tablet",
       caption: "Automation",
       lineOne: "Automations that run",
       lineTwo: "the work that repeats.",
@@ -116,7 +162,9 @@ export const hero = {
         "Agentic workflows wired into the tools you already use through APIs, webhooks and MCP servers, with a person in the loop wherever that matters.",
     },
     {
-      key: "service-web-development",
+      image: "web-mobile",
+      width: 1600,
+      alt: "A team and a robot reviewing a product workflow on a large screen",
       caption: "Web & mobile",
       lineOne: "And the product",
       lineTwo: "the agent lives in.",

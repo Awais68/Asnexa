@@ -284,7 +284,7 @@ export function RoiCalculator() {
                       });
                       openConsultation("roi-calculator");
                     }}
-                    className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--color-accent)] px-7 font-mono text-xs uppercase tracking-wider text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-hover)]"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--color-accent-fill)] px-7 font-mono text-xs uppercase tracking-wider text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-fill-hover)]"
                   >
                     Book a consultation
                     <ArrowRight className="h-4 w-4" />

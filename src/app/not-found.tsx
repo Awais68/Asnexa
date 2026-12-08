@@ -28,7 +28,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap gap-3 font-mono text-xs uppercase tracking-wider">
         <Link
           href="/"
-          className="rounded-full bg-[var(--color-accent)] px-5 py-3 text-[var(--color-on-accent)]"
+          className="rounded-full bg-[var(--color-accent-fill)] px-5 py-3 text-[var(--color-on-accent)]"
         >
           Home
         </Link>

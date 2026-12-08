@@ -30,7 +30,7 @@ export function Process() {
   return (
     <section aria-labelledby="ent-process" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div data-reveal className="mx-auto max-w-3xl text-center">
+        <div data-reveal className="max-w-5xl">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-soft">How we deliver</p>
           <h2 id="ent-process" className="mt-3 font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl">
             A production-first <em className="text-accent-soft">framework</em>

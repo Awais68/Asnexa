@@ -28,7 +28,7 @@ export const homeHero: HeroContent = {
   accentLine: "and hands back.",
   lead:
     "We build the unglamorous half of applied AI: the retrieval that cites its source, the agent that knows when to stop, the audit trail that survives a review. Then the web and mobile products that put it in front of people.",
-  primary: { label: "Start a project", href: "/contact" },
+  primary: { label: "Request a Consultancy Session", href: "/contact" },
   secondary: { label: "See it working", href: "#demo" },
   chips: ["Evaluated before release", "Your data stays yours", "Built to hand over"],
   media: pageHeroes.home,
@@ -348,7 +348,7 @@ export const homeCta = {
   accent: "not the technology.",
   body:
     "Describe the job you want done and who is doing it today. We will come back with whether AI is the right tool for it, and what the first narrow slice should be.",
-  primary: { label: "Start a project", href: "/contact" },
+  primary: { label: "Request a Consultancy Session", href: "/contact" },
   secondary: { label: "Read how we work", href: "/about" },
   footnote: "No sales sequence. One conversation, and an honest answer about fit.",
 };

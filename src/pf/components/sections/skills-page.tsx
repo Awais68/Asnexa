@@ -255,7 +255,7 @@ function InPractice() {
       className="bg-aurora-soft relative scroll-mt-32 overflow-hidden border-b border-[var(--color-border)] py-20 lg:py-24"
     >
       <div className="relative mx-auto max-w-[1560px] px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="max-w-5xl">
           <GsapReveal y={14}>
             <Eyebrow>In practice</Eyebrow>
           </GsapReveal>

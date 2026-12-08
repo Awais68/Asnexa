@@ -1,0 +1,167 @@
+/*
+ * Marketing page shapes. Clip-path + shape-outside appear ONLY on the hero and
+ * decorative bands, never on body copy. Each wrap switches on only at the
+ * breakpoint where it has room; below that the element becomes a plain block
+ * (or hides), so small screens always get ordinary, readable text.
+ */
+
+/* ── 1. Circle float: shape-outside circle(50%), 200px, shape-margin 10px ─ */
+.mkt-circle {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .mkt-circle {
+    display: block;
+    position: relative;
+    float: right;
+    width: 200px;
+    height: 200px;
+    margin: 0 0 0.25rem 1rem;
+    shape-outside: circle(50%);
+    shape-margin: 10px;
+    clip-path: circle(50%);
+    background: #ff5fa2;
+  }
+  /* The photo sits 3px inside the pink disc, which reads as a ring that
+     follows the exact circle the lead wraps around. */
+  .mkt-circle > div {
+    position: absolute;
+    inset: 3px;
+    clip-path: circle(50%);
+    overflow: hidden;
+  }
+}
+
+/* ── 5. External SVG shape-outside + inline SVG clipPath (inverted) ────── */
+.mkt-blob {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1.5rem;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+.mkt-blob-ring {
+  display: none;
+}
+@media (min-width: 900px) {
+  .mkt-blob {
+    float: left;
+    width: 22rem;
+    height: 20rem;
+    aspect-ratio: auto;
+    margin: 0 0 0 -0.5rem;
+    border-radius: 0;
+    overflow: visible;
+    shape-outside: url("/industries/marketing/blob.svg");
+    shape-image-threshold: 0.5;
+    shape-margin: 1.4rem;
+  }
+  /* Rectangle minus the blob, painted in the band colour: the photo only
+     shows through the organic cut-out. */
+  .mkt-blob-cover {
+    position: absolute;
+    inset: -1px;
+    background: var(--mkt-band, #160d33);
+    clip-path: url(#mkt-blob-inverted);
+    pointer-events: none;
+  }
+  .mkt-blob-ring {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+}
+@media (min-width: 1280px) {
+  .mkt-blob {
+    width: 26rem;
+    height: 22rem;
+  }
+}
+
+/* ── Hexagon frame (intro photo, decorative) ────────────────────────────── */
+.mkt-hex {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+
+/* ── Notched corner (cards) ─────────────────────────────────────────────── */
+.mkt-notch {
+  clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%);
+}
+
+/* ── 3. Inverted clip-path: the rectangle left after cutting a speech bubble
+       out of it. The photo shows only through the bubble; the copy sits in it. */
+.mkt-bubble-frame {
+  --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 4% 6%, 96% 6%, 96% 94%, 4% 94%, 4% 6%);
+  position: absolute;
+  inset: 0;
+  background: #0b0820;
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .mkt-bubble-frame {
+    --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 5% 10%, 62% 10%, 62% 76%, 24% 76%, 13% 92%, 15% 76%, 5% 76%, 5% 10%);
+  }
+}
+.mkt-bubble-edge {
+  display: none;
+}
+@media (min-width: 900px) {
+  .mkt-bubble-edge {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+}
+
+/* ── 4. Two shaped floats: the statement fills the space between (shape-inside) */
+.mkt-inside {
+  text-align: center;
+}
+.mkt-inside-left,
+.mkt-inside-right {
+  display: none;
+}
+@media (min-width: 768px) {
+  .mkt-inside-left,
+  .mkt-inside-right {
+    display: block;
+    width: 30%;
+    height: 16rem;
+    shape-margin: 1rem;
+    background: rgb(255 95 162 / 0.12);
+  }
+  .mkt-inside-left {
+    --l: polygon(0 0, 78% 0, 42% 18%, 24% 50%, 42% 82%, 78% 100%, 0 100%);
+    float: left;
+    shape-outside: var(--l);
+    clip-path: var(--l);
+  }
+  .mkt-inside-right {
+    --r: polygon(22% 0, 100% 0, 100% 100%, 22% 100%, 58% 82%, 76% 50%, 58% 18%);
+    float: right;
+    shape-outside: var(--r);
+    clip-path: var(--r);
+  }
+  .mkt-inside {
+    min-height: 16rem;
+  }
+}
+
+/* ── Section seam: a soft wave edge ─────────────────────────────────────── */
+.mkt-wave {
+  clip-path: polygon(0 3rem, 10% 1.6rem, 25% 0.6rem, 40% 0.4rem, 55% 1.2rem, 70% 2.4rem, 85% 2.6rem, 100% 1.4rem, 100% 100%, 0 100%);
+  margin-top: -3rem;
+  padding-top: 3rem;
+}
+
+/* ── Ticket tag (stat source) ───────────────────────────────────────────── */
+.mkt-tag {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0.7rem 100%, 0 calc(100% - 0.7rem));
+}

@@ -29,7 +29,7 @@ export function SectionHeading({
   }, [title]);
 
   return (
-    <div className={cn(align === "center" ? "text-center mx-auto" : "", "max-w-2xl", className)}>
+    <div className={cn("max-w-5xl", className)} data-align={align}>
       {eyebrow && (
         <Reveal>
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-accent)]">
@@ -38,7 +38,7 @@ export function SectionHeading({
         </Reveal>
       )}
       <Reveal delay={0.05}>
-        <h2 className="break-words font-display text-3xl font-semibold tracking-[0.04em] sm:text-4xl">
+        <h2 className="break-words font-display text-3xl font-semibold tracking-[-0.015em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
           {fullGradient ? (
             <GradientText>{title}</GradientText>
           ) : gradientWord && title.includes(gradientWord) ? (
@@ -58,7 +58,7 @@ export function SectionHeading({
       </Reveal>
       {description && (
         <Reveal delay={0.1}>
-          <p className="mt-4 text-[var(--color-text-muted)] leading-relaxed">{description}</p>
+          <p className="mt-4 max-w-3xl text-lg text-[var(--color-text-muted)] leading-relaxed">{description}</p>
         </Reveal>
       )}
     </div>

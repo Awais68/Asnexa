@@ -116,10 +116,11 @@ export function Orbit({
     };
   }, [prefs.motion]);
 
+  const banner = photo("hero-city");
   const title = (
-    <h2 id={`${id}-h`} className="font-display text-d2 font-medium text-balance text-text">
+    <h2 id={`${id}-h`} className="font-display text-d2 font-medium text-balance text-white">
       Services{" "}
-      <span className="orbit-title__spin text-accent-2" aria-hidden="true">
+      <span className="orbit-title__spin text-lilac-2" aria-hidden="true">
         ✦
       </span>{" "}
       &amp; Industries
@@ -193,7 +194,7 @@ export function Orbit({
   );
 
   const tabs = (
-    <div className="md:hidden">
+    <div className="mt-8 md:hidden">
       <div role="tablist" aria-label="Services and industries" className="flex gap-2">
         {(["services", "industries"] as const).map((key) => (
           <button
@@ -262,12 +263,23 @@ export function Orbit({
       </div>
 
       <div className="shell">
-        <div className="max-w-2xl">
-          {title}
-          <p className="mt-4 leading-relaxed text-muted">
-            {services.length} service lines applied across {industries.length} sectors. Every node
-            is a page.
-          </p>
+        {/* Centred heading on a photographic banner: a city at night under a
+            plum scrim, so the white type holds its contrast in both themes. */}
+        <div className="on-dark relative isolate mx-auto overflow-hidden rounded-[2rem] px-6 py-14 text-center shadow-[0_30px_60px_-30px_rgba(28,16,48,0.6)] sm:px-12 sm:py-20">
+          {banner && (
+            <div aria-hidden="true" className="absolute inset-0 -z-10">
+              <Photo photo={banner} sizes="(min-width: 1280px) 1200px, 100vw" alt="" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#120a22]/70 via-[#1c1030]/55 to-[#120a22]/80" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(124,92,255,0.25),transparent_70%)]" />
+            </div>
+          )}
+          <div className="mx-auto max-w-3xl">
+            {title}
+            <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-white/80">
+              {services.length} service lines applied across {industries.length} sectors. Every
+              node is a page.
+            </p>
+          </div>
         </div>
 
         {/* With motion off, the diagram is replaced by the two lists outright —

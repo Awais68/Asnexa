@@ -348,7 +348,7 @@ export function ConsultationModal() {
                         <button
                           type="submit"
                           disabled={status === "sending"}
-                          className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--color-accent)] px-7 font-mono text-xs uppercase tracking-wider text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-hover)] disabled:opacity-60"
+                          className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--color-accent-fill)] px-7 font-mono text-xs uppercase tracking-wider text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-fill-hover)] disabled:opacity-60"
                         >
                           {status === "sending" ? (
                             <>

@@ -1,0 +1,185 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Industry template — page-local styles.
+
+   Shape techniques, decorative / hero only (never on body copy):
+     #5  hero    external SVG shape-outside + inline SVG clipPath  (.ind-organic)
+     #3  mid CTA inverted polygon (evenodd) so the copy sits in the cut-out (.ind-cut)
+     #4  closing CTA two polygon floats, heading fills the middle (.ind-squeeze)
+   All three switch on at 1024px. Below that the shapes are hidden or squared
+   off and the copy stacks normally, because a wrapped contour is unreadable
+   on a narrow screen.
+
+   No gradients anywhere (scripts/no-gradients.mjs): depth is blur, one
+   translucent fill, a hairline and shadow.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ---------- Hero ---------- */
+.ind-hero {
+  min-height: min(56rem, 100svh);
+}
+.ind-hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.ind-hero__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* #5 — the organic panel. Mobile: a normal rounded card under the copy. */
+.ind-organic {
+  position: relative;
+  margin-top: 2.5rem;
+  border-radius: var(--radius-glass);
+  overflow: hidden;
+}
+.ind-organic__fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-2);
+}
+@media (min-width: 1024px) {
+  .ind-organic {
+    float: right;
+    width: 40%;
+    height: 30rem;
+    margin: -1rem 0 1rem 2rem;
+    border-radius: 0;
+    overflow: visible;
+    /* The float's wrap line comes from the same path the clip draws, so the
+       heading hugs exactly the contour the visitor sees. */
+    shape-outside: url(/shapes/hero-organic.svg);
+    shape-image-threshold: 0.5;
+    shape-margin: 22px;
+  }
+  .ind-organic__fill,
+  .ind-organic__body {
+    clip-path: url(#ds-organic);
+  }
+}
+.ind-organic__body {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  color: var(--on-accent);
+}
+@media (min-width: 1024px) {
+  .ind-organic__body {
+    padding: 4.5rem 3.5rem 4.5rem 4.25rem;
+  }
+}
+
+/* ---------- Solutions: media frame revealed by GSAP ---------- */
+.ind-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-glass);
+  overflow: hidden;
+  border: 1px solid var(--glass-border-flat);
+  box-shadow: var(--shadow-glass);
+}
+
+/* ---------- Build tabs: product screen in a glass device frame ---------- */
+.ind-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--glass-border-flat);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lift);
+}
+
+/* ---------- Stack: cards that stack as they scroll (CSS sticky) ---------- */
+@media (min-width: 1024px) {
+  .ind-stack-card {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem + var(--i, 0) * 1.25rem);
+  }
+}
+
+/* ---------- #3 Mid CTA: inverted polygon ----------
+   The violet frame is the rectangle MINUS the inner polygon (fill-rule
+   evenodd); the scrim is the inner polygon itself. The copy sits in the
+   cut-out, over the product screen that shows through it. */
+.ind-cut {
+  --cut: 4% 10%, 60% 6%, 66% 90%, 7% 94%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-glass-lg);
+  min-height: 26rem;
+}
+.ind-cut__frame,
+.ind-cut__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.ind-cut__frame {
+  background-color: var(--accent-2);
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--cut), 4% 10%);
+}
+.ind-cut__veil {
+  background-color: var(--scrim-strong);
+  clip-path: polygon(var(--cut));
+}
+.ind-cut__copy {
+  position: relative;
+  z-index: 2;
+  padding: 3rem 2rem;
+}
+@media (max-width: 1023px) {
+  /* A plain inset window on small screens: same idea, no slanted edges for
+     the copy to collide with. */
+  .ind-cut {
+    --cut: 3% 3%, 97% 3%, 97% 97%, 3% 97%;
+  }
+}
+@media (min-width: 1024px) {
+  .ind-cut__copy {
+    max-width: 52%;
+    padding: 5rem 0 5rem 9%;
+  }
+}
+
+/* ---------- #4 Closing CTA: two floats squeeze the heading ---------- */
+.ind-squeeze__l,
+.ind-squeeze__r {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .ind-squeeze__l,
+  .ind-squeeze__r {
+    display: block;
+    width: 30%;
+    height: 22rem;
+    shape-margin: 16px;
+  }
+  .ind-squeeze__l {
+    --poly: polygon(0 0, 100% 0, 38% 50%, 100% 100%, 0 100%);
+    float: left;
+    clip-path: var(--poly);
+    shape-outside: var(--poly);
+  }
+  .ind-squeeze__r {
+    --poly: polygon(0 0, 100% 0, 100% 100%, 0 100%, 62% 50%);
+    float: right;
+    clip-path: var(--poly);
+    shape-outside: var(--poly);
+  }
+}
+
+/* ---------- Motion fallbacks ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ind-hero__canvas {
+    display: none;
+  }
+}

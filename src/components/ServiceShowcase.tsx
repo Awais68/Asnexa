@@ -140,7 +140,7 @@ function Card({
             onClick={() => preselectService(s.slug)}
             className="relative mt-5 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-lilac-2 hover:text-white"
           >
-            Start a project
+            Request a Consultancy Session
             <span className="sr-only"> about {s.name}</span>
             <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
           </a>

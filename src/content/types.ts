@@ -32,7 +32,8 @@ export type IconName =
   | "brain"
   | "mic"
   | "cloud"
-  | "flag";
+  | "flag"
+  | "shirt";
 
 export type ServiceGroupId = "build" | "applied-ai" | "integrate-advise";
 

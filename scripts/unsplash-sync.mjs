@@ -70,9 +70,13 @@ try {
     let p;
     if (spec.id) p = await api(`/photos/${spec.id}`);
     else {
-      const q = new URLSearchParams({ query: spec.query, per_page: "5", orientation: "landscape", content_filter: "high" });
+      const q = new URLSearchParams({ query: spec.query, per_page: "10", orientation: "landscape", content_filter: "high" });
       const res = await api(`/search/photos?${q}`);
-      p = res.results.find((r) => !r.premium && !r.plus) ?? res.results[0];
+      // Never hand one photo to two slots: a page that shows two slots side by
+      // side would otherwise repeat an image.
+      const taken = new Set(Object.entries(photos).filter(([k]) => k !== key).map(([, r]) => r.id));
+      const free = res.results.filter((r) => !r.premium && !r.plus && !taken.has(r.id));
+      p = free[0] ?? res.results.find((r) => !taken.has(r.id));
     }
     if (!p) {
       console.warn(`No result for ${key}`);

@@ -169,7 +169,7 @@ How it was solved: ${c.conclusion}`
     ...section(
       "site:experience",
       "Work experience and career history",
-      "/about#experience",
+      "/about",
       "About: Experience",
       `Where ${profile.name} has worked, most recent first:\n` +
         experience.map((e) => `${e.role}, ${e.company} (${e.period}): ${e.description}`).join("\n")
@@ -366,7 +366,7 @@ function fromCertifications(): KnowledgeSection[] {
   return section(
     "certifications",
     "Certifications",
-    "/about#certifications",
+    "/about",
     "About: Certifications",
     certificationsData.certifications
       .map(

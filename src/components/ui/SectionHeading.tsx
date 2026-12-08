@@ -15,7 +15,7 @@ export function SectionHeading({
 }) {
   const light = tone === "light";
   return (
-    <div className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
+    <div className="max-w-5xl" data-align={align}>
       <p
         className={`font-mono text-xs font-medium uppercase tracking-[0.24em] ${light ? "text-accent-soft" : "text-accent-soft"}`}
       >

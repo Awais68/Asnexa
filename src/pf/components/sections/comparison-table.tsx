@@ -4,12 +4,12 @@ export const comparisonLabels = {
 };
 
 export const whatIDo = {
-  eyebrow: "WHAT I DO",
-  headlinePrefix: "I build ",
+  eyebrow: "WHAT WE DO",
+  headlinePrefix: "We build ",
   headlineHighlight: "AI employees", // EDIT
   headlineSuffix: " that never clock out.",
   paragraph1:
-    "Digital FTEs, agent systems, and automations that own real work, built and operated by you personally, not outsourced.",
+    "Digital FTEs, agent systems, and automations that own real work, built and operated by our own team, not outsourced.",
   paragraph2:
     "Every engagement includes SOPs, tools, defined outputs, and a self-operating system, not a black box.",
   ctaLabel: "See how an agent takes a job",

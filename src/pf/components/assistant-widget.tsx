@@ -299,7 +299,7 @@ export function AssistantWidget() {
         whileTap={{ scale: 0.95 }}
         style={{ transformOrigin: "50% 100%" }}
         className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))] z-40 block cursor-pointer rounded-2xl bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
-        aria-label={open ? "Close chat" : `Chat with ${profile.name}'s studio`}
+        aria-label={open ? "Close chat" : "Chat with the AsNexa assistant"}
         aria-expanded={open}
         aria-controls="assistant-widget-panel"
       >
@@ -316,7 +316,7 @@ export function AssistantWidget() {
             transition={{ duration: isMobile ? 0.3 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             id="assistant-widget-panel"
-            aria-label={`Chat with ${profile.name}'s studio`}
+            aria-label={"Chat with the AsNexa assistant"}
             aria-modal="true"
             className={`
               fixed z-[60] flex flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl
@@ -333,14 +333,23 @@ export function AssistantWidget() {
                 : undefined,
             }}
           >
-            <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-3 flex-shrink-0">
-              <div className="min-w-0">
-                <p className="font-display text-sm font-semibold text-[var(--color-accent-2)]">
-                  {profile.name}&apos;s studio
-                </p>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-text-faint)]">
-                  Projects · Pricing · Hiring
-                </p>
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-bg-soft)] px-4 py-3 flex-shrink-0">
+              <div className="flex min-w-0 items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-fill)] text-[13px] font-bold tracking-tight text-[var(--color-on-accent)]"
+                >
+                  AN
+                  <span className="status-dot absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--color-bg-soft)] bg-[var(--color-online)]" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-[15px] font-semibold leading-tight tracking-[-0.01em] text-[var(--color-text)]">
+                    AsNexa Assistant
+                  </p>
+                  <p className="mt-0.5 truncate text-xs leading-tight text-[var(--color-text-muted)]">
+                    Online · projects, pricing &amp; hiring
+                  </p>
+                </div>
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 {messages.length > 1 && (
@@ -360,10 +369,6 @@ export function AssistantWidget() {
                 >
                   <X className="h-5 w-5" />
                 </button>
-                <span
-                  className="status-dot h-2 w-2 rounded-full bg-[var(--color-online)]"
-                  aria-hidden="true"
-                />
               </div>
             </div>
 
@@ -380,7 +385,7 @@ export function AssistantWidget() {
                 m.role === "assistant" ? (
                   <div
                     key={i}
-                    className="assistant-bubble max-w-[90%] rounded-xl bg-[var(--color-bg)] px-3 py-2 text-xs leading-relaxed text-[var(--color-text-muted)]"
+                    className="assistant-bubble max-w-[90%] rounded-2xl rounded-tl-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[var(--color-text)]"
                   >
                     {m.content ? (
                       <Suspense fallback={<p className="whitespace-pre-wrap">{m.content}</p>}>
@@ -420,7 +425,7 @@ export function AssistantWidget() {
                 ) : (
                   <div
                     key={i}
-                    className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-xl bg-[var(--color-accent)] px-3 py-2 text-xs leading-relaxed text-[var(--color-on-accent)]"
+                    className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tr-md bg-[var(--color-accent-fill)] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[var(--color-on-accent)]"
                   >
                     {m.content}
                   </div>
@@ -433,7 +438,7 @@ export function AssistantWidget() {
                     <button
                       key={q}
                       onClick={() => ask(q)}
-                      className="flex min-h-11 items-center rounded-full border border-[var(--color-border)] px-3 py-2 text-left font-mono text-[10px] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-text)]"
+                      className="flex min-h-10 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-3.5 py-2 text-left text-[12.5px] font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                     >
                       {q}
                     </button>
@@ -471,14 +476,14 @@ export function AssistantWidget() {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder="Type your message..."
-                aria-label="Message Awais Niaz's studio"
+                aria-label="Message the AsNexa assistant"
                 disabled={pending}
-                className="flex-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-[16px] leading-snug outline-none transition-colors focus:border-[var(--color-accent)] disabled:opacity-60"
+                className="flex-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-[16px] leading-snug text-[var(--color-text)] placeholder:text-[var(--color-text-faint)] outline-none transition-colors focus:border-[var(--color-accent)] disabled:opacity-60"
               />
               <button
                 type="submit"
                 disabled={pending || !draft.trim()}
-                className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] transition-opacity disabled:opacity-40"
+                className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-fill)] text-[var(--color-on-accent)] transition-opacity disabled:opacity-40"
                 aria-label="Send message"
               >
                 <Send className="h-4 w-4" />

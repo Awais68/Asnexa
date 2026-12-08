@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { menus, primaryCta, type SiteLink } from "@/content/ds/navigation";
+import { directLinks, menus, primaryCta, type SiteLink } from "@/content/ds/navigation";
 import { Button } from "./Button";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -143,7 +143,7 @@ export function GlassNav() {
           <Logo />
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:block">
+        <nav aria-label="Primary" className="hidden xl:block">
           <ul className="flex items-center gap-0.5 rounded-full p-1">
             {menus.map((m) => {
               const on = open === m.id;
@@ -176,6 +176,16 @@ export function GlassNav() {
                 </li>
               );
             })}
+            {directLinks.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="nav-trigger inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-sm font-semibold tracking-[-0.01em] text-muted transition-[background-color,color] duration-300 hover:bg-raise hover:text-text"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
@@ -184,11 +194,9 @@ export function GlassNav() {
               components set their own display utility, and which one wins is
               decided by Tailwind's output order, not by class order. A wrapper
               makes the breakpoint behaviour unambiguous. */}
+          <ThemeToggle />
           <div className="hidden sm:flex">
-            <ThemeToggle />
-          </div>
-          <div className="hidden sm:flex">
-            <Button href={primaryCta.href} size="sm">
+            <Button href={primaryCta.href} size="xs" className="border-run">
               {primaryCta.label}
             </Button>
           </div>
@@ -198,7 +206,7 @@ export function GlassNav() {
             aria-expanded={drawer}
             aria-label={drawer ? "Close menu" : "Open menu"}
             onClick={() => setDrawer((d) => !d)}
-            className="lglass-thin inline-flex size-11 items-center justify-center rounded-full text-text lg:hidden"
+            className="lglass-thin inline-flex size-11 items-center justify-center rounded-full text-text xl:hidden"
           >
             {drawer ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
           </button>
@@ -207,7 +215,7 @@ export function GlassNav() {
 
       {/* Desktop mega panel */}
       {active && (
-        <div className="absolute inset-x-0 top-full hidden px-3 pt-2 sm:px-5 lg:block">
+        <div className="absolute inset-x-0 top-full hidden px-3 pt-2 sm:px-5 xl:block">
           <div
             id={`${baseId}-${active.id}`}
             className="nav-panel mx-auto max-w-[1500px] overflow-hidden rounded-[1.4rem] px-6 py-7"
@@ -221,7 +229,7 @@ export function GlassNav() {
                   </p>
                   <p className="max-w-md text-sm leading-relaxed text-faint">{active.intro}</p>
                 </div>
-                <div className="mt-6 grid gap-8 sm:grid-cols-3">
+                <div className={`mt-6 grid gap-8 ${active.groups.length >= 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
                   {active.groups.map((g) => (
                     <div key={g.heading}>
                       <p className="font-mono text-eyebrow uppercase text-accent">{g.heading}</p>
@@ -262,7 +270,7 @@ export function GlassNav() {
 
       {/* Mobile drawer */}
       {drawer && (
-        <div className="absolute inset-x-0 top-full px-3 pt-2 sm:px-5 lg:hidden">
+        <div className="absolute inset-x-0 top-full px-3 pt-2 sm:px-5 xl:hidden">
           <div className="nav-panel mx-auto max-h-[calc(100dvh-var(--header-h)-1rem)] max-w-[1500px] overflow-y-auto rounded-[1.4rem]">
             <nav aria-label="Mobile" className="space-y-6 px-5 py-6">
               {menus.map((m) => (
@@ -277,11 +285,17 @@ export function GlassNav() {
                   </ul>
                 </div>
               ))}
-              <div className="flex items-center justify-between gap-4 border-t border-line pt-5">
-                <span className="font-mono text-eyebrow uppercase text-accent">Theme</span>
-                <ThemeToggle />
+              <div>
+                <p className="font-mono text-eyebrow uppercase text-accent">Explore</p>
+                <ul className="mt-3 space-y-0.5">
+                  {directLinks.map((l) => (
+                    <li key={l.href}>
+                      <NavItem link={l} onNavigate={() => setDrawer(false)} />
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <Button href={primaryCta.href} size="lg" className="w-full">
+              <Button href={primaryCta.href} size="sm" className="border-run w-full">
                 {primaryCta.label}
               </Button>
             </nav>

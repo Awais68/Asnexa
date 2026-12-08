@@ -2,12 +2,14 @@ import Link from "next/link";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 
 type Variant = "primary" | "secondary" | "ghost";
-type Size = "sm" | "md" | "lg";
+type Size = "xs" | "sm" | "md" | "lg";
 
 const base =
   "group relative inline-flex select-none items-center justify-center gap-2.5 rounded-full font-semibold tracking-[-0.005em] transition-[transform,background-color,color,box-shadow,border-color] duration-300 ease-[var(--ease-out-soft)] disabled:pointer-events-none disabled:opacity-50";
 
 const sizes: Record<Size, string> = {
+  // Nav-bar CTA: a long label at 13px, still comfortably readable.
+  xs: "min-h-10 gap-1.5 px-3.5 text-[0.8125rem] leading-tight",
   sm: "min-h-11 px-4 text-sm",
   md: "min-h-12 px-6 text-[0.975rem]",
   lg: "min-h-14 px-8 text-base",
@@ -17,8 +19,9 @@ const variants: Record<Variant, string> = {
   // The accent fill and its glow are both tokens: in light mode the fill is
   // violet with white type, in dark mode light violet with navy type. One
   // solid colour per theme — no ramp. One class, two correct buttons.
+  // .border-run: a multi-colour light runs round the edge on hover.
   primary:
-    "bg-accent-2 text-on-accent shadow-[var(--shadow-accent)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]",
+    "border-run bg-accent-2 text-on-accent shadow-[var(--shadow-accent)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]",
   secondary:
     "lglass-thin text-text hover:-translate-y-0.5 hover:border-line-strong hover:bg-raise-2",
   ghost: "px-0 text-muted hover:text-text",

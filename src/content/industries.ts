@@ -1,7 +1,7 @@
 import type { Industry } from "./types";
 
 /**
- * Six featured industries plus seven proposed verticals (13 total).
+ * Ten featured industries plus five proposed verticals (15 total).
  * Proposed verticals stay labelled until AsNexa confirms them.
  * Use cases describe what a system could do. They are not client outcomes.
  */
@@ -39,6 +39,40 @@ export const industries: Industry[] = [
       { title: "Knowledge answers", description: "Answer admin questions from approved clinic documents.", icon: "library" },
     ],
     outcomes: ["Faster appointment handling", "Lower administrative burden", "Safer human handoff"],
+  },
+  {
+    slug: "finance",
+    name: "Finance",
+    icon: "landmark",
+    status: "featured",
+    useCase: {
+      title: "Client onboarding & document intelligence",
+      description:
+        "Automates intake, collects missing documents, answers policy questions from approved sources, and routes sensitive cases to advisors.",
+    },
+    sampleChip: "KYC packet · 3 of 5 documents verified",
+    services: ["ai-automation", "rag-chatbots", "ai-chatbots"],
+    guardrail: "Gives no financial advice. Human review stays in the loop.",
+    palette: { from: "#E6EEF7", to: "#DCE8FF", accent: "#1E4D8C" },
+    futureRoute: "/industries/finance",
+    h1: "AI Client Onboarding and Document Intelligence for Finance",
+    metaTitle: "AI Client Onboarding for Finance",
+    seoDescription:
+      "We build AI for financial firms that automates client onboarding, chases missing documents and answers policy questions from approved sources.",
+    headline: "Secure, intelligent AI for financial workflows.",
+    subhead:
+      "Streamline onboarding, document collection, and client support while maintaining compliance and human oversight.",
+    metrics: [
+      { value: "60%", label: "Less manual document chasing" },
+      { value: "24/7", label: "Client query handling" },
+      { value: "Human", label: "Advisor oversight retained" },
+    ],
+    capabilities: [
+      { title: "Document intake", description: "Collect, track, and remind clients about missing KYC documents.", icon: "workflow" },
+      { title: "Knowledge assistant", description: "Answer policy/process questions from approved internal sources.", icon: "library" },
+      { title: "Advisor handoff", description: "Escalate sensitive requests with full context and audit trail.", icon: "plug" },
+    ],
+    outcomes: ["Faster onboarding cycles", "Reduced operational overhead", "Consistent compliant responses"],
   },
   {
     slug: "legal",
@@ -199,38 +233,37 @@ export const industries: Industry[] = [
     outcomes: ["Higher support efficiency", "Better customer experience", "Reduced repetitive tickets"],
   },
   {
-    slug: "finance",
-    name: "Finance",
-    icon: "landmark",
+    slug: "fashion",
+    name: "Fashion",
+    icon: "sparkle",
     status: "featured",
     useCase: {
-      title: "Client onboarding & document intelligence",
+      title: "Size guidance & styling help",
       description:
-        "Automates intake, collects missing documents, answers policy questions from approved sources, and routes sensitive cases to advisors.",
+        "Suggests sizes from your size charts and fit notes, recommends in-stock outfits and answers delivery and returns questions.",
     },
-    sampleChip: "KYC packet · 3 of 5 documents verified",
-    services: ["ai-automation", "rag-chatbots", "ai-chatbots"],
-    guardrail: "Gives no financial advice. Human review stays in the loop.",
-    palette: { from: "#E6EEF7", to: "#DCE8FF", accent: "#1E4D8C" },
-    futureRoute: "/industries/finance",
-    h1: "AI Client Onboarding and Document Intelligence for Finance",
-    metaTitle: "AI Client Onboarding for Finance",
+    sampleChip: "Linen dress · Suggested size: M",
+    services: ["ai-chatbots", "rag-chatbots", "ai-automation"],
+    palette: { from: "#FBE6EE", to: "#EAE2FF", accent: "#8E2A55" },
+    futureRoute: "/industries/fashion",
+    h1: "AI Styling and Size Guidance for Fashion",
+    metaTitle: "AI Styling & Size Guidance for Fashion",
     seoDescription:
-      "We build AI for financial firms that automates client onboarding, chases missing documents and answers policy questions from approved sources.",
-    headline: "Secure, intelligent AI for financial workflows.",
+      "We build AI for fashion brands that suggests sizes from your own charts, recommends in-stock outfits and drafts product copy for every new drop.",
+    headline: "Help every shopper find what fits.",
     subhead:
-      "Streamline onboarding, document collection, and client support while maintaining compliance and human oversight.",
+      "Size guidance, styling and catalogue automation built on your own data, with your team approving every word.",
     metrics: [
-      { value: "60%", label: "Less manual document chasing" },
-      { value: "24/7", label: "Client query handling" },
-      { value: "Human", label: "Advisor oversight retained" },
+      { value: "Fit", label: "Size guidance from your charts" },
+      { value: "Faster", label: "Collection launches" },
+      { value: "Stocked", label: "Only in-stock recommendations" },
     ],
     capabilities: [
-      { title: "Document intake", description: "Collect, track, and remind clients about missing KYC documents.", icon: "workflow" },
-      { title: "Knowledge assistant", description: "Answer policy/process questions from approved internal sources.", icon: "library" },
-      { title: "Advisor handoff", description: "Escalate sensitive requests with full context and audit trail.", icon: "plug" },
+      { title: "Size & fit", description: "Suggest sizes from size charts, fit notes and shopper input.", icon: "sparkle" },
+      { title: "Styling assistant", description: "Recommend outfits and alternatives from live stock.", icon: "message" },
+      { title: "Catalogue automation", description: "Draft copy, attributes and alt text for every drop.", icon: "workflow" },
     ],
-    outcomes: ["Faster onboarding cycles", "Reduced operational overhead", "Consistent compliant responses"],
+    outcomes: ["Fewer wrong-size orders", "Faster collection launches", "Lighter support load"],
   },
   {
     slug: "insurance",

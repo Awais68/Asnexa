@@ -9,7 +9,12 @@
    Generated from portfolio/src/app/globals.css. Edit here.
    ============================================================ */
 
-[data-pf] {
+/* [data-pf-widgets] carries the same tokens for the floating chat / WhatsApp
+   launchers, which the root layout mounts on EVERY route. It is a separate
+   attribute on purpose: `html:has([data-pf])` below paints the portfolio page
+   canvas, and that must stay off the Asnexa-themed pages. */
+[data-pf],
+[data-pf-widgets] {
   /* ---- Design tokens : Awais Niaz portfolio ---- */
   --color-bg: #0b0d14;
   --color-bg-soft: #10131c;
@@ -40,8 +45,12 @@
   /* Amber highlight — used on ratings, gates, headline gradients */
   --color-highlight: #ffb454;
 
-  /* Foreground that sits on top of a filled accent surface */
-  --color-on-accent: #0b0c0f;
+  /* Foreground that sits on top of a filled accent surface. White, on a
+     fill a step deeper than the text accent: near-black type on the violet
+     read as "black text" and disappeared on the dark canvas. 4.85:1. */
+  --color-on-accent: #ffffff;
+  --color-accent-fill: #6a58f5;
+  --color-accent-fill-hover: #5b48ec;
 
   /* Contrast band: a section that steps away from --color-bg */
   --color-band: #08090d;
@@ -62,8 +71,8 @@
   --dot-opacity: 0.45;
 
   /* Families come from next/font (src/app/fonts.ts), set on <html>. */
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif-display), ui-serif, Georgia, serif;
+  --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
   /* Same family as the Asnexa deck's mono, so it reuses --font-jetbrains
      rather than downloading a second identical JetBrains Mono file. */
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -75,7 +84,8 @@
    surfaces, so the border-based separation survives the flip. Accent is
    deepened until it clears 4.5:1 on paper — the violet at its dark-theme
    lightness washes out on white. */
-.light [data-pf] {
+.light [data-pf],
+.light [data-pf-widgets] {
   --color-bg: #fbfbf9;
   --color-bg-soft: #f3f3f0;
   --color-surface: #ffffff;
@@ -104,6 +114,8 @@
   /* White text on the filled violet, not near-black — near-black on this
      accent only reaches ~3.4:1. */
   --color-on-accent: #ffffff;
+  --color-accent-fill: #5a49e6;
+  --color-accent-fill-hover: #4a3ad1;
 
   --color-band: #f0f0eb;
 
@@ -166,7 +178,8 @@
   scroll-margin-top: 8rem;
 }
 
-[data-pf] {
+[data-pf],
+[data-pf-widgets] {
   color: var(--color-text);
   font-family: var(--font-sans);
 }
@@ -781,6 +794,23 @@ html:has([data-pf]) body::after {
 }
 .pf-clip-diag-alt {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--pf-cut)));
+}
+
+/* Row artwork: diagonal inner edge on wide screens, diagonal bottom when
+   the row stacks. */
+.pf-clip-row {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--pf-cut)), 0 100%);
+}
+.pf-clip-row-alt {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--pf-cut)));
+}
+@media (min-width: 1024px) {
+  .pf-clip-row {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 4.5rem) 100%, 0 100%);
+  }
+  .pf-clip-row-alt {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 4.5rem 100%);
+  }
 }
 
 /* Card plate: one corner cut off, the way a machined panel is. */

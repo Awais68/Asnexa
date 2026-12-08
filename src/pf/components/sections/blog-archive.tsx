@@ -57,7 +57,7 @@ export function BlogArchive() {
             <PostImage post={featured} className="min-h-[220px] lg:min-h-[320px]" />
             <div className="flex flex-col justify-center gap-4 p-8 lg:p-10">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[var(--color-accent)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-on-accent)]">
+                <span className="rounded-full bg-[var(--color-accent-fill)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-on-accent)]">
                   Latest
                 </span>
                 {featured.categories.map((cat) => (
@@ -93,7 +93,7 @@ export function BlogArchive() {
                 className={cn(
                   "flex min-h-11 items-center rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors",
                   active === cat
-                    ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-on-accent)]"
+                    ? "border-[var(--color-accent)] bg-[var(--color-accent-fill)] text-[var(--color-on-accent)]"
                     : "border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                 )}
               >

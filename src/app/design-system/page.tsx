@@ -323,7 +323,7 @@ export default function DesignSystemPage() {
           >
             <Slot label="Variants">
               <div className="flex flex-wrap items-center gap-3">
-                <Button href="/#start">Start a project</Button>
+                <Button href="/#start">Request a Consultancy Session</Button>
                 <Button href="/#start" variant="secondary">
                   Book an assessment
                 </Button>
@@ -692,7 +692,7 @@ export default function DesignSystemPage() {
             title="That is the whole foundation."
             accent="Now the pages."
             body="Tokens, components, archetypes and motion are in place. Each page from here is a typed content object plus one archetype — which is what keeps thirty-odd pages from turning into thirty-odd stylesheets."
-            primary={{ label: "Start a project", href: "/#start" }}
+            primary={{ label: "Request a Consultancy Session", href: "/#start" }}
             secondary={{ label: "Back to the top", href: "#main" }}
             footnote="Internal reference page — excluded from search indexes."
           />
