@@ -28,6 +28,8 @@ const FOUNDER_SAME_AS = [
   profile.social.twitter,
   profile.social.instagram,
   profile.social.facebook,
+  profile.social.upwork,
+  profile.social.fiverr,
 ];
 
 /** The founder, in full. Rendered on / and /about. */

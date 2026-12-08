@@ -50,6 +50,9 @@ export const profile = {
     instagram: "https://www.instagram.com/awaisshaikh0002/",
     facebook: "https://www.facebook.com/awais.shaikh.662440/",
     medium: "https://medium.com/@asnexatechnologies",
+    upwork: "https://www.upwork.com/freelancers/~01d046da6d1f21cfd6",
+    // Public profile, not the /sellers/<name>/edit dashboard URL.
+    fiverr: "https://www.fiverr.com/funterboy809",
   },
   stats: [
     { value: "3+", label: "Years in tech" },
