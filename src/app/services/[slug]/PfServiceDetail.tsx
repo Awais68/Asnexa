@@ -7,6 +7,7 @@ import { getServicePage } from "@/pf/data/service-pages";
 import { SITE_URL } from "@/pf/lib/site-url";
 import { serializeJsonLd } from "@/pf/lib/json-ld";
 import { SERVICE_SLUG_REDIRECTS } from "@/pf/lib/service-redirects";
+import { breadcrumbNode, graph, offersFromTiers, serviceNode } from "@/pf/lib/schema";
 
 
 // These slugs have their own bespoke routes under /services, skip them here so
@@ -26,8 +27,8 @@ export function pfServiceMeta(slug: string) {
   const service = serviceDetails.find((s) => s.slug === slug);
   if (!service) return null;
   return buildPageMetadata({
-    title: service.title,
-    description: service.description,
+    title: service.metaTitle ?? service.title,
+    description: service.seoDescription ?? service.description,
     path: `/services/${service.slug}`,
   });
 }
@@ -41,27 +42,27 @@ export function PfServiceDetail({ slug }: { slug: string }) {
   const service = serviceDetails.find((s) => s.slug === slug);
   if (!service) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": `${SITE_URL}/services/${service.slug}#service`,
-    name: service.title,
-    description: service.description,
-    url: `${SITE_URL}/services/${service.slug}`,
-    provider: {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
-      name: "Awais Niaz",
-    },
-    areaServed: ["Worldwide"],
-    offers: service.pricing.map((tier) => ({
-      "@type": "Offer",
-      name: tier.name,
-      price: tier.price.replace(/[^0-9.,]/g, ""),
-      priceCurrency: "USD",
-      description: tier.features.join(" · "),
-    })),
-  };
+  // Services with long-form content get the full landing page; anything else
+  // still falls back to the compact template, which is the only one of the
+  // two that renders the pricing tiers. Offers go into the schema only when
+  // the prices are on the page.
+  const content = getServicePage(service.slug);
+  const path = `/services/${service.slug}`;
+
+  const jsonLd = graph(
+    serviceNode({
+      path,
+      name: service.title,
+      description: service.seoDescription ?? service.description,
+      serviceType: service.title,
+      offers: content ? [] : offersFromTiers(service.pricing, `${SITE_URL}${path}`),
+    }),
+    breadcrumbNode([
+      ["Home", "/"],
+      ["Services", "/services"],
+      [service.title, path],
+    ])
+  );
 
   const faqJsonLd = service.faqs.length
     ? {
@@ -75,10 +76,6 @@ export function PfServiceDetail({ slug }: { slug: string }) {
         })),
       }
     : null;
-
-  // Services with long-form content get the full landing page; anything else
-  // still falls back to the compact template.
-  const content = getServicePage(service.slug);
 
   return (
     <>

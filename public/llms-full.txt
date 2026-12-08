@@ -1,17 +1,34 @@
-# Awais Niaz
+# AsNexa Technologies
 
-> Full-Stack & Agentic AI Engineer serving clients worldwide, building autonomous AI agents, Digital FTEs, and production SaaS with Next.js, TypeScript, and the OpenAI Agents SDK. 3+ years, 31 projects shipped.
+> AsNexa Technologies — an applied AI studio founded by Awais Niaz.
 
-Awais Niaz is a Full-Stack & Agentic AI Engineer working with teams worldwide. Over 3+ years, he has delivered 31 projects spanning autonomous AI agents, Digital FTEs (AI Employees), and SaaS applications built with Next.js, TypeScript, Python, and the OpenAI Agents SDK. He currently architects production-grade autonomous agents at Botsfy, specializing in persistent memory management, multi-tool orchestration, and human-in-the-loop guardrails. His earlier work includes full-stack applications for UK-based clients at 3ACE, ERP frontends at SuperNova Solutions, and web products at SaylaniTech. He founded ASNEXA Technologies, an agency focused on AI-powered products and automation systems. He works with founders and operations teams to turn manual, repetitive workflows into self-running systems that keep working after everyone logs off.
+AsNexa Technologies is an applied AI studio. We build AI agents, voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that run them. Each system is scoped around one business outcome, wired into the tools a team already uses, and measured from the first week it goes live. High-stakes actions stay behind a human approval step, and every action is logged.
 
-- Role: Full-Stack Developer & AI Agent Engineer
-- Location: Pakistan (PKT), working with clients worldwide
-- Availability: Available for AI Agent & SaaS projects
-- Email: awaisniaz720@gmail.com
-- LinkedIn: https://www.linkedin.com/in/awaisniaz-dev/
-- GitHub: https://github.com/Awais68
+- Company: AsNexa Technologies
+- Founder: Awais Niaz
+- Website: https://asnexatech.com
+- Email: asnexatechnologies@gmail.com
+- Contact page: https://asnexatech.com/contact (we reply within 1 business day)
+- Based in: Pakistan; serving clients in North America, the UK and Europe, the Middle East and Asia-Pacific
+- Medium: https://medium.com/@asnexatechnologies
+
+## Founder
+
+Awais Niaz founded AsNexa Technologies and leads its engineering. LinkedIn: https://www.linkedin.com/in/awaisniaz-dev/. GitHub: https://github.com/Awais68. More on https://asnexatech.com/about.
 
 ## Services
+
+### Enterprise AI Development
+
+URL: https://asnexatech.com/services/enterprise-ai
+
+We design, build and run AI systems for organisations with real data, real users and real auditors. Each one is scoped around a business outcome, wired into the tools you already run, and measured from the first week it goes live.
+
+### AI Voice Agents
+
+URL: https://asnexatech.com/services/ai-voice-agents
+
+Inbound and outbound phone agents that answer on the first ring, complete the task the caller rang about, and hand the rest to a person with the context attached. Every call is transcribed.
 
 ### Digital FTE (AI Employee) Development
 
@@ -80,11 +97,6 @@ How it works:
 4. Connect: Everything is wired into your existing tools and accounts.
 5. Monitor: Live monitoring with alerts so failures never pass silently.
 
-Pricing:
-- Single Automation: $1,200/project (One workflow; Up to 3 steps; Basic error handling; 1-week delivery)
-- Automation Suite: $4,000/project (Multiple workflows; Custom agent logic; Full error handling; Monitoring dashboard; 3-week delivery)
-- Ops Retainer: $1,000/month (Ongoing maintenance; New automations; Priority fixes; Monthly review)
-
 FAQ:
 - Q: Which tools can you connect?
   A: Anything with an API or a webhook: CRMs, spreadsheets, email, chat, payment providers, and internal tools.
@@ -121,11 +133,6 @@ How it works:
 4. Deploy: CI/CD, environments, and production deployment are set up.
 5. Scale: Performance, monitoring, and iteration once real users arrive.
 
-Pricing:
-- MVP: $5,000/starting at (Core feature set; Auth included; Single environment; 4–6 week delivery)
-- Full SaaS: $12,000/starting at (Full feature set; Auth + billing; Multi-environment CI/CD; Admin tooling; 8–12 week delivery)
-- Growth Retainer: $3,000/month (Ongoing development; New features; Monitoring & support; Roadmap planning)
-
 FAQ:
 - Q: Can you take over an existing codebase?
   A: Yes, after a short architecture review to map what is already there.
@@ -160,11 +167,6 @@ How it works:
 3. Build: A custom theme and storefront are built on the model.
 4. Launch: Payments, SEO, and analytics go live with the store.
 5. Handover: Your team is trained to edit content without developer help.
-
-Pricing:
-- Content Site: $3,000/project (Headless CMS; Custom theme; Up to 10 templates; 3-week delivery)
-- Full Storefront: $7,500/project (CMS + commerce; Custom checkout; Payments & tax; Analytics; 5–6 week delivery)
-- Care Plan: $800/month (Content support; Performance monitoring; Small changes; Monthly report)
 
 FAQ:
 - Q: Which CMS do you use?
@@ -201,11 +203,6 @@ How it works:
 4. MVP: An optional rapid MVP validates the core assumption.
 5. Roadmap: A prioritized plan for what to build next, and why.
 
-Pricing:
-- Advisory Call: $300/session (90-minute deep dive; Written summary; Stack recommendation)
-- MVP Sprint: $4,500/project (Full spec; Working MVP; Architecture doc; 2–3 week delivery)
-- Fractional CTO: $2,500/month (Ongoing advisory; Architecture reviews; Hiring support; Roadmap ownership)
-
 FAQ:
 - Q: Is a call enough to get value?
   A: Often yes for a single specific decision. Bigger questions are better handled as a spec engagement.
@@ -240,11 +237,6 @@ How it works:
 3. Build: The API is built with automated tests from day one.
 4. Document: OpenAPI/Swagger docs are generated for consumers.
 5. Integrate: Third-party services and webhooks are wired in and monitored.
-
-Pricing:
-- Single Integration: $1,500/project (One integration; Webhook handling; Basic docs; 1–2 week delivery)
-- API Build: $5,500/project (Full REST or GraphQL API; Auth & rate limiting; OpenAPI docs; Test suite; 4-week delivery)
-- Integration Retainer: $1,200/month (New integrations; Maintenance; Monitoring; Priority support)
 
 FAQ:
 - Q: REST or GraphQL?
@@ -281,11 +273,6 @@ How it works:
 4. Build & Integrate: The system is built end-to-end and wired into your products, APIs, and user-facing interfaces.
 5. Deploy & Optimize: Production deployment with observability, cost tracking, and continuous evaluation. We tune prompts, retrieval, and models post-launch.
 
-Pricing:
-- RAG Prototype: $3,500/project (Custom RAG pipeline; Your data sources; Automated eval framework; 2-week delivery)
-- Production GenAI System: $10,000/starting at (Multi-agent workflows; Fine-tuned / custom models; Full MLOps & monitoring; Guardrails & safety; 6–8 week delivery)
-- GenAI Retainer: $2,500/month (Ongoing model tuning; New use cases; Eval & monitoring; Priority support)
-
 FAQ:
 - Q: Do you fine-tune models or just use APIs?
   A: Both. For most use cases, RAG with strong prompts and evals outperforms fine-tuning at lower cost. I'll recommend the right approach after discovery.
@@ -296,91 +283,402 @@ FAQ:
 - Q: What's the difference between this and the AI Agent service?
   A: Digital FTEs are autonomous employees for operations. Generative AI Development builds custom LLM-powered products, RAG systems, and multi-modal applications: the underlying AI capability layer.
 
-### RAG Chatbot Development
+### AI Chatbots
+
+URL: https://asnexatech.com/services/ai-chatbots
+
+Conversational assistants for a defined purpose: qualifying a lead, answering set FAQs, collecting a request or guiding a visitor to the right next step — across your website and messaging channels.
+
+Included:
+- Website & messaging channels
+- Scripted + guided flows
+- Escalation to a person
+
+How it works:
+1. Define the conversation scope: We identify the top conversations — lead capture, FAQ handling, request intake — and map each flow.
+2. Design and build: The chatbot is scripted with your brand voice, integrated with your CRM and tested across channels.
+3. Train and test: We run conversations against real scenarios, refine responses and validate the escalation paths.
+4. Deploy and iterate: The bot goes live with analytics. We review conversation logs and improve flows based on real usage.
+
+FAQ:
+- Q: What is an AI chatbot?
+  A: An AI chatbot is a conversational assistant that handles defined conversations on your website or messaging channels — qualifying leads, answering FAQs, collecting requests and routing visitors.
+- Q: How is a chatbot different from a RAG chatbot?
+  A: A chatbot follows scripted flows for a defined purpose. A RAG chatbot retrieves answers from your documents and cites sources. We build both depending on what the conversation needs.
+- Q: Can the chatbot hand off to a live agent?
+  A: Yes. Escalation rules are built in — the bot transfers the conversation with a summary when a visitor requests a person or reaches a topic outside its scope.
+- Q: What channels does it work on?
+  A: Website chat, WhatsApp, Facebook Messenger, SMS and other messaging platforms. The same logic runs across all channels.
+- Q: How long does it take to launch?
+  A: Scope-dependent, but most chatbot projects reach a testable version within two to four weeks after discovery.
+
+### RAG Chatbots
 
 URL: https://asnexatech.com/services/rag-chatbots
 
-A Chatbot That Answers From Your Documents, With Receipts
-
-Retrieval-augmented chatbots grounded in your own help centre, policies, product docs, and ticket history. Every answer carries the passage it came from, low-confidence questions escalate instead of guessing, and quality is scored against a real question set before launch.
+Assistants that retrieve answers from your approved documents, cite the passage they drew from and say so when they cannot find an answer — giving your team and customers reliable, source-backed information.
 
 Included:
-- Document ingestion and chunking tuned per source type
-- Hybrid keyword + vector retrieval with re-ranking
-- Inline citations back to the exact source passage
-- A scored evaluation set built from your real questions
-- Confidence thresholds with escalation to a human
-- Streaming answers with conversation memory
-- Embeddable web widget, or an API for your own UI
-- Knowledge-gap reporting on questions it could not answer
-
-Tech: OpenAI, Anthropic Claude, Qdrant, pgvector, LangGraph, TypeScript, Python, Next.js
+- Approved-source retrieval
+- Citations to the passage
+- Content update workflow
 
 How it works:
-1. Corpus review: We look at what content actually exists, what state it is in, and which questions it can honestly answer.
-2. Evaluation set first: Real questions with expected answers are written before the bot is built. That set defines what working means.
-3. Retrieval build: Ingestion, chunking, embeddings, hybrid search, and re-ranking, tuned against the scored question set.
-4. Answer layer: Grounded generation with citations, refusal on low confidence, and escalation with the transcript attached.
-5. Ship & tune: Deployed with tracing and a knowledge-gap report, then tuned against real traffic for a fixed window.
-
-Pricing:
-- Starter Bot: $2,000/project (One content source; Citation-backed answers; Embeddable widget; 2-week delivery)
-- Production RAG: $5,500/project (Multiple content sources; Hybrid retrieval + re-ranking; Scored evaluation set; Escalation + handoff flow; 4-week delivery)
-- RAG Retainer: $1,200/month (Content re-indexing; Eval regression runs; Knowledge-gap reporting; Priority support)
+1. Audit the knowledge base: We review your documents, identify gaps and structure the sources for retrieval.
+2. Build the retrieval pipeline: Documents are indexed with embeddings, chunked for accuracy and connected to the language model.
+3. Test answer quality: We run evaluation suites against known questions to measure accuracy, citation quality and refusal on out-of-scope queries.
+4. Deploy and maintain: The assistant goes live with monitoring. We set up content refresh pipelines and drift alerts.
 
 FAQ:
-- Q: How is this different from pasting my docs into ChatGPT?
-  A: Context windows do not scale to a real corpus and give you no way to measure quality. A RAG system retrieves only the relevant passages per question, cites them, is scored against a fixed question set, and refuses rather than inventing when retrieval comes back weak.
-- Q: What stops it from making things up?
-  A: Three things: answers are generated only from retrieved passages, every claim carries a citation a reader can open, and a confidence threshold routes weak retrievals to a human instead of to a guess.
-- Q: What content can it read?
-  A: PDFs, web pages, help-centre exports, Notion or Confluence spaces, spreadsheets, and past ticket history. Parsing is set up per source type, because a policy PDF and a ticket thread do not chunk the same way.
-- Q: How do you know it actually works?
-  A: A scored evaluation set built from your real questions exists before the bot does. You see baseline scores at prototype, and every prompt or model change is re-scored against the same set.
+- Q: What is a RAG chatbot?
+  A: RAG stands for Retrieval-Augmented Generation. A RAG chatbot retrieves relevant passages from your approved documents before generating an answer, so responses are grounded in your actual content rather than general knowledge.
+- Q: What types of documents can it use?
+  A: PDFs, Word documents, web pages, wiki articles, help centre content, internal policies — essentially any text-based source your organisation approves.
+- Q: What happens when the answer is not in the documents?
+  A: The assistant says it cannot find the answer rather than guessing. This is a core design principle — no hallucinated answers on topics outside the approved sources.
+- Q: How do citations work?
+  A: Each answer includes a reference to the source document, section and, where possible, the specific passage. Users can click through to verify.
+- Q: Can different users see different sources?
+  A: Yes. Role-based access controls restrict which documents each user group can query, so sensitive content stays within the right audience.
 
-### Voice AI Agents
+### AI Automation
 
-URL: https://asnexatech.com/services/ai-voice-agents
+URL: https://asnexatech.com/services/ai-automation
 
-Agents That Take the Call and Finish the Job
-
-Phone and in-app voice agents built on low-latency speech pipelines. They hold a natural conversation, call your real systems to book, update, or check something, and transfer to a human with the full context when the call goes outside their scope.
+Workflows that read, sort and route information between your tools — with a person reviewing the steps that matter. From lead routing to document extraction to approval chains.
 
 Included:
-- Low-latency speech-to-speech pipeline with barge-in
-- Telephony integration (inbound and outbound)
-- Tool calling into CRM, calendar, and booking systems
-- Warm transfer to a human with the transcript attached
-- Scoped permissions on anything that writes or charges
-- Call transcripts, recordings, and per-call tracing
-- Multilingual handling, including Urdu and English
-- After-call summaries written into your system of record
-
-Tech: OpenAI Realtime, Deepgram, ElevenLabs, Twilio, LiveKit, TypeScript, Python, Postgres
+- Lead & ticket routing
+- Document data extraction
+- Human review checkpoints
 
 How it works:
-1. Call-flow spec: We write down what the agent may say, what it may do, and the exact point where a human takes over.
-2. Voice prototype: A callable prototype on a test number so you hear the latency, the interruptions, and the tone early.
-3. Tool wiring: The agent is connected to the systems that make the call useful: calendar, CRM, order, or ticket APIs.
-4. Handoff & guardrails: Escalation triggers, warm transfer, refusal paths, and permission scoping on anything irreversible.
-5. Launch & tune: Production numbers, call tracing, and a tuning window against real calls before scaling volume.
-
-Pricing:
-- Single Call Flow: $3,000/project (One inbound or outbound flow; Up to 2 system integrations; Transcripts and call logs; 3-week delivery)
-- Production Voice Agent: $7,500/project (Multiple call flows; Up to 5 system integrations; Warm human transfer; After-call summaries written back; 5-week delivery)
-- Voice Retainer: $1,800/month (Ongoing call-quality tuning; Prompt and flow updates; Monthly call review; Priority support)
+1. Map the workflow: We document the steps, the systems involved and the decisions that require a person.
+2. Design the automation: Triggers, conditions, actions and review gates are designed and connected to your tools.
+3. Build and test: The workflow is built, tested against real data and refined based on edge cases.
+4. Launch and optimise: The automation goes live with monitoring. We track processing volume, error rates and time saved.
 
 FAQ:
-- Q: Will it sound like a robot reading a script?
-  A: No, and the reason is engineering rather than voice choice: streaming speech-to-speech with barge-in support, so the caller can interrupt and be heard mid-sentence. Latency is the thing that makes a voice agent feel artificial, and it is budgeted for from the first prototype.
-- Q: What happens when it cannot handle the call?
-  A: It transfers warm. The human picks up with the transcript, the caller's intent, and whatever the agent already retrieved, instead of asking the caller to start again.
-- Q: Can it actually do things, or only talk?
-  A: It calls your real APIs: book the slot, check the order, update the record, raise the ticket. Anything irreversible or financial sits behind a scoped permission or a confirmation step defined in the spec.
-- Q: Which languages does it handle?
-  A: English out of the box, plus other languages the chosen speech and model providers support. I have specifically worked on Urdu and Roman Urdu handling, which most default configurations get wrong.
-- Q: Do I need a new phone number?
-  A: Not necessarily. The agent can sit on a new number, or on your existing one through your telephony provider with a routing rule that hands specific call types to the agent.
+- Q: What is AI automation?
+  A: AI automation uses language models and machine learning to handle tasks that previously required a person to read, classify, extract or route information — with human review where the stakes are high.
+- Q: How is this different from traditional automation?
+  A: Traditional automation follows fixed rules. AI automation understands unstructured content — emails, documents, images — and makes classification decisions that rules-based systems cannot.
+- Q: What tools can it connect to?
+  A: CRMs, ERPs, help desks, email, cloud storage, databases and most tools with an API. We confirm integrations during discovery.
+- Q: What if the AI makes a mistake?
+  A: Human review checkpoints catch errors before they become actions. The system is designed so consequential steps require approval.
+- Q: How do you measure the value?
+  A: We agree a baseline metric — time per task, error rate, throughput — before build, and measure the improvement after launch.
+
+### MCP Integrations
+
+URL: https://asnexatech.com/services/mcp-integrations
+
+Model Context Protocol servers that give AI assistants scoped, auditable access to your tools and data — so agents can read, write and act inside the systems your team already uses.
+
+Included:
+- Custom MCP servers
+- Scoped tool permissions
+- Connector maintenance
+
+How it works:
+1. Inventory the tools: We document which systems the AI needs to access, what operations are required and who approves.
+2. Design the access layer: MCP servers are designed with scoped permissions, rate limits and logging built in.
+3. Build and test: Servers are built, tested against real scenarios and validated for security and correctness.
+4. Deploy and maintain: Servers go live with monitoring. We handle vendor API changes and add new tools as needed.
+
+FAQ:
+- Q: What is MCP?
+  A: MCP (Model Context Protocol) is an open standard that lets AI assistants connect to external tools and data sources through a consistent, secure interface — developed by Anthropic and adopted across the industry.
+- Q: Why use MCP instead of direct API integrations?
+  A: MCP provides a standard interface with built-in scoping, logging and permission controls. Direct integrations work but lack the structured access control and auditability that MCP provides by design.
+- Q: What tools can MCP connect to?
+  A: Any tool with an API: CRMs, ERPs, databases, help desks, file storage, communication platforms and custom internal systems.
+- Q: Is MCP secure?
+  A: MCP servers enforce scoped permissions, so the AI only accesses what it needs. All tool calls are logged with full parameters and results for auditing.
+- Q: What happens when a vendor changes their API?
+  A: We monitor for breaking changes and update your MCP servers so the integration keeps working without disrupting your AI workflows.
+
+### AI Consulting & Custom AI Solutions
+
+URL: https://asnexatech.com/services/ai-consulting
+
+Workshops and prototypes to find where AI fits your operations, then a custom build for the use cases worth pursuing. Strategy, proof-of-concept and production — from one team.
+
+Included:
+- Opportunity mapping
+- Proof-of-concept builds
+- Build vs. buy guidance
+
+How it works:
+1. Discovery workshops: Sessions with leadership and teams to understand operations, pain points and goals.
+2. Opportunity assessment: We rank use cases by impact, feasibility and data readiness, with a recommended roadmap.
+3. Proof of concept: The top use cases are prototyped and tested against real scenarios before committing to a full build.
+4. Production build: Approved use cases move to production with the same team, same context, no re-explaining.
+
+FAQ:
+- Q: What does AI consulting include?
+  A: Discovery workshops, opportunity mapping, data readiness assessment, proof-of-concept builds and a roadmap with prioritised use cases — all leading to a decision on what to build.
+- Q: Do we need to have AI experience to start?
+  A: No. The consulting engagement is designed to meet you where you are, whether you are exploring AI for the first time or looking to scale existing initiatives.
+- Q: What if the conclusion is that AI is not the right fit?
+  A: That is a valid outcome. We will tell you if a use case is better served by traditional automation, a process change or no change at all.
+- Q: Can you build what you recommend?
+  A: Yes. We handle consulting, build and support with the same team — so the people who understand your problem are the ones building the solution.
+- Q: How long does the consulting phase take?
+  A: Typically two to four weeks for discovery and opportunity mapping. Proof-of-concept timelines depend on the use cases selected.
+
+### Web Development
+
+URL: https://asnexatech.com/services/web-development
+
+Fast, accessible marketing sites, portals and web apps built on a modern, maintainable stack. From marketing pages to customer dashboards to full e-commerce builds.
+
+Included:
+- Marketing sites & portals
+- Customer dashboards
+- CMS & e-commerce builds
+
+How it works:
+1. Discovery and planning: We define the site structure, user journeys and technical requirements.
+2. Design and prototype: Visual design and interactive prototypes, reviewed and refined before development begins.
+3. Build and test: Development in short cycles with performance, accessibility and SEO testing throughout.
+4. Launch and support: Staged deployment with monitoring. We hand over documentation and can stay on for ongoing development.
+
+FAQ:
+- Q: What tech stack do you use?
+  A: We choose the stack per project. Common choices include Next.js, React, TypeScript and Tailwind CSS for the frontend, with headless CMS and serverless backends where appropriate.
+- Q: Do you build e-commerce sites?
+  A: Yes. We build online stores on modern platforms with custom design, payment integration and inventory management.
+- Q: Is SEO included?
+  A: Yes. Performance, semantic HTML, structured data, metadata and accessibility are built in — not added after the fact.
+- Q: Can you redesign an existing site?
+  A: Yes. We can rebuild an existing site on a modern stack, migrate content and improve performance without losing search rankings.
+- Q: Do you provide ongoing support?
+  A: Yes. We offer support plans for maintenance, content updates and feature additions after launch.
+
+### Mobile App Development
+
+URL: https://asnexatech.com/services/mobile-app-development
+
+iOS and Android apps, from first prototype to store release, sharing code where it makes sense. Cross-platform or native, built for real users and real usage patterns.
+
+Included:
+- Cross-platform or native
+- Offline-friendly flows
+- Store submission support
+
+How it works:
+1. Define and design: We map user flows, design the interface and build an interactive prototype for testing.
+2. Develop: Iterative development with regular builds for testing on real devices.
+3. Test and refine: QA across devices, OS versions and network conditions. Beta testing with real users.
+4. Launch and iterate: Store submission, monitoring and post-launch iterations based on analytics and user feedback.
+
+FAQ:
+- Q: Do you build for both iOS and Android?
+  A: Yes. We build for both platforms, either with shared code using React Native or with separate native builds when needed.
+- Q: How long does a mobile app take to build?
+  A: Scope-dependent. A focused MVP can reach beta in six to eight weeks; more complex apps take longer. We agree milestones after discovery.
+- Q: Can the app integrate with AI features?
+  A: Yes. We build mobile apps with AI chatbots, voice agents and smart features integrated from the start or added later.
+- Q: Do you handle app store submissions?
+  A: Yes. We manage the submission process, handle review feedback and iterate until the app is approved.
+- Q: What about post-launch updates?
+  A: We offer ongoing development and support for feature additions, bug fixes and OS version updates.
+
+## Industries
+
+### Healthcare
+
+URL: https://asnexatech.com/industries/healthcare
+
+Reduce front-desk load, speed up scheduling, and keep every clinical decision with qualified staff.
+
+Example use case: Appointment routing. A voice or chat assistant books, reschedules and routes appointment requests, and passes anything clinical to staff.
+
+Capabilities:
+- Smart scheduling: Book, reschedule, and confirm appointments across channels.
+- Patient triage: Collect symptoms and intent, then route safely to the right team.
+- Knowledge answers: Answer admin questions from approved clinic documents.
+
+Outcomes we design for:
+- Faster appointment handling
+- Lower administrative burden
+- Safer human handoff
+
+Guardrail: Gives no medical advice. Clinical questions always go to your staff.
+
+Related services: AI Voice Agents (https://asnexatech.com/services/ai-voice-agents), AI Automation (https://asnexatech.com/services/ai-automation)
+
+### Legal
+
+URL: https://asnexatech.com/industries/legal
+
+Capture, qualify, and route inquiries with structured workflows while keeping attorneys in control.
+
+Example use case: Intake triage. Collects matter details from new inquiries, sorts them by practice area and queues them for an attorney to review.
+
+Capabilities:
+- Matter intake: Collect case details through guided conversational flows.
+- Practice routing: Sort inquiries by practice area and urgency.
+- Secure handoff: Deliver clean summaries to your legal team for review.
+
+Outcomes we design for:
+- Cleaner intake data
+- Faster response times
+- Consistent client experience
+
+Guardrail: Gives no legal advice. Every inquiry is reviewed by your team.
+
+Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), AI Automation (https://asnexatech.com/services/ai-automation)
+
+### Real Estate
+
+URL: https://asnexatech.com/industries/real-estate
+
+Example use case: Lead follow-up. Replies to listing inquiries out of hours, asks a few qualifying questions and offers viewing times for an agent to confirm.
+
+Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), AI Automation (https://asnexatech.com/services/ai-automation)
+
+### Sports
+
+URL: https://asnexatech.com/industries/sports
+
+Example use case: Event-day support. Answers fan questions about gates, parking and bag policy from the venue's published guides on match days.
+
+Related services: RAG Chatbots (https://asnexatech.com/services/rag-chatbots), AI Chatbots (https://asnexatech.com/services/ai-chatbots)
+
+### Transportation
+
+URL: https://asnexatech.com/industries/transportation
+
+Automate status updates, exception handling, and customer communication across your logistics operations.
+
+Example use case: Shipment updates & dispatch coordination. Looks up shipment status, flags delays to dispatch, and sends customers clear updates across voice and chat.
+
+Capabilities:
+- Live tracking support: Instant shipment answers from connected systems.
+- Exception alerts: Detect delays and notify dispatch before they escalate.
+- Customer comms: Proactive voice and chat updates in plain language.
+
+Outcomes we design for:
+- Fewer support calls
+- Faster exception response
+- Better customer transparency
+
+Related services: AI Automation (https://asnexatech.com/services/ai-automation), AI Voice Agents (https://asnexatech.com/services/ai-voice-agents), AI Chatbots (https://asnexatech.com/services/ai-chatbots)
+
+### Travel & Tourism
+
+URL: https://asnexatech.com/industries/travel-tourism
+
+Example use case: Booking requests. Captures trip requests (dates, party size, preferences) and hands a tidy brief to a travel agent to quote.
+
+Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), AI Voice Agents (https://asnexatech.com/services/ai-voice-agents)
+
+### Retail
+
+URL: https://asnexatech.com/industries/retail
+
+Give customers instant answers, smoother post-purchase support, and a consistent brand voice across channels.
+
+Example use case: Order support & personalized shopping assistance. Handles order status, returns, and product questions while escalating complex cases to your support team.
+
+Capabilities:
+- Order & returns: Automate WISMO, returns, and exchange workflows.
+- Product guidance: Answer product questions from approved catalogs and policies.
+- Support automation: Route edge cases to agents with full conversation context.
+
+Outcomes we design for:
+- Higher support efficiency
+- Better customer experience
+- Reduced repetitive tickets
+
+Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), AI Automation (https://asnexatech.com/services/ai-automation), RAG Chatbots (https://asnexatech.com/services/rag-chatbots)
+
+### Finance
+
+URL: https://asnexatech.com/industries/finance
+
+Streamline onboarding, document collection, and client support while maintaining compliance and human oversight.
+
+Example use case: Client onboarding & document intelligence. Automates intake, collects missing documents, answers policy questions from approved sources, and routes sensitive cases to advisors.
+
+Capabilities:
+- Document intake: Collect, track, and remind clients about missing KYC documents.
+- Knowledge assistant: Answer policy/process questions from approved internal sources.
+- Advisor handoff: Escalate sensitive requests with full context and audit trail.
+
+Outcomes we design for:
+- Faster onboarding cycles
+- Reduced operational overhead
+- Consistent compliant responses
+
+Guardrail: Gives no financial advice. Human review stays in the loop.
+
+Related services: AI Automation (https://asnexatech.com/services/ai-automation), RAG Chatbots (https://asnexatech.com/services/rag-chatbots), AI Chatbots (https://asnexatech.com/services/ai-chatbots)
+
+### Insurance
+
+URL: https://asnexatech.com/industries/insurance
+
+Automate first-line claims intake and policy Q&A while keeping licensed agents in control of decisions.
+
+Example use case: Claims intake & policy support. Captures claim details, answers coverage questions from approved policy documents, and escalates complex cases to licensed agents.
+
+Capabilities:
+- Claims intake: Capture FNOL details through voice or chat with structured data.
+- Policy Q&A: Answer coverage questions from approved policy documents.
+- Agent escalation: Route complex or sensitive cases to licensed staff instantly.
+
+Outcomes we design for:
+- Quicker claim triage
+- Lower call center load
+- Better policyholder experience
+
+Guardrail: Gives no legal or coverage advice. Licensed agents handle decisions.
+
+Related services: AI Chatbots (https://asnexatech.com/services/ai-chatbots), RAG Chatbots (https://asnexatech.com/services/rag-chatbots), AI Voice Agents (https://asnexatech.com/services/ai-voice-agents)
+
+### Education
+
+URL: https://asnexatech.com/industries/education
+
+Example use case: Enrollment questions. Answers program and admissions questions from approved course documents, with links to the source.
+
+Related services: RAG Chatbots (https://asnexatech.com/services/rag-chatbots)
+
+### Manufacturing
+
+URL: https://asnexatech.com/industries/manufacturing
+
+Example use case: Maintenance request intake. Turns floor reports into structured maintenance tickets and looks up part numbers from the catalog.
+
+Related services: AI Automation (https://asnexatech.com/services/ai-automation), MCP Integrations (https://asnexatech.com/services/mcp-integrations)
+
+### Hospitality
+
+URL: https://asnexatech.com/industries/hospitality
+
+Example use case: Guest requests. Handles reservation questions and routes in-stay requests to the right team.
+
+Related services: AI Voice Agents (https://asnexatech.com/services/ai-voice-agents), AI Chatbots (https://asnexatech.com/services/ai-chatbots)
+
+### Construction
+
+URL: https://asnexatech.com/industries/construction
+
+Example use case: Daily site reports. Collects site updates from crews by form or voice note and compiles a daily report for the project lead.
+
+Related services: AI Automation (https://asnexatech.com/services/ai-automation)
+
+### Professional Services
+
+URL: https://asnexatech.com/industries/professional-services
+
+Example use case: Client onboarding. Sends welcome steps, collects kickoff details and sets up project records across your tools.
+
+Related services: AI Automation (https://asnexatech.com/services/ai-automation), MCP Integrations (https://asnexatech.com/services/mcp-integrations)
 
 ## Projects
 
@@ -393,18 +691,16 @@ Client: Enterprise clients (Digital FTE program)
 
 A real-time analytics dashboard tracking digital FTE performance, agent activity, and operational metrics across multiple clients. Features interactive charts, Oracle & Odoo integrations, and approval workflow tracking.
 
-The Problem:
+The problem:
 Operations teams managing Digital FTEs across multiple clients had no single view of agent activity, approvals, or system health. Performance data lived in separate tools, Oracle for ERP records and Odoo for invoicing, so reviewing and approving agent work meant switching between several dashboards.
 
-The Solution:
+The solution:
 Built a real-time analytics dashboard that consolidates FTE performance, agent activity, and operational metrics in one interface. Integrated Oracle and Odoo data sources so ERP and invoicing records flow in automatically, and added an approval workflow that lets managers review and approve agent actions without leaving the platform.
 
-Tech Stack: Next.js, TypeScript, Oracle, Odoo, REST APIs, Analytics
+Tech stack: Next.js, TypeScript, Oracle, Odoo, REST APIs, Analytics
 
-Results & Impact:
+Results:
 Gave operations leadership a single pane of glass for Digital FTE oversight, removing the need to cross-reference multiple tools for day-to-day approvals and monitoring.
-
-Role: Architected the data layer and dashboard, wiring the Oracle and Odoo integrations and the approval workflow end-to-end.
 
 ### KSOR
 
@@ -412,22 +708,19 @@ URL: https://asnexatech.com/projects/ksor-knowledge-system-of-record
 Year: 2026
 Category: AI Tool
 Live: https://ksor-site-one.vercel.app/
-Source: https://github.com/Awais68/KSOR
 
 KSOR is a Knowledge System of Record built as a Forward Deployed Engineer product: a company's knowledge lives as governed markdown, and an MCP server lets Claude, ChatGPT and other AI agents answer from that record with citations. When the record does not cover a question, the agent declines instead of guessing.
 
-The Problem:
+The problem:
 Teams deploying AI agents had no single source of truth the agents were allowed to answer from. Knowledge sat in scattered docs with no ownership or approval state, so an agent could repeat a draft, an outdated policy, or simply invent an answer.
 
-The Solution:
+The solution:
 Built KSOR as a repository with two halves: governed markdown under knowledge/ and the serving code under system/. A governance file (.ksor/governance.yaml) defines audiences and approvers, and only approved documents are served. An MCP server acts as the agent door, so Claude, ChatGPT and any MCP-capable client answer from the record with citations and decline when the record is silent. A human docs site renders the same record with a governance ladder, never publishes drafts, and exposes llms.txt for AI crawlers.
 
-Tech Stack: MCP, TypeScript, JavaScript, Markdown, YAML, llms.txt
+Tech stack: MCP, TypeScript, JavaScript, Markdown, YAML, llms.txt
 
-Results & Impact:
+Results:
 Gives AI agents one governed, citable source to answer from, with an explicit refusal path instead of hallucinated answers. Released publicly with the source on GitHub.
-
-Role: Product design and engineering as a Forward Deployed Engineer product: governance model, MCP server and docs site.
 
 ### Axiomra
 
@@ -439,18 +732,16 @@ Live: https://axiomra.co/
 
 Axiomra.co is the website for a US-based custom AI development company, built as client work. It pairs a Three.js and GSAP animated front end with an AI chat assistant, WhatsApp contact, and an Express + MongoDB backend that captures leads and powers an admin panel.
 
-The Problem:
+The problem:
 A US AI development company needed a site that showed its technical depth at first glance and turned visitors into qualified leads. Contact requests had to be captured reliably and reviewed by the team, not lost in an inbox.
 
-The Solution:
+The solution:
 Built a React 18 + Vite single-page site with Tailwind, Framer Motion, GSAP and a Three.js scene via React Three Fiber, plus an AI chat assistant and a WhatsApp button. An Express + Mongoose API on Vercel serverless functions stores contact-form leads in MongoDB, sends email notifications, and serves a JWT-protected admin panel. The build runs a CSP check and generates the sitemap automatically.
 
-Tech Stack: React 18, Vite, Tailwind CSS, Three.js, GSAP, Framer Motion, Express, MongoDB, Vercel
+Tech stack: React 18, Vite, Tailwind CSS, Three.js, GSAP, Framer Motion, Express, MongoDB, Vercel
 
-Results & Impact:
+Results:
 Delivered the live axiomra.co site with lead capture, email alerts and an admin panel in production for a US client.
-
-Role: Full-stack engineering: front end, 3D and motion, API, database and deployment. Client work; source is private.
 
 ### Upwork Automation
 
@@ -461,18 +752,16 @@ Client: Private client
 
 A private Upwork automation system that finds jobs, verifies clients, scores fit, writes and improves proposals, and tracks everything on a read-only dashboard. Every client-facing action waits for a typed human approval.
 
-The Problem:
+The problem:
 Winning work on Upwork meant reading hundreds of listings, checking whether each client was real, and writing a tailored proposal by hand. Full automation was not an option: a bad send wastes Connects and can put the account at risk.
 
-The Solution:
+The solution:
 Built a three-layer system. A rules layer gives the LLM agents written doctrine for job gates, fit scoring, the proposal writer and humanizer, and the approval grammar. An enforcement layer of 14 stdlib-only Python guards runs scoring, injection and scam scanning, a contact-info firewall, a Connects budget, a letter-overlap check and a hash-chained ledger. A Next.js 15 + React 19 dashboard reads a Neon mirror and cannot submit proposals or spend Connects; client-facing writes need a typed approval such as APPROVE <preview_id>.
 
-Tech Stack: Python, LLM agents, Next.js 15, React 19, Neon Postgres
+Tech stack: Python, LLM agents, Next.js 15, React 19, Neon Postgres
 
-Results & Impact:
+Results:
 Turns job discovery, client verification and proposal drafting into a reviewed queue while keeping a human on every outbound message.
-
-Role: Architecture and engineering of the agents, guard layer and dashboard. Private client work: no public link or source.
 
 ### SN Collections
 
@@ -480,22 +769,19 @@ URL: https://asnexatech.com/projects/sn-collections
 Year: 2026
 Category: Ecommerce
 Live: https://sn-collections-e-commerce.vercel.app/
-Source: https://github.com/Awais68/e-commerce-with-support-agent
 
 SN Collections is a luxury fashion e-commerce store with a built-in AI customer support agent that answers from live order, stock and payment data around the clock. Checkout supports Stripe card payments and cash on delivery.
 
-The Problem:
+The problem:
 A fashion store's customers kept asking the same questions about orders, stock and payments, and answers depended on someone being online. Checkout also had to serve both card buyers and customers who only pay on delivery.
 
-The Solution:
+The solution:
 Built a Next.js + TypeScript storefront with Stripe checkout and webhook confirmation, NayaPay transaction support, and cash-on-delivery orders. A Customer Agent page lets shoppers ask the agent, which answers from live order, stock and payment data, open a ticket, or track an existing ticket. Accounts hold orders and addresses, and internal APIs handle order lookup, cancellation and dispatch.
 
-Tech Stack: Next.js, TypeScript, Stripe, AI Agent, Tailwind CSS
+Tech stack: Next.js, TypeScript, Stripe, AI Agent, Tailwind CSS
 
-Results & Impact:
+Results:
 Shipped a live store where routine order and stock questions are answered by the agent at any hour, with ticket escalation for the rest and three payment paths at checkout.
-
-Role: Full-stack engineering: storefront, payments, support agent and order APIs.
 
 ### Customer Support Agent
 
@@ -505,18 +791,16 @@ Category: AI Tool
 
 A support agent grounded in the client's help centre and past tickets. It resolves routine requests end to end through scoped API permissions instead of only explaining the fix, and escalates the rest with the full context already attached.
 
-The Problem:
+The problem:
 A support team answered the same routine requests by hand, re-reading the help centre and past tickets for every one. Anything that needed an actual change, such as a record updated or a status corrected, meant leaving the ticket and doing it in another system, and escalations reached the next tier as a raw transcript with no context attached.
 
-The Solution:
+The solution:
 Built a support agent with retrieval over the real help centre and ticket history, so every answer is grounded in the client's own material and carries its source. Routine requests are resolved end to end through a scoped, permissioned tool layer that performs the change instead of describing it, with anything outside the written boundary stopped at an escalation gate that hands the human the reasoning, the sources, and the record rather than a transcript.
 
-Tech Stack: Next.js, TypeScript, RAG, Qdrant, OpenAI, Tool Calling
+Tech stack: Next.js, TypeScript, RAG, Qdrant, OpenAI, Tool Calling
 
-Results & Impact:
+Results:
 Took the repeatable part of the support queue off the team: routine tickets are resolved in place, and the ones that still need a person arrive with context already assembled.
-
-Role: Designed the retrieval pipeline, the permissioned tool layer, and the escalation boundary. Private client work.
 
 ### AI Chatbot Builder
 
@@ -525,40 +809,35 @@ Category: AI Tool
 
 An AI chatbot SaaS platform enabling agencies to embed branded assistants on client sites with custom knowledge bases. Features RAG-powered responses, Qdrant vector storage, and comprehensive analytics.
 
-The Problem:
+The problem:
 Agencies wanted to embed branded AI assistants on client sites but lacked a platform to manage per-client knowledge bases and measure how the assistants actually performed.
 
-The Solution:
+The solution:
 Built an AI chatbot SaaS platform that lets agencies deploy branded assistants with custom knowledge bases. RAG-powered responses backed by Qdrant vector storage keep answers grounded in each client's content, and comprehensive analytics show usage and performance.
 
-Tech Stack: Next.js, TypeScript, RAG, Qdrant, Vector DB, OpenAI
+Tech stack: Next.js, TypeScript, RAG, Qdrant, Vector DB, OpenAI
 
-Results & Impact:
+Results:
 Gave agencies a managed path to branded assistants: custom knowledge per client, grounded answers, and usage analytics in one product.
-
-Role: Full-stack: the RAG pipeline, vector storage layer, and analytics.
 
 ### Task Automation Engine
 
 URL: https://asnexatech.com/projects/task-automation-engine
 Year: 2025
 Category: AI Tool
-Source: https://github.com/Awais68
 
 An intelligent task automation engine that processes, validates, and routes incoming work items automatically using AI. Features Redpanda event streaming, smart task lists, and auto-generated workflows.
 
-The Problem:
+The problem:
 Incoming work items arrived unstructured, requiring manual triage, validation, and routing before anyone could act on them, a bottleneck that grew with volume.
 
-The Solution:
+The solution:
 Built an AI task automation engine that processes, validates, and routes incoming work items automatically. Redpanda provides event streaming for the intake pipeline, with smart task lists and auto-generated workflows carrying each item from arrival to assignment.
 
-Tech Stack: Python, AI, Redpanda, Event Streaming, OpenAI
+Tech stack: Python, AI, Redpanda, Event Streaming, OpenAI
 
-Results & Impact:
+Results:
 Automated the intake-to-routing pipeline, removing the manual triage step between incoming work and an actionable queue.
-
-Role: AI and backend engineering: event pipeline, routing logic, and workflow generation. Private client work.
 
 ### OpenAI Workflow Automation
 
@@ -567,39 +846,34 @@ Category: AI Tool
 
 An OpenAI-powered workflow engine that automates complex multi-step processes with rule-based routing, decision steps, and direct integration with external APIs and services.
 
-The Problem:
+The problem:
 Complex multi-step business processes relied on manual hand-offs between tools, with no intelligent routing or decision-making along the way.
 
-The Solution:
+The solution:
 Built an OpenAI-powered workflow engine that automates complex multi-step processes. It handles intelligent routing and decision-making at each step and integrates with external APIs and services so the workflow runs inside the tools the business already uses.
 
-Tech Stack: OpenAI, Python, API Integration, Workflow Engine
+Tech stack: OpenAI, Python, API Integration, Workflow Engine
 
-Results & Impact:
+Results:
 Converted manual process chains into automated workflows that route themselves and make decisions at every step.
-
-Role: Architecture and implementation of the workflow engine.
 
 ### GTM100 Campaign Manager
 
 URL: https://asnexatech.com/projects/gtm100-campaign-manager
 Category: AI Tool
-Source: https://github.com/Awais68
 
 AI-powered go-to-market campaign manager that automates multi-channel campaign execution, tracking, and optimization with intelligent audience targeting and performance analytics.
 
-The Problem:
+The problem:
 A marketing team ran go-to-market campaigns across multiple channels without automated execution or centralized tracking, so campaign status had to be assembled by hand.
 
-The Solution:
+The solution:
 Built an AI-powered go-to-market campaign manager that automates multi-channel campaign execution, tracking, and optimization, with intelligent audience targeting and performance analytics feeding back into the next run.
 
-Tech Stack: AI, Next.js, TypeScript, Marketing Automation, Analytics
+Tech stack: AI, Next.js, TypeScript, Marketing Automation, Analytics
 
-Results & Impact:
+Results:
 Automated multi-channel campaign operations and consolidated tracking so campaigns run and report with far less manual coordination.
-
-Role: AI and full-stack engineering. Private client work, with implementation details shared under NDA.
 
 ### AI Chatbot (Chainlit)
 
@@ -607,22 +881,19 @@ URL: https://asnexatech.com/projects/ai-chatbot-chainlit
 Year: 2025
 Category: AI Tool
 Live: https://chatbot-chainlit-gbyv.onrender.com/
-Source: https://github.com/Awais68
 
 Intelligent conversational AI chatbot with natural language processing and contextual responses.
 
-The Problem:
+The problem:
 Users needed an intelligent conversational AI assistant that could understand natural language, maintain context across conversations, and provide relevant, helpful responses.
 
-The Solution:
+The solution:
 Built an AI chatbot using Chainlit framework with Python, implementing NLP capabilities for natural language understanding and contextual response generation.
 
-Tech Stack: Python, Chainlit, AI/ML, NLP
+Tech stack: Python, Chainlit, AI/ML, NLP
 
-Results & Impact:
+Results:
 Delivered an NLP-powered conversational AI chatbot capable of intelligent, contextual interactions.
-
-Role: Full-stack AI development with Chainlit and Python.
 
 ### AI Recipe Generator
 
@@ -630,22 +901,19 @@ URL: https://asnexatech.com/projects/ai-recipe-generator
 Year: 2025
 Category: AI Tool
 Live: https://java-s-lq3y.vercel.app/
-Source: https://github.com/Awais68
 
 Smart recipe platform with AI-powered recipe generation, chef profiles, and interactive cooking assistant.
 
-The Problem:
+The problem:
 Home cooks and food enthusiasts needed an intelligent platform for discovering and generating recipes with AI assistance and chef expertise.
 
-The Solution:
+The solution:
 Built an AI-powered recipe platform featuring 150+ chef profiles, 2.5K+ recipes, AI recipe generation, and an interactive cooking assistant.
 
-Tech Stack: Next.js, AI/ML, TypeScript, Tailwind CSS
+Tech stack: Next.js, AI/ML, TypeScript, Tailwind CSS
 
-Results & Impact:
+Results:
 Created a comprehensive recipe platform with 150+ chefs, 2.5K+ recipes, and AI-powered generation capabilities.
-
-Role: Full-stack development with AI/ML integration.
 
 ### Nora Fatehi
 
@@ -653,22 +921,19 @@ URL: https://asnexatech.com/projects/nora-fatehi-movie-booking
 Year: 2026
 Category: Platform
 Live: https://nora-fatehi.vercel.app/
-Source: https://github.com/Awais68/nora-fatehi
 
 A fan movie website for Nora Fatehi with ticket booking: pick a city and seats for films now showing, reserve early access to upcoming releases with live countdowns, and apply promo codes at checkout.
 
-The Problem:
+The problem:
 Fans had to jump between ticketing sites, trailers and social posts to follow one artist's films. There was no single place to see what is showing, what is coming, and book a seat.
 
-The Solution:
+The solution:
 Built a Next.js + TypeScript site with a Now Showing section that books by city and seat through a booking modal, a Coming Soon section with countdowns plus Notify Me and Book Early Access, and an offers ticker whose promo codes apply at checkout. Performance videos, a filterable filmography and a gallery round it out. Pricing is demo pricing.
 
-Tech Stack: Next.js, TypeScript, Tailwind CSS, Framer Motion
+Tech stack: Next.js, TypeScript, Tailwind CSS, Framer Motion
 
-Results & Impact:
+Results:
 Delivered a working booking flow from film selection to seat choice and checkout, with reservations for upcoming releases, deployed live.
-
-Role: Design and full-stack implementation.
 
 ### Leather ERP
 
@@ -678,18 +943,16 @@ Category: Dashboard
 
 An ERP system for managing a leather company's operations: raw hides and materials, production, stock and orders in one place instead of spreadsheets.
 
-The Problem:
+The problem:
 A leather company tracked materials, production and orders across separate spreadsheets and notebooks, so stock levels and order status were hard to see at any moment.
 
-The Solution:
+The solution:
 Building an ERP that brings inventory, production and order management for the leather business into one application, deployed on Vercel.
 
-Tech Stack: ERP, Dashboard, Vercel
+Tech stack: ERP, Dashboard, Vercel
 
-Results & Impact:
+Results:
 Moves the company's day-to-day operations into a single system. Private client work; no public link.
-
-Role: ERP design and development. Private client work.
 
 ### E-Commerce Storefront
 
@@ -698,22 +961,19 @@ Year: 2024
 Category: Ecommerce
 Client: Retail client
 Live: https://final-hackathon-pink.vercel.app/
-Source: https://github.com/Awais68
 
 A modern e-commerce storefront with product catalog, shopping cart, checkout flow, and order management. Built for fast page loads and a checkout that does not lose people halfway through.
 
-The Problem:
+The problem:
 An online store needed a fast, modern storefront with a complete shopping journey (browsing, cart, and checkout) plus a manageable way to handle incoming orders after launch.
 
-The Solution:
+The solution:
 Built a performant storefront with a product catalog, shopping cart, checkout flow, and order management on the admin side. Chose Next.js for server rendering so pages load quickly and the store stays fast as the catalog grows.
 
-Tech Stack: Next.js, TypeScript, React, Tailwind CSS, Node.js
+Tech stack: Next.js, TypeScript, React, Tailwind CSS, Node.js
 
-Results & Impact:
+Results:
 Delivered a full purchase funnel from catalog browsing through order management, replacing a fragmented shopping experience with one coherent store.
-
-Role: Designed and implemented the frontend and order flow end-to-end.
 
 ### One Sight Analytics Dashboard
 
@@ -721,22 +981,19 @@ URL: https://asnexatech.com/projects/one-sight-analytics-dashboard
 Category: Dashboard
 Client: Business operations team
 Live: https://ecommerce-git-main-hamzajiis-projects.vercel.app/
-Source: https://github.com/Awais68
 
 Admin analytics dashboard providing one-sight visibility into sales metrics, customer insights, inventory forecasting, and business performance tracking.
 
-The Problem:
+The problem:
 Business operators lacked a unified view of sales, customers, and inventory, which made it hard to forecast stock and track performance in a single place.
 
-The Solution:
+The solution:
 Developed an admin analytics dashboard that pulls sales metrics, customer insights, inventory forecasting, and performance tracking into one 'one-sight' view, so decisions no longer require stitching together separate reports.
 
-Tech Stack: Next.js, TypeScript, React, Tailwind CSS, Analytics
+Tech stack: Next.js, TypeScript, React, Tailwind CSS, Analytics
 
-Results & Impact:
+Results:
 Centralized the data behind business decisions, giving operators one place to review sales and inventory rather than multiple spreadsheets and tools.
-
-Role: Built the dashboard, its visualizations, and the admin interface.
 
 ### Azure Cloud Dashboard
 
@@ -745,18 +1002,16 @@ Category: DevOps
 
 Azure cloud infrastructure monitoring and management dashboard with resource tracking, performance metrics, and deployment oversight.
 
-The Problem:
+The problem:
 A cloud environment needed visibility into resource usage, deployments, and performance so the team could monitor and manage its infrastructure centrally instead of relying on ad-hoc console checks.
 
-The Solution:
+The solution:
 Built an Azure cloud monitoring and management dashboard covering resource tracking, performance metrics, and deployment oversight, giving the team one place to understand infrastructure health.
 
-Tech Stack: Azure, React, TypeScript, REST APIs
+Tech stack: Azure, React, TypeScript, REST APIs
 
-Results & Impact:
+Results:
 Provided centralized visibility over cloud resources and deployments, making infrastructure status far easier to review at a glance.
-
-Role: Implemented the dashboard and its Azure integrations.
 
 ### Grafana Monitoring Stack
 
@@ -765,18 +1020,16 @@ Category: DevOps
 
 Comprehensive monitoring stack using Grafana for real-time observability, infrastructure metrics, and custom dashboarding for cloud environments.
 
-The Problem:
+The problem:
 Cloud infrastructure had no unified observability layer, making it difficult to spot performance issues across environments in real time.
 
-The Solution:
+The solution:
 Deployed a Grafana-based monitoring stack with custom dashboards for real-time observability of infrastructure metrics across cloud environments, so the team can watch system health without manual polling.
 
-Tech Stack: Grafana, Azure Cloud, Observability, Custom Dashboards
+Tech stack: Grafana, Azure Cloud, Observability, Custom Dashboards
 
-Results & Impact:
+Results:
 Established real-time observability for the platform, turning scattered environment checks into one set of always-on dashboards.
-
-Role: Set up the monitoring stack and configured the dashboards.
 
 ### Docker & Kubernetes Ops
 
@@ -785,18 +1038,16 @@ Category: DevOps
 
 Container orchestration and operations management with Docker and Kubernetes, featuring automated deployments, scaling, and cluster monitoring.
 
-The Problem:
+The problem:
 Application deployments were manual and hard to scale, with no containerization strategy in place for the workloads the team was shipping.
 
-The Solution:
+The solution:
 Introduced Docker and Kubernetes for container orchestration, with automated deployments, horizontal scaling, and cluster monitoring, making the environment reproducible and the pipeline repeatable.
 
-Tech Stack: Docker, Kubernetes, CI/CD, Cluster Monitoring
+Tech stack: Docker, Kubernetes, CI/CD, Cluster Monitoring
 
-Results & Impact:
+Results:
 Automated the deployment pipeline and enabled horizontal scaling, replacing manual, error-prone releases with containerized, monitored workloads.
-
-Role: Implemented the containerization strategy and the surrounding ops workflows.
 
 ### Ronin E-Warranty System & Management Dashboard
 
@@ -806,18 +1057,16 @@ Client: Warranty operations team
 
 A unified Ronin platform combining digital warranty management with a comprehensive operations dashboard. Features automated claims processing, verification workflows, real-time monitoring, agent performance tracking, and a customer self-service portal.
 
-The Problem:
+The problem:
 A warranty provider handled claims and verification manually, with no way to monitor agent performance or let customers track their own warranty requests once submitted.
 
-The Solution:
+The solution:
 Built a unified Ronin platform combining digital warranty management with a comprehensive operations dashboard. Automated claims processing and verification workflows cut manual review, while real-time monitoring and agent performance tracking gave the operations team oversight, and a customer self-service portal let customers follow their claims.
 
-Tech Stack: Next.js, TypeScript, AI, Tailwind CSS, REST APIs
+Tech stack: Next.js, TypeScript, AI, Tailwind CSS, REST APIs
 
-Results & Impact:
+Results:
 Turned a manual warranty workflow into an automated, monitored platform with self-service for customers and full visibility for operations.
-
-Role: Full-stack: platform architecture, claims and verification workflows, and the monitoring dashboards.
 
 ### Widget OS Dashboard
 
@@ -826,18 +1075,16 @@ Category: Dashboard
 
 A widget-based operating system dashboard for managing micro-applications, user settings, and system resources. Includes a drag-and-drop widget creator for fully customized workspace layouts.
 
-The Problem:
+The problem:
 Teams managing many micro-applications needed a workspace that adapts to each user instead of a fixed, one-size-fits-all dashboard layout.
 
-The Solution:
+The solution:
 Built a widget-based operating system dashboard where users manage micro-applications, settings, and system resources. A drag-and-drop widget creator lets each user compose a fully customized workspace layout rather than working inside a rigid grid.
 
-Tech Stack: Next.js, TypeScript, React, Tailwind CSS, Drag & Drop
+Tech stack: Next.js, TypeScript, React, Tailwind CSS, Drag & Drop
 
-Results & Impact:
+Results:
 Gave users a genuinely customizable workspace, replacing a fixed dashboard with a layout each operator can shape to their own workflow.
-
-Role: Full-stack implementation including the drag-and-drop widget engine.
 
 ### Al-Quran Learning Platform
 
@@ -846,22 +1093,19 @@ Year: 2025–2026
 Category: Platform
 Client: Islamic education provider
 Live: https://alquraninstituteonline.com/
-Source: https://github.com/Awais68
 
 An interactive Quran learning platform with AI-powered student progress tracking, personalized learning paths, teacher dashboards, and integrated payment processing for course enrollment.
 
-The Problem:
+The problem:
 An Islamic education provider needed a digital learning platform where students could track progress, teachers could manage classes, and course enrollment could be paid for online.
 
-The Solution:
+The solution:
 Built an interactive Quran learning platform with AI-powered student progress tracking and personalized learning paths, plus teacher dashboards for class management and integrated payment processing for course enrollment.
 
-Tech Stack: Next.js, TypeScript, AI, Tailwind CSS, Payment Processing
+Tech stack: Next.js, TypeScript, AI, Tailwind CSS, Payment Processing
 
-Results & Impact:
+Results:
 Closed the loop from enrollment to learning: students get progress tracking and tailored paths, teachers get dashboards, and the provider gets online payments.
-
-Role: Full-stack: student and teacher dashboards, learning paths, and payments.
 
 ### Odoo Integration Hub
 
@@ -872,18 +1116,16 @@ Client: Digital FTE operations team
 
 Custom Odoo integration platform connecting ERP systems with external services. Features automated invoicing, product catalog management, recipe management, and bi-directional data sync with third-party platforms.
 
-The Problem:
+The problem:
 An ERP team ran Odoo in isolation. Invoicing, product catalogs, and recipes were managed by hand and didn't sync with the external services the business actually worked in.
 
-The Solution:
+The solution:
 Built a custom Odoo integration hub connecting ERP systems to external services. Automated invoicing, product catalog management, and recipe management, with bi-directional data sync so changes in Odoo propagate to connected platforms and vice versa.
 
-Tech Stack: Odoo, ERP, Next.js, REST APIs, Bi-directional Sync
+Tech stack: Odoo, ERP, Next.js, REST APIs, Bi-directional Sync
 
-Results & Impact:
+Results:
 Replaced manual data entry with automated, two-way sync between Odoo and the external platforms the team used daily.
-
-Role: Designed and built the integration layer and the sync workflows.
 
 ### Obsidian Plugin Suite
 
@@ -892,18 +1134,16 @@ Category: Platform
 
 A suite of productivity plugins for Obsidian, enhancing note-taking with automation workflows, smart templates, and intelligent organization features for power users.
 
-The Problem:
+The problem:
 Power users of Obsidian wanted note-taking to handle repetitive workflows automatically instead of relying on manual templates and tagging every time.
 
-The Solution:
+The solution:
 Created a suite of Obsidian plugins adding automation workflows, smart templates, and intelligent organization features, so the mechanics of maintaining a vault become automated.
 
-Tech Stack: TypeScript, Obsidian API, Plugin SDK
+Tech stack: TypeScript, Obsidian API, Plugin SDK
 
-Results & Impact:
+Results:
 Extended Obsidian into an automation-friendly workspace where repetitive note workflows run with less manual upkeep.
-
-Role: Plugin design and development across the suite.
 
 ### Jewelry Vara E-Commerce
 
@@ -913,18 +1153,16 @@ Client: Jewelry brand
 
 A premium jewelry e-commerce storefront with elegant product showcasing, custom catalog layouts, high-resolution hero imagery, and a checkout that stays out of the way.
 
-The Problem:
+The problem:
 A jewelry brand needed a premium online storefront that presented products as hero imagery, with a catalog layout elegant enough to match the brand.
 
-The Solution:
+The solution:
 Built a premium jewelry storefront with custom catalog layouts, high-resolution hero imagery, and a checkout built around the product as the hero of every page.
 
-Tech Stack: Next.js, TypeScript, Tailwind CSS, E-commerce
+Tech stack: Next.js, TypeScript, Tailwind CSS, E-commerce
 
-Results & Impact:
+Results:
 Delivered a high-end brand presentation that makes the product imagery the centerpiece of the shopping experience.
-
-Role: Frontend design and implementation of the storefront.
 
 ### Personal Portfolio
 
@@ -932,22 +1170,19 @@ URL: https://asnexatech.com/projects/personal-portfolio
 Year: 2026
 Category: Personal
 Live: /
-Source: https://github.com/Awais68
 
 This site is a spec-driven personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion. It showcases AI agent development, SaaS products, and full-stack engineering expertise.
 
-The Problem:
+The problem:
 I needed a site that demonstrated spec-driven development, AI agent work, and SaaS builds: a portfolio that itself demonstrates the process, not just the output.
 
-The Solution:
+The solution:
 This site is a spec-driven personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion, structured so every page is written as a small spec before implementation.
 
-Tech Stack: Next.js 16, TypeScript, Tailwind CSS v4, Framer Motion
+Tech stack: Next.js 16, TypeScript, Tailwind CSS v4, Framer Motion
 
-Results & Impact:
+Results:
 The site you're reading: a living case study of spec-driven development and the Operations Deck design system.
-
-Role: Design, architecture, and full implementation.
 
 ### School LMS Platform
 
@@ -955,22 +1190,19 @@ URL: https://asnexatech.com/projects/school-lms-platform
 Year: 2025
 Category: Platform
 Live: https://school-lms-frontend-ten.vercel.app/
-Source: https://github.com/Awais68
 
 Comprehensive Learning Management System with course enrollment, faculty management, and multi-subject curriculum.
 
-The Problem:
+The problem:
 Educational institutions needed a comprehensive LMS to manage course enrollment, faculty, and multi-subject curriculum with certification programs.
 
-The Solution:
+The solution:
 Built a full-featured School LMS platform with course management, faculty administration, student enrollment, and certification tracking across 8+ subjects.
 
-Tech Stack: Next.js, React, Tailwind CSS, TypeScript
+Tech stack: Next.js, React, Tailwind CSS, TypeScript
 
-Results & Impact:
+Results:
 Delivered a complete LMS supporting 8+ subjects with certification programs, streamlining educational operations.
-
-Role: Full-stack development of the LMS platform.
 
 ### E-commerce Marketplace
 
@@ -980,18 +1212,16 @@ Category: Ecommerce
 
 Modern shopping platform with product catalog, cart functionality, and responsive design for fashion retail.
 
-The Problem:
+The problem:
 A fashion retail client needed a modern, full-featured e-commerce marketplace with product catalog, shopping cart, and responsive design.
 
-The Solution:
+The solution:
 Built a complete e-commerce marketplace with product catalog, cart functionality, checkout flow, and responsive design optimized for fashion retail.
 
-Tech Stack: Next.js, React, Tailwind CSS, TypeScript
+Tech stack: Next.js, React, Tailwind CSS, TypeScript
 
-Results & Impact:
+Results:
 Delivered a full-stack shopping experience with modern UI/UX for fashion e-commerce.
-
-Role: Full-stack e-commerce development. Private client work.
 
 ### Physical AI Robotics Book
 
@@ -999,22 +1229,19 @@ URL: https://asnexatech.com/projects/physical-ai-robotics-book
 Year: 2025
 Category: Platform
 Live: https://awais68.github.io/physical-AI-Homanoid-Book/
-Source: https://github.com/Awais68/physical-AI-Homanoid-Book
 
 Educational documentation platform for AI and humanoid robotics with comprehensive learning modules.
 
-The Problem:
+The problem:
 AI and robotics learners lacked a structured, accessible documentation platform covering humanoid robotics fundamentals through advanced concepts in a cohesive learning path.
 
-The Solution:
+The solution:
 Built a comprehensive educational platform using Docusaurus with 8 structured modules covering AI fundamentals, robotics kinematics, sensor integration, control systems, and humanoid robot architecture. Deployed on GitHub Pages for free, universal access.
 
-Tech Stack: Docusaurus, React, Markdown, GitHub Pages
+Tech stack: Docusaurus, React, Markdown, GitHub Pages
 
-Results & Impact:
+Results:
 Delivered 8 comprehensive learning modules providing a complete educational pathway from AI basics to humanoid robotics implementation.
-
-Role: Designed curriculum structure, built the documentation platform, and authored technical content.
 
 ### Blue Sea Chat App
 
@@ -1022,22 +1249,19 @@ URL: https://asnexatech.com/projects/blue-sea-chat-app-2
 Year: 2025
 Category: Platform
 Live: https://blue-sea-chat-application.vercel.app/
-Source: https://github.com/Awais68
 
 Real-time chat and messaging platform with instant communication and modern UI.
 
-The Problem:
+The problem:
 Teams and communities needed a modern, real-time messaging platform that supports instant communication with a clean, responsive interface.
 
-The Solution:
+The solution:
 Built a real-time chat application using Next.js and WebSocket for instant message delivery. Includes real-time messaging and a consistent experience on desktop and mobile.
 
-Tech Stack: Next.js, WebSocket, TypeScript, Real-time
+Tech stack: Next.js, WebSocket, TypeScript, Real-time
 
-Results & Impact:
+Results:
 Delivered a fully functional real-time chat platform with instant messaging capabilities and modern design.
-
-Role: Full-stack development including WebSocket integration and real-time features.
 
 ### SkinTone For Glow SkinCare
 
@@ -1047,152 +1271,16 @@ Category: Ecommerce
 
 A skincare brand storefront built around full-bleed product photography: a single-scroll landing experience with collection, ingredient, impact, and review sections feeding one cart.
 
-The Problem:
+The problem:
 A skincare brand needed a storefront that sold on brand feel rather than a product grid. The existing plan was a conventional catalogue page, which buried the ingredient story and the social proof that the buying decision actually rests on.
 
-The Solution:
+The solution:
 Built a single-scroll storefront where the hero is full-bleed imagery with an overlay nav, and the rest of the page is ordered as the buyer reads it: collection, why the brand, impact, ingredients, then reviews. Cart state persists across every section so a product can be added from wherever it is discovered.
 
-Tech Stack: Next.js, TypeScript, Tailwind CSS, Framer Motion
+Tech stack: Next.js, TypeScript, Tailwind CSS, Framer Motion
 
-Results & Impact:
+Results:
 Delivered a storefront that leads with brand imagery and keeps the ingredient and review sections on the same scroll as the buy action, instead of behind separate pages.
-
-Role: Design and frontend implementation of the storefront.
-
-## Case studies
-
-### Digital FTE Dashboard
-
-URL: https://asnexatech.com/projects/digital-fte-dashboard
-
-- Client: Enterprise Digital FTE program
-- Scope: Data layer + dashboard + approvals
-- Integrations: Oracle ERP, Odoo invoicing
-
-Highlights:
-- Oracle + Odoo data consolidated into one real-time view
-- Approval workflow for agent actions inside the platform
-- Interactive charts for FTE performance and agent activity
-
-I mapped every manual cross-tool check into a single data contract, then built one dashboard that reads from both Oracle and Odoo and layered an approval workflow on top, so managers review agent work in place instead of switching tools.
-
-### Al-Quran Learning Platform
-
-URL: https://asnexatech.com/projects/al-quran-learning-platform
-
-- Client: Islamic education provider
-- Scope: Learning platform + payments
-- Surfaces: Students, teachers, provider
-
-Highlights:
-- AI-powered progress tracking and personalized learning paths
-- Teacher dashboards for class management
-- Integrated online payment processing for enrollment
-
-I designed the platform around three actors (student, teacher, and provider) and built each a focused surface, connecting progress data to learning paths and wiring enrollment through online payments so the whole journey stayed in one product.
-
-### Ronin E-Warranty & Management Dashboard
-
-URL: https://asnexatech.com/projects/ronin-e-warranty-management-dashboard
-
-- Client: Warranty operations team
-- Scope: Claims automation + ops dashboard + portal
-- Surfaces: Operations, agents, customers
-
-Highlights:
-- Automated claims processing and verification workflows
-- Real-time agent performance monitoring
-- Customer self-service portal for warranty tracking
-
-I treated the warranty flow as a pipeline of capture, verify, process, and notify, automated the verification steps, then exposed the same pipeline to customers through a self-service portal while giving operations a live monitoring view.
-
-### Odoo Integration Hub
-
-URL: https://asnexatech.com/projects/odoo-integration-hub
-
-- Client: Digital FTE operations team
-- Scope: Integration layer + sync workflows
-- Sync: Bi-directional, Odoo ↔ external
-
-Highlights:
-- Automated invoicing and product catalog management
-- Bi-directional sync with external platforms
-- Recipe management in a single integration layer
-
-Instead of patching Odoo with scripts, I built a dedicated integration hub with bi-directional sync so data written in Odoo propagates to external platforms and back, replacing manual re-entry with a single source of truth.
-
-### Physical AI Robotics Book
-
-URL: https://asnexatech.com/projects/physical-ai-robotics-book
-
-- Platform: Docusaurus on GitHub Pages
-- Modules: 8 comprehensive learning modules
-- Audience: AI & robotics learners
-
-Highlights:
-- 8 structured modules from AI fundamentals to humanoid robotics
-- Free deployment on GitHub Pages for universal access
-- Comprehensive curriculum covering kinematics, sensors, control systems
-
-I structured the learning path as a progressive curriculum where each module builds on the previous one, and chose Docusaurus for its excellent documentation features and free GitHub Pages hosting, making the content accessible to learners worldwide.
-
-### Task Automation Engine
-
-URL: https://asnexatech.com/projects/task-automation-engine
-
-- Client: Private client work
-- Scope: Event pipeline + routing + workflows
-- Transport: Redpanda event streaming
-
-Highlights:
-- AI-driven intake, validation, and routing of work items
-- Redpanda event streaming for the intake pipeline
-- Auto-generated workflows and smart task lists
-
-I designed the intake as an event stream: work items land on Redpanda, get processed and validated by AI, and flow into smart task lists with generated workflows, removing the manual triage bottleneck that slowed the team as volume grew.
-
-### Customer Support Agent
-
-URL: https://asnexatech.com/projects/customer-support-agent
-
-- Client: Private client work
-- Scope: Retrieval + tool layer + escalation gate
-- Grounding: Help centre + ticket history
-
-Highlights:
-- Answers grounded in the client's own help centre and tickets, with sources
-- Resolves routine requests through scoped API permissions, not just replies
-- Escalations carry reasoning and records instead of a raw transcript
-
-I split the queue into what an agent can own and what it must hand back, then wrote that boundary down before building. Retrieval keeps every answer tied to the client's real material, a permissioned tool layer executes the routine change in place, and anything past the boundary stops at an escalation gate that arrives already explained.
-
-## Experience
-
-### Agentic AI Engineer, Freelance (Current)
-
-Architecting and deploying production-grade autonomous AI agents for enterprise business workflows. Specializing in OpenAI Agents SDK, persistent memory management, multi-tool orchestration, and human-in-the-loop guardrails. Responsible for the end-to-end agent lifecycle, from spec design and prototype iteration to monitored production deployment.
-
-### SAP B1 Frontend Developer, SuperNova Solutions (Apr 2025 – May 2026)
-
-Engineered responsive frontend interfaces for SAP Business One ERP integrations. Built real-time dashboards, interactive data visualizations, and reporting tools that streamlined enterprise resource planning workflows. Collaborated with cross-functional teams to deliver feature-ready modules on tight business timelines.
-
-### Full Stack Developer, SaylaniTech (Jan 2025 – May 2025)
-
-Delivered full-stack web applications using modern JavaScript ecosystems, including Next.js and Node.js. Owned the complete feature lifecycle: database schema design, API development, frontend implementation, and production deployment, all with type-safe, maintainable code.
-
-### Full Stack Engineer, 3ACE (UK Based) (Jun 2024 – Dec 2024)
-
-Developed and maintained production web applications for UK-based clients in a fully remote, cross-functional environment. Contributed across the entire stack: frontend interfaces, backend services, API integrations, and cloud infrastructure on AWS, delivering reliable features through agile sprints.
-
-## Certifications
-
-- Web and Mobile App Development, Saylani Mass Training Programme (SMIT) (Jan 2024 – Oct 2024): Ten-month full-time programme covering web and mobile application development, completed as part of Batch 11.
-- Start Writing Prompts like a Pro, Google · Coursera (Jan 2026): Google-authored course on structuring prompts for large language models, delivered through Coursera. Verify: https://coursera.org/verify/K8C4BQBBNI75
-- Communication Skills, SuperNova Solutions · Talent Management (May 2026): Talent Management programme module on professional communication in a delivery team.
-- Presentation Skills, SuperNova Solutions · Talent Management (May 2026): Talent Management programme module on presenting work to stakeholders.
-- Decision Making, SuperNova Solutions · Talent Management (May 2026): Talent Management programme module on structured decision making under constraints.
-- Introduction to Hygiene at Work Place, SuperNova Solutions · Talent Management (May 2026): Talent Management programme module on workplace health and hygiene standards.
 
 ## FAQ
 
@@ -1211,4 +1299,4 @@ Developed and maintained production web applications for UK-based clients in a f
 - Q: Are you available for full-time or contract roles?
   A: I currently take on contract projects and retainers, and I'm open to senior contract or full-time roles when the scope and timezone fit, particularly roles that combine AI agent engineering with full-stack product work. I work as an Agentic AI Engineer while running client projects through my agency, ASNEXA Technologies.
 - Q: How can someone hire you?
-  A: The fastest way is to message me through the contact page, and I reply within 24 hours. From there we book a short discovery call, I write a spec, and you approve it before any code is written. You can also email me at awaisniaz720@gmail.com or message me on LinkedIn.
+  A: The fastest way is to message me through the contact page, and I reply within 24 hours. From there we book a short discovery call, I write a spec, and you approve it before any code is written. You can also email me at asnexatechnologies@gmail.com or message me on LinkedIn.

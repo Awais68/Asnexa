@@ -4,6 +4,7 @@ import { Check, Phone } from "lucide-react";
 import { company } from "@/content/site";
 import { serviceBySlug } from "@/content/services";
 import { photo } from "@/lib/photos";
+import { providerOrganization } from "@/pf/lib/schema";
 import {
   Accordion,
   Button,
@@ -73,7 +74,9 @@ function ServiceJsonLd() {
     serviceType: "AI voice agent development",
     description,
     url,
-    provider: { "@type": "Organization", name: company.name, url: company.siteUrl ?? undefined },
+    "@id": `${url}#service`,
+    provider: providerOrganization(),
+    areaServed: "Worldwide",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Voice agent capabilities",

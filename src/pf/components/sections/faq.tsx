@@ -16,10 +16,10 @@ import {
  */
 const ALL_ITEMS = faqs.map((_, i) => `item-${i}`);
 
-export function Faq() {
+export function Faq({ path }: { path: string }) {
   return (
     <section id="faq" className="py-20 lg:py-24">
-      <FaqJsonLd />
+      <FaqJsonLd path={path} />
       {/* Wider rail than the original max-w-3xl: answers set two lines
           shorter, so the column stops feeling like a narrow chute. */}
       <div className="mx-auto max-w-5xl px-6 sm:px-8 lg:px-12">

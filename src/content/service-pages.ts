@@ -7,6 +7,8 @@ export interface ServicePageData {
   headline: string;
   headlineAccent: string;
   description: string;
+  /** Meta description, 120–160 chars. Falls back to `description`. */
+  seoDescription?: string;
   benefits: { icon: IconName; title: string; text: string }[];
   process: { title: string; text: string }[];
   faqs: FaqItem[];

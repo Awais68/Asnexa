@@ -78,7 +78,7 @@ export default function ServicesPage() {
       <AgentCapabilities />
       <WhatsDifferent />
       <Process />
-      <Faq />
+      <Faq path="/services" />
       <BlogMarquee />
       <CtaBand />
     </>

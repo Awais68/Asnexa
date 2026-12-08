@@ -352,8 +352,12 @@ export type PricingTier = {
 export type ServiceDetail = {
   slug: string;
   title: string;
+  /** Page-specific <title> part when `title` is too long or short for 30–65 chars with the brand. */
+  metaTitle?: string;
   subtitle: string;
   description: string;
+  /** Meta description, 120–160 chars. Falls back to `description`. */
+  seoDescription?: string;
   icon: ServiceIcon;
   accent: ServiceAccent;
   included: string[];

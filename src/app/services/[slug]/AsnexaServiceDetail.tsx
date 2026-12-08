@@ -9,6 +9,7 @@ import { HeroSection } from "@/components/archetypes";
 import { serviceHero } from "@/content/hero";
 import type { HeroContent } from "@/components/archetypes/types";
 import { GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
+import { serviceNode } from "@/pf/lib/schema";
 
 /** Slugs that have their own bespoke Asnexa route under /services. */
 const slugsWithDedicatedPage = ["enterprise-ai", "ai-voice-agents"];
@@ -32,9 +33,9 @@ export function asnexaServiceMeta(slug: string) {
   return {
     // The layout's title template appends the brand; og:title needs it spelled out.
     title: pageTitle,
-    description: page.description,
+    description: page.seoDescription ?? page.description,
     alternates: { canonical: path },
-    openGraph: { url: path, title, description: page.description },
+    openGraph: { url: path, title, description: page.seoDescription ?? page.description },
   };
 }
 
@@ -66,7 +67,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
 
   return (
     <>
-      <BreadcrumbJsonLd name={service.name} />
+      <BreadcrumbJsonLd name={service.name} slug={slug} />
       <ServiceJsonLd service={service} page={page} />
       <FaqJsonLd faqs={page.faqs} />
       <a href="#main" className="skip-link">
@@ -230,7 +231,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
 
 /* ——— Structured data components ——— */
 
-function BreadcrumbJsonLd({ name }: { name: string }) {
+function BreadcrumbJsonLd({ name, slug }: { name: string; slug: string }) {
   const data = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -242,7 +243,7 @@ function BreadcrumbJsonLd({ name }: { name: string }) {
         name: "Services",
         item: company.siteUrl ? `${company.siteUrl}/services` : "/services",
       },
-      { "@type": "ListItem", position: 3, name },
+      { "@type": "ListItem", position: 3, name, item: `${company.siteUrl}/services/${slug}` },
     ],
   };
   return (
@@ -263,16 +264,12 @@ function ServiceJsonLd({
   if (!page) return null;
   const data = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.name,
-    description: page.description,
-    provider: {
-      "@type": "Organization",
-      name: company.name,
-      ...(company.siteUrl ? { url: company.siteUrl } : {}),
-    },
-    areaServed: "Worldwide",
-    ...(company.siteUrl ? { url: `${company.siteUrl}/services/${service.slug}` } : {}),
+    ...serviceNode({
+      path: `/services/${service.slug}`,
+      name: service.name,
+      description: page.seoDescription ?? page.description,
+      serviceType: service.name,
+    }),
   };
   return (
     <script

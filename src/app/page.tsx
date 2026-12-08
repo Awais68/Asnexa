@@ -19,6 +19,7 @@ import { Writing } from "@/components/sections/Writing";
 import { orbitServices, orbitIndustries } from "@/content/orbit";
 import { HashOpener } from "@/components/HashOpener";
 import { homeCta, homeFaqs } from "@/content/pages/home";
+import { JsonLd } from "@/pf/components/JsonLd";
 
 const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation Studio";
 
@@ -29,43 +30,10 @@ export const metadata: Metadata = {
   openGraph: { url: "/", title, description: company.description },
 };
 
-function OrganizationJsonLd() {
-  const origin = company.siteUrl;
-  const data = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${origin}/#organization`,
-        name: company.name,
-        url: origin,
-        logo: `${origin}/brand/asnexa-mark-256.png`,
-        description: company.description,
-        areaServed: "Worldwide",
-        ...(company.sameAs.length ? { sameAs: company.sameAs } : {}),
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${origin}/#website`,
-        name: company.name,
-        url: origin,
-        inLanguage: "en",
-        publisher: { "@id": `${origin}/#organization` },
-      },
-    ],
-  };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
-  );
-}
-
 export default function Home() {
   return (
     <>
-      <OrganizationJsonLd />
+      <JsonLd page="home" />
       <FaqJsonLd items={homeFaqs} />
       <a href="#main" className="skip-link">
         Skip to content

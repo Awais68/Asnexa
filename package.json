@@ -9,6 +9,7 @@
     "lint": "eslint",
     "contrast": "node scripts/contrast-check.mjs",
     "no-gradients": "node scripts/no-gradients.mjs",
+    "llms": "node --no-warnings scripts/generate-llms.mts",
     "check": "npm run no-gradients && npm run contrast && npm run build",
     "preview": "opennextjs-cloudflare build && node scripts/check-batcher-patch.mjs && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && node scripts/check-batcher-patch.mjs && opennextjs-cloudflare deploy",

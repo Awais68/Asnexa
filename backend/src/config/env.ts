@@ -27,7 +27,7 @@ const schema = z.object({
   EMAIL_USER: optional,
   EMAIL_PASSWORD: optional,
   EMAIL_FROM: optional,
-  CONTACT_TO_EMAIL: z.string().default("awaisniaz720@gmail.com"),
+  CONTACT_TO_EMAIL: z.string().default("asnexatechnologies@gmail.com"),
 
   CLOUDINARY_CLOUD_NAME: optional,
   CLOUDINARY_API_KEY: optional,

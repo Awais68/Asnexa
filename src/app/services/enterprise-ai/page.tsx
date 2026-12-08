@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { company } from "@/content/site";
 import { enterpriseFaqs, enterpriseHero } from "@/content/enterprise-ai";
 import { photo } from "@/lib/photos";
+import { breadcrumbNode, graph, serviceNode } from "@/pf/lib/schema";
+import { LdScript } from "@/pf/components/JsonLd";
 import { GlassNav, SiteFooter, SvgDefs } from "@/components/kit";
 import { GlassDefs } from "@/components/enterprise/GlassDefs";
 import { MotionRoot } from "@/components/enterprise/MotionRoot";
@@ -18,13 +20,31 @@ import { EnterpriseCta } from "@/components/enterprise/EnterpriseCta";
 /** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
 const pageTitle = "Enterprise AI Development Services";
 const title = `${pageTitle} | ${company.name}`;
+const PATH = "/services/enterprise-ai";
+const description =
+  "Enterprise AI from AsNexa Technologies: agents, RAG and automation built for real data, real users and real auditors, with governance in place from day one.";
 
 export const metadata: Metadata = {
   title: pageTitle,
-  description: enterpriseHero.lead,
-  alternates: { canonical: "/services/enterprise-ai" },
-  openGraph: { url: "/services/enterprise-ai", title, description: enterpriseHero.lead },
+  description,
+  alternates: { canonical: PATH },
+  openGraph: { url: PATH, title, description },
 };
+
+const serviceJsonLd = graph(
+  serviceNode({
+    path: PATH,
+    name: pageTitle,
+    description: enterpriseHero.lead,
+    serviceType: "Enterprise AI development",
+    audience: "Enterprises and regulated organisations",
+  }),
+  breadcrumbNode([
+    ["Home", "/"],
+    ["Services", "/services"],
+    [pageTitle, PATH],
+  ])
+);
 
 function FaqJsonLd() {
   const data = {
@@ -47,6 +67,7 @@ function FaqJsonLd() {
 export default function EnterpriseAiPage() {
   return (
     <>
+      <LdScript data={serviceJsonLd} />
       <FaqJsonLd />
       <GlassDefs />
       <a href="#main" className="skip-link">

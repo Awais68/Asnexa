@@ -24,7 +24,7 @@ export const company = {
   /** Approved privacy policy URL. Null means the link is shown as planned. */
   privacyPolicyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL ?? null,
   /** Verified public profiles only (LinkedIn etc.). */
-  sameAs: [] as string[],
+  sameAs: ["https://medium.com/@asnexatechnologies"] as string[],
   /** No verified contact endpoint, address or phone in phase one. */
   contactEndpoint: null as string | null,
   /**
@@ -43,7 +43,7 @@ export const socials = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/asnexa" },
   { id: "x", label: "X", href: "https://x.com/asnexa" },
   { id: "github", label: "GitHub", href: "https://github.com/asnexa" },
-  { id: "medium", label: "Medium", href: "https://medium.com/@asnexa" },
+  { id: "medium", label: "Medium", href: "https://medium.com/@asnexatechnologies" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/asnexa" },
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/asnexa" },
   { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@asnexa" },

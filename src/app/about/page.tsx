@@ -10,6 +10,7 @@ import { Certifications } from "@/pf/components/sections/certifications";
 import { Testimonials } from "@/pf/components/sections/testimonials";
 import { SkillsGrid } from "@/pf/components/sections/skills-grid";
 import { WhereWeWork } from "@/pf/components/sections/where-we-work";
+import { JsonLd } from "@/pf/components/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
@@ -22,6 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function AboutPage() {
   return (
     <>
+      <JsonLd page="about" />
       <PageHeader
         eyebrow="About"
         title={

@@ -14,6 +14,10 @@ export type Project = {
   category: string;
   tags: string[];
   description: string;
+  /** Meta description, 120–160 chars. Falls back to `description`. */
+  seoDescription?: string;
+  /** Page part of <title> when "<title> — Case Study" would not fit 65 chars. */
+  metaTitle?: string;
   /** Live link to the deployed product (omitted for private client work). */
   href?: string;
   github?: string;

@@ -15,7 +15,7 @@ export default function ContactPage() {
   return (
     <>
       <ContactConsole />
-      <Faq />
+      <Faq path="/contact" />
       <LocationMap />
     </>
   );
