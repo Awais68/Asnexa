@@ -60,11 +60,27 @@ export function GlassNav() {
 
   useEffect(() => cancelHoverClose, [cancelHoverClose]);
 
+  /* The bar only has two states, so this listener does not need to run React
+     on every scroll event. It is coalesced into one rAF — the handler itself
+     does nothing but set a flag — and the state is only written when the
+     threshold is actually crossed, so a full-page scroll causes two renders
+     rather than hundreds. */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const next = window.scrollY > 8;
+      setScrolled((current) => (current === next ? current : next));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    read();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {

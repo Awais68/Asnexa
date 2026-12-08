@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Photo } from "@/components/Photo";
 import { usePrefs } from "@/lib/prefs";
 import type { PhotoRecord } from "@/lib/photos";
@@ -66,8 +66,10 @@ export type HeroStageSlide = {
  * the subhead and the slide controls.
  *
  * Only the first slide's image loads up front (it is the LCP image); each
- * next one mounts a step ahead of being shown. Rotation stops whenever motion
- * is paused, and the slide controls still work by hand.
+ * next one mounts a step ahead of being shown, and only while the hero is
+ * actually rotating. Rotation stops whenever motion is paused, whenever the
+ * hero scrolls off screen, and whenever the tab goes to the background; the
+ * slide controls still work by hand in every one of those states.
  */
 export function HeroStage({
   slides,
@@ -79,6 +81,13 @@ export function HeroStage({
   const prefs = usePrefs();
   const [{ active, prev }, setState] = useState({ active: 0, prev: -1 });
   const [loaded, setLoaded] = useState(1);
+  /* Rotation runs only while the hero is actually on screen and the tab is in
+     front. Both start true-by-default so a visitor who never scrolls still
+     sees the hero move; the observer corrects `onScreen` on its first
+     callback, which fires immediately after it starts observing. */
+  const [onScreen, setOnScreen] = useState(true);
+  const [tabHidden, setTabHidden] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
   const n = slides.length;
   const show = useCallback(
     (i: number) => {
@@ -88,19 +97,51 @@ export function HeroStage({
     },
     [n],
   );
-  // With motion on, slide 2 warms up while slide 1 is shown.
-  const mounted = Math.max(loaded, prefs.motion ? Math.min(n, 2) : 1);
+
+  /* Scrolled past the hero, the cross-fade is invisible work: it keeps
+     decoding photographs, re-running the ken-burns keyframes and mounting
+     slides nobody will see. */
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setOnScreen(entries.some((e) => e.isIntersecting));
+      },
+      { threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  /* A background tab gets its timers throttled but not stopped, so without
+     this the hero drifts on for the whole time the tab is away and comes back
+     mid-fade, several slides along. */
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.visibilityState === "hidden");
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  const running = prefs.motion && onScreen && !tabHidden && n > 1;
+
+  /* Slide 2 warms up a step ahead of being shown — but only once rotation is
+     actually running, so a hero that never cycles (motion off, scrolled past,
+     background tab) never fetches a second photograph, and slides 3-5 are
+     mounted only as `show` reaches them. */
+  const mounted = Math.max(loaded, running ? Math.min(n, 2) : 1);
   const slide = slides[active];
 
   useEffect(() => {
-    if (!prefs.motion) return;
+    if (!running) return;
     const t = setTimeout(() => show((active + 1) % n), SLIDE_MS);
     return () => clearTimeout(t);
-  }, [active, n, prefs.motion, show]);
+  }, [active, n, running, show]);
 
   return (
     <>
-      <div className="absolute inset-0 -z-10 overflow-hidden bg-plum" aria-hidden="true">
+      <div ref={stage} className="absolute inset-0 -z-10 overflow-hidden bg-plum" aria-hidden="true">
         {slides.slice(0, mounted).map((s, i) => (
           <div
             key={s.photo.id}
@@ -163,9 +204,9 @@ export function HeroStage({
             >
               <span className="relative block h-[3px] w-10 overflow-hidden rounded-full bg-white/25">
                 <span
-                  key={i === active ? `bar-${active}` : "idle"}
-                  className={`absolute inset-y-0 left-0 rounded-full bg-white ${i === active ? (prefs.motion ? "hero-bar" : "w-full") : "w-0 group-hover:w-1/3"} transition-[width]`}
-                  style={i === active && prefs.motion ? { animationDuration: `${SLIDE_MS}ms` } : undefined}
+                  key={i === active ? `bar-${active}-${running ? "run" : "hold"}` : "idle"}
+                  className={`absolute inset-y-0 left-0 rounded-full bg-white ${i === active ? (running ? "hero-bar" : "w-full") : "w-0 group-hover:w-1/3"} transition-[width]`}
+                  style={i === active && running ? { animationDuration: `${SLIDE_MS}ms` } : undefined}
                 />
               </span>
             </button>
