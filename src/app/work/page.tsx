@@ -36,8 +36,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: company.siteUrl ? { canonical: "/work" } : undefined,
-  openGraph: { title, description },
+  alternates: { canonical: "/work" },
+  openGraph: { url: "/work", title, description },
 };
 
 /** One snapshot. The `basis` line is rendered on every card, by construction. */

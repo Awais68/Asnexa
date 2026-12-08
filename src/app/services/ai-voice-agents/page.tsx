@@ -54,8 +54,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: company.siteUrl ? { canonical: "/services/ai-voice-agents" } : undefined,
-  openGraph: { title, description, type: "website" },
+  alternates: { canonical: "/services/ai-voice-agents" },
+  openGraph: { url: "/services/ai-voice-agents", title, description, type: "website" },
   twitter: { card: "summary_large_image", title, description },
 };
 

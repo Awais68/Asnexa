@@ -15,7 +15,7 @@ Awais Niaz is a Full-Stack & Agentic AI Engineer working with teams worldwide. O
 
 ### Digital FTE (AI Employee) Development
 
-URL: https://awaisniaz.online/services/ai-agent-development
+URL: https://asnexatech.com/services/ai-agent-development
 
 Transform How You Work with AI Employees That Never Sleep
 
@@ -55,7 +55,7 @@ FAQ:
 
 ### Custom Agents & Automation
 
-URL: https://awaisniaz.online/services/custom-agents-automation
+URL: https://asnexatech.com/services/custom-agents-automation
 
 Your Workflows, Running Themselves
 
@@ -95,7 +95,7 @@ FAQ:
 
 ### Next.js SaaS Development
 
-URL: https://awaisniaz.online/services/nextjs-saas-development
+URL: https://asnexatech.com/services/nextjs-saas-development
 
 Production SaaS, Spec-First
 
@@ -136,7 +136,7 @@ FAQ:
 
 ### CMS & E-commerce
 
-URL: https://awaisniaz.online/services/cms-ecommerce
+URL: https://asnexatech.com/services/cms-ecommerce
 
 Storefronts Built Around Your Business
 
@@ -176,7 +176,7 @@ FAQ:
 
 ### Technical Consulting & MVP
 
-URL: https://awaisniaz.online/services/technical-consulting-mvp
+URL: https://asnexatech.com/services/technical-consulting-mvp
 
 From Idea to Validated Build
 
@@ -216,7 +216,7 @@ FAQ:
 
 ### API Development & Integration
 
-URL: https://awaisniaz.online/services/api-development-integration
+URL: https://asnexatech.com/services/api-development-integration
 
 Connect Everything, Cleanly
 
@@ -256,7 +256,7 @@ FAQ:
 
 ### Generative AI Development
 
-URL: https://awaisniaz.online/services/generative-ai-development
+URL: https://asnexatech.com/services/generative-ai-development
 
 Custom LLM Applications & RAG Systems for Production
 
@@ -298,7 +298,7 @@ FAQ:
 
 ### RAG Chatbot Development
 
-URL: https://awaisniaz.online/services/rag-chatbot-development
+URL: https://asnexatech.com/services/rag-chatbot-development
 
 A Chatbot That Answers From Your Documents, With Receipts
 
@@ -340,7 +340,7 @@ FAQ:
 
 ### Voice AI Agents
 
-URL: https://awaisniaz.online/services/voice-ai-agents
+URL: https://asnexatech.com/services/voice-ai-agents
 
 Agents That Take the Call and Finish the Job
 
@@ -386,7 +386,7 @@ FAQ:
 
 ### Digital FTE Dashboard
 
-URL: https://awaisniaz.online/projects/digital-fte-dashboard
+URL: https://asnexatech.com/projects/digital-fte-dashboard
 Year: 2025–2026
 Category: Dashboard
 Client: Enterprise clients (Digital FTE program)
@@ -408,7 +408,7 @@ Role: Architected the data layer and dashboard, wiring the Oracle and Odoo integ
 
 ### KSOR
 
-URL: https://awaisniaz.online/projects/ksor-knowledge-system-of-record
+URL: https://asnexatech.com/projects/ksor-knowledge-system-of-record
 Year: 2026
 Category: AI Tool
 Live: https://ksor-site-one.vercel.app/
@@ -431,7 +431,7 @@ Role: Product design and engineering as a Forward Deployed Engineer product: gov
 
 ### Axiomra
 
-URL: https://awaisniaz.online/projects/axiomra
+URL: https://asnexatech.com/projects/axiomra
 Year: 2026
 Category: AI Tool
 Client: Axiomra (USA)
@@ -454,7 +454,7 @@ Role: Full-stack engineering: front end, 3D and motion, API, database and deploy
 
 ### Upwork Automation
 
-URL: https://awaisniaz.online/projects/upwork-automation
+URL: https://asnexatech.com/projects/upwork-automation
 Year: 2026
 Category: AI Tool
 Client: Private client
@@ -476,7 +476,7 @@ Role: Architecture and engineering of the agents, guard layer and dashboard. Pri
 
 ### SN Collections
 
-URL: https://awaisniaz.online/projects/sn-collections
+URL: https://asnexatech.com/projects/sn-collections
 Year: 2026
 Category: Ecommerce
 Live: https://sn-collections-e-commerce.vercel.app/
@@ -499,7 +499,7 @@ Role: Full-stack engineering: storefront, payments, support agent and order APIs
 
 ### Customer Support Agent
 
-URL: https://awaisniaz.online/projects/customer-support-agent
+URL: https://asnexatech.com/projects/customer-support-agent
 Year: 2025–2026
 Category: AI Tool
 
@@ -520,7 +520,7 @@ Role: Designed the retrieval pipeline, the permissioned tool layer, and the esca
 
 ### AI Chatbot Builder
 
-URL: https://awaisniaz.online/projects/ai-chatbot-builder
+URL: https://asnexatech.com/projects/ai-chatbot-builder
 Category: AI Tool
 
 An AI chatbot SaaS platform enabling agencies to embed branded assistants on client sites with custom knowledge bases. Features RAG-powered responses, Qdrant vector storage, and comprehensive analytics.
@@ -540,7 +540,7 @@ Role: Full-stack: the RAG pipeline, vector storage layer, and analytics.
 
 ### Task Automation Engine
 
-URL: https://awaisniaz.online/projects/task-automation-engine
+URL: https://asnexatech.com/projects/task-automation-engine
 Year: 2025
 Category: AI Tool
 Source: https://github.com/Awais68
@@ -562,7 +562,7 @@ Role: AI and backend engineering: event pipeline, routing logic, and workflow ge
 
 ### OpenAI Workflow Automation
 
-URL: https://awaisniaz.online/projects/openai-workflow-automation
+URL: https://asnexatech.com/projects/openai-workflow-automation
 Category: AI Tool
 
 An OpenAI-powered workflow engine that automates complex multi-step processes with rule-based routing, decision steps, and direct integration with external APIs and services.
@@ -582,7 +582,7 @@ Role: Architecture and implementation of the workflow engine.
 
 ### GTM100 Campaign Manager
 
-URL: https://awaisniaz.online/projects/gtm100-campaign-manager
+URL: https://asnexatech.com/projects/gtm100-campaign-manager
 Category: AI Tool
 Source: https://github.com/Awais68
 
@@ -603,7 +603,7 @@ Role: AI and full-stack engineering. Private client work, with implementation de
 
 ### AI Chatbot (Chainlit)
 
-URL: https://awaisniaz.online/projects/ai-chatbot-chainlit
+URL: https://asnexatech.com/projects/ai-chatbot-chainlit
 Year: 2025
 Category: AI Tool
 Live: https://chatbot-chainlit-gbyv.onrender.com/
@@ -626,7 +626,7 @@ Role: Full-stack AI development with Chainlit and Python.
 
 ### AI Recipe Generator
 
-URL: https://awaisniaz.online/projects/ai-recipe-generator
+URL: https://asnexatech.com/projects/ai-recipe-generator
 Year: 2025
 Category: AI Tool
 Live: https://java-s-lq3y.vercel.app/
@@ -649,7 +649,7 @@ Role: Full-stack development with AI/ML integration.
 
 ### Nora Fatehi
 
-URL: https://awaisniaz.online/projects/nora-fatehi-movie-booking
+URL: https://asnexatech.com/projects/nora-fatehi-movie-booking
 Year: 2026
 Category: Platform
 Live: https://nora-fatehi.vercel.app/
@@ -672,7 +672,7 @@ Role: Design and full-stack implementation.
 
 ### Leather ERP
 
-URL: https://awaisniaz.online/projects/leather-erp
+URL: https://asnexatech.com/projects/leather-erp
 Year: 2026
 Category: Dashboard
 
@@ -693,7 +693,7 @@ Role: ERP design and development. Private client work.
 
 ### E-Commerce Storefront
 
-URL: https://awaisniaz.online/projects/e-commerce-storefront
+URL: https://asnexatech.com/projects/e-commerce-storefront
 Year: 2024
 Category: Ecommerce
 Client: Retail client
@@ -717,7 +717,7 @@ Role: Designed and implemented the frontend and order flow end-to-end.
 
 ### One Sight Analytics Dashboard
 
-URL: https://awaisniaz.online/projects/one-sight-analytics-dashboard
+URL: https://asnexatech.com/projects/one-sight-analytics-dashboard
 Category: Dashboard
 Client: Business operations team
 Live: https://ecommerce-git-main-hamzajiis-projects.vercel.app/
@@ -740,7 +740,7 @@ Role: Built the dashboard, its visualizations, and the admin interface.
 
 ### Azure Cloud Dashboard
 
-URL: https://awaisniaz.online/projects/azure-cloud-dashboard
+URL: https://asnexatech.com/projects/azure-cloud-dashboard
 Category: DevOps
 
 Azure cloud infrastructure monitoring and management dashboard with resource tracking, performance metrics, and deployment oversight.
@@ -760,7 +760,7 @@ Role: Implemented the dashboard and its Azure integrations.
 
 ### Grafana Monitoring Stack
 
-URL: https://awaisniaz.online/projects/grafana-monitoring-stack
+URL: https://asnexatech.com/projects/grafana-monitoring-stack
 Category: DevOps
 
 Comprehensive monitoring stack using Grafana for real-time observability, infrastructure metrics, and custom dashboarding for cloud environments.
@@ -780,7 +780,7 @@ Role: Set up the monitoring stack and configured the dashboards.
 
 ### Docker & Kubernetes Ops
 
-URL: https://awaisniaz.online/projects/docker-kubernetes-ops
+URL: https://asnexatech.com/projects/docker-kubernetes-ops
 Category: DevOps
 
 Container orchestration and operations management with Docker and Kubernetes, featuring automated deployments, scaling, and cluster monitoring.
@@ -800,7 +800,7 @@ Role: Implemented the containerization strategy and the surrounding ops workflow
 
 ### Ronin E-Warranty System & Management Dashboard
 
-URL: https://awaisniaz.online/projects/ronin-e-warranty-management-dashboard
+URL: https://asnexatech.com/projects/ronin-e-warranty-management-dashboard
 Category: Platform
 Client: Warranty operations team
 
@@ -821,7 +821,7 @@ Role: Full-stack: platform architecture, claims and verification workflows, and 
 
 ### Widget OS Dashboard
 
-URL: https://awaisniaz.online/projects/widget-os-dashboard
+URL: https://asnexatech.com/projects/widget-os-dashboard
 Category: Dashboard
 
 A widget-based operating system dashboard for managing micro-applications, user settings, and system resources. Includes a drag-and-drop widget creator for fully customized workspace layouts.
@@ -841,7 +841,7 @@ Role: Full-stack implementation including the drag-and-drop widget engine.
 
 ### Al-Quran Learning Platform
 
-URL: https://awaisniaz.online/projects/al-quran-learning-platform
+URL: https://asnexatech.com/projects/al-quran-learning-platform
 Year: 2025–2026
 Category: Platform
 Client: Islamic education provider
@@ -865,7 +865,7 @@ Role: Full-stack: student and teacher dashboards, learning paths, and payments.
 
 ### Odoo Integration Hub
 
-URL: https://awaisniaz.online/projects/odoo-integration-hub
+URL: https://asnexatech.com/projects/odoo-integration-hub
 Year: 2025–2026
 Category: Platform
 Client: Digital FTE operations team
@@ -887,7 +887,7 @@ Role: Designed and built the integration layer and the sync workflows.
 
 ### Obsidian Plugin Suite
 
-URL: https://awaisniaz.online/projects/obsidian-plugin-suite
+URL: https://asnexatech.com/projects/obsidian-plugin-suite
 Category: Platform
 
 A suite of productivity plugins for Obsidian, enhancing note-taking with automation workflows, smart templates, and intelligent organization features for power users.
@@ -907,7 +907,7 @@ Role: Plugin design and development across the suite.
 
 ### Jewelry Vara E-Commerce
 
-URL: https://awaisniaz.online/projects/jewelry-vara-e-commerce
+URL: https://asnexatech.com/projects/jewelry-vara-e-commerce
 Category: Ecommerce
 Client: Jewelry brand
 
@@ -928,7 +928,7 @@ Role: Frontend design and implementation of the storefront.
 
 ### Personal Portfolio
 
-URL: https://awaisniaz.online/projects/personal-portfolio
+URL: https://asnexatech.com/projects/personal-portfolio
 Year: 2026
 Category: Personal
 Live: /
@@ -951,7 +951,7 @@ Role: Design, architecture, and full implementation.
 
 ### School LMS Platform
 
-URL: https://awaisniaz.online/projects/school-lms-platform
+URL: https://asnexatech.com/projects/school-lms-platform
 Year: 2025
 Category: Platform
 Live: https://school-lms-frontend-ten.vercel.app/
@@ -974,7 +974,7 @@ Role: Full-stack development of the LMS platform.
 
 ### E-commerce Marketplace
 
-URL: https://awaisniaz.online/projects/ecommerce-marketplace
+URL: https://asnexatech.com/projects/ecommerce-marketplace
 Year: 2025
 Category: Ecommerce
 
@@ -995,7 +995,7 @@ Role: Full-stack e-commerce development. Private client work.
 
 ### Physical AI Robotics Book
 
-URL: https://awaisniaz.online/projects/physical-ai-robotics-book
+URL: https://asnexatech.com/projects/physical-ai-robotics-book
 Year: 2025
 Category: Platform
 Live: https://awais68.github.io/physical-AI-Homanoid-Book/
@@ -1018,7 +1018,7 @@ Role: Designed curriculum structure, built the documentation platform, and autho
 
 ### Blue Sea Chat App
 
-URL: https://awaisniaz.online/projects/blue-sea-chat-app-2
+URL: https://asnexatech.com/projects/blue-sea-chat-app-2
 Year: 2025
 Category: Platform
 Live: https://blue-sea-chat-application.vercel.app/
@@ -1041,7 +1041,7 @@ Role: Full-stack development including WebSocket integration and real-time featu
 
 ### SkinTone For Glow SkinCare
 
-URL: https://awaisniaz.online/projects/skintone-glow-skincare
+URL: https://asnexatech.com/projects/skintone-glow-skincare
 Year: 2026
 Category: Ecommerce
 
@@ -1064,7 +1064,7 @@ Role: Design and frontend implementation of the storefront.
 
 ### Digital FTE Dashboard
 
-URL: https://awaisniaz.online/projects/digital-fte-dashboard
+URL: https://asnexatech.com/projects/digital-fte-dashboard
 
 - Client: Enterprise Digital FTE program
 - Scope: Data layer + dashboard + approvals
@@ -1079,7 +1079,7 @@ I mapped every manual cross-tool check into a single data contract, then built o
 
 ### Al-Quran Learning Platform
 
-URL: https://awaisniaz.online/projects/al-quran-learning-platform
+URL: https://asnexatech.com/projects/al-quran-learning-platform
 
 - Client: Islamic education provider
 - Scope: Learning platform + payments
@@ -1094,7 +1094,7 @@ I designed the platform around three actors (student, teacher, and provider) and
 
 ### Ronin E-Warranty & Management Dashboard
 
-URL: https://awaisniaz.online/projects/ronin-e-warranty-management-dashboard
+URL: https://asnexatech.com/projects/ronin-e-warranty-management-dashboard
 
 - Client: Warranty operations team
 - Scope: Claims automation + ops dashboard + portal
@@ -1109,7 +1109,7 @@ I treated the warranty flow as a pipeline of capture, verify, process, and notif
 
 ### Odoo Integration Hub
 
-URL: https://awaisniaz.online/projects/odoo-integration-hub
+URL: https://asnexatech.com/projects/odoo-integration-hub
 
 - Client: Digital FTE operations team
 - Scope: Integration layer + sync workflows
@@ -1124,7 +1124,7 @@ Instead of patching Odoo with scripts, I built a dedicated integration hub with 
 
 ### Physical AI Robotics Book
 
-URL: https://awaisniaz.online/projects/physical-ai-robotics-book
+URL: https://asnexatech.com/projects/physical-ai-robotics-book
 
 - Platform: Docusaurus on GitHub Pages
 - Modules: 8 comprehensive learning modules
@@ -1139,7 +1139,7 @@ I structured the learning path as a progressive curriculum where each module bui
 
 ### Task Automation Engine
 
-URL: https://awaisniaz.online/projects/task-automation-engine
+URL: https://asnexatech.com/projects/task-automation-engine
 
 - Client: Private client work
 - Scope: Event pipeline + routing + workflows
@@ -1154,7 +1154,7 @@ I designed the intake as an event stream: work items land on Redpanda, get proce
 
 ### Customer Support Agent
 
-URL: https://awaisniaz.online/projects/customer-support-agent
+URL: https://asnexatech.com/projects/customer-support-agent
 
 - Client: Private client work
 - Scope: Retrieval + tool layer + escalation gate

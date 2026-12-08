@@ -34,7 +34,12 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   return {
     title: `${ind.name} | ${company.name}`,
     description: desc,
-    alternates: company.siteUrl ? { canonical: `/industries/${ind.slug}` } : undefined,
+    alternates: { canonical: `/industries/${ind.slug}` },
+    openGraph: {
+      url: `/industries/${ind.slug}`,
+      title: `${ind.name} | ${company.name}`,
+      description: desc,
+    },
   };
 }
 

@@ -61,14 +61,15 @@ const fontVariables = [
 const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation Studio";
 
 export const metadata: Metadata = {
-  // Canonical + absolute share URLs only when the approved domain is configured.
-  metadataBase: company.siteUrl ? new URL(company.siteUrl) : undefined,
+  // Every relative canonical / og:url / og:image resolves against this.
+  metadataBase: new URL(company.siteUrl),
   title,
   description: company.description,
   applicationName: company.name,
-  alternates: company.siteUrl ? { canonical: "/" } : undefined,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
+    url: "/",
     siteName: company.name,
     title,
     description: company.description,

@@ -1,9 +1,9 @@
 // The one canonical origin for every absolute URL the site emits: canonical
 // tags, Open Graph, sitemap, robots, JSON-LD @ids and llms.txt. Set
-// NEXT_PUBLIC_SITE_URL to the Vercel primary domain; mixing hosts (www vs
-// apex) splits ranking signals and breaks JSON-LD @id references.
+// NEXT_PUBLIC_SITE_URL (in .env.production) to the apex domain; mixing hosts
+// (www vs apex) splits ranking signals and breaks JSON-LD @id references.
 
-export const DEFAULT_SITE_URL = "https://asnexa.com";
+export const DEFAULT_SITE_URL = "https://asnexatech.com";
 
 /** Origin only, no trailing slash; falls back to the default when unusable. */
 export function normalizeSiteUrl(raw: string | undefined): string {
@@ -20,7 +20,7 @@ export function normalizeSiteUrl(raw: string | undefined): string {
 
 export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
-/** `/projects/x` → `https://awaisniaz.online/projects/x`; `/` → the bare origin. */
+/** `/projects/x` → `https://asnexatech.com/projects/x`; `/` → the bare origin. */
 export function absoluteUrl(path = "/"): string {
   if (path === "/" || path === "") return SITE_URL;
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

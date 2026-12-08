@@ -1,4 +1,5 @@
 import type { FaqItem } from "./types";
+import { SITE_URL } from "@/pf/lib/site-url";
 
 /**
  * Copyright year. A literal, not `new Date()`: this version of Next.js treats
@@ -16,8 +17,8 @@ export const company = {
   shortName: "AsNexa",
   description:
     "AsNexa Technologies is an applied AI studio. We build voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that put them to work, for teams around the world.",
-  /** Approved production origin, e.g. https://asnexa.com. Set via env. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? null,
+  /** Canonical origin (https://asnexatech.com). One source: pf/lib/site-url. */
+  siteUrl: SITE_URL,
   /** Indexing stays off unless explicitly enabled for production. */
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
   /** Approved privacy policy URL. Null means the link is shown as planned. */

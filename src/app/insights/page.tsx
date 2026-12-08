@@ -36,8 +36,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: company.siteUrl ? { canonical: "/insights" } : undefined,
-  openGraph: { title, description },
+  alternates: { canonical: "/insights" },
+  openGraph: { url: "/insights", title, description },
 };
 
 /**

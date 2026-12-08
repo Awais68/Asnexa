@@ -25,23 +25,35 @@ const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation Studi
 export const metadata: Metadata = {
   title,
   description: company.description,
-  alternates: company.siteUrl ? { canonical: "/" } : undefined,
-  openGraph: { title, description: company.description },
+  alternates: { canonical: "/" },
+  openGraph: { url: "/", title, description: company.description },
 };
 
 function OrganizationJsonLd() {
-  const data: Record<string, unknown> = {
+  const origin = company.siteUrl;
+  const data = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: company.name,
-    description: company.description,
-    areaServed: "Worldwide",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${origin}/#organization`,
+        name: company.name,
+        url: origin,
+        logo: `${origin}/brand/asnexa-mark-256.png`,
+        description: company.description,
+        areaServed: "Worldwide",
+        ...(company.sameAs.length ? { sameAs: company.sameAs } : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        name: company.name,
+        url: origin,
+        inLanguage: "en",
+        publisher: { "@id": `${origin}/#organization` },
+      },
+    ],
   };
-  if (company.siteUrl) {
-    data.url = company.siteUrl;
-    data.logo = `${company.siteUrl}/brand/asnexa-mark-256.png`;
-  }
-  if (company.sameAs.length) data.sameAs = company.sameAs;
   return (
     <script
       type="application/ld+json"

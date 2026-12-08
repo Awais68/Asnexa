@@ -20,8 +20,8 @@ const title = `Enterprise AI Development Services | ${company.name}`;
 export const metadata: Metadata = {
   title,
   description: enterpriseHero.lead,
-  alternates: company.siteUrl ? { canonical: "/services/enterprise-ai" } : undefined,
-  openGraph: { title, description: enterpriseHero.lead },
+  alternates: { canonical: "/services/enterprise-ai" },
+  openGraph: { url: "/services/enterprise-ai", title, description: enterpriseHero.lead },
 };
 
 function FaqJsonLd() {

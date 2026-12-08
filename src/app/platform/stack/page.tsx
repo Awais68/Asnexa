@@ -19,8 +19,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: company.siteUrl ? { canonical: "/platform/stack" } : undefined,
-  openGraph: { title, description },
+  alternates: { canonical: "/platform/stack" },
+  openGraph: { url: "/platform/stack", title, description },
 };
 
 const total = techCategories.reduce((n, c) => n + c.items.length, 0);

@@ -26,9 +26,13 @@ export function asnexaServiceMeta(slug: string) {
   const service = serviceBySlug(slug);
   const page = servicePageBySlug(slug);
   if (!service || !page) return null;
+  const title = `${service.name} | ${company.name}`;
+  const path = `/services/${slug}`;
   return {
-    title: `${service.name} | ${company.name}`,
+    title,
     description: page.description,
+    alternates: { canonical: path },
+    openGraph: { url: path, title, description: page.description },
   };
 }
 
