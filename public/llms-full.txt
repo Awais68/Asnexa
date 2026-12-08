@@ -298,7 +298,7 @@ FAQ:
 
 ### RAG Chatbot Development
 
-URL: https://asnexatech.com/services/rag-chatbot-development
+URL: https://asnexatech.com/services/rag-chatbots
 
 A Chatbot That Answers From Your Documents, With Receipts
 

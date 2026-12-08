@@ -82,7 +82,7 @@ export const capabilities: Capability[] = [
       "Evaluation harness, so quality is measured",
       "Knowledge-gap reports on what it could not answer",
     ],
-    href: "/services/rag-chatbot-development",
+    href: "/services/rag-chatbots",
     image: "/agentic-ai/rag-citation-answers.jpg",
     imageAlt: "Assistant returning an answer with citations to internal source documents",
   },

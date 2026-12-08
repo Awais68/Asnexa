@@ -286,7 +286,7 @@ export const services: Service[] = [
       "Citations on every answer",
       "Escalation when confidence is low",
     ],
-    href: "/services/rag-chatbot-development",
+    href: "/services/rag-chatbots",
     icon: "messages-square",
     accent: "cyan",
     image: "/agentic-ai/rag-development.jpg",

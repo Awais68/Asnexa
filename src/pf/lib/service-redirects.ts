@@ -9,6 +9,8 @@
 export const SERVICE_SLUG_REDIRECTS: Readonly<Record<string, string>> = {
   // Both pages targeted "AI voice agents"; /services/ai-voice-agents has ~3x the content.
   "voice-ai-agents": "ai-voice-agents",
+  // Same intent as /services/rag-chatbots, the page in the main service catalogue.
+  "rag-chatbot-development": "rag-chatbots",
 };
 
 /** The canonical URL path of a service page, after any merge. */
