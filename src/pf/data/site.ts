@@ -55,7 +55,7 @@ export const profile = {
     fiverr: "https://www.fiverr.com/funterboy809",
   },
   stats: [
-    { value: "3+", label: "Years in tech" },
+    { value: "5+", label: "Years in tech" },
     { value: String(projectCount), label: "Projects shipped" },
     { value: "1", label: "SaaS product founded" },
     { value: "2", label: "Concurrent senior roles" },

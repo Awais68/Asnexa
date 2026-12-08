@@ -14,8 +14,6 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const ORG_NAME = "AsNexa Technologies";
 export const ORG_EMAIL = "asnexatechnologies@gmail.com";
-/** The enquiry contact for ContactPoint, as supplied for publication. */
-export const CONTACT_EMAIL = "founder@asnexatech.com";
 export const ORG_LOGO = `${SITE_URL}/brand/asnexa-mark-256.png`;
 export const ORG_DESCRIPTION =
   "AsNexa Technologies is an applied AI studio founded by Awais Niaz. We build voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that run them.";
@@ -26,8 +24,6 @@ const FOUNDER_SAME_AS = [
   profile.social.linkedin,
   profile.social.github,
   profile.social.twitter,
-  profile.social.instagram,
-  profile.social.facebook,
   profile.social.upwork,
   profile.social.fiverr,
 ];
@@ -88,7 +84,7 @@ export function organizationNode() {
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        email: CONTACT_EMAIL,
+        email: ORG_EMAIL,
         url: absoluteUrl("/contact"),
         availableLanguage: ["English"],
         areaServed: "Worldwide",
