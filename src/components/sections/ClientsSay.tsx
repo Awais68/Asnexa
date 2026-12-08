@@ -37,12 +37,14 @@ export function ClientsSay() {
         className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
       >
         {clientReviews.map((review) => (
+          // A <ul> may only hold <li>s; the <li> is the grid item and the
+          // card fills it, so the layout is unchanged.
+          <li key={`${review.name}-${review.quote.slice(0, 24)}`} className="flex">
           <GlassCard
-            key={`${review.name}-${review.quote.slice(0, 24)}`}
             as="figure"
             data-stagger-item
             interactive
-            className="flex flex-col"
+            className="flex w-full flex-col"
           >
             <div className="flex items-center justify-between">
               <Quote aria-hidden="true" className="size-6 text-accent" />
@@ -68,6 +70,7 @@ export function ClientsSay() {
               </span>
             </figcaption>
           </GlassCard>
+          </li>
         ))}
       </ul>
     </Section>
