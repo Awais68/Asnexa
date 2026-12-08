@@ -18,6 +18,9 @@ export function ServiceTabs() {
   useEffect(() => {
     const hash = location.hash.slice(1);
     const match = groups.find((g) => g.id === hash);
+    // The hash only exists in the browser, so it is read after hydration
+    // (reading it during render would mismatch the server HTML).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (match) setActive(match.id);
   }, []);
 

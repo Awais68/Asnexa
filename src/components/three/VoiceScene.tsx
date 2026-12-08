@@ -334,6 +334,9 @@ function Voice({
         </instancedMesh>
 
         {/* turns leaving the agent */}
+        {/* The ref objects are only handed to `ref`; `.current` is never read
+            during render, which is what react-hooks/refs guards against. */}
+        {/* eslint-disable-next-line react-hooks/refs */}
         {[pulseA, pulseB, pulseC].map((ref, i) => (
           <mesh key={i} ref={ref} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[1, 0.006, 8, 128]} />
