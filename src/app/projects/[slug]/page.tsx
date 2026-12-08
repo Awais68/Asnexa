@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects, getProjectBySlug } from "@/pf/data/site";
 import { buildPageMetadata } from "@/pf/lib/seo";
-import { absoluteProjectImageSrc } from "@/pf/lib/utils";
 import { ProjectDetailTemplate } from "@/pf/components/project-detail-template";
 import { SITE_URL } from "@/pf/lib/site-url";
 
@@ -21,15 +20,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return { title: "Project Not Found", robots: { index: false } };
 
   const cover = project.images?.[0];
+  // A local cover has a 1200×630 JPEG share card generated from it by
+  // scripts/og-project-images.mts (npm run og:projects); the raw covers are
+  // multi-megabyte 1920×900 PNGs. A remote cover (an 800px stock photo)
+  // would misreport the declared 1200×630, so those pages keep the company card.
+  const localCover = cover && !/^(https?:)?\/\//.test(cover);
 
   return buildPageMetadata({
     title: project.metaTitle ?? `${project.title} — Case Study`,
     description: project.seoDescription ?? project.description,
     path: `/projects/${project.slug}`,
     type: "article",
-    ...(cover
-      ? { ogImage: absoluteProjectImageSrc(cover, SITE_URL) }
-      : {}),
+    ...(localCover ? { ogImage: `${SITE_URL}/images/og/projects/${project.slug}.jpg` } : {}),
   });
 }
 
