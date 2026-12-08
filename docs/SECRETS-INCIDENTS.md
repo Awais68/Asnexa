@@ -32,3 +32,8 @@ can be rolled back to) even after a new deploy replaces them.
   wrangler secret; it only reached production through the bundled `.env`).
   Chat lead capture and chat logs are off until it is set with
   `npx wrangler secret put MONGODB_URI`.
+- Fix deploy: worker version `85971da6-28e3-45b3-af20-fdd1d06957ed`
+  (2026-12-08, commits dd0de66..b297559). Its `next-env.mjs` holds only
+  `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ALLOW_INDEXING`; none of the old
+  secret values appear anywhere in `.open-next`. Versions older than this one
+  contain the old keys.
