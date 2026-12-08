@@ -2,6 +2,8 @@ import type { FaqItem, IconName } from "./types";
 
 export interface ServicePageData {
   slug: string;
+  /** Page part of <title> when the service name alone is too generic; the layout template adds the brand. */
+  metaTitle?: string;
   headline: string;
   headlineAccent: string;
   description: string;
@@ -58,8 +60,11 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "ai-chatbots": {
     slug: "ai-chatbots",
+    // Distinct intent from /services/rag-chatbots: scripted lead and FAQ
+    // conversations, not answers retrieved from documents.
+    metaTitle: "AI Chatbots for Lead Qualification & FAQs",
     headline: "AI Chatbots for",
-    headlineAccent: "conversations that convert.",
+    headlineAccent: "lead qualification and FAQs.",
     description:
       "Conversational assistants for a defined purpose: qualifying a lead, answering set FAQs, collecting a request or guiding a visitor to the right next step — across your website and messaging channels.",
     benefits: [
@@ -102,8 +107,11 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "rag-chatbots": {
     slug: "rag-chatbots",
+    // Distinct intent from /services/ai-chatbots: answers retrieved from your
+    // documents with citations, not scripted flows.
+    metaTitle: "RAG Chatbots: Cited Answers From Your Documents",
     headline: "RAG Chatbots that",
-    headlineAccent: "answer from your sources.",
+    headlineAccent: "cite answers from your documents.",
     description:
       "Assistants that retrieve answers from your approved documents, cite the passage they drew from and say so when they cannot find an answer — giving your team and customers reliable, source-backed information.",
     benefits: [

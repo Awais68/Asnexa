@@ -29,12 +29,14 @@ import {
   topics,
 } from "@/content/pages/insights";
 
-const title = `Insights | ${company.name}`;
+/** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
+const pageTitle = "Insights";
+const title = `${pageTitle} | ${company.name}`;
 const description =
   "Long, specific writing on evaluation sets, retrieval failures, refusal design, voice handoffs and what a resolved case actually costs — from the people doing the engineering.";
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle,
   description,
   alternates: { canonical: "/insights" },
   openGraph: { url: "/insights", title, description },

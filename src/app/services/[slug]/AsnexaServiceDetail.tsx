@@ -26,10 +26,12 @@ export function asnexaServiceMeta(slug: string) {
   const service = serviceBySlug(slug);
   const page = servicePageBySlug(slug);
   if (!service || !page) return null;
-  const title = `${service.name} | ${company.name}`;
+  const pageTitle = page.metaTitle ?? service.name;
+  const title = `${pageTitle} | ${company.name}`;
   const path = `/services/${slug}`;
   return {
-    title,
+    // The layout's title template appends the brand; og:title needs it spelled out.
+    title: pageTitle,
     description: page.description,
     alternates: { canonical: path },
     openGraph: { url: path, title, description: page.description },

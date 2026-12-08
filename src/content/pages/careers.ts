@@ -220,6 +220,6 @@ export const careersCta = {
   body:
     "Write anyway. Tell us what you build, what you are good at that nobody asks for, and what you would want to own here. We read everything and reply within five working days.",
   primary: { label: "Introduce yourself", href: "/contact" },
-  secondary: { label: "Read about the studio", href: "/company/about" },
+  secondary: { label: "Read about the studio", href: "/about" },
   footnote: "Applications are read by the people you would work with, not by a filter.",
 };

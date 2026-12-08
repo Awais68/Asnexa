@@ -32,7 +32,8 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   if (!ind) return {};
   const desc = ind.headline ?? `${ind.useCase.title}: ${ind.useCase.description}`;
   return {
-    title: `${ind.name} | ${company.name}`,
+    // The layout's title template appends the brand.
+    title: ind.name,
     description: desc,
     alternates: { canonical: `/industries/${ind.slug}` },
     openGraph: {

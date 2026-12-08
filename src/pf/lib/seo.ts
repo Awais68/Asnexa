@@ -12,6 +12,9 @@ export const siteConfig = {
   bingVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
 };
 
+/** Must match the root layout's title template ("%s | AsNexa Technologies"). */
+const TITLE_BRAND = "AsNexa Technologies";
+
 const OG_IMAGE = `${SITE_URL}${siteConfig.ogImage}`;
 
 export type PageMetadataInput = {
@@ -38,7 +41,7 @@ export function buildPageMetadata({
   const url = `${SITE_URL}${path === "/" ? "" : path}`;
   // og:title / twitter:title don't go through the title template, so they
   // get the same full string the <title> ends up with.
-  const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
+  const fullTitle = absoluteTitle ? title : `${title} | ${TITLE_BRAND}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,

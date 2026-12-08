@@ -63,7 +63,9 @@ const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation Studi
 export const metadata: Metadata = {
   // Every relative canonical / og:url / og:image resolves against this.
   metadataBase: new URL(company.siteUrl),
-  title,
+  // Pages set only their own part ("About"); the template adds the brand once.
+  // A page whose title already carries the brand must use { absolute }.
+  title: { default: title, template: `%s | ${company.name}` },
   description: company.description,
   applicationName: company.name,
   alternates: { canonical: "/" },

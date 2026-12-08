@@ -245,5 +245,5 @@ export const workCta = {
   body:
     "The interesting conversations start where a snapshot stops matching. Describe what you are actually dealing with and we will tell you which parts of this transfer.",
   primary: { label: "Start a project", href: "/contact" },
-  secondary: { label: "Read how we work", href: "/company/about" },
+  secondary: { label: "Read how we work", href: "/about" },
 };

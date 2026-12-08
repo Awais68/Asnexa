@@ -18,6 +18,7 @@ import { servicePages } from "../../data/service-pages.ts";
 import * as site from "../../data/site.ts";
 import * as skills from "../../data/skills.ts";
 import { products } from "../../data/products.ts";
+import { serviceHref } from "../service-redirects.ts";
 import { capabilities, capabilityTiers } from "../../data/capabilities.ts";
 import { externalPosts, MEDIUM_URL } from "../../data/blog-external.ts";
 
@@ -121,7 +122,7 @@ function fromSite(): KnowledgeSection[] {
 
   return [
     ...serviceDetails.flatMap((d) => {
-      const url = `/services/${d.slug}`;
+      const url = serviceHref(d.slug);
       return [
         ...section(
           `site:service:${d.slug}`,
@@ -265,7 +266,7 @@ function fromProjects(): KnowledgeSection[] {
 /** Long service landing pages, cut along their own page sections. */
 function fromServicePages(): KnowledgeSection[] {
   return servicePages.flatMap((page) => {
-    const url = `/services/${page.slug}`;
+    const url = serviceHref(page.slug);
     const name = page.hero.badge;
     const parts: [string, string, unknown][] = [
       ["intro", "overview and the problem", [page.hero, page.tooling, page.problem]],

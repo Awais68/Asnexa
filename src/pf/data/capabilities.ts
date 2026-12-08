@@ -67,7 +67,7 @@ export const capabilities: Capability[] = [
       "Writes to your calendar and CRM mid-call",
       "Warm transfer with the transcript attached",
     ],
-    href: "/services/voice-ai-agents",
+    href: "/services/ai-voice-agents",
     image: "/agentic-ai/voice-assistant-services.jpg",
     imageAlt: "Voice agent handling a live customer call and booking an appointment",
   },

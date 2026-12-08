@@ -12,12 +12,14 @@ import {
 } from "@/components/kit";
 import { Technology } from "@/components/sections/Technology";
 
-const title = `Technology Stack | ${company.name}`;
+/** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
+const pageTitle = "Technology Stack";
+const title = `${pageTitle} | ${company.name}`;
 const description =
   "The tools AsNexa Technologies builds with, grouped by the job each one does: agent frameworks and LLMs, retrieval and data, web and mobile, infrastructure. Chosen per project, not collected.";
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle,
   description,
   alternates: { canonical: "/platform/stack" },
   openGraph: { url: "/platform/stack", title, description },

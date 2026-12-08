@@ -47,12 +47,14 @@ import {
   voiceUseCases,
 } from "@/content/pages/voice-agents";
 
-const title = `AI Voice Agents | ${company.name}`;
+/** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
+const pageTitle = "AI Voice Agents";
+const title = `${pageTitle} | ${company.name}`;
 const description =
   "Voice agents that answer on the first ring, complete the task the caller rang about and hand the rest to a person with the context attached. Inbound and outbound, every call transcribed, with the boundary written down before go-live.";
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle,
   description,
   alternates: { canonical: "/services/ai-voice-agents" },
   openGraph: { url: "/services/ai-voice-agents", title, description, type: "website" },

@@ -29,12 +29,14 @@ import {
   workHero,
 } from "@/content/pages/work";
 
-const title = `Case snapshots | ${company.name}`;
+/** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
+const pageTitle = "Case snapshots";
+const title = `${pageTitle} | ${company.name}`;
 const description =
   "Six applied-AI workflows worked through end to end: the constraint, the approach, what we would measure and what the system is not allowed to decide. Written by AsNexa as illustrative scenarios.";
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle,
   description,
   alternates: { canonical: "/work" },
   openGraph: { url: "/work", title, description },

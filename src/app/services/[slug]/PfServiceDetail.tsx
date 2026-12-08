@@ -6,6 +6,7 @@ import { ServicePageTemplate } from "@/pf/components/sections/service-page-templ
 import { getServicePage } from "@/pf/data/service-pages";
 import { SITE_URL } from "@/pf/lib/site-url";
 import { serializeJsonLd } from "@/pf/lib/json-ld";
+import { SERVICE_SLUG_REDIRECTS } from "@/pf/lib/service-redirects";
 
 
 // These slugs have their own bespoke routes under /services, skip them here so
@@ -18,7 +19,7 @@ const BESPOKE_SLUGS = ["generative-ai-development", "ai-agent-development"];
  * catalogue.
  */
 export const pfServiceSlugs = serviceDetails
-  .filter((s) => !BESPOKE_SLUGS.includes(s.slug))
+  .filter((s) => !BESPOKE_SLUGS.includes(s.slug) && !(s.slug in SERVICE_SLUG_REDIRECTS))
   .map((s) => s.slug);
 
 export function pfServiceMeta(slug: string) {

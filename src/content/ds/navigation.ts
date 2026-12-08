@@ -138,7 +138,6 @@ export const menus: SiteMenu[] = [
         heading: "Company",
         links: [
           { label: "About AsNexa", href: "/about", hint: "The company, and what we turn down", ready: true },
-          { label: "About (phase one)", href: "/company/about", hint: "Earlier about page", ready: true },
           { label: "How We Work", href: "/company/process" },
           { label: "Careers", href: "/company/careers", hint: "Three open roles, two in the pipeline", ready: true },
           { label: "Contact", href: "/contact", hint: "Book a call, or build a brief", ready: true },

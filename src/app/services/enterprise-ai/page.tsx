@@ -15,10 +15,12 @@ import { Process } from "@/components/enterprise/Process";
 import { EnterpriseFaq } from "@/components/enterprise/EnterpriseFaq";
 import { EnterpriseCta } from "@/components/enterprise/EnterpriseCta";
 
-const title = `Enterprise AI Development Services | ${company.name}`;
+/** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
+const pageTitle = "Enterprise AI Development Services";
+const title = `${pageTitle} | ${company.name}`;
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle,
   description: enterpriseHero.lead,
   alternates: { canonical: "/services/enterprise-ai" },
   openGraph: { url: "/services/enterprise-ai", title, description: enterpriseHero.lead },

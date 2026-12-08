@@ -31,7 +31,7 @@ Awais Niaz is a Full-Stack & Agentic AI Engineer working with teams worldwide. O
 - [API Development & Integration](https://asnexatech.com/services/api-development-integration): APIs and integrations that connect your product to the tools your users already rely on.
 - [Generative AI Development](https://asnexatech.com/services/generative-ai-development): Custom LLM applications, RAG systems, and AI-powered products built for production.
 - [RAG Chatbot Development](https://asnexatech.com/services/rag-chatbot-development): Chatbots that answer from your own documents and cite the passage they used, instead of guessing.
-- [Voice AI Agents](https://asnexatech.com/services/voice-ai-agents): Phone and in-app voice agents that hold a real conversation, take the action, and hand off cleanly.
+- [Voice AI Agents](https://asnexatech.com/services/ai-voice-agents): Phone and in-app voice agents that hold a real conversation, take the action, and hand off cleanly.
 
 ## Projects
 

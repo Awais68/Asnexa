@@ -29,7 +29,6 @@ const ASNEXA_SERVICE = ["src/app/services/[slug]", "src/content/service-pages.ts
 const entries: Entry[] = [
   { path: "/", sources: ["src/app/page.tsx", "src/content/pages/home.ts", "src/content/orbit.ts"] },
   { path: "/about", sources: ["src/app/about"] },
-  { path: "/company/about", sources: ["src/app/company/about", "src/content/pages/about.ts"] },
   { path: "/company/careers", sources: ["src/app/company/careers", "src/content/pages/careers.ts"] },
   { path: "/contact", sources: ["src/app/contact", "src/content/pages/contact.ts"] },
   { path: "/work", sources: ["src/app/work", "src/content/pages/work.ts"] },

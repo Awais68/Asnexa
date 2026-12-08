@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import { IMAGE_HOSTS } from "./src/pf/lib/image-hosts";
 import { securityHeaders } from "./src/pf/lib/security-headers";
+import { SERVICE_SLUG_REDIRECTS } from "./src/pf/lib/service-redirects";
 
 // `name.<10+ hex chars>.ext` at the public/ root (path-to-regexp source).
 const HASHED_PUBLIC_ASSET =
@@ -55,6 +56,14 @@ const nextConfig: NextConfig = {
         destination: "/services/enterprise-ai",
         permanent: true,
       },
+      // 301, not `permanent` (which Next sends as 308), as requested for SEO.
+      // /company/about was an earlier about page; /about is the current one.
+      { source: "/company/about", destination: "/about", statusCode: 301 },
+      ...Object.entries(SERVICE_SLUG_REDIRECTS).map(([from, to]) => ({
+        source: `/services/${from}`,
+        destination: `/services/${to}`,
+        statusCode: 301 as const,
+      })),
     ];
   },
   async headers() {

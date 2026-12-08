@@ -349,6 +349,6 @@ export const homeCta = {
   body:
     "Describe the job you want done and who is doing it today. We will come back with whether AI is the right tool for it, and what the first narrow slice should be.",
   primary: { label: "Start a project", href: "/contact" },
-  secondary: { label: "Read how we work", href: "/company/about" },
+  secondary: { label: "Read how we work", href: "/about" },
   footnote: "No sales sequence. One conversation, and an honest answer about fit.",
 };

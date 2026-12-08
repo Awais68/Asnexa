@@ -23,7 +23,7 @@ import { homeCta, homeFaqs } from "@/content/pages/home";
 const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation Studio";
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description: company.description,
   alternates: { canonical: "/" },
   openGraph: { url: "/", title, description: company.description },

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { company } from "@/content/site";
 import {
   Accordion,
   Button,
@@ -47,7 +46,7 @@ import { icon } from "@/components/kit/icons";
 import { Frame, Shelf, Slot } from "./_Shelf";
 
 export const metadata: Metadata = {
-  title: `Design system | ${company.name}`,
+  title: "Design system",
   description:
     "Internal reference for the ASNEXA liquid-glass UI kit: design tokens, components, clip-path techniques, motion hooks and the six layout archetypes.",
   // Internal reference, never a search result.

@@ -148,6 +148,6 @@ export const contactCta = {
   body:
     "Not a form that disappears into a CRM. A person reads what you send and replies with a view on whether this is work we should take on.",
   primary: { label: "Build your brief", href: "#start" },
-  secondary: { label: "Read about the studio", href: "/company/about" },
+  secondary: { label: "Read about the studio", href: "/about" },
   footnote: "We reply within two working days, including when the answer is no.",
 };

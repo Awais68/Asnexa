@@ -30,12 +30,14 @@ import {
   whatWeOffer,
 } from "@/content/pages/careers";
 
-const title = `Careers | ${company.name}`;
+/** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
+const pageTitle = "Careers";
+const title = `${pageTitle} | ${company.name}`;
 const description =
   "Three open roles at a small, remote applied-AI studio. A paid four-hour exercise, a paid trial week before any offer, and a reply within five working days — including when the answer is no.";
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle,
   description,
   alternates: { canonical: "/company/careers" },
   openGraph: { url: "/company/careers", title, description },

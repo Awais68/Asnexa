@@ -303,7 +303,7 @@ export const services: Service[] = [
       "Tool calling into your CRM and booking systems",
       "Warm transfer to a human with full context",
     ],
-    href: "/services/voice-ai-agents",
+    href: "/services/ai-voice-agents",
     icon: "mic",
     accent: "orange",
     image: "/agentic-ai/genai-voice-assistant.jpg",
