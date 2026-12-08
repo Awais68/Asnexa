@@ -17,6 +17,13 @@ export const company = {
   shortName: "AsNexa",
   description:
     "AsNexa Technologies is an applied AI studio. We build voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that put them to work, for teams around the world.",
+  /**
+   * The <meta name="description"> / og / twitter default (153 chars, inside
+   * the ~155–160 Google shows). `description` above is the footer's visible
+   * copy and is longer than a snippet can hold, so the two are kept apart.
+   */
+  metaDescription:
+    "AsNexa is an applied AI studio building voice agents, chatbots, RAG assistants and automations, plus the web and mobile products they run in. Let\u2019s talk.",
   /** Canonical origin (https://asnexatech.com). One source: pf/lib/site-url. */
   siteUrl: SITE_URL,
   /** Indexing stays off unless explicitly enabled for production. */
@@ -36,19 +43,14 @@ export const company = {
 };
 
 /**
- * Social profiles shown in the footer. CONFIRM EACH URL before launch, then
- * copy the confirmed ones into `company.sameAs` for structured data.
+ * Social profiles shown in the footer. Only profiles the owner has confirmed
+ * belong here: an unverified handle may belong to someone else or 404.
+ * Removed until confirmed: linkedin.com/company/asnexa, x.com/asnexa,
+ * github.com/asnexa, instagram.com/asnexa, facebook.com/asnexa,
+ * youtube.com/@asnexa, dribbble.com/asnexa, behance.net (no profile path).
  */
 export const socials = [
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/asnexa" },
-  { id: "x", label: "X", href: "https://x.com/asnexa" },
-  { id: "github", label: "GitHub", href: "https://github.com/asnexa" },
   { id: "medium", label: "Medium", href: "https://medium.com/@asnexatechnologies" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/asnexa" },
-  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/asnexa" },
-  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@asnexa" },
-  { id: "dribbble", label: "Dribbble", href: "https://dribbble.com/asnexa" },
-  { id: "behance", label: "Behance", href: "https://www.behance.net/" },
 ] as const;
 
 /**
