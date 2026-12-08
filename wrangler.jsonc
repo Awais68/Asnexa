@@ -19,6 +19,14 @@
   "images": {
     "binding": "IMAGES"
   },
+  "d1_databases": [
+    {
+      "binding": "LEADS_DB",
+      "database_name": "asnexa-leads",
+      "database_id": "b84081dc-0c49-4d0b-89ca-9f5f3478964a",
+      "migrations_dir": "migrations"
+    }
+  ],
   "vars": {
     "SENDER_EMAIL": "AsNexa Website <noreply@mail.asnexatech.com>"
   },

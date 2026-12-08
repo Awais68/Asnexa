@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { recordLead } from "@/pf/lib/leads";
+import { saveLeadToD1 } from "@/pf/lib/leads-d1";
 import { clientIp, createRateLimiter, rateLimitResponse } from "@/pf/lib/rate-limit";
 import { env } from "@/pf/lib/env";
 import { buildContactEmail } from "@/pf/lib/contact-email";
@@ -13,8 +13,10 @@ import { buildContactEmail } from "@/pf/lib/contact-email";
  * fails the route answers 502 and logs the visitor's name and email (never the
  * message body) so the enquiry can be recovered from Cloudflare logs.
  *
- * The submission is also saved as a lead for /admin/leads when MONGODB_URI is
- * set. Set CONTACT_MIRROR_TO_BACKEND=true to also store it in the Express
+ * After the send, the submission is stored in the asnexa-leads D1 database
+ * (binding LEADS_DB) with the Resend id, or NULL when the send failed. That
+ * write runs after the response and its failure is only logged, never
+ * returned to the visitor. Set CONTACT_MIRROR_TO_BACKEND=true to also store it in the Express
  * backend's admin inbox (off by default: the backend sends its own email on
  * POST /messages, which would arrive as a duplicate).
  */
@@ -39,6 +41,7 @@ const MAX = {
   email: 200,
   subject: 200,
   message: 5000,
+  sourcePage: 300,
   company: 160,
   service: 160,
   budget: 80,
@@ -89,6 +92,16 @@ async function sendViaResend(email: {
     return { ok: true, id: payload.id };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? `${err.name}: ${err.message}` : String(err) };
+  }
+}
+
+/** Pathname of the Referer, when it is this site's own page. */
+function refererPath(req: Request): string {
+  try {
+    const ref = new URL(req.headers.get("referer") ?? "");
+    return ref.host === new URL(req.url).host ? ref.pathname : "";
+  } catch {
+    return "";
   }
 }
 
@@ -144,24 +157,26 @@ export async function POST(req: Request) {
     return Response.json({ error: "That email looks invalid." }, { status: 400 });
   }
 
-  // Fire-and-forget: saved after the response, never delays or fails it.
-  after(() =>
-    recordLead({
-      name,
-      email,
-      subject,
-      message,
-      company: field(body, "company"),
-      service: field(body, "service"),
-      budget: field(body, "budget"),
-    })
-  );
+  const lead = {
+    name,
+    email,
+    message,
+    company: field(body, "company"),
+    service: field(body, "service"),
+    budget: field(body, "budget"),
+    sourcePage: field(body, "sourcePage") || refererPath(req),
+    ip: clientIp(req),
+  };
+  // Runs after the response: a D1 failure is logged, never returned.
+  const storeLead = (resendId: string | null) =>
+    after(() => saveLeadToD1({ ...lead, resendId }).then(() => undefined));
 
   if (!env.RESEND_API_KEY || !env.SENDER_EMAIL) {
     console.error(
       "[contact] RESEND_API_KEY / SENDER_EMAIL not set, enquiry NOT emailed",
       JSON.stringify({ name, email })
     );
+    storeLead(null);
     return Response.json(
       { error: "Email is not configured on the server." },
       { status: 503 }
@@ -180,6 +195,7 @@ export async function POST(req: Request) {
       "[contact] Resend send failed, enquiry NOT emailed",
       JSON.stringify({ name, email, error: result.error })
     );
+    storeLead(null);
     return Response.json(
       { error: "Could not send the message right now." },
       { status: 502 }
@@ -187,6 +203,7 @@ export async function POST(req: Request) {
   }
 
   console.log("[contact] sent", JSON.stringify({ resendId: result.id }));
+  storeLead(result.id);
 
   await mirrorToBackend({ name, email, subject, message });
 

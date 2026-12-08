@@ -10,7 +10,7 @@ export async function sendMessage(data: {
   email: string;
   subject: string;
   message: string;
-  /** Optional structured details, stored on the lead in /admin/leads. */
+  /** Optional structured details, stored on the lead in D1. */
   company?: string;
   service?: string;
   budget?: string;
@@ -23,7 +23,8 @@ export async function sendMessage(data: {
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+      // sourcePage is stored on the lead (D1 leads.source_page).
+      body: JSON.stringify({ ...data, sourcePage: window.location.pathname }),
       signal: controller.signal,
     });
     const payload = (await res.json().catch(() => null)) as

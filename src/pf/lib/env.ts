@@ -44,7 +44,7 @@ const schema = z
       (v) => v === undefined || v.length >= 32,
       "must be at least 32 characters"
     ),
-    // Website leads (/admin/leads), chat logs. Required in production.
+    // Chat logs and chat-assistant leads. Contact-form leads use D1 (LEADS_DB).
     MONGODB_URI: optional,
     ADMIN_API_KEY: optional,
     CHAT_MIN_MATCH_SCORE: optional,

@@ -11,12 +11,12 @@
 
 import "server-only";
 
-import { createHash } from "node:crypto";
 import type { Collection } from "mongodb";
 import { getDb } from "@/pf/lib/mongo";
 import type { Source } from "@/pf/lib/assistant-knowledge";
 import { env } from "@/pf/lib/env";
 import { redactPii } from "@/pf/lib/pii";
+import { hashIp } from "@/pf/lib/ip-hash";
 
 export type ChatLog = {
   sessionId: string;
@@ -72,10 +72,8 @@ async function chatLogs(): Promise<Collection<ChatLog> | null> {
  * than stored as null (or as the same hash for every proxy-less request).
  */
 export function ipHashField(ip: string): { ipHash?: string } {
-  if (!env.LOG_SALT || !ip || ip === "unknown") return {};
-  return {
-    ipHash: createHash("sha256").update(ip + env.LOG_SALT).digest("hex"),
-  };
+  const ipHash = hashIp(ip);
+  return ipHash ? { ipHash } : {};
 }
 
 export function isNoMatch(sources: Source[]) {
