@@ -29,5 +29,5 @@ Hero carousel, industry tiles/pages and service cards use free Unsplash photos.
 
 Images of people and workspaces are stock, chosen for mood. They are not AsNexa
 staff, offices, clients or client sites. Where a page could be read otherwise —
-the "people" section of `/company/about` — the page says so in body copy, not
+the "people" section of `/about` — the page says so in body copy, not
 only in the alt text.

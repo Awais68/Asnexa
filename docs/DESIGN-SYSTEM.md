@@ -199,7 +199,7 @@ Archetypes now own everything **below** the hero; the hero itself is shared.
 | B | Bento grid | rounded-bento | 3 | Overview pages with many peer entry points | `/work`, `/company/careers` |
 | C | Horizontal scroll showcase | — (no hero) | 2 | Case snapshots, capability tours | homepage industries rail |
 | D | Flagship | arch | — | Flagship pages only | `/`, `/services/enterprise-ai` |
-| E | Editorial reading column | tall editorial | 4 + 5 | Insights, points of view, governance | `/company/about` |
+| E | Editorial reading column | tall editorial | 4 + 5 | Insights, points of view, governance | `/about` |
 | F | Pinned timeline | notched | 2 | Process and methodology pages | `/insights` |
 
 **Rule: no two neighbouring pages in the navigation share an archetype.**
