@@ -134,7 +134,7 @@ export function ProjectDetailTemplate({ project }: { project: Project }) {
               <a
                 href={project.href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-2)]"
               >
                 Live site <ArrowUpRight className="h-3.5 w-3.5" />
@@ -144,7 +144,7 @@ export function ProjectDetailTemplate({ project }: { project: Project }) {
               <a
                 href={project.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-2)]"
               >
                 GitHub <Github className="h-3.5 w-3.5" />

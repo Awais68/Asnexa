@@ -13,7 +13,9 @@ export const whatIDo = {
   paragraph2:
     "Every engagement includes SOPs, tools, defined outputs, and a self-operating system, not a black box.",
   ctaLabel: "See how an agent takes a job",
-  ctaHref: "#story",
+  // ThreeActs (id="story") is not rendered on /about; the home demo is the
+  // section that walks through an agent taking a job.
+  ctaHref: "/#demo",
 };
 
 
