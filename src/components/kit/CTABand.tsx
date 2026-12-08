@@ -37,12 +37,15 @@ export function CTABand({
       />
       <div className="shell shell-narrow">
         <div data-reveal data-glass className="lglass glass-distort rounded-glass-lg px-6 py-12 text-center sm:px-12">
-          <h2
+          {/* A closing call to action, not a content section, so it is a
+              styled <p> rather than another h2. It still names the region
+              through aria-labelledby. */}
+          <p
             id={`${id}-h`}
             className="font-display text-d2 font-medium text-balance text-text"
           >
             {title} {accent && <em className="accent-text not-italic">{accent}</em>}
-          </h2>
+          </p>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted">{body}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Button href={primary.href} size="lg" magnetic>

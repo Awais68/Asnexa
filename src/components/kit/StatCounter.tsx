@@ -38,7 +38,8 @@ export function StatCounter({
         {stat.value}
         {stat.suffix}
       </p>
-      <h3 className="mt-4 text-lg font-semibold text-text">{stat.label}</h3>
+      {/* A figure's caption, not a section: a <p> keeps it out of the outline. */}
+      <p className="mt-4 text-lg font-semibold text-text">{stat.label}</p>
       {stat.note && <p className="mt-2 text-sm leading-relaxed text-faint">{stat.note}</p>}
     </div>
   );
