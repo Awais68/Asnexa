@@ -37,8 +37,6 @@ const entries: Entry[] = [
     path: `/projects/${p.slug}`,
     sources: ["src/app/projects/[slug]", "src/pf/data/projects.ts"],
   })),
-  { path: "/case-studies", sources: ["src/app/case-studies", "src/pf/data/projects.ts"] },
-  { path: "/skills", sources: ["src/app/skills", "src/pf/data/skills.ts"] },
   { path: "/platform/stack", sources: ["src/app/platform/stack", "src/content/technology.ts"] },
   { path: "/insights", sources: ["src/app/insights", "src/content/pages/insights.ts"] },
   { path: "/blog", sources: ["src/app/blog/page.tsx", "src/pf/data/blog-external.ts"] },

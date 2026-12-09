@@ -12,6 +12,9 @@ import {
   SvgDefs,
 } from "@/components/kit";
 import { Technology } from "@/components/sections/Technology";
+import { LdScript } from "@/pf/components/JsonLd";
+import { breadcrumbNode, graph, ORG_ID, WEBSITE_ID } from "@/pf/lib/schema";
+import { absoluteUrl } from "@/pf/lib/site-url";
 
 /** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
 const pageTitle = "Technology Stack";
@@ -28,6 +31,53 @@ export const metadata: Metadata = {
 
 const total = techCategories.reduce((n, c) => n + c.items.length, 0);
 
+const url = absoluteUrl("/platform/stack");
+
+/**
+ * WebPage + the stack as a nested ItemList (discipline → tools) + breadcrumb.
+ * Kept to names and descriptions: the tools are examples chosen per project,
+ * so nothing here claims a partnership, certification or knowsAbout.
+ */
+const jsonLd = graph(
+  {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntity: { "@id": `${url}#stack` },
+    breadcrumb: breadcrumbNode([
+      ["Home", "/"],
+      [pageTitle, "/platform/stack"],
+    ]),
+  },
+  {
+    "@type": "ItemList",
+    "@id": `${url}#stack`,
+    name: `${company.name} technology stack`,
+    numberOfItems: techCategories.length,
+    itemListElement: techCategories.map((category, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "ItemList",
+        name: category.name,
+        description: category.description,
+        numberOfItems: category.items.length,
+        itemListElement: category.items.map((tool, j) => ({
+          "@type": "ListItem",
+          position: j + 1,
+          name: tool.name,
+        })),
+      },
+    })),
+  }
+);
+
 /**
  * Technology Stack.
  *
@@ -41,6 +91,7 @@ const total = techCategories.reduce((n, c) => n + c.items.length, 0);
 export default function StackPage() {
   return (
     <>
+      <LdScript data={jsonLd} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { m, AnimatePresence } from "framer-motion";
@@ -19,6 +19,13 @@ const PAGE_SIZE = 8;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/**
+ * Pseudo-filter for the long-form case studies (the old /case-studies page,
+ * which now 301s here). /projects?filter=case-studies opens with it selected.
+ */
+const CASE_STUDIES = "Case studies";
+const CASE_STUDIES_PARAM = "case-studies";
+
 /** Zero-padded index shown above every title. */
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -26,10 +33,13 @@ export function Projects({
   projects,
   /** The /projects page: full list with category filter and pagination. */
   full = false,
+  caseStudySlugs = [],
 }: {
   /** Fetched and merged on the server by getProjectCards(). */
   projects: ProjectCardData[];
   full?: boolean;
+  /** Slugs that have a long-form case study; enables the "Case studies" filter. */
+  caseStudySlugs?: readonly string[];
 }) {
   const [active, setActive] = useState("All");
   const [visible, setVisible] = useState(full ? PAGE_SIZE : TEASER_COUNT);
@@ -37,21 +47,29 @@ export function Projects({
   const categories = useMemo(() => {
     const seen = new Set<string>();
     for (const p of projects) seen.add(p.category);
-    return ["All", ...seen];
-  }, [projects]);
+    return ["All", ...(caseStudySlugs.length ? [CASE_STUDIES] : []), ...seen];
+  }, [projects, caseStudySlugs]);
 
-  const filtered = useMemo(
-    () =>
-      active === "All"
-        ? projects
-        : projects.filter((p) => p.category === active),
-    [active, projects],
-  );
+  const matches = useMemo(() => {
+    const caseSet = new Set(caseStudySlugs);
+    return (cat: string) => (p: ProjectCardData) =>
+      cat === "All" || (cat === CASE_STUDIES ? caseSet.has(p.slug) : p.category === cat);
+  }, [caseStudySlugs]);
 
-  const countFor = (cat: string) =>
-    cat === "All"
-      ? projects.length
-      : projects.filter((p) => p.category === cat).length;
+  const filtered = useMemo(() => projects.filter(matches(active)), [active, projects, matches]);
+
+  const countFor = (cat: string) => projects.filter(matches(cat)).length;
+
+  // The server HTML always renders "All"; a ?filter=case-studies link (the
+  // /case-studies redirect lands here) switches to the case studies after
+  // hydration.
+  useEffect(() => {
+    if (!full || !caseStudySlugs.length) return;
+    if (new URLSearchParams(window.location.search).get("filter") === CASE_STUDIES_PARAM) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once, after hydration
+      setActive(CASE_STUDIES);
+    }
+  }, [full, caseStudySlugs]);
 
   const shown = filtered.slice(0, visible);
   const remaining = filtered.length - shown.length;
@@ -64,6 +82,13 @@ export function Projects({
   function selectCategory(cat: string) {
     setActive(cat);
     setVisible(full ? PAGE_SIZE : TEASER_COUNT);
+    if (full) {
+      // Keep the URL shareable for the case-studies view, clean otherwise.
+      const url = new URL(window.location.href);
+      if (cat === CASE_STUDIES) url.searchParams.set("filter", CASE_STUDIES_PARAM);
+      else url.searchParams.delete("filter");
+      window.history.replaceState(window.history.state, "", url);
+    }
   }
 
   return (

@@ -1164,26 +1164,6 @@ Tech stack: Next.js, TypeScript, Tailwind CSS, E-commerce
 Results:
 Delivered a high-end brand presentation that makes the product imagery the centerpiece of the shopping experience.
 
-### Personal Portfolio
-
-URL: https://asnexatech.com/projects/personal-portfolio
-Year: 2026
-Category: Personal
-Live: /
-
-This site is a spec-driven personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion. It showcases AI agent development, SaaS products, and full-stack engineering expertise.
-
-The problem:
-I needed a site that demonstrated spec-driven development, AI agent work, and SaaS builds: a portfolio that itself demonstrates the process, not just the output.
-
-The solution:
-This site is a spec-driven personal portfolio built with Next.js 16, Tailwind CSS v4, and Framer Motion, structured so every page is written as a small spec before implementation.
-
-Tech stack: Next.js 16, TypeScript, Tailwind CSS v4, Framer Motion
-
-Results:
-The site you're reading: a living case study of spec-driven development and the Operations Deck design system.
-
 ### School LMS Platform
 
 URL: https://asnexatech.com/projects/school-lms-platform

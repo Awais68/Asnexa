@@ -47,7 +47,17 @@ export const DEFAULT_OG_IMAGE = {
  * description lost its share image and kept the home page's twitter title.
  * This restates everything. `title` is the full string (brand included).
  */
-export function socialMetadata(path: string, title: string, description: string) {
+/**
+ * `image`: a page's own 1200×630 share card (public/ path or absolute URL);
+ * defaults to the company card.
+ */
+export function socialMetadata(
+  path: string,
+  title: string,
+  description: string,
+  image?: { url: string; alt: string }
+) {
+  const url = image ? (image.url.startsWith("/") ? `${SITE_URL}${image.url}` : image.url) : OG_IMAGE;
   return {
     openGraph: {
       type: "website" as const,
@@ -56,13 +66,13 @@ export function socialMetadata(path: string, title: string, description: string)
       locale: "en_US",
       title,
       description,
-      images: [DEFAULT_OG_IMAGE],
+      images: [image ? { url, width: 1200, height: 630, alt: image.alt } : DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image" as const,
       title,
       description,
-      images: [OG_IMAGE],
+      images: [url],
     },
   };
 }

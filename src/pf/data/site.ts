@@ -2318,11 +2318,11 @@ export const navLinks = [
   { label: "Services", href: "/services" },
   { label: "Products", href: "/services#products" },
   { label: "Portfolio", href: "/projects" },
-  { label: "Case Studies", href: "/case-studies" },
+  { label: "Case Studies", href: "/projects?filter=case-studies" },
   // Not gated on BLOG_ENABLED: that flag hides the unwritten in-repo drafts,
   // while /blog now indexes the published Medium articles.
   { label: "Blog", href: "/blog" },
-  { label: "Skills", href: "/skills" },
+  { label: "Tech Stack", href: "/platform/stack" },
   { label: "Contact", href: "/contact" },
 ];
 

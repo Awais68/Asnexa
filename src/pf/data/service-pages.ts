@@ -3681,7 +3681,7 @@ const voiceAgents: ServicePageContent = {
           "Spoken confirmation before booking",
           "Outbound reminder calls",
         ],
-        image: `${IMG}/voice-appointments-zara.png`,
+        image: "/images/projects/zara-voice-agent.webp",
         alt: "Zara, the AI voice receptionist we built, booking appointments through a live Google Calendar integration",
       },
       {
