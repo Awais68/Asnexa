@@ -13,7 +13,7 @@ import { GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit"
 import { serviceNode } from "@/pf/lib/schema";
 
 /** Slugs that have their own bespoke Asnexa route under /services. */
-const slugsWithDedicatedPage = ["enterprise-ai", "ai-voice-agents"];
+const slugsWithDedicatedPage = ["enterprise-ai", "ai-voice-agents", "rag-chatbots"];
 
 /**
  * The Asnexa service slugs this component can render. Exported so the merged

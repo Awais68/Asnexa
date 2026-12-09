@@ -63,7 +63,10 @@ export function TransportIntro() {
   );
 }
 
-/** A bento of eight solutions: the first and last cards span two columns. */
+/** A bento of eight solutions: cards 1, 4, 5 and 8 span two columns, so the
+    twelve cells tile three full rows of four on large screens. */
+const WIDE = new Set([0, 3, 4, 7]);
+
 export function TransportSolutions() {
   return (
     <section id="solutions" aria-labelledby="tr-solutions" className="scroll-mt-24 bg-surface py-24 sm:py-32">
@@ -71,7 +74,7 @@ export function TransportSolutions() {
         <SectionHeader id="tr-solutions" eyebrow={transportSolutions.eyebrow} title={transportSolutions.title} intro={transportSolutions.lead} />
         <ol data-stagger className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {transportSolutions.items.map((it, i) => {
-            const wide = i === 0 || i === transportSolutions.items.length - 1;
+            const wide = WIDE.has(i);
             return (
               <li
                 key={it.title}

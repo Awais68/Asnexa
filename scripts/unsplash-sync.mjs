@@ -6,6 +6,7 @@
  *
  *   node --env-file=.dev.vars scripts/unsplash-sync.mjs           # fill missing slots
  *   node --env-file=.dev.vars scripts/unsplash-sync.mjs --refresh  # re-resolve all
+ *   node --env-file=.dev.vars scripts/unsplash-sync.mjs --only=hc-  # just one page's slots
  *
  * Pin a specific photo for a slot with { "query": "...", "id": "<photo id>" }.
  * The script respects the hourly rate limit: it saves progress and stops when
@@ -27,6 +28,9 @@ if (!KEY) {
 }
 
 const refresh = process.argv.includes("--refresh");
+// --only=<prefix> resolves just the slots whose key starts with the prefix
+// (e.g. --only=hc-), so a new page is not queued behind older missing slots.
+const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7) ?? "";
 const queries = JSON.parse(await readFile(QUERIES, "utf8"));
 let photos = {};
 try {
@@ -65,6 +69,7 @@ const save = () => writeFile(OUT, JSON.stringify(photos, null, 2) + "\n");
 
 try {
   for (const [key, spec] of Object.entries(queries)) {
+    if (only && !key.startsWith(only)) continue;
     const have = photos[key];
     if (have && !refresh && (!spec.id || spec.id === have.id)) continue;
     let p;
@@ -87,7 +92,7 @@ try {
     await save();
   }
   for (const [key, rec] of Object.entries(photos)) {
-    if (rec.tracked) continue;
+    if (rec.tracked || (only && !key.startsWith(only))) continue;
     // A hand-added slot can have no download endpoint. Warn and move on rather
     // than throwing, which would strand every slot queued behind it.
     if (!rec.downloadLocation) {

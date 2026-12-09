@@ -30,7 +30,7 @@ export const transportIntro = {
     "Transport runs on thin margins and a thousand small hand-offs: a check call, a POD photo, a rate confirmation, a customer asking where their load is. Every one of them is a chance for something to slip. We build software that catches those moments and handles the routine ones itself.",
     "We start from the way your network already runs. We connect to the TMS, telematics and carrier feeds you trust, then add automation and AI only where they remove real effort. Anything that needs judgement goes to a dispatcher with the facts already gathered.",
   ],
-  media: { photo: "tr-intro", alt: "A row of semi trucks parked at a depot at sunrise" } as TransportMedia,
+  media: { photo: "tr-intro", alt: "A row of semi trucks parked side by side" } as TransportMedia,
 };
 
 /** How a load moves through what we build: process, not market statistics. */
@@ -60,32 +60,32 @@ export const transportChallenges = {
     {
       title: "Nobody can see the whole network",
       body: "Loads live in the TMS, positions in telematics, updates in email and the rest in someone's head. We bring them into one live view, so dispatch sees an exception the moment it happens instead of at the next check call.",
-      media: { photo: "tr-ch-visibility", alt: "Operators watching a wall of monitors in a logistics control room" } as TransportMedia,
+      media: { photo: "tr-ch-visibility", alt: "Seats facing a bank of monitors inside a command vehicle" } as TransportMedia,
     },
     {
       title: "Fuel and running costs keep climbing",
       body: "Idle time, detours and poor load planning burn money every day. We build reporting and planning tools that show cost per lane and per vehicle, and point out where routes and assignments can be tightened.",
-      media: { photo: "tr-ch-fuel", alt: "A truck refuelling at a diesel station" } as TransportMedia,
+      media: { photo: "tr-ch-fuel", alt: "A fuel station at night" } as TransportMedia,
     },
     {
       title: "Empty miles and unused capacity",
       body: "Trailers run back empty while loads wait for a truck. Matching tools surface backhaul options and spare capacity from your own network, ranked for a planner to accept or skip.",
-      media: { photo: "tr-ch-empty", alt: "Rows of empty truck trailers in a parking lot" } as TransportMedia,
+      media: { photo: "tr-ch-empty", alt: "A red semi truck parked alone in an industrial lot" } as TransportMedia,
     },
     {
       title: "Drivers buried in admin",
       body: "Drivers stop to type, photograph and call. We build driver apps and voice check-ins that capture status, documents and issues in seconds, so they can get back on the road.",
-      media: { photo: "tr-ch-drivers", alt: "A driver's hands on the steering wheel inside a truck cab" } as TransportMedia,
+      media: { photo: "tr-ch-drivers", alt: "A driver's hands on the steering wheel" } as TransportMedia,
     },
     {
       title: "Paperwork that never ends",
       body: "Bills of lading, PODs, rate confirmations and invoices still arrive as PDFs and photos. Document AI reads them, matches them to the load and flags what does not add up.",
-      media: { photo: "tr-ch-paper", alt: "Shipping paperwork on a clipboard in a warehouse" } as TransportMedia,
+      media: { photo: "tr-ch-paper", alt: "A stack of printed paperwork" } as TransportMedia,
     },
     {
       title: "Last-mile customers who expect more",
       body: "Customers want a delivery window they can trust and an answer when they ask. We build tracking pages, SMS updates and assistants that answer from live data, day or night.",
-      media: { photo: "tr-ch-lastmile", alt: "A courier handing a parcel to a customer at the door" } as TransportMedia,
+      media: { photo: "tr-ch-lastmile", alt: "A parcel package ready for delivery" } as TransportMedia,
     },
   ],
 };
@@ -98,22 +98,22 @@ export const transportSolutions = {
     {
       title: "Transportation management systems",
       body: "Order intake, load building, carrier selection, tendering and settlement in one system your planners actually like using.",
-      media: { photo: "tr-sol-tms", alt: "A logistics manager working on a laptop in a warehouse" } as TransportMedia,
+      media: { photo: "tr-sol-tms", alt: "A woman working at a desk on an industrial floor" } as TransportMedia,
     },
     {
       title: "Fleet management and telematics",
       body: "Live positions, driver hours, maintenance schedules and vehicle health from the telematics you already run.",
-      media: { photo: "tr-sol-fleet", alt: "An aerial view of a fleet of trucks parked in rows" } as TransportMedia,
+      media: { photo: "tr-sol-fleet", alt: "A fleet of trucks parked in rows" } as TransportMedia,
     },
     {
       title: "Freight forwarding and brokerage",
       body: "Quoting, booking, document handling and shipment tracking across carriers and modes, with margins visible per load.",
-      media: { photo: "tr-sol-freight", alt: "Cargo being loaded onto an aircraft" } as TransportMedia,
+      media: { photo: "tr-sol-freight", alt: "An aircraft on the airport apron" } as TransportMedia,
     },
     {
       title: "Port and container tracking",
       body: "Container status, vessel ETAs, demurrage warnings and gate events pulled together for planners and customers.",
-      media: { photo: "tr-sol-port", alt: "Gantry cranes over stacked containers at a port terminal" } as TransportMedia,
+      media: { photo: "tr-sol-port", alt: "Shipping containers stacked at a busy port at sunset" } as TransportMedia,
     },
     {
       title: "Public transit and mobility",
@@ -123,7 +123,7 @@ export const transportSolutions = {
     {
       title: "Micromobility and vehicle sharing",
       body: "Booking apps, fleet rebalancing, battery and maintenance workflows for scooters, bikes and shared cars.",
-      media: { photo: "tr-sol-micro", alt: "Shared electric scooters parked along a street" } as TransportMedia,
+      media: { photo: "tr-sol-micro", alt: "Two people riding kick scooters in the city" } as TransportMedia,
     },
     {
       title: "Ride-hailing and taxi dispatch",
@@ -133,7 +133,7 @@ export const transportSolutions = {
     {
       title: "Rail freight operations",
       body: "Wagon tracking, consist planning, yard events and customer notifications on one connected platform.",
-      media: { photo: "tr-sol-rail", alt: "A freight train moving along a railway" } as TransportMedia,
+      media: { photo: "tr-sol-rail", alt: "A train on the rail tracks" } as TransportMedia,
     },
   ],
 };
@@ -146,7 +146,7 @@ export const transportServices = {
       title: "Custom transportation software development",
       body: "Full products built around your operation: TMS modules, dispatch boards, driver apps and customer portals, designed with the people who will use them.",
       points: ["Discovery with dispatchers and drivers", "Web, mobile and back-office apps", "Built to run 24/7 with monitoring"],
-      media: { photo: "tr-svc-custom", alt: "A software developer working across several monitors" } as TransportMedia,
+      media: { photo: "tr-svc-custom", alt: "A desk with monitors showing code" } as TransportMedia,
     },
     {
       title: "MVP and proof-of-concept builds",
@@ -158,13 +158,13 @@ export const transportServices = {
       title: "Integration, telematics and API engineering",
       body: "TMS, ELD, telematics, carrier APIs, EDI and accounting systems connected through logged, retried integrations that tell you when something fails.",
       points: ["EDI 204, 214 and 210 flows", "Telematics and ELD feeds", "Webhook and failure logs"],
-      media: { photo: "tr-svc-integration", alt: "A navigation tablet mounted on a vehicle dashboard" } as TransportMedia,
+      media: { photo: "tr-svc-integration", alt: "A driver with a computer mounted on the dashboard" } as TransportMedia,
     },
     {
       title: "Legacy modernisation and cloud migration",
       body: "Move off ageing on-premise systems step by step. We wrap what works in APIs, migrate data safely and retire the old parts only when the new ones are proven.",
       points: ["No big-bang cutover", "Data migrated and reconciled", "Old and new run side by side"],
-      media: { photo: "tr-svc-legacy", alt: "A corridor of servers in a data centre" } as TransportMedia,
+      media: { photo: "tr-svc-legacy", alt: "Close-up of server cooling fans in a data centre" } as TransportMedia,
     },
   ],
 };
@@ -210,27 +210,27 @@ export const transportSectors = {
     {
       title: "Carriers, hauliers and fleet owners",
       body: "Dispatch, driver apps, maintenance and settlement for asset-based fleets of every size.",
-      media: { photo: "tr-sec-carriers", alt: "A semi truck on a highway through the mountains" } as TransportMedia,
+      media: { photo: "tr-sec-carriers", alt: "A white trailer truck on the road" } as TransportMedia,
     },
     {
       title: "Shippers and 3PLs",
       body: "Order-to-delivery visibility, carrier management and freight audit across your partners.",
-      media: { photo: "tr-sec-shippers", alt: "A forklift moving pallets between warehouse shelves" } as TransportMedia,
+      media: { photo: "tr-sec-shippers", alt: "A warehouse filled with boxes and pallets" } as TransportMedia,
     },
     {
       title: "Last-mile and courier",
       body: "Route planning, proof of delivery and customer updates for high-volume urban delivery.",
-      media: { photo: "tr-sec-lastmile", alt: "A delivery van on a city street" } as TransportMedia,
+      media: { photo: "tr-sec-lastmile", alt: "A white delivery van with its doors open" } as TransportMedia,
     },
     {
       title: "Transit authorities",
       body: "Passenger information, disruption handling and service analytics for bus and rail networks.",
-      media: { photo: "tr-sec-transit", alt: "Commuters on a train station platform" } as TransportMedia,
+      media: { photo: "tr-sec-transit", alt: "Passengers standing beside a train on the platform" } as TransportMedia,
     },
     {
       title: "Aviation and ground handling",
       body: "Turnaround tracking, cargo handling and crew coordination on the ramp and in the terminal.",
-      media: { photo: "tr-sec-aviation", alt: "Ground crew working beside an aircraft on the tarmac" } as TransportMedia,
+      media: { photo: "tr-sec-aviation", alt: "A row of aircraft on the airport tarmac" } as TransportMedia,
     },
   ],
 };

@@ -1,4 +1,40 @@
 {
+  "rag-design": {
+    "query": "ux designer sketching wireframes notebook"
+  },
+  "rag-multilingual": {
+    "query": "multilingual signs different languages"
+  },
+  "rag-nlp": {
+    "query": "person typing laptop night chat"
+  },
+  "rag-maintenance": {
+    "query": "monitoring dashboard screens analytics team"
+  },
+  "rag-corpus": {
+    "query": "filing cabinet documents folders office"
+  },
+  "rag-ind-health": {
+    "query": "doctor tablet hospital corridor"
+  },
+  "rag-ind-legal": {
+    "query": "lawyer reading contract desk"
+  },
+  "rag-ind-finance": {
+    "query": "financial advisor laptop charts office"
+  },
+  "rag-ind-edu": {
+    "query": "student studying laptop university library"
+  },
+  "rag-ind-support": {
+    "query": "customer support team laptops office"
+  },
+  "rag-ind-hr": {
+    "query": "hr onboarding new employee handshake office"
+  },
+  "rag-stage": {
+    "query": "woman smiling using smartphone portrait"
+  },
   "hero-voice": {
     "query": "customer service headset smiling office"
   },
@@ -729,10 +765,10 @@
     "query": "logistics control room monitors"
   },
   "tr-ch-fuel": {
-    "query": "truck diesel fuel station"
+    "query": "truck refueling gas station night"
   },
   "tr-ch-empty": {
-    "query": "empty truck trailers parking lot"
+    "query": "semi trailers lined up truck yard"
   },
   "tr-ch-drivers": {
     "query": "truck driver cab steering wheel"
@@ -753,7 +789,7 @@
     "query": "air cargo plane loading"
   },
   "tr-sol-port": {
-    "query": "container terminal cranes port"
+    "query": "shipping containers stacked crane terminal"
   },
   "tr-sol-transit": {
     "query": "city bus public transport street"
@@ -777,7 +813,7 @@
     "query": "gps navigation tablet vehicle dashboard"
   },
   "tr-svc-legacy": {
-    "query": "data center server corridor"
+    "query": "server room racks"
   },
   "tr-band": {
     "query": "highway interchange aerial night"
@@ -798,9 +834,612 @@
     "query": "train station platform commuters"
   },
   "tr-sec-aviation": {
-    "query": "airport tarmac aircraft ground crew"
+    "query": "airport ground crew tarmac night"
   },
   "tr-final": {
     "query": "road at dusk truck headlights"
+  },
+  "re-hero": {
+    "query": "glass skyscraper facade night city"
+  },
+  "re-hero-inset": {
+    "query": "modern house exterior dusk lights"
+  },
+  "re-intro": {
+    "query": "city skyline construction cranes sunset"
+  },
+  "re-ch-leads": {
+    "query": "real estate agent phone call"
+  },
+  "re-ch-valuation": {
+    "query": "suburban houses aerial neighborhood"
+  },
+  "re-ch-paper": {
+    "query": "signing contract house keys"
+  },
+  "re-ch-maint": {
+    "query": "apartment maintenance repair technician"
+  },
+  "re-ch-systems": {
+    "query": "cluttered office desk paperwork laptop"
+  },
+  "re-ch-tenants": {
+    "query": "apartment building balconies facade"
+  },
+  "re-area-analytics": {
+    "query": "laptop analytics chart desk"
+  },
+  "re-area-crm": {
+    "query": "real estate agent meeting clients"
+  },
+  "re-area-transact": {
+    "query": "house model keys documents"
+  },
+  "re-area-collab": {
+    "query": "construction site engineers hard hats"
+  },
+  "re-area-listings": {
+    "query": "sold sign house"
+  },
+  "re-area-compliance": {
+    "query": "architect floor plan desk"
+  },
+  "re-area-tenancy": {
+    "query": "apartment windows building residential"
+  },
+  "re-mid": {
+    "query": "modern villa pool evening"
+  },
+  "re-sec-agency": {
+    "query": "open house real estate showing"
+  },
+  "re-sec-pm": {
+    "query": "property management team office meeting"
+  },
+  "re-sec-dev": {
+    "query": "building under construction crane"
+  },
+  "re-sec-landlord": {
+    "query": "handing over apartment keys"
+  },
+  "re-sec-proptech": {
+    "query": "startup team laptops office"
+  },
+  "re-final": {
+    "query": "residential street aerial dusk"
+  },
+  "hc-hero": {
+    "query": "doctor looking at x-ray film"
+  },
+  "hc-intro": {
+    "query": "doctor smiling holding tablet hospital"
+  },
+  "hc-ch-ehr": {
+    "query": "doctor frustrated computer paperwork clinic"
+  },
+  "hc-ch-privacy": {
+    "query": "server room secure data blue"
+  },
+  "hc-ch-beds": {
+    "query": "empty hospital beds ward"
+  },
+  "hc-ch-claims": {
+    "query": "medical bills insurance claim form"
+  },
+  "hc-sol-ehr": {
+    "query": "doctor typing patient record laptop"
+  },
+  "hc-sol-tele": {
+    "query": "telemedicine video call doctor screen"
+  },
+  "hc-sol-imaging": {
+    "query": "mri brain scan monitor"
+  },
+  "hc-sol-cdss": {
+    "query": "heart rate monitor intensive care"
+  },
+  "hc-sol-hospital": {
+    "query": "nurses walking hospital hallway"
+  },
+  "hc-sol-mhealth": {
+    "query": "health app smartphone hand"
+  },
+  "hc-sol-rcm": {
+    "query": "medical billing calculator stethoscope"
+  },
+  "hc-sol-pharmacy": {
+    "query": "pharmacy shelves medicine pharmacist"
+  },
+  "hc-sol-rpm": {
+    "query": "smartwatch heart rate wrist"
+  },
+  "hc-sol-trials": {
+    "query": "laboratory scientist pipette research"
+  },
+  "hc-band": {
+    "query": "surgeons operating room lights"
+  },
+  "hc-svc-consult": {
+    "query": "doctors meeting discussion conference room hospital"
+  },
+  "hc-svc-build": {
+    "query": "software developer coding monitors night"
+  },
+  "hc-svc-data": {
+    "query": "data dashboard analytics screen charts"
+  },
+  "hc-org-hospital": {
+    "query": "modern hospital building exterior"
+  },
+  "hc-org-clinicians": {
+    "query": "doctor and nurse talking smiling"
+  },
+  "hc-org-founders": {
+    "query": "startup team laptop discussion office"
+  },
+  "hc-set-hospital": {
+    "query": "hospital reception lobby"
+  },
+  "hc-set-telehealth": {
+    "query": "woman video consultation laptop home"
+  },
+  "hc-set-labs": {
+    "query": "lab technician microscope"
+  },
+  "hc-set-radiology": {
+    "query": "ct scanner room hospital"
+  },
+  "hc-set-pharma": {
+    "query": "pharmaceutical production pills"
+  },
+  "hc-circle": {
+    "query": "stethoscope on desk close up"
+  },
+  "hc-final": {
+    "query": "doctor portrait hospital blue"
+  },
+  "lg-hero": {
+    "query": "law library bookshelves dark"
+  },
+  "lg-hero-inset": {
+    "query": "lady justice statue scales"
+  },
+  "lg-intro": {
+    "query": "lawyer reviewing contract laptop"
+  },
+  "lg-sol-docs": {
+    "query": "legal documents folders stack"
+  },
+  "lg-sol-practice": {
+    "query": "law firm office conference room"
+  },
+  "lg-sol-case": {
+    "query": "attorney case files desk"
+  },
+  "lg-sol-crm": {
+    "query": "lawyer client handshake office"
+  },
+  "lg-sol-billing": {
+    "query": "calculator invoice paperwork desk"
+  },
+  "lg-sol-ediscovery": {
+    "query": "data center storage servers blue"
+  },
+  "lg-sol-clm": {
+    "query": "signing contract pen hand"
+  },
+  "lg-sol-accounting": {
+    "query": "accounting spreadsheet laptop finance"
+  },
+  "lg-sol-compliance": {
+    "query": "compliance checklist clipboard pen"
+  },
+  "lg-sol-analytics": {
+    "query": "analytics dashboard charts screen"
+  },
+  "lg-mid": {
+    "query": "courthouse interior columns"
+  },
+  "lg-svc-consulting": {
+    "query": "business consultants boardroom meeting"
+  },
+  "lg-svc-app": {
+    "query": "tablet secure app lock screen"
+  },
+  "lg-svc-modern": {
+    "query": "modern office workstation monitor"
+  },
+  "lg-band": {
+    "query": "judge gavel wooden desk"
+  },
+  "lg-sec-firms": {
+    "query": "lawyers meeting law office"
+  },
+  "lg-sec-corporate": {
+    "query": "corporate legal team discussion"
+  },
+  "lg-sec-gov": {
+    "query": "government building columns facade"
+  },
+  "lg-sec-courts": {
+    "query": "courtroom interior benches"
+  },
+  "lg-sec-alsp": {
+    "query": "paralegal working documents office"
+  },
+  "lg-final": {
+    "query": "old law books library shelf"
+  },
+  "rt-hero": {
+    "query": "clothing boutique interior night lights"
+  },
+  "rt-hero-inset": {
+    "query": "shopping bags colorful store"
+  },
+  "rt-intro": {
+    "query": "shopping mall escalators crowd"
+  },
+  "rt-sol-store": {
+    "query": "supermarket aisle shelves"
+  },
+  "rt-sol-cx": {
+    "query": "tablet point of sale payment cafe"
+  },
+  "rt-sol-ecom": {
+    "query": "online shopping credit card laptop"
+  },
+  "rt-sol-security": {
+    "query": "security cameras ceiling"
+  },
+  "rt-sol-demand": {
+    "query": "stockroom tablet inventory boxes"
+  },
+  "rt-tech": {
+    "query": "retail store blurred people modern"
+  },
+  "rt-circle": {
+    "query": "fresh produce grocery display"
+  },
+  "rt-band": {
+    "query": "department store interior clothing racks"
+  },
+  "rt-who-brands": {
+    "query": "woman browsing clothes rack boutique"
+  },
+  "rt-who-stores": {
+    "query": "store employee tablet shelves"
+  },
+  "rt-who-supply": {
+    "query": "distribution warehouse pallets boxes"
+  },
+  "rt-who-shoppers": {
+    "query": "person carrying shopping bags street"
+  },
+  "rt-final": {
+    "query": "shopping street storefronts evening"
+  },
+  "hc-svc-auto": {
+    "query": "robotic surgery operating room"
+  },
+  "sc-hero": {
+    "query": "container port cranes night aerial"
+  },
+  "sc-hero-inset": {
+    "query": "warehouse robot inventory"
+  },
+  "sc-intro": {
+    "query": "warehouse workers walking aisle racks"
+  },
+  "sc-role": {
+    "query": "logistics hub aerial view trucks"
+  },
+  "sc-ch-visibility": {
+    "query": "control room monitors operations"
+  },
+  "sc-ch-forecast": {
+    "query": "analyst charts laptop data"
+  },
+  "sc-ch-supplier": {
+    "query": "shipping containers stacked terminal"
+  },
+  "sc-ch-stock": {
+    "query": "empty shelves stockroom"
+  },
+  "sc-ch-material": {
+    "query": "raw material rolls factory"
+  },
+  "sc-ch-warehouse": {
+    "query": "forklift pallets warehouse aisle"
+  },
+  "sc-ch-returns": {
+    "query": "cardboard boxes conveyor sorting"
+  },
+  "sc-sol-erp": {
+    "query": "laptop business dashboard office desk"
+  },
+  "sc-sol-mrp": {
+    "query": "automated production line factory"
+  },
+  "sc-sol-asset": {
+    "query": "wooden pallets stacked"
+  },
+  "sc-sol-oms": {
+    "query": "parcels packing table shipping"
+  },
+  "sc-sol-wms": {
+    "query": "distribution center shelving aisles"
+  },
+  "sc-sol-docs": {
+    "query": "stack of paper files folders"
+  },
+  "sc-sol-risk": {
+    "query": "calculator financial report review"
+  },
+  "sc-sol-logistics": {
+    "query": "truck highway open road"
+  },
+  "sc-sol-procure": {
+    "query": "contract signing desk documents"
+  },
+  "sc-sol-srm": {
+    "query": "business handshake partners"
+  },
+  "sc-svc-consult": {
+    "query": "team meeting laptops planning"
+  },
+  "sc-svc-custom": {
+    "query": "orange pallet racking warehouse boxes"
+  },
+  "sc-svc-integrate": {
+    "query": "network cables switch"
+  },
+  "sc-svc-legacy": {
+    "query": "developer code laptop screen dark"
+  },
+  "sc-who-directors": {
+    "query": "warehouse manager computer office"
+  },
+  "sc-who-3pl": {
+    "query": "worker high visibility vest scanner"
+  },
+  "sc-who-distributors": {
+    "query": "delivery van unloading crates"
+  },
+  "sc-sec-manufacturing": {
+    "query": "robotic arms manufacturing"
+  },
+  "sc-sec-inventory": {
+    "query": "labelled boxes warehouse shelves"
+  },
+  "sc-sec-transport": {
+    "query": "trucks loading dock"
+  },
+  "sc-sec-warehouse": {
+    "query": "worker checking stock warehouse"
+  },
+  "sc-sec-maritime": {
+    "query": "container ship port cranes"
+  },
+  "sc-sec-cold": {
+    "query": "cold storage refrigerated warehouse"
+  },
+  "sc-circle": {
+    "query": "barcode scanner package"
+  },
+  "sc-band": {
+    "query": "cargo ship ocean aerial"
+  },
+  "sc-final": {
+    "query": "port terminal sunset containers"
+  },
+  "ed-hero": {
+    "query": "university library reading room students"
+  },
+  "ed-hero-inset": {
+    "query": "student smiling with laptop campus"
+  },
+  "ed-intro": {
+    "query": "young woman studying notebook library"
+  },
+  "ed-ch-divide": {
+    "query": "child using laptop rural home"
+  },
+  "ed-ch-training": {
+    "query": "teachers professional development workshop"
+  },
+  "ed-ch-engagement": {
+    "query": "bored student classroom desk"
+  },
+  "ed-ch-personal": {
+    "query": "child learning on tablet at home"
+  },
+  "ed-ch-integration": {
+    "query": "school IT office computers"
+  },
+  "ed-ch-admin": {
+    "query": "teacher grading papers stack"
+  },
+  "ed-svc-ops": {
+    "query": "laptop dashboard analytics desk plant"
+  },
+  "ed-svc-collab": {
+    "query": "online class video call students"
+  },
+  "ed-svc-assess": {
+    "query": "exam answer sheet pencil"
+  },
+  "ed-svc-interactive": {
+    "query": "students virtual reality headset classroom"
+  },
+  "ed-prod-school": {
+    "query": "school administration office staff"
+  },
+  "ed-prod-tutor": {
+    "query": "online tutor headset teaching"
+  },
+  "ed-prod-elearning": {
+    "query": "woman taking online course laptop notes"
+  },
+  "ed-prod-lms": {
+    "query": "university lecture hall students laptops"
+  },
+  "ed-band": {
+    "query": "chalkboard math equations"
+  },
+  "ed-who-admins": {
+    "query": "school principal staff meeting"
+  },
+  "ed-who-teachers": {
+    "query": "teacher whiteboard classroom kids"
+  },
+  "ed-who-students": {
+    "query": "university students group studying"
+  },
+  "ed-who-parents": {
+    "query": "parent helping child homework"
+  },
+  "ed-who-k12": {
+    "query": "elementary school children backpacks"
+  },
+  "ed-who-higher": {
+    "query": "university campus historic building"
+  },
+  "ed-final": {
+    "query": "graduation caps thrown in air"
+  },
+  "ed-final-bg": {
+    "query": "graduates ceremony gowns"
+  },
+  "in-hero": {
+    "query": "insurance agent office desk documents"
+  },
+  "in-hero-inset": {
+    "query": "umbrella rain protection"
+  },
+  "in-intro": {
+    "query": "insurance agent explaining policy client"
+  },
+  "in-promise": {
+    "query": "glass skyscraper looking up blue"
+  },
+  "in-ch-cycle": {
+    "query": "stack of paper files office"
+  },
+  "in-ch-fraud": {
+    "query": "analyst dark room monitors data"
+  },
+  "in-ch-underwriting": {
+    "query": "reviewing documents pen paperwork"
+  },
+  "in-ch-pricing": {
+    "query": "financial charts report table"
+  },
+  "in-ch-policy": {
+    "query": "archive boxes shelves office"
+  },
+  "in-ch-regulatory": {
+    "query": "gavel wooden desk law"
+  },
+  "in-ch-service": {
+    "query": "customer service agent headset"
+  },
+  "in-sol-quote": {
+    "query": "person laptop home couch shopping"
+  },
+  "in-sol-underwriting": {
+    "query": "tablet documents desk business review"
+  },
+  "in-sol-policy": {
+    "query": "team planning sticky notes glass wall"
+  },
+  "in-sol-fnol": {
+    "query": "phone photo car damage accident"
+  },
+  "in-sol-damage": {
+    "query": "roof inspection worker storm damage"
+  },
+  "in-sol-fraud": {
+    "query": "code dark monitor cybersecurity"
+  },
+  "in-sol-recovery": {
+    "query": "signing contract agreement table"
+  },
+  "in-sol-service": {
+    "query": "call center woman headset smiling"
+  },
+  "in-mid-bg": {
+    "query": "glass office building architecture night"
+  },
+  "in-mid-inset": {
+    "query": "modern glass tower sky"
+  },
+  "in-roadmap": {
+    "query": "consultant presenting whiteboard team"
+  },
+  "in-final": {
+    "query": "business handshake deal"
+  },
+  "in-svc-platform": {
+    "query": "product team user journey workshop"
+  },
+  "in-svc-analytics": {
+    "query": "analytics dashboard laptop charts"
+  },
+  "in-svc-integration": {
+    "query": "developer multiple monitors code"
+  },
+  "in-svc-documents": {
+    "query": "robotic arm automation"
+  },
+  "in-circle": {
+    "query": "umbrella protection city"
+  },
+  "in-role-broker": {
+    "query": "businessman glasses portrait office"
+  },
+  "in-role-underwriting": {
+    "query": "businesswoman portrait meeting table"
+  },
+  "in-role-claims": {
+    "query": "inspector hard hat building"
+  },
+  "in-role-actuarial": {
+    "query": "bar chart report keyboard"
+  },
+  "in-role-founder": {
+    "query": "startup founder whiteboard presentation"
+  },
+  "in-role-exec": {
+    "query": "executive boardroom city view"
+  },
+  "in-line-motor": {
+    "query": "hand holding car keys"
+  },
+  "in-line-property": {
+    "query": "house keys new home"
+  },
+  "in-line-life": {
+    "query": "happy family home"
+  },
+  "in-line-health": {
+    "query": "doctor stethoscope hands"
+  },
+  "in-line-commercial": {
+    "query": "warehouse worker walking"
+  },
+  "in-line-specialty": {
+    "query": "container ship ocean aerial"
+  },
+  "hc-ch-silos": {
+    "query": "doctor looking at multiple computer screens hospital"
+  },
+  "hc-set-imaging": {
+    "query": "radiologist reading scan screen"
+  },
+  "in-final-inset": {
+    "query": "hands protecting paper house"
+  },
+  "sc-sol-analytics": {
+    "query": "analytics dashboard monitor charts"
   }
 }

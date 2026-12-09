@@ -43,7 +43,7 @@ export const marketingIntro = {
     "Most marketing teams run on a dozen tools that were never designed to talk to each other. Data sits in silos, reports are rebuilt by hand every Monday and personalisation stops at a first name in an email. We build the connective layer: software shaped around how your team actually plans, launches and measures.",
     "From workflow automation and personalisation engines to real-time analytics and omnichannel orchestration, every system starts with your process and your numbers. We add AI where it removes real effort, and keep people in the loop wherever brand judgement matters.",
   ],
-  media: { photo: "mkt-intro", alt: "A marketing team planning a campaign around a wall of sticky notes" } as MarketingMedia,
+  media: { photo: "mkt-intro", alt: "Colourful sticky notes pinned to a campaign planning board" } as MarketingMedia,
 };
 
 /** Decorative statement band: text wraps the organic SVG shape (technique 5). */
@@ -51,7 +51,7 @@ export const marketingManifesto = {
   eyebrow: "Our point of view",
   statement:
     "Great marketing is still a human craft. AI should take the spreadsheets, the copy-paste and the guesswork off the table, so your team spends its week on ideas, not admin.",
-  media: { photo: "mkt-blob", alt: "" } as MarketingMedia,
+  media: { photo: "mkt-blob", alt: "A person studying a wall covered in yellow sticky notes" } as MarketingMedia,
 };
 
 /** Published research, linked on the page. */
@@ -100,27 +100,27 @@ export const marketingChallenges = {
     {
       title: "Manual reporting and dashboards",
       body: "Analysts lose days exporting CSVs and pasting them into slides. Automated pipelines pull from every source on a schedule and publish dashboards that are always current, with plain-language summaries written for leadership.",
-      media: { photo: "mkt-ch-reporting", alt: "A spreadsheet report open on a laptop" } as MarketingMedia,
+      media: { photo: "mkt-ch-reporting", alt: "Hands typing on a laptop with a data spreadsheet open" } as MarketingMedia,
     },
     {
       title: "Personalisation that doesn't scale",
       body: "Hand-built segments go stale within weeks. Models that score intent and predict the next best message keep every audience fresh, and adapt offers on site, in email and in ads without a new brief each time.",
-      media: { photo: "mkt-ch-personalise", alt: "A person shopping online on a smartphone" } as MarketingMedia,
+      media: { photo: "mkt-ch-personalise", alt: "A woman shopping on her phone with a card in hand" } as MarketingMedia,
     },
     {
       title: "Content production bottlenecks",
       body: "Every channel wants more variants, sizes and languages than the team can produce. Generative workflows draft copy and assets inside your brand rules, route them for approval and publish the winners.",
-      media: { photo: "mkt-ch-content", alt: "A content creator filming with a camera in a studio" } as MarketingMedia,
+      media: { photo: "mkt-ch-content", alt: "A camera, monitor and microphone set up for recording" } as MarketingMedia,
     },
     {
       title: "Patchy performance tracking",
       body: "Broken UTMs, missing events and ad-blocked pixels leave holes in the data. We implement server-side tracking, event validation and anomaly alerts, so you find out about a broken funnel in minutes, not at month end.",
-      media: { photo: "mkt-ch-tracking", alt: "Printed performance graphs on a desk" } as MarketingMedia,
+      media: { photo: "mkt-ch-tracking", alt: "A person holding printed performance charts over a laptop" } as MarketingMedia,
     },
     {
       title: "Slow time to insight",
       body: "By the time the report lands, the campaign is over. Natural-language analytics let anyone on the team ask a question of live data and get a chart and an answer back in seconds.",
-      media: { photo: "mkt-ch-insights", alt: "A team reviewing data on a screen in a meeting" } as MarketingMedia,
+      media: { photo: "mkt-ch-insights", alt: "Two colleagues discussing ideas at a whiteboard" } as MarketingMedia,
     },
     {
       title: "Blunt email segmentation",
@@ -140,7 +140,7 @@ export const marketingSolutions = {
     {
       title: "Marketing automation platforms",
       body: "Unify campaign workflows that today span five tools into one orchestrated system: triggers, journeys, approvals and launches that run on time without manual hand-offs.",
-      media: { photo: "mkt-sol-automation", alt: "A marketer building an automated workflow on a laptop" } as MarketingMedia,
+      media: { photo: "mkt-sol-automation", alt: "A person working on a laptop at a desk" } as MarketingMedia,
     },
     {
       title: "Marketing analytics and attribution",
@@ -150,17 +150,17 @@ export const marketingSolutions = {
     {
       title: "Programmatic and bid optimisation",
       body: "Bidding and budget engines that rebalance spend across channels in near real time, guided by your margin targets rather than a platform's defaults.",
-      media: { photo: "mkt-sol-bidding", alt: "Digital advertising screens lit up in a city at night" } as MarketingMedia,
+      media: { photo: "mkt-sol-bidding", alt: "Digital billboards lit up in Times Square at night" } as MarketingMedia,
     },
     {
       title: "Email and lifecycle marketing",
       body: "Behaviour-driven journeys, predictive send times and AI-assisted copy that keep every message relevant from welcome series to win-back.",
-      media: { photo: "mkt-sol-email", alt: "A newsletter layout being designed on a laptop" } as MarketingMedia,
+      media: { photo: "mkt-sol-email", alt: "A laptop on a dark desk beside a lamp and a coffee cup" } as MarketingMedia,
     },
     {
       title: "Social media management",
       body: "Plan, publish and measure across every network from one place, with AI that drafts posts, suggests timing and flags conversations worth joining.",
-      media: { photo: "mkt-sol-social", alt: "Social media apps on a smartphone home screen" } as MarketingMedia,
+      media: { photo: "mkt-sol-social", alt: "Instagram and other social apps on a smartphone screen" } as MarketingMedia,
     },
     {
       title: "Generative content studios",
@@ -170,7 +170,7 @@ export const marketingSolutions = {
     {
       title: "Marketing CRM and customer data",
       body: "A single customer view that merges web, app, email and sales data, with lead scoring and segments your whole team can trust.",
-      media: { photo: "mkt-sol-crm", alt: "A customer team working at their desks" } as MarketingMedia,
+      media: { photo: "mkt-sol-crm", alt: "Customer team members wearing headsets in a bright office" } as MarketingMedia,
     },
     {
       title: "Conversational and voice assistants",
@@ -185,7 +185,7 @@ export const marketingSolutions = {
     {
       title: "Agency operations software",
       body: "Client workspaces, approvals, resourcing and billing tied to campaign performance, so agencies see profit per client, not just hours logged.",
-      media: { photo: "mkt-sol-agency", alt: "A creative agency team brainstorming together" } as MarketingMedia,
+      media: { photo: "mkt-sol-agency", alt: "A team planning with sticky notes on a table" } as MarketingMedia,
     },
   ],
 };
@@ -199,27 +199,27 @@ export const marketingEngagement = {
     {
       title: "Strategy and discovery",
       body: "We map your funnel, your data sources and the hours your team loses every week, then rank the opportunities by impact and effort.",
-      media: { photo: "mkt-eng-strategy", alt: "A strategy workshop wall covered in sticky notes" } as MarketingMedia,
+      media: { photo: "mkt-eng-strategy", alt: "People writing on yellow sticky notes in a workshop" } as MarketingMedia,
     },
     {
       title: "Product design and build",
       body: "Designers and engineers ship a working first version in weeks, tested with your marketers rather than presented to them.",
-      media: { photo: "mkt-eng-build", alt: "A developer writing code across several monitors" } as MarketingMedia,
+      media: { photo: "mkt-eng-build", alt: "Lines of code on a dark screen" } as MarketingMedia,
     },
     {
       title: "Martech integration",
       body: "We connect your CRM, CDP, ad platforms, analytics and CMS through clean APIs and webhooks, so data moves once and stays consistent.",
-      media: { photo: "mkt-eng-integrate", alt: "Network cables connected to a patch panel" } as MarketingMedia,
+      media: { photo: "mkt-eng-integrate", alt: "Network cables plugged into a patch panel" } as MarketingMedia,
     },
     {
       title: "Data and model engineering",
       body: "Pipelines, warehouses and models for scoring, forecasting and generation, with evaluations and guardrails that keep outputs on brand.",
-      media: { photo: "mkt-eng-data", alt: "A data visualisation on a dark screen" } as MarketingMedia,
+      media: { photo: "mkt-eng-data", alt: "A monitoring dashboard with live metrics" } as MarketingMedia,
     },
     {
       title: "Launch, measure and scale",
       body: "We release in stages, measure against the metric we agreed up front and keep improving the system as your campaigns grow.",
-      media: { photo: "mkt-eng-scale", alt: "A rocket launching into a night sky" } as MarketingMedia,
+      media: { photo: "mkt-eng-scale", alt: "A long-exposure rocket launch arcing over water at night" } as MarketingMedia,
     },
   ],
 };
@@ -231,17 +231,17 @@ export const marketingStakeholders = {
     {
       title: "Digital and advertising agencies",
       body: "Run more clients on the same team with automated reporting, creative variants and margin-aware media buying.",
-      media: { photo: "mkt-who-agency", alt: "An advertising agency team working in their office" } as MarketingMedia,
+      media: { photo: "mkt-who-agency", alt: "Two people working at monitors in a creative studio" } as MarketingMedia,
     },
     {
       title: "CRM and lifecycle managers",
       body: "Segments, journeys and lead scores that update themselves, so every customer gets the right next message.",
-      media: { photo: "mkt-who-crm", alt: "A professional working on a laptop and phone" } as MarketingMedia,
+      media: { photo: "mkt-who-crm", alt: "A man in a suit smiling while working on a laptop" } as MarketingMedia,
     },
     {
       title: "Product marketing managers",
       body: "Launch faster with market research, positioning drafts and sales enablement content generated from your own sources.",
-      media: { photo: "mkt-who-pmm", alt: "A product manager presenting to a startup team" } as MarketingMedia,
+      media: { photo: "mkt-who-pmm", alt: "A speaker presenting a product on stage at a conference" } as MarketingMedia,
     },
   ],
 };
@@ -254,32 +254,32 @@ export const marketingSectors = {
     {
       title: "Social media marketing",
       body: "Publishing calendars, AI caption drafts, social listening and engagement analytics across every network.",
-      media: { photo: "mkt-sec-social", alt: "A social media manager filming with a phone and ring light" } as MarketingMedia,
+      media: { photo: "mkt-sec-social", alt: "A phone on a tripod surrounded by ring lights" } as MarketingMedia,
     },
     {
       title: "Influencer marketing",
       body: "Creator discovery, fit scoring, contract tracking and campaign ROI in one workspace.",
-      media: { photo: "mkt-sec-influencer", alt: "An influencer recording a video" } as MarketingMedia,
+      media: { photo: "mkt-sec-influencer", alt: "Two ring lights on stands beside a window" } as MarketingMedia,
     },
     {
       title: "Email marketing",
       body: "Predictive segments, send-time optimisation and generated variants tested automatically.",
-      media: { photo: "mkt-sec-email", alt: "A person typing on a laptop at home" } as MarketingMedia,
+      media: { photo: "mkt-sec-email", alt: "Hands typing on a laptop" } as MarketingMedia,
     },
     {
       title: "Content marketing",
       body: "Briefs, outlines and drafts grounded in your research, with editorial review built in.",
-      media: { photo: "mkt-sec-content", alt: "A writer with a notebook, coffee and laptop" } as MarketingMedia,
+      media: { photo: "mkt-sec-content", alt: "A laptop, a mug, a notepad and a phone on a wooden desk" } as MarketingMedia,
     },
     {
       title: "SEO and AI search",
       body: "Technical audits, content gap analysis and visibility tracking for search engines and AI answer engines.",
-      media: { photo: "mkt-sec-seo", alt: "A search page open on a laptop" } as MarketingMedia,
+      media: { photo: "mkt-sec-seo", alt: "A search engine home page on a computer screen" } as MarketingMedia,
     },
     {
       title: "Performance and paid media",
       body: "Cross-channel budget pacing, creative testing and anomaly alerts for every ad account.",
-      media: { photo: "mkt-sec-ppc", alt: "Advertising analytics on a monitor" } as MarketingMedia,
+      media: { photo: "mkt-sec-ppc", alt: "Performance analytics graphs on a laptop screen" } as MarketingMedia,
     },
   ],
 };

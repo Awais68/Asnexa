@@ -55,7 +55,7 @@ function Rig() {
   });
 
   return (
-    <group ref={group} position={wide ? [4.4, 0.2, 0] : [0, 0.4, -2]} scale={wide ? 1 : 0.8}>
+    <group ref={group} position={wide ? [5.6, -0.9, -1.5] : [0, 0.4, -2]} scale={wide ? 0.95 : 0.8}>
       <Funnel />
       <Orbits />
       <Core />
@@ -89,7 +89,10 @@ function Funnel() {
   useEffect(() => () => geo.dispose(), [geo]);
 
   useFrame(({ clock }) => {
-    const pos = geo.attributes.position as THREE.BufferAttribute;
+    const pts = points.current;
+    if (!pts) return;
+    // Read the geometry through the ref: it is mutated every frame.
+    const pos = pts.geometry.attributes.position as THREE.BufferAttribute;
     const arr = pos.array as Float32Array;
     const time = clock.elapsedTime;
     for (let i = 0; i < COUNT; i++) {
@@ -102,7 +105,7 @@ function Funnel() {
       arr[i * 3 + 2] = Math.sin(ang) * r;
     }
     pos.needsUpdate = true;
-    if (points.current) points.current.rotation.y = time * 0.04;
+    pts.rotation.y = time * 0.04;
   });
 
   return (
@@ -258,12 +261,14 @@ function Core() {
         <icosahedronGeometry args={[0.78, 1]} />
         <meshBasicMaterial color={CYAN} wireframe transparent opacity={0.35} />
       </mesh>
-      {[pingA, pingB].map((r, i) => (
-        <mesh key={i} ref={r} rotation={[Math.PI / 2.3, 0, 0]}>
-          <ringGeometry args={[0.6, 0.64, 64]} />
-          <meshBasicMaterial color={PINK} transparent opacity={0} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
-        </mesh>
-      ))}
+      <mesh ref={pingA} rotation={[Math.PI / 2.3, 0, 0]}>
+        <ringGeometry args={[0.6, 0.64, 64]} />
+        <meshBasicMaterial color={PINK} transparent opacity={0} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+      </mesh>
+      <mesh ref={pingB} rotation={[Math.PI / 2.3, 0, 0]}>
+        <ringGeometry args={[0.6, 0.64, 64]} />
+        <meshBasicMaterial color={PINK} transparent opacity={0} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+      </mesh>
     </group>
   );
 }

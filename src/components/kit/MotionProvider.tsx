@@ -184,7 +184,7 @@ export function MotionProvider({
             const p = Math.min(1, (t - t0) / 1800);
             // power2.out, matching the old tween.
             const eased = 1 - (1 - p) * (1 - p);
-            n.textContent = `${prefix}${Math.round(end * eased)}${suffix}`;
+            n.textContent = `${prefix}${Math.round(end * eased).toLocaleString("en-US")}${suffix}`;
             if (p < 1) frames.push(requestAnimationFrame(tick));
           };
           frames.push(requestAnimationFrame(tick));

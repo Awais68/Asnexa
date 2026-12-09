@@ -30,7 +30,7 @@ import {
  * for the nav, footer and the `data-pf` token scope, while Asnexa pages render
  * their own Header and Footer and must not be wrapped.
  *
- * The bespoke routes — /services/enterprise-ai, /services/ai-voice-agents,
+ * The bespoke routes — /services/enterprise-ai, /services/ai-voice-agents, /services/rag-chatbots,
  * /services/ai-agent-development, /services/generative-ai-development — are
  * real files and take precedence over this one. Each catalogue's slug list
  * already excludes its own.

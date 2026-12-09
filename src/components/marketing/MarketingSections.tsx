@@ -29,7 +29,7 @@ function Highlight({ title, highlight, className }: { title: string; highlight: 
 
 export function MarketingIntro() {
   return (
-    <section aria-labelledby="mkt-intro" className={`relative bg-surface py-24 sm:py-32 ${m.wave}`}>
+    <section aria-labelledby="mkt-intro" className={`relative overflow-x-clip bg-surface py-24 sm:py-32 ${m.wave}`}>
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div>
           <SectionHeader
@@ -80,13 +80,13 @@ export function MarketingSolutions() {
         />
         <ol data-stagger className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {marketingSolutions.items.map((it, i) => {
-            const wide = i < 2;
+            const wide = i < 2 || i >= 8;
             return (
               <li
                 key={it.title}
                 data-stagger-item
                 data-glass
-                className={`lglass glass-distort group relative flex flex-col overflow-hidden rounded-glass ${wide ? "lg:col-span-3" : "lg:col-span-2"} ${i === 9 ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                className={`lglass glass-distort group relative flex flex-col overflow-hidden rounded-glass ${wide ? "lg:col-span-3" : "lg:col-span-2"}`}
               >
                 <div className={`relative overflow-hidden ${wide ? "aspect-[16/8]" : "aspect-[16/10]"}`}>
                   <MediaImage

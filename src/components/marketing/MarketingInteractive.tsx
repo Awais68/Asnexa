@@ -171,16 +171,18 @@ export function MarketingManifesto({ image }: { image: ReactNode }) {
       <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 size-[28rem] rounded-full bg-[#ff5fa2]/20 blur-[120px]" />
       <div className="mx-auto max-w-6xl px-5 sm:px-10">
         <div className={m.blob} aria-hidden="true">
-          <div data-mf="photo" className="absolute inset-0">
-            {image}
+          <div className="absolute inset-0 overflow-hidden">
+            <div data-mf="photo" className="absolute inset-0">
+              {image}
+            </div>
           </div>
           <div className="mkt-blob-cover" />
           <svg className="mkt-blob-ring" viewBox="0 0 100 100" preserveAspectRatio="none">
             <path data-mf="ring" d={BLOB_PATH} fill="none" stroke={PINK} strokeWidth="2" vectorEffect="non-scaling-stroke" />
           </svg>
         </div>
-        <p className="font-mono text-eyebrow uppercase text-[#ff9cc6]">{marketingManifesto.eyebrow}</p>
-        <p data-mf="text" className="mt-5 font-display text-3xl font-medium leading-[1.2] tracking-[-0.02em] sm:text-4xl lg:text-[2.75rem]">
+        <p className="relative z-[1] font-mono text-eyebrow uppercase text-[#ff9cc6]">{marketingManifesto.eyebrow}</p>
+        <p data-mf="text" className="relative z-[1] mt-5 font-display text-3xl font-medium leading-[1.2] tracking-[-0.02em] sm:text-4xl lg:text-[2.75rem]">
           {phrases.map((p, i) => (
             <span key={i} data-mf="line">
               {p}{" "}

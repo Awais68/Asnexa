@@ -1,0 +1,165 @@
+/*
+ * Retail page shapes. Clip-path and shape-outside appear ONLY on the hero and
+ * decorative bands, never on body copy (problem cards, solutions, FAQ). Each
+ * one switches on only at the breakpoint where it has room; below that the
+ * element hides or falls back to a plain block, so small screens get ordinary,
+ * readable text.
+ */
+
+/* ── 5. Organic SVG: external SVG for shape-outside, inline SVG clipPath for
+      clip-path, same path, so the hero lead wraps the blob's exact outline. */
+.rt-blob {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .rt-blob {
+    display: block;
+    position: relative;
+    float: right;
+    width: 15rem;
+    height: 16.25rem;
+    margin: 0 0 0.5rem 0;
+    shape-outside: url("/industries/retail/basket-blob.svg");
+    shape-image-threshold: 0.5;
+    shape-margin: 1.1rem;
+    clip-path: url("#rt-blob-clip");
+    background: linear-gradient(140deg, #ff7aa2, #b9a4ff);
+  }
+  /* The photo sits inside the gradient fill, clipped by the same path, so the
+     fill reads as a rim that follows the outline the text wraps. */
+  .rt-blob-inner {
+    position: absolute;
+    inset: 4px;
+    clip-path: url("#rt-blob-clip");
+    overflow: hidden;
+  }
+}
+
+/* ── 1. Circle float: shape-outside: circle(50%) on a decorative band ───── */
+.rt-circle {
+  display: none;
+}
+@media (min-width: 900px) {
+  .rt-circle {
+    display: block;
+    position: relative;
+    float: left;
+    width: 200px;
+    height: 200px;
+    margin-right: 0.5rem;
+    shape-outside: circle(50%);
+    shape-margin: 10px;
+    clip-path: circle(50%);
+    overflow: hidden;
+  }
+}
+@media (min-width: 1200px) {
+  .rt-circle {
+    width: 15rem;
+    height: 15rem;
+  }
+}
+
+/* ── 3. Inverted clip-path: the frame is the rectangle minus a shopping-bag
+      silhouette, so the photo shows only through the bag and the copy sits
+      inside it. Below 900px the cut-out is a plain inset rectangle. ────── */
+.rt-invert-frame {
+  --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 4% 6%, 96% 6%, 96% 94%, 4% 94%, 4% 6%);
+  position: absolute;
+  inset: 0;
+  background: #0b0716;
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .rt-invert-frame {
+    --cut: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      6% 24%, 22% 24%, 27% 9%, 45% 9%, 50% 24%, 66% 24%, 70% 90%, 2% 90%, 6% 24%
+    );
+  }
+}
+.rt-invert-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 900px) {
+  .rt-invert-edge {
+    display: block;
+  }
+}
+
+/* ── 2. Polygon float with matching shape-outside + clip-path: a price tag
+      floated right, so the closing statement wraps its pointed edge. ───── */
+.rt-tag {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .rt-tag {
+    --tag: polygon(0 50%, 34% 0, 100% 0, 100% 100%, 34% 100%);
+    display: block;
+    position: relative;
+    float: right;
+    width: 11rem;
+    height: 9rem;
+    margin-left: 0.5rem;
+    shape-outside: var(--tag);
+    shape-margin: 1.25rem;
+    clip-path: var(--tag);
+    background:
+      radial-gradient(circle at 30% 50%, #0b0716 0 0.55rem, transparent 0.6rem),
+      linear-gradient(135deg, #ff7aa2, #ffb3c9 60%, #b9a4ff);
+  }
+}
+
+/* ── Decorative frames (no text wrap) ───────────────────────────────────── */
+.rt-arrow-frame {
+  clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 5% 50%);
+}
+.rt-arrow-frame-flip {
+  clip-path: polygon(10% 0, 100% 0, 95% 50%, 100% 100%, 10% 100%, 0 50%);
+}
+.rt-notch {
+  clip-path: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%);
+}
+.rt-ticket {
+  clip-path: polygon(0 0, 100% 0, 100% calc(50% - 0.7rem), calc(100% - 0.7rem) 50%, 100% calc(50% + 0.7rem), 100% 100%, 0 100%, 0 calc(50% + 0.7rem), 0.7rem 50%, 0 calc(50% - 0.7rem));
+}
+/* A receipt's torn top edge between a dark band and the next section. */
+.rt-zigzag {
+  --z: 1.6rem;
+  clip-path: polygon(
+    0 var(--z), 5% 0, 10% var(--z), 15% 0, 20% var(--z), 25% 0, 30% var(--z), 35% 0, 40% var(--z), 45% 0, 50% var(--z),
+    55% 0, 60% var(--z), 65% 0, 70% var(--z), 75% 0, 80% var(--z), 85% 0, 90% var(--z), 95% 0, 100% var(--z), 100% 100%, 0 100%
+  );
+  margin-top: calc(var(--z) * -1);
+  padding-top: calc(var(--z) + 6rem);
+}
+
+/* A barcode-scanner sweep across a photo. Decorative, off with reduced motion. */
+.rt-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgb(255 122 162 / 0.28) 85%, rgb(255 122 162 / 0.9) 100%);
+  animation: rt-scan 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  pointer-events: none;
+}
+@keyframes rt-scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(340%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rt-scan {
+    animation: none;
+    display: none;
+  }
+}

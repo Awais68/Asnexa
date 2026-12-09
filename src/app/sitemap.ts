@@ -60,6 +60,9 @@ const entries: Entry[] = [
   },
   ...pfServiceSlugs.map((slug) => ({ path: `/services/${slug}`, sources: PF_SERVICE })),
   ...asnexaServiceSlugs.map((slug) => ({ path: `/services/${slug}`, sources: ASNEXA_SERVICE })),
+  // Bespoke industry page with no entry in the industries list.
+  { path: "/industries/marketing", sources: ["src/app/industries/marketing", "src/content/pages/marketing.ts"] },
+  { path: "/industries/supply-chain", sources: ["src/app/industries/supply-chain", "src/content/pages/supply-chain.ts"] },
   ...industries.map((i) => ({
     path: `/industries/${i.slug}`,
     sources: ["src/app/industries/[slug]", "src/content/industries.ts"],

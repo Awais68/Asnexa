@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { marketingHero } from "@/content/pages/marketing";
@@ -58,7 +58,8 @@ export function MarketingHero() {
         <div className="ent-grid absolute inset-0 opacity-50" />
         <div className="absolute -left-40 top-1/3 size-[34rem] rounded-full bg-[#ff5fa2]/15 blur-[140px]" />
       </div>
-      <div className="absolute inset-0 -z-10">
+      {/* The orbit sits beside the copy, so it only mounts where there is room. */}
+      <div className="absolute inset-0 -z-10 hidden lg:block">
         <MarketingOrbit />
       </div>
 
@@ -74,12 +75,14 @@ export function MarketingHero() {
 
           <h1 id="mkt-hero-title" className="mt-6 max-w-3xl font-display text-[2.4rem] font-medium leading-[1.05] tracking-[-0.025em] sm:text-6xl">
             {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <span data-mh="word" className={`inline-block ${i >= accentFrom ? "bg-gradient-to-r from-[#ff5fa2] to-[#3fe0ff] bg-clip-text text-transparent" : ""}`}>
-                  {w}
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span data-mh="word" className={`inline-block ${i >= accentFrom ? "bg-gradient-to-r from-[#ff5fa2] to-[#3fe0ff] bg-clip-text text-transparent" : ""}`}>
+                    {w}
+                  </span>
                 </span>
                 {i < words.length - 1 && " "}
-              </span>
+              </Fragment>
             ))}
           </h1>
 

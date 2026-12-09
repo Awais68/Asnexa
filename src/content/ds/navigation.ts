@@ -97,6 +97,7 @@ export const menus: SiteMenu[] = [
         links: [
           { label: "Manufacturing", href: "/industries/manufacturing" },
           { label: "Transportation & Logistics", href: "/industries/transportation" },
+          { label: "Supply Chain", href: "/industries/supply-chain", ready: true },
           { label: "Construction", href: "/industries/construction" },
           { label: "Retail & E-commerce", href: "/industries/retail" },
           { label: "Fashion", href: "/industries/fashion", ready: true },
@@ -107,8 +108,9 @@ export const menus: SiteMenu[] = [
         links: [
           { label: "Real Estate", href: "/industries/real-estate" },
           { label: "Hospitality", href: "/industries/hospitality" },
-          { label: "Education", href: "/industries/education" },
+          { label: "Education", href: "/industries/education", ready: true },
           { label: "Professional Services", href: "/industries/professional-services" },
+          { label: "Marketing & Advertising", href: "/industries/marketing", ready: true },
         ],
       },
     ],

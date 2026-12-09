@@ -1,0 +1,140 @@
+/*
+ * Real estate page shapes. Clip-path and shape-outside appear ONLY on the
+ * hero and decorative bands, never on body copy (build areas, products, FAQ).
+ * Each switches on only at the breakpoint where it has room; below that the
+ * element hides or falls back to a plain block, so small screens get
+ * ordinary, readable text.
+ */
+
+/* ── 5. Organic SVG: external SVG for shape-outside, inline SVG clipPath for
+      clip-path, same path, so the hero lead wraps the blob's exact outline. */
+.re-blob {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .re-blob {
+    display: block;
+    position: relative;
+    float: right;
+    width: 15rem;
+    height: 16.25rem;
+    margin: 0 0 0.5rem 0;
+    shape-outside: url("/industries/real-estate/estate-blob.svg");
+    shape-image-threshold: 0.5;
+    shape-margin: 1.1rem;
+    clip-path: url("#re-blob-clip");
+    background: #ff9e7a;
+  }
+  /* The photo sits inside the copper fill, clipped by the same path, so the
+     fill reads as a rim that follows the outline the text wraps. */
+  .re-blob-inner {
+    position: absolute;
+    inset: 4px;
+    clip-path: url("#re-blob-clip");
+    overflow: hidden;
+  }
+}
+
+/* ── 1. Circle float: shape-outside: circle(50%) on the voice band ──────── */
+.re-circle {
+  display: none;
+}
+@media (min-width: 900px) {
+  .re-circle {
+    display: block;
+    position: relative;
+    float: right;
+    width: 200px;
+    height: 200px;
+    margin-left: 0.5rem;
+    shape-outside: circle(50%);
+    shape-margin: 10px;
+    clip-path: circle(50%);
+    overflow: hidden;
+  }
+}
+@media (min-width: 1200px) {
+  .re-circle {
+    width: 15rem;
+    height: 15rem;
+  }
+}
+
+/* ── 3. Inverted clip-path: the frame is the rectangle minus a house, so the
+      photo shows only through the house and the copy sits inside it. ───── */
+.re-invert-frame {
+  --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 4% 5%, 96% 5%, 96% 95%, 4% 95%, 4% 5%);
+  position: absolute;
+  inset: 0;
+  background: #070b14;
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+.re-invert-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 900px) {
+  .re-invert-frame {
+    --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 4% 34%, 34% 8%, 64% 34%, 64% 92%, 4% 92%, 4% 34%);
+  }
+  .re-invert-edge {
+    display: block;
+  }
+}
+
+/* ── 2. Polygon float with matching shape-outside + clip-path: a gabled
+      house the closing statement wraps (final CTA, lg screens only). ───── */
+.re-gable {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .re-gable {
+    --gable: polygon(50% 0, 100% 42%, 100% 100%, 0 100%, 0 42%);
+    display: block;
+    position: relative;
+    float: left;
+    width: 10rem;
+    height: 11.5rem;
+    margin-right: 0.5rem;
+    shape-outside: var(--gable);
+    shape-margin: 1rem;
+    clip-path: var(--gable);
+    background: linear-gradient(160deg, #ffc4a8, #ff9e7a 55%, #d9694a);
+  }
+}
+
+/* ── Decorative frames (no text wrap) ───────────────────────────────────── */
+.re-house {
+  clip-path: polygon(0 14%, 50% 0, 100% 14%, 100% 100%, 0 100%);
+}
+.re-notch {
+  clip-path: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%);
+}
+.re-plot {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.6rem), calc(100% - 1.6rem) 100%, 0 100%);
+}
+.re-seam-top {
+  clip-path: polygon(0 0, 100% 2.5rem, 100% 100%, 0 100%);
+  /* Pulled up under the previous section; the section keeps its own padding. */
+  margin-top: -2.5rem;
+}
+
+/* A surveyor's dashed line that runs along rules and dividers. */
+.re-survey {
+  background-image: repeating-linear-gradient(90deg, #ff9e7a 0 10px, transparent 10px 20px);
+  background-size: 20px 2px;
+  animation: re-survey 1.4s linear infinite;
+}
+@keyframes re-survey {
+  to {
+    background-position: 20px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .re-survey {
+    animation: none;
+  }
+}

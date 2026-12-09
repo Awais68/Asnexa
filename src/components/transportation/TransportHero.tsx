@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ArrowRight, Route } from "lucide-react";
 import { transportHero } from "@/content/pages/transportation";
@@ -84,13 +84,17 @@ export function TransportHero({ background, inset }: { background: ReactNode; in
             id="transport-hero-title"
             className="mt-6 max-w-3xl font-display text-[2.4rem] font-medium leading-[1.05] tracking-[-0.025em] sm:text-6xl"
           >
+            {/* The space sits between the clipping spans: inside an inline-block
+                a trailing space collapses and the words run together. */}
             {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <span data-th="word" className={`inline-block ${i >= accentFrom ? "text-accent" : ""}`}>
-                  {w}
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span data-th="word" className={`inline-block ${i >= accentFrom ? "text-accent" : ""}`}>
+                    {w}
+                  </span>
                 </span>
                 {i < words.length - 1 && " "}
-              </span>
+              </Fragment>
             ))}
           </h1>
 
