@@ -5,8 +5,10 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 /**
- * Dotted globe with a few connection arcs and travelling pulses behind the
- * footer. Decorative only: ~2.4k points + 9 lines, no textures, no post FX.
+ * Footer backdrop: a rolling field of dots across the whole footer, with the
+ * dotted globe (connection arcs, travelling pulses) on the right. Decorative
+ * only: ~4.3k + 2.4k points and 9 lines, all moved in the vertex shader, no
+ * textures, no post FX.
  */
 export default function FooterScene({ running, onReady }: { running: boolean; onReady: () => void }) {
   return (
@@ -19,6 +21,7 @@ export default function FooterScene({ running, onReady }: { running: boolean; on
       style={{ position: "absolute", inset: 0 }}
       onCreated={() => requestAnimationFrame(onReady)}
     >
+      <DotWave running={running} />
       <Globe running={running} />
     </Canvas>
   );
@@ -67,8 +70,7 @@ const arcFragment = /* glsl */ `
     float pulse = d >= 0.0 ? exp(-d * 9.0) : 0.0;
     float base = 0.12;
     float a = (base + pulse * 0.9) * mix(0.15, 1.0, smoothstep(-0.3, 0.6, vFacing));
-    vec3 col = mix(vec3(0.72, 0.64, 1.0), vec3(1.0), pulse);
-    gl_FragColor = vec4(col, a);
+    gl_FragColor = vec4(0.80, 0.74, 1.0, a);
   }
 `;
 
@@ -167,7 +169,7 @@ function Globe({ running }: { running: boolean }) {
   });
 
   return (
-    <group position={[5.4, -1.6, -1]} rotation={[0.35, -1.9, 0.12]} scale={0.9}>
+    <group position={[7.1, -1.3, -1]} rotation={[0.35, -1.9, 0.12]} scale={0.95}>
       <group ref={group}>
         <points geometry={points}>
           <shaderMaterial
@@ -192,5 +194,89 @@ function Globe({ running }: { running: boolean }) {
         ))}
       </group>
     </group>
+  );
+}
+
+/* ── Dot wave ──────────────────────────────────────────────────────────── */
+
+const WAVE_COLS = 170;
+const WAVE_ROWS = 46;
+
+const waveVertex = /* glsl */ `
+  uniform float uTime;
+  uniform float uPixel;
+  attribute float aSeed;
+  varying float vAlpha;
+  void main() {
+    vec3 p = position;
+    // Two crossing swells plus a slow ripple from the centre: reads as a
+    // sea of points rolling under the footer.
+    float swell = sin(p.x * 0.42 + uTime * 0.9) * 0.32
+                + cos(p.z * 0.75 + uTime * 0.65) * 0.26
+                + sin(length(p.xz) * 0.55 - uTime * 1.2) * 0.14;
+    p.y += swell;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    // Crests glow, troughs dim; far rows (the top of the footer) dim a
+    // little but stay visible, so the field fills the whole footer.
+    float depth = mix(0.5, 1.0, smoothstep(-15.0, 1.5, p.z));
+    vAlpha = (0.3 + smoothstep(-0.4, 0.6, swell) * 0.55) * depth
+           * (0.75 + 0.25 * sin(uTime * 2.0 + aSeed * 6.2831));
+    gl_PointSize = uPixel * (10.0 / -mv.z);
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+const waveFragment = /* glsl */ `
+  varying float vAlpha;
+  void main() {
+    vec2 c = gl_PointCoord - 0.5;
+    float d = dot(c, c);
+    if (d > 0.25) discard;
+    float soft = 1.0 - smoothstep(0.12, 0.25, d);
+    gl_FragColor = vec4(0.72, 0.80, 1.0, vAlpha * soft);
+  }
+`;
+
+function DotWave({ running }: { running: boolean }) {
+  const geometry = useMemo(() => {
+    const pos = new Float32Array(WAVE_COLS * WAVE_ROWS * 3);
+    const seed = new Float32Array(WAVE_COLS * WAVE_ROWS);
+    let k = 0;
+    for (let r = 0; r < WAVE_ROWS; r++) {
+      for (let c = 0; c < WAVE_COLS; c++) {
+        pos[k * 3] = (c / (WAVE_COLS - 1) - 0.5) * 52; // x: -26..26 (wide footers)
+        pos[k * 3 + 1] = 0;
+        pos[k * 3 + 2] = -15 + (r / (WAVE_ROWS - 1)) * 16; // z: -15..1
+        // Deterministic per-dot phase (render must stay pure).
+        const h = Math.sin(k * 12.9898) * 43758.5453;
+        seed[k] = h - Math.floor(h);
+        k++;
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
+    return g;
+  }, []);
+  const material = useRef<THREE.ShaderMaterial>(null);
+  const uniforms = useMemo(() => ({ uTime: { value: 0 }, uPixel: { value: 3.6 } }), []);
+
+  useFrame((_, delta) => {
+    if (!running || !material.current) return;
+    material.current.uniforms.uTime.value += Math.min(delta, 0.05);
+  });
+
+  return (
+    // Tilted ~52° toward the camera: the far rows rise to the top edge, so the
+    // dots cover the footer's full height instead of a band along the bottom.
+    <points geometry={geometry} position={[0, -3.1, 0]} rotation={[0.9, 0, 0]}>
+      <shaderMaterial
+        ref={material}
+        vertexShader={waveVertex}
+        fragmentShader={waveFragment}
+        uniforms={uniforms}
+        transparent
+        depthWrite={false}
+      />
+    </points>
   );
 }

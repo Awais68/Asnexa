@@ -14,19 +14,19 @@ export function Shelf({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28 border-t border-white/10 py-14">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28 border-t border-line py-14">
       <div className="shell">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id={`${id}-h`} className="font-display text-d3 font-medium text-cream">
+          <h2 id={`${id}-h`} className="font-display text-d3 font-medium text-text">
             {title}
           </h2>
           {usage && (
-            <code className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-xs text-cyan-soft">
+            <code className="rounded-full border border-line-strong bg-raise px-3 py-1 font-mono text-xs text-accent-soft">
               {usage}
             </code>
           )}
         </div>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-cream-3">{blurb}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-faint">{blurb}</p>
         <div className="mt-8">{children}</div>
       </div>
     </section>
@@ -47,8 +47,8 @@ export function Slot({
 }) {
   return (
     <div className={full ? "" : "mb-8"}>
-      <p className="font-mono text-eyebrow uppercase text-cream-3">{label}</p>
-      {note && <p className="mt-1 max-w-xl text-xs text-cream-3/80">{note}</p>}
+      <p className="font-mono text-eyebrow uppercase text-faint">{label}</p>
+      {note && <p className="mt-1 max-w-xl text-xs text-faint/80">{note}</p>}
       <div className="mt-4">{children}</div>
     </div>
   );
@@ -73,34 +73,34 @@ export function Frame({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28 border-t border-white/10 pt-14">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28 border-t border-line pt-14">
       <div className="shell">
         <div className="flex items-start gap-5">
           <span
             aria-hidden="true"
-            className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(100deg,var(--color-cyan),var(--color-iris))] font-display text-2xl font-semibold text-navy"
+            className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent-2 font-display text-2xl font-semibold text-on-accent"
           >
             {letter}
           </span>
           <div>
-            <h2 id={`${id}-h`} className="font-display text-d3 font-medium text-cream">
+            <h2 id={`${id}-h`} className="font-display text-d3 font-medium text-text">
               Archetype {letter} — {name}
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-cream-3">{summary}</p>
-            <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-cream-3">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-faint">{summary}</p>
+            <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-faint">
               <div className="flex gap-2">
-                <dt className="font-mono uppercase tracking-[0.14em] text-cyan">Clip-path</dt>
+                <dt className="font-mono uppercase tracking-[0.14em] text-accent">Clip-path</dt>
                 <dd>{techniques.length ? techniques.map((t) => `technique ${t}`).join(" + ") : "none — the 3D scene is the artwork"}</dd>
               </div>
               <div className="flex gap-2">
-                <dt className="font-mono uppercase tracking-[0.14em] text-cyan">Best for</dt>
+                <dt className="font-mono uppercase tracking-[0.14em] text-accent">Best for</dt>
                 <dd>{bestFor}</dd>
               </div>
             </dl>
           </div>
         </div>
       </div>
-      <div className="mt-10 border-y border-dashed border-white/15">{children}</div>
+      <div className="mt-10 border-y border-dashed border-line-strong">{children}</div>
     </section>
   );
 }

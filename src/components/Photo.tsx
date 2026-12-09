@@ -43,24 +43,3 @@ export function Photo({
     />
   );
 }
-
-/** Unsplash attribution, required by the API guidelines. */
-export function PhotoCredit({ photo, className = "" }: { photo: PhotoRecord; className?: string }) {
-  return (
-    <span className={className}>
-      Photo by{" "}
-      <a href={photo.authorUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
-        {photo.author}
-      </a>{" "}
-      on{" "}
-      <a
-        href="https://unsplash.com/?utm_source=asnexa_website&utm_medium=referral"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline-offset-2 hover:underline"
-      >
-        Unsplash
-      </a>
-    </span>
-  );
-}

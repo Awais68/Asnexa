@@ -127,3 +127,62 @@ export type IconKey =
   | "workflow";
 
 export type IconMap = Record<IconKey, LucideIcon>;
+
+/* ────────────────────────────────────────────────────────────────────────────
+   Phase-one page types. Added as the first six kit pages landed; each one
+   encodes the honesty rule that the page it serves kept getting wrong.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+/**
+ * A testimonial. `status` is required and has no default, so a quote cannot be
+ * added without saying whether it is real: `"placeholder"` renders a visible
+ * "example wording" label on the card itself, not just in a page comment.
+ */
+export interface Testimonial {
+  quote: string;
+  /** Role and sector only — never an invented person's name. */
+  attribution: string;
+  status: "placeholder" | "approved";
+}
+
+/**
+ * One case snapshot. `basis` is required: it says where the numbers come from,
+ * which for an illustrative scenario means saying that out loud.
+ */
+export interface CaseSnapshot {
+  index: string;
+  sector: string;
+  title: string;
+  challenge: string;
+  approach: string;
+  /** Outcome measures. Each still carries its own `note`. */
+  measures: Stat[];
+  /** e.g. "Illustrative scenario — not a delivered client engagement." */
+  basis: string;
+  stack: string[];
+  image?: ImageSlot;
+}
+
+/**
+ * An insight article. `status` drives whether the card is a link at all, so a
+ * planned piece can be listed without linking into a 404.
+ */
+export interface Article {
+  slug: string;
+  title: string;
+  dek: string;
+  topic: string;
+  minutes: number;
+  status: "published" | "drafting";
+  image?: ImageSlot;
+}
+
+/** An open role. `status` behaves like Article's: no link until it is live. */
+export interface Role {
+  title: string;
+  team: string;
+  location: string;
+  commitment: string;
+  summary: string;
+  status: "open" | "pipeline";
+}

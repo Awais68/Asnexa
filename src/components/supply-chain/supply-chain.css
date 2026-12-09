@@ -1,0 +1,176 @@
+/*
+ * Supply-chain page shapes. Clip-path and shape-outside appear ONLY on the
+ * hero and decorative display bands, never on body copy (solution cards,
+ * services, FAQ). Each switches on only at the breakpoint where it has room;
+ * below that the element hides, so small screens get plain, readable text.
+ */
+.sc-page {
+  --sc: #5ef2c0;
+  --sc-deep: #0b3d33;
+  --sc-ink: #04211b;
+  --sc-night: #050b14;
+}
+
+/* ── 2. Polygon float: a hexagonal "crate" whose shape-outside and clip-path
+      use the same polygon, so the hero lead wraps its exact outline. ───── */
+.sc-crate {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .sc-crate {
+    --hex: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    display: block;
+    position: relative;
+    float: right;
+    width: 15rem;
+    height: 13rem;
+    margin-left: 0.25rem;
+    shape-outside: var(--hex);
+    shape-margin: 1.1rem;
+    clip-path: var(--hex);
+    background: var(--sc);
+  }
+  .sc-crate-inner {
+    position: absolute;
+    inset: 4px 5px;
+    clip-path: var(--hex);
+    overflow: hidden;
+  }
+}
+
+/* ── 5. Organic SVG: shape-outside reads the external SVG; the overlay uses
+      an inline clipPath with the INVERTED path (rectangle minus blob), so it
+      paints the band colour everywhere except the blob and the photo shows
+      only through the organic shape. ─────────────────────────────────────── */
+.sc-blob {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .sc-blob {
+    display: block;
+    position: relative;
+    float: left;
+    width: 13rem;
+    height: 13rem;
+    margin-right: 0.5rem;
+    shape-outside: url("/industries/supply-chain/network-blob.svg");
+    shape-image-threshold: 0.5;
+    shape-margin: 1.25rem;
+    /* Positioned floats paint above inline text; the inverted overlay fills
+       the box's corners, so keep it behind the wrapped copy (the section is
+       an isolated stacking context, so this stays above its background). */
+    z-index: -1;
+  }
+  .sc-blob > [data-blob="invert"] {
+    position: absolute;
+    inset: -1px;
+    clip-path: url("#sc-blob-invert");
+    background: #07121f;
+  }
+}
+
+/* ── 1. Circle float: shape-outside: circle(50%) on the benefits band. ──── */
+.sc-circle {
+  display: none;
+}
+@media (min-width: 900px) {
+  .sc-circle {
+    display: block;
+    position: relative;
+    float: right;
+    width: 200px;
+    height: 200px;
+    margin-left: 0.5rem;
+    shape-outside: circle(50%);
+    shape-margin: 10px;
+    clip-path: circle(50%);
+    overflow: hidden;
+  }
+}
+
+/* ── 3. Inverted clip-path: the frame is the rectangle minus a chevron, so
+      the photo shows only through the arrow and the copy sits inside it. ── */
+.sc-cut {
+  --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 4% 5%, 96% 5%, 96% 95%, 4% 95%, 4% 5%);
+  position: absolute;
+  inset: 0;
+  background: var(--sc-night);
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .sc-cut {
+    --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 3% 12%, 70% 12%, 82% 50%, 70% 88%, 3% 88%, 12% 50%, 3% 12%);
+  }
+}
+.sc-cut-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 900px) {
+  .sc-cut-edge {
+    display: block;
+  }
+}
+
+/* ── 4. Two polygon floats (left and right) whose slanted edges make a
+      funnel, so the closing statement fills the space between them like
+      shape-inside. Plain centred text below lg. ──────────────────────────── */
+.sc-funnel-l,
+.sc-funnel-r {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .sc-funnel-l,
+  .sc-funnel-r {
+    display: block;
+    width: 34%;
+    height: 15rem;
+    shape-margin: 0.75rem;
+    background: linear-gradient(180deg, rgb(94 242 192 / 0.22), rgb(94 242 192 / 0));
+  }
+  .sc-funnel-l {
+    --f: polygon(0 0, 8% 0, 100% 100%, 0 100%);
+    float: left;
+    shape-outside: var(--f);
+    clip-path: var(--f);
+  }
+  .sc-funnel-r {
+    --f: polygon(92% 0, 100% 0, 100% 100%, 0 100%);
+    float: right;
+    shape-outside: var(--f);
+    clip-path: var(--f);
+  }
+}
+
+/* ── Decorative frames (no text wrap) ───────────────────────────────────── */
+.sc-tag {
+  clip-path: polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 1.6rem 100%, 0 calc(100% - 1.6rem));
+}
+.sc-notch {
+  clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 1.25rem, 100% 100%, 0 100%);
+}
+.sc-seam {
+  clip-path: polygon(0 0, 50% 2.5rem, 100% 0, 100% 100%, 0 100%);
+  margin-top: -2.5rem;
+  padding-top: 2.5rem;
+}
+
+/* A conveyor belt: dashes that roll along a line. */
+.sc-conveyor {
+  background-image: repeating-linear-gradient(90deg, var(--sc) 0 10px, transparent 10px 22px);
+  background-size: 22px 2px;
+  animation: sc-roll 1.2s linear infinite;
+}
+@keyframes sc-roll {
+  to {
+    background-position: 22px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-conveyor {
+    animation: none;
+  }
+}

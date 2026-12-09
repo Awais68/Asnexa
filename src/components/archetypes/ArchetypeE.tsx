@@ -1,14 +1,15 @@
 import { KitImage } from "@/components/kit/KitImage";
-import { SplitText } from "@/components/kit/SplitText";
 import { Button } from "@/components/kit/Button";
 import type { ArchetypeEProps } from "./types";
+import { HeroSection } from "./HeroShell";
 
 /**
- * Archetype E — editorial / magazine hero.
+ * Archetype E — shared carousel hero + editorial reading column.
  *
- * A measure-constrained reading column: oversized serif headline, drop-cap
- * opening, an organic floated figure and a pull-quote squeezed from both
- * sides. The widest the prose ever gets is ~68 characters.
+ * The hero is the site-wide HeroSection, cropped to E's tall editorial box.
+ * Below it, a measure-constrained reading column: drop-cap opening, an organic
+ * floated figure and a pull-quote squeezed from both sides. The widest the
+ * prose ever gets is ~68 characters.
  *
  * Clip-path techniques 4 and 5:
  *   4  two opposing floats (`.shape-quote-l` / `.shape-quote-r`) with
@@ -30,31 +31,17 @@ export function ArchetypeE({
 }: ArchetypeEProps & { idPrefix?: string; headingAs?: "h1" | "h2" }) {
   const hid = `${idPrefix}hero-h`;
   return (
-    <article aria-labelledby={hid} className="relative isolate overflow-hidden pb-20 pt-16 sm:pt-24">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="navy-aurora absolute inset-0 opacity-70" />
-        <div className="navy-noise absolute inset-0 opacity-40" />
-      </div>
+    <>
+      <HeroSection hero={hero} shape="editorial" headingId={hid} headingAs={Heading} />
 
-      <header className="shell">
-        <p data-hero-in className="font-mono text-eyebrow font-medium uppercase text-cyan-soft">
-          {hero.eyebrow}
-        </p>
-        <Heading
-          id={hid}
-          data-hero-in
-          data-split
-          className="mt-6 max-w-5xl font-display text-d1 font-medium text-balance text-cream"
-        >
-          <SplitText lines={hero.titleLines} />
-          {hero.accentLine && (
-            <span className="split-line">
-              <span className="accent-text">{hero.accentLine}</span>
-            </span>
-          )}
-        </Heading>
-        <div aria-hidden="true" className="accent-rule mt-10" />
-      </header>
+      <article aria-labelledby={hid} className="relative isolate overflow-hidden pb-20 pt-16 sm:pt-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="field-noise absolute inset-0 opacity-40" />
+        </div>
+
+        <div className="shell">
+          <div aria-hidden="true" className="accent-rule" />
+        </div>
 
       <div className="shell mt-12">
         <div className="flow-root">
@@ -66,7 +53,7 @@ export function ArchetypeE({
             </figure>
           )}
 
-          <p data-reveal className="max-w-[62ch] text-xl leading-relaxed text-cream">
+          <p data-reveal className="max-w-[62ch] text-xl leading-relaxed text-text">
             <span className="float-left mr-3 mt-1 font-display text-[4.5rem] font-semibold leading-[0.72] accent-text">
               {hero.lead.charAt(0)}
             </span>
@@ -74,7 +61,7 @@ export function ArchetypeE({
           </p>
 
           {body.map((para, i) => (
-            <p key={i} data-reveal className="mt-6 max-w-[68ch] leading-relaxed text-cream-2">
+            <p key={i} data-reveal className="mt-6 max-w-[68ch] leading-relaxed text-muted">
               {para}
             </p>
           ))}
@@ -87,9 +74,9 @@ export function ArchetypeE({
             <div aria-hidden="true" className="shape-quote-l lglass" />
             <div aria-hidden="true" className="shape-quote-r lglass" />
             <blockquote data-reveal className="text-center">
-              <p className="mx-auto font-display text-d3 font-medium text-balance text-cream">“{quote.text}”</p>
+              <p className="mx-auto font-display text-d3 font-medium text-balance text-text">“{quote.text}”</p>
               {quote.attribution && (
-                <footer className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-cream-3">
+                <footer className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-faint">
                   {quote.attribution}
                 </footer>
               )}
@@ -108,6 +95,7 @@ export function ArchetypeE({
           </Button>
         )}
       </div>
-    </article>
+      </article>
+    </>
   );
 }

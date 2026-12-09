@@ -32,7 +32,7 @@ export function Marquee({
           <li
             key={`${item}-${i}`}
             aria-hidden={i >= items.length || undefined}
-            className="flex items-center whitespace-nowrap font-display text-xl font-medium text-cream-2"
+            className="flex items-center whitespace-nowrap font-display text-xl font-medium text-muted"
           >
             {render ? render(item) : item}
           </li>

@@ -36,7 +36,7 @@ export function GlassCard({
   const materials = {
     glass: "lglass",
     thin: "lglass-thin",
-    solid: "border border-white/10 bg-navy-3",
+    solid: "border border-line bg-panel",
     bare: "",
   } as const;
 

@@ -20,12 +20,12 @@ export function Solutions({ photo }: { photo: PhotoRecord | null }) {
     <section id="solutions" aria-labelledby="ent-solutions" className="relative overflow-hidden bg-[var(--navy-2)] py-20 sm:py-28">
       <div aria-hidden="true" className="ent-grid absolute inset-0 opacity-60" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div data-reveal className="mx-auto max-w-3xl text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-lilac">What we do</p>
+        <div data-reveal className="max-w-5xl">
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-soft">What we do</p>
           <h2 id="ent-solutions" className="mt-3 font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl">
-            Enterprise AI <em className="text-lilac">service lines</em>
+            Enterprise AI <em className="text-accent-soft">service lines</em>
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-white/75">
+          <p className="mt-5 text-lg leading-relaxed text-muted">
             End-to-end, around one goal: measurable business value. Each line solves a specific operational problem, and
             most programmes combine several.
           </p>
@@ -52,23 +52,23 @@ export function Solutions({ photo }: { photo: PhotoRecord | null }) {
                       alt="Team members pointing at notes on a wall during a strategy workshop"
                       className="transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--navy-2)]/70 to-transparent" />
+                    <div className="absolute inset-0 bg-scrim" />
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-7">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.06] text-lilac transition-colors group-hover:bg-lilac group-hover:text-ink">
+                    <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-line bg-raise-2 text-accent-soft transition-colors group-hover:bg-accent-2 group-hover:text-on-accent">
                       <Ico aria-hidden="true" className="size-5" />
                     </span>
-                    <span className="font-mono text-xs text-white/60">
+                    <span className="font-mono text-xs text-faint">
                       {String(i + 1).padStart(2, "0")} / {total}
                     </span>
                   </div>
                   <h3 className="mt-6 font-display text-2xl font-medium leading-tight">{s.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-white/72">{s.body}</p>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{s.body}</p>
                   <ul className="mt-5 flex flex-wrap gap-2" aria-label="Includes">
                     {s.tags.map((t) => (
-                      <li key={t} className="rounded-full border border-white/12 px-3 py-1 text-xs text-white/75">
+                      <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
                         {t}
                       </li>
                     ))}

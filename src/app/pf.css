@@ -1,0 +1,947 @@
+/* ============================================================
+   Portfolio design system, scoped.
+   ------------------------------------------------------------
+   Every token below is confined to the [data-pf] subtree, which
+   <PfShell> puts around each page ported from the portfolio. The
+   Asnexa home page keeps the --bg / --text / [data-theme] system
+   declared in globals.css and is untouched by this file.
+
+   Generated from portfolio/src/app/globals.css. Edit here.
+   ============================================================ */
+
+/* [data-pf-widgets] carries the same tokens for the floating chat / WhatsApp
+   launchers, which the root layout mounts on EVERY route. It is a separate
+   attribute on purpose: `html:has([data-pf])` below paints the portfolio page
+   canvas, and that must stay off the Asnexa-themed pages. */
+[data-pf],
+[data-pf-widgets] {
+  /* ---- Design tokens : Awais Niaz portfolio ---- */
+  --color-bg: #0b0d14;
+  --color-bg-soft: #10131c;
+  --color-surface: #161a25;
+  --color-surface-hover: #1c2130;
+  --color-border: #272c3a;
+  --color-border-soft: #1b1f2b;
+
+  --color-text: #f3f3f1;
+  --color-text-muted: #9aa0aa;
+  --color-text-faint: #858a92;
+
+  /* Signal violet — primary accent (replaces original's accent) */
+  --color-accent: #7c6cff;
+  --color-accent-soft: #7c6cff1a;
+  --color-accent-hover: #9284ff;
+
+  /* Blue — secondary accent, used sparingly on tags/highlights */
+  --color-accent-2: #4a90ff;
+  --color-accent-2-soft: #4a90ff1a;
+
+  --color-online: #3ddc97;
+
+  /* Status colours for the admin panel (errors, saved ticks) */
+  --color-danger: #ff6b6b;
+  --color-success: #3ddc97;
+
+  /* Amber highlight — used on ratings, gates, headline gradients */
+  --color-highlight: #ffb454;
+
+  /* Foreground that sits on top of a filled accent surface. White, on a
+     fill a step deeper than the text accent: near-black type on the violet
+     read as "black text" and disappeared on the dark canvas. 4.85:1. */
+  --color-on-accent: #ffffff;
+  --color-accent-fill: #6a58f5;
+  --color-accent-fill-hover: #5b48ec;
+
+  /* Contrast band: a section that steps away from --color-bg */
+  --color-band: #08090d;
+
+  /* Hairline used as an inset top highlight on raised tiles */
+  --color-hairline: rgba(255, 255, 255, 0.08);
+
+  --shadow-card: 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+  --shadow-inset-depth: inset 0 -4px 8px -2px rgba(0, 0, 0, 0.5);
+  --shadow-nav: 0 10px 30px -18px rgba(0, 0, 0, 0.9);
+
+  /* Intensity multipliers for the decorative washes; the light theme dials
+     them down so the aurora reads as tint rather than stain. */
+  --aurora-1: 30%;
+  --aurora-2: 26%;
+  --aurora-3: 18%;
+  --aurora-4: 14%;
+  --dot-opacity: 0.45;
+
+  /* Families come from next/font (src/app/fonts.ts), set on <html>. */
+  --font-display: var(--font-serif-display), ui-serif, Georgia, serif;
+  --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
+  /* Same family as the Asnexa deck's mono, so it reuses --font-jetbrains
+     rather than downloading a second identical JetBrains Mono file. */
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* ---- Light theme : toggled by next-themes (class="light" on <html>) ----
+   Not an inversion of the dark theme. The dark deck is near-black with light
+   borders; the light deck is warm paper with slightly darker, still-flat
+   surfaces, so the border-based separation survives the flip. Accent is
+   deepened until it clears 4.5:1 on paper — the violet at its dark-theme
+   lightness washes out on white. */
+.light [data-pf],
+.light [data-pf-widgets] {
+  --color-bg: #fbfbf9;
+  --color-bg-soft: #f3f3f0;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f4f4f1;
+  --color-border: #dcdcd5;
+  --color-border-soft: #e9e9e3;
+
+  --color-text: #14161a;
+  --color-text-muted: #575d68;
+  --color-text-faint: #676c75; /* was #757b85 (3.73–4.26:1), now 4.62–5.28:1 */
+
+  /* Deepened so accent-on-paper stays legible as body-adjacent text */
+  --color-accent: #5a49e6;
+  --color-accent-soft: #5a49e614;
+  --color-accent-hover: #4a3ad1;
+
+  --color-accent-2: #2165dc; /* was #2f6fe0 (4.11–4.70:1), now 4.64–5.30:1 */
+  --color-accent-2-soft: #2f6fe014;
+
+  --color-online: #0c7a4d; /* was #0f9d63 (3.05–3.49:1), now 4.70–5.38:1 */
+
+  --color-danger: #ba2d29; /* was #c9302c; ≥4.66:1 incl. on the red-500/10 error tint */
+  --color-success: #0c7a4d;
+  --color-highlight: #995e08; /* was #b8710a (3.40–3.89:1), now 4.64–5.30:1 */
+
+  /* White text on the filled violet, not near-black — near-black on this
+     accent only reaches ~3.4:1. */
+  --color-on-accent: #ffffff;
+  --color-accent-fill: #5a49e6;
+  --color-accent-fill-hover: #4a3ad1;
+
+  --color-band: #f0f0eb;
+
+  --color-hairline: rgba(255, 255, 255, 0.9);
+
+  --shadow-card: 0 8px 20px -12px rgba(24, 26, 32, 0.28);
+  --shadow-inset-depth: inset 0 -3px 8px -4px rgba(24, 26, 32, 0.16);
+  --shadow-nav: 0 10px 30px -20px rgba(24, 26, 32, 0.45);
+
+  --aurora-1: 14%;
+  --aurora-2: 12%;
+  --aurora-3: 10%;
+  --aurora-4: 9%;
+  --dot-opacity: 0.7;
+}
+
+@theme inline {
+  /* Extra-small phones (320–359px), where the two fixed launchers would
+     otherwise span most of the viewport and cover in-page controls. */
+  --breakpoint-xs: 360px;
+
+  /* Only the names this design system owns outright.
+     ------------------------------------------------------------
+     globals.css already registers `bg`, `surface`, `text`, `accent`,
+     `accent-2`, `accent-soft`, `on-accent` and `danger` against the Asnexa
+     palette, and its @theme inline is processed after this file, so it wins.
+     Re-declaring them here produced utilities that silently resolved to the
+     *other* theme's colour — `bg-surface` on a ported page would have picked
+     up the Asnexa surface.
+
+     The portfolio components address colour through `var(--color-*)`
+     arbitrary values (`bg-[var(--color-surface)]`), which read the scoped
+     block above and are correct in both themes, so nothing needs those
+     utilities. The names left below are unique to this file and safe. */
+  --color-bg-soft: var(--color-bg-soft);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-border: var(--color-border);
+  --color-border-soft: var(--color-border-soft);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-faint: var(--color-text-faint);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-2-soft: var(--color-accent-2-soft);
+  --color-online: var(--color-online);
+  --color-success: var(--color-success);
+  --color-highlight: var(--color-highlight);
+  --color-band: var(--color-band);
+}
+
+
+[data-pf] *,
+[data-pf] *::before,
+[data-pf] *::after {
+  border-color: var(--color-border);
+}
+
+/* Anything targeted by a hash clears the fixed nav instead of hiding under it. */
+[data-pf] :target,
+[data-pf] section[id],
+[data-pf] [id][data-anchor] {
+  scroll-margin-top: 8rem;
+}
+
+[data-pf],
+[data-pf-widgets] {
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+/* ---------- Page canvas ----------
+   A slow four-point colour mesh plus a fine grain, fixed to the viewport.
+   Keeps the dark theme from reading as flat black without letting the violet
+   creep past its share of the screen. */
+html:has([data-pf]) body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(48% 42% at 14% -4%, color-mix(in srgb, var(--color-accent) 26%, transparent) 0%, transparent 62%),
+    radial-gradient(44% 38% at 88% 6%, color-mix(in srgb, var(--color-accent-2) 22%, transparent) 0%, transparent 62%),
+    radial-gradient(46% 40% at 78% 92%, color-mix(in srgb, var(--color-online) 13%, transparent) 0%, transparent 66%),
+    radial-gradient(38% 34% at 4% 78%, color-mix(in srgb, var(--color-highlight) 11%, transparent) 0%, transparent 66%);
+  filter: blur(60px) saturate(115%);
+  animation: canvas-drift 34s ease-in-out infinite alternate;
+}
+
+/* Grain: kills the banding the big soft gradients would otherwise show. */
+html:has([data-pf]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+.light:has([data-pf]) body::before {
+  filter: blur(70px) saturate(105%);
+  opacity: 0.55;
+}
+.light:has([data-pf]) body::after {
+  opacity: 0.03;
+}
+
+@keyframes canvas-drift {
+  0%   { transform: translate3d(-2%, -1%, 0) scale(1.02); }
+  100% { transform: translate3d(2%, 2%, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-pf]) body::before { animation: none; }
+}
+
+[data-pf] ::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* subtle dot-grid texture used behind the hero / section signatures */
+.bg-dot-grid {
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Marquee (tech stack strip) ---------- */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* Existing single-row marquee (tech-strip) */
+.animate-marquee {
+  animation: marquee-left 38s linear infinite;
+}
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Skills-section dual-row marquees */
+.skills-marquee-left {
+  animation: marquee-left 48s linear infinite;
+}
+.skills-marquee-right {
+  animation: marquee-right 40s linear infinite;
+}
+.skills-row:hover .skills-marquee-left,
+.skills-row:hover .skills-marquee-right {
+  animation-play-state: paused;
+}
+
+/* ---------- Dialog fade-in ---------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Headline keyword highlight ----------
+   Single accent colour. No gradient or multi-colour text: the design
+   system treats gradient text as an anti-reference. */
+.gradient-text,
+.rainbow-text {
+  color: var(--color-accent);
+}
+
+/* ---------- Case-study spine flowing through dot colors ---------- */
+@keyframes spine-flow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+.spine-flow {
+  background-image: linear-gradient(
+    180deg,
+    #7c6cff,
+    #38bdf8,
+    #f472b6,
+    #fb923c,
+    #34d399,
+    #facc15,
+    #7c6cff
+  );
+  background-size: 100% 300%;
+  animation: spine-flow 10s linear infinite;
+  opacity: 0.8;
+}
+
+/* ---------- Pulsing ring on timeline dots ---------- */
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+  70% { box-shadow: 0 0 0 8px transparent; }
+}
+.pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* ---------- Blinking status dot ---------- */
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-online); opacity: 1; }
+  70% { box-shadow: 0 0 0 6px transparent; opacity: 0.6; }
+}
+.status-dot {
+  animation: pulse-dot 2s ease-out infinite;
+}
+
+/* ---------- Radix accordion (FAQ) ---------- */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+/* ---------- Scrollbar (kept minimal / dark) ---------- */
+[data-pf] ::-webkit-scrollbar { height: 8px; width: 8px; }
+[data-pf] ::-webkit-scrollbar-track { background: var(--color-bg); }
+[data-pf] ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 8px; }
+
+
+/* ---------- AI assistant reply bubbles (Markdown from /api/chat) ---------- */
+.assistant-bubble > :first-child { margin-top: 0; }
+.assistant-bubble > :last-child { margin-bottom: 0; }
+.assistant-bubble p { margin: 0 0 0.5rem; }
+.assistant-bubble strong { color: var(--color-text); font-weight: 600; }
+.assistant-bubble a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.assistant-bubble ul,
+.assistant-bubble ol { margin: 0 0 0.5rem; padding-left: 1.1rem; }
+.assistant-bubble ul { list-style: disc; }
+.assistant-bubble ol { list-style: decimal; }
+.assistant-bubble li { margin-bottom: 0.2rem; }
+.assistant-bubble code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+.assistant-bubble pre {
+  margin: 0 0 0.5rem;
+  padding: 0.5rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+.assistant-bubble pre code { padding: 0; background: none; }
+.assistant-bubble h1,
+.assistant-bubble h2,
+.assistant-bubble h3,
+.assistant-bubble h4 {
+  margin: 0.6rem 0 0.35rem;
+  font-family: var(--font-display, inherit);
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ---------- Consistent, visible keyboard focus ---------- */
+[data-pf] :where(a, button, [role="button"], summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pf], [data-pf] *, [data-pf] *::before, [data-pf] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Range sliders (ROI calculator) ---------- */
+.range-accent {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--range-accent) 0%,
+    var(--range-accent) var(--range-pct),
+    var(--color-border) var(--range-pct),
+    var(--color-border) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.range-accent::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 2px solid var(--range-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--range-accent) 18%, transparent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.range-accent::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--range-accent) 24%, transparent);
+}
+.range-accent::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 2px solid var(--range-accent);
+  cursor: pointer;
+}
+.range-accent::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+/* ---------- Pointer-tracked spotlight on project cards ----------
+   Two layers: a soft accent wash behind the card content (z-0, so the
+   positioned children still paint over it) and a 1px border ring that
+   follows the cursor (z-2, masked to the edge only). Both are driven by
+   the --mx / --my custom properties written on pointermove. */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 14%, transparent),
+    transparent 68%
+  );
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    var(--color-accent),
+    transparent 62%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:focus-within::before {
+  opacity: 1;
+}
+.spotlight-card:hover::after,
+.spotlight-card:focus-within::after {
+  opacity: 1;
+}
+
+/* ---------- Footer wordmark: outlined name that fills on scroll ---------- */
+.wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-border);
+  /* Firefox has no -webkit-text-stroke fallback worth faking — it simply
+     renders the outline layer invisible and the accent fill carries it. */
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .wordmark-outline {
+    color: var(--color-border-soft);
+  }
+}
+
+/* ---------- Aurora canvas (Digital FTE + Skills pages) ----------
+   A slow-drifting multi-colour wash used as a page-level backdrop.
+   Kept behind content at low alpha so the violet accent still reads
+   as signal rather than decoration. */
+@keyframes aurora-drift {
+  0%   { transform: translate3d(-4%, -2%, 0) scale(1.05); }
+  50%  { transform: translate3d(4%, 3%, 0) scale(1.14); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(1.05); }
+}
+
+.bg-aurora {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-bg);
+}
+.bg-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -2;
+  background-image:
+    radial-gradient(38% 42% at 18% 12%, color-mix(in srgb, var(--color-accent) var(--aurora-1), transparent) 0%, transparent 68%),
+    radial-gradient(34% 38% at 82% 8%, color-mix(in srgb, var(--color-accent-2) var(--aurora-2), transparent) 0%, transparent 66%),
+    radial-gradient(40% 44% at 68% 88%, color-mix(in srgb, var(--color-online) var(--aurora-3), transparent) 0%, transparent 70%),
+    radial-gradient(30% 34% at 8% 78%, color-mix(in srgb, var(--color-highlight) var(--aurora-4), transparent) 0%, transparent 68%);
+  filter: blur(20px);
+  animation: aurora-drift 26s ease-in-out infinite;
+}
+.bg-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: var(--dot-opacity);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+}
+
+/* Softer variant for mid-page sections that still want colour under them. */
+.bg-aurora-soft::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: -2;
+  background-image:
+    radial-gradient(34% 40% at 12% 20%, color-mix(in srgb, var(--color-accent) var(--aurora-3), transparent) 0%, transparent 70%),
+    radial-gradient(32% 36% at 88% 78%, color-mix(in srgb, var(--color-accent-2) var(--aurora-4), transparent) 0%, transparent 70%);
+  filter: blur(28px);
+  animation: aurora-drift 34s ease-in-out infinite reverse;
+}
+.bg-aurora-soft {
+  position: relative;
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-aurora::before,
+  .bg-aurora-soft::before {
+    animation: none;
+  }
+}
+
+/* ---------- Skills hero ----------
+   The ground under <SkillsBackdrop>. The canvas draws the moving stack graph;
+   everything here is the deck it sits on: a slow-scrolling engineering grid,
+   two accent blooms, and a scan line that sweeps the section every 9s. The
+   accent never covers more than a corner, so the mesh stays the loudest thing
+   in the frame. */
+.skills-hero {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-bg);
+}
+
+/* Grid + blooms. */
+.skills-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-border) 85%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-border) 85%, transparent) 1px, transparent 1px),
+    radial-gradient(46% 50% at 12% 8%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 66%),
+    radial-gradient(40% 46% at 90% 4%, color-mix(in srgb, var(--color-accent-2) 15%, transparent) 0%, transparent 68%);
+  background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100%;
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 8%, #000 30%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 8%, #000 30%, transparent 82%);
+  animation: skills-grid-drift 24s linear infinite;
+}
+
+/* Scan sweep. Thin, low-opacity, and only one — a repeating bar reads as a
+   loading state rather than as a live system. */
+.skills-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 22%;
+  z-index: -15;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-accent) 9%, transparent) 55%,
+    color-mix(in srgb, var(--color-accent) 16%, transparent) 78%,
+    transparent 100%
+  );
+  animation: skills-scan 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes skills-grid-drift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 64px -64px, 64px -64px, 0 0, 0 0; }
+}
+
+@keyframes skills-scan {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  12%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { transform: translateY(460%); opacity: 0; }
+}
+
+.light .skills-hero::before { opacity: 0.7; }
+.light .skills-hero::after { opacity: 0.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-hero::before { animation: none; }
+  .skills-hero::after { display: none; }
+}
+
+/* ---------- Hover glow used on the Digital FTE / Skills cards ----------
+   A cheap, markup-agnostic lift: the accent bleeds out of the card edge on
+   hover instead of the border simply changing colour. */
+.card-glow {
+  transition: border-color 0.3s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+.card-glow:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 18%, transparent),
+    0 18px 40px -24px color-mix(in srgb, var(--color-accent) 70%, transparent);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-glow:hover { transform: none; }
+}
+
+/* ---------- Nav shell ----------
+   The bar floats over page content, so it needs the page ground at partial
+   alpha rather than a fixed dark. color-mix against --color-bg means the same
+   rule works in both themes. */
+.nav-surface {
+  /* No backdrop-filter: blurring whatever scrolls under a fixed bar
+     re-composites every frame. A denser fill keeps text legible instead. */
+  background-color: color-mix(in srgb, var(--color-bg) 72%, transparent);
+}
+.nav-surface[data-scrolled="true"] {
+  background-color: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  box-shadow: var(--shadow-nav);
+}
+.pf-nav-panel {
+  background-color: var(--color-bg);
+}
+
+/* ---------- Skills marquee tiles ----------
+   Was a stack of rgba(255,255,255,…) washes, which vanish on paper. Mixing
+   against --color-text instead keeps the same weight in both themes. */
+.skill-tile {
+  border-color: var(--color-border);
+  background-color: color-mix(in srgb, var(--color-text) 3%, transparent);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.skill-tile:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 7%, transparent);
+}
+.skill-tile-icon {
+  background-color: color-mix(in srgb, var(--color-text) 5%, transparent);
+}
+
+/* ---------- Brand-tinted icon tiles (skills grid) ----------
+   One hue in, both the wash and the glyph out. On paper the glyph is pulled
+   toward the ink colour so amber/teal/sky clear legibility without changing
+   hue; the dark theme keeps the raw brand value. */
+.tint-tile {
+  background-color: color-mix(in srgb, var(--tint) 15%, transparent);
+}
+.tint-glyph {
+  color: var(--tint);
+}
+.light .tint-tile {
+  background-color: color-mix(in srgb, var(--tint) 13%, var(--color-surface));
+}
+.light .tint-glyph {
+  color: color-mix(in srgb, var(--tint) 72%, #0e1116);
+}
+
+/* Keyboard focus outline for the admin lead-management controls. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Hero entrance. Pure CSS so the hero copy is painted by the server HTML and
+   animates from first paint, instead of sitting at opacity 0 until React
+   hydrates (which pushed LCP past hydration). Timings and curves mirror the
+   framer-motion props this replaced: opacity eases out (framer's WAAPI
+   default), transforms ease in-out (framer's tween default). */
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+@keyframes hero-rise {
+  from { transform: translateY(var(--hero-y, 20px)); }
+}
+@keyframes hero-pop {
+  from { transform: scale(0.9); }
+}
+.hero-in,
+.hero-in-fade,
+.hero-in-pop {
+  --hero-d: 0s;
+  --hero-t: 0.7s;
+}
+.hero-in {
+  animation:
+    hero-fade var(--hero-t) cubic-bezier(0, 0, 0.58, 1) var(--hero-d) both,
+    hero-rise var(--hero-t) cubic-bezier(0.42, 0, 0.58, 1) var(--hero-d) both;
+}
+.hero-in-fade {
+  animation: hero-fade var(--hero-t) cubic-bezier(0, 0, 0.58, 1) var(--hero-d) both;
+}
+.hero-in-pop {
+  animation:
+    hero-fade var(--hero-t) cubic-bezier(0, 0, 0.58, 1) var(--hero-d) both,
+    hero-pop var(--hero-t) cubic-bezier(0.42, 0, 0.58, 1) var(--hero-d) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-in-fade,
+  .hero-in-pop {
+    animation: none;
+  }
+}
+
+/* ---------- Footer dotted globe: packets riding their orbits ---------- */
+@keyframes globe-orbit {
+  to { transform: rotate(360deg); }
+}
+.globe-orbit {
+  animation: globe-orbit 24s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-orbit { animation: none; }
+}
+
+/* ============================================================
+   Clip-path kit
+   ------------------------------------------------------------
+   Diagonal cuts shared by the services grid and the "what every
+   engagement ships with" row. One geometry, two directions, so a
+   grid of them reads as a zigzag rather than a stack of boxes.
+
+   The angle is a custom property: cards keep the same silhouette
+   at every breakpoint, but the cut flattens on narrow screens
+   where a steep diagonal would eat the artwork.
+   ============================================================ */
+
+[data-pf] {
+  --pf-cut: 2.25rem;
+  --pf-notch: 1.75rem;
+}
+
+/* Artwork band: straight top, diagonal bottom edge. */
+.pf-clip-diag {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--pf-cut)), 0 100%);
+}
+.pf-clip-diag-alt {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--pf-cut)));
+}
+
+/* Row artwork: diagonal inner edge on wide screens, diagonal bottom when
+   the row stacks. */
+.pf-clip-row {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--pf-cut)), 0 100%);
+}
+.pf-clip-row-alt {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--pf-cut)));
+}
+@media (min-width: 1024px) {
+  .pf-clip-row {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 4.5rem) 100%, 0 100%);
+  }
+  .pf-clip-row-alt {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 4.5rem 100%);
+  }
+}
+
+/* Card plate: one corner cut off, the way a machined panel is. */
+.pf-clip-notch {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--pf-notch)) 0,
+    100% var(--pf-notch),
+    100% 100%,
+    0 100%
+  );
+}
+.pf-clip-notch-bl {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--pf-notch) 100%,
+    0 calc(100% - var(--pf-notch))
+  );
+}
+
+/* Accent wedge that fills the cut corner. Sits under the plate, so the
+   diagonal edge shows the accent instead of the page ground. */
+.pf-wedge {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent) 85%, transparent),
+    color-mix(in srgb, var(--color-accent-2) 70%, transparent)
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.group:hover .pf-wedge,
+.group:focus-within .pf-wedge {
+  opacity: 1;
+}
+
+/* Diagonal rule used as a section divider under the engagement row. */
+.pf-diag-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border) 12%,
+    color-mix(in srgb, var(--color-accent) 55%, transparent) 50%,
+    var(--color-border) 88%,
+    transparent
+  );
+}
+
+/* Hairline hatching, for the diagonal face of an engagement tile. */
+.pf-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent) 11%, transparent) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+@media (max-width: 640px) {
+  [data-pf] {
+    --pf-cut: 1.25rem;
+    --pf-notch: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-wedge {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Blog marquee
+   ------------------------------------------------------------
+   A single row of article cards that runs continuously. The
+   track holds the list twice and translates by exactly -50%, so
+   the seam lands on an identical card and the loop is invisible.
+
+   Duration scales with the number of cards via --pf-blog-count,
+   keeping the speed per card constant whether there are two
+   articles or twenty.
+   ============================================================ */
+
+@keyframes pf-blog-run {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.pf-blog-track {
+  display: flex;
+  width: max-content;
+  gap: 1.75rem;
+  animation: pf-blog-run calc(var(--pf-blog-count, 4) * 11s) linear infinite;
+  will-change: transform;
+}
+
+/* Hover and keyboard focus both park the row: a card moving under the
+   cursor cannot be read, and a focused link must not scroll away. */
+.pf-blog-rail:hover .pf-blog-track,
+.pf-blog-rail:focus-within .pf-blog-track {
+  animation-play-state: paused;
+}
+
+/* Fades the row into the page edges instead of cutting it mid-card. */
+.pf-blog-rail {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5rem,
+    #000 calc(100% - 5rem),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5rem,
+    #000 calc(100% - 5rem),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-blog-track {
+    animation: none;
+    /* Static rows stay reachable: the duplicate half is hidden by
+       aria-hidden already, so a scrollbar is the honest fallback. */
+    overflow-x: auto;
+  }
+}

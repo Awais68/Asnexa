@@ -1,0 +1,213 @@
+/*
+ * Healthcare page shapes. Clip-path and shape-outside appear ONLY on the hero
+ * and decorative bands (hero lead, the record statement, the mid CTA, the
+ * circle band, the closing CTA), never on body copy: solution cards, services,
+ * challenges and the FAQ are plain blocks. Each shape switches on only at the
+ * breakpoint where it has room; below that it hides or falls back to an
+ * ordinary block, so small screens always get plain, readable text.
+ *
+ *   #5 organic SVG  → hero lead wraps a cell-shaped photo
+ *   #4 two floats   → the record statement sits between Capture and Decide
+ *   #3 inverted     → mid CTA: a dark frame with a tag window and a cross cut out
+ *   #1 circle       → "built for healthcare" band
+ *   #2 polygon      → closing CTA wraps a medical cross
+ */
+
+/* ── 5. Organic SVG: external SVG for shape-outside, inline SVG clipPath for
+      clip-path, same path, so the lead wraps the cell's exact outline. ──── */
+.hc-blob {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .hc-blob {
+    display: block;
+    position: relative;
+    float: right;
+    width: 15rem;
+    height: 16.25rem;
+    margin: 0 0 0.5rem 0;
+    shape-outside: url("/industries/healthcare/cell-blob.svg");
+    shape-image-threshold: 0.5;
+    shape-margin: 1.1rem;
+    clip-path: url("#hc-cell-clip");
+    background: linear-gradient(140deg, #4fe3c1, #3fe0ff 55%, #7354f5);
+  }
+  /* The photo is clipped by the same path, inset, so the gradient reads as a
+     membrane that follows the outline the text wraps. */
+  .hc-blob-inner {
+    position: absolute;
+    inset: 5px;
+    clip-path: url("#hc-cell-clip");
+    overflow: hidden;
+  }
+}
+
+/* ── 4. Two floats, left and right, each with a polygon shape-outside, so the
+      statement fills the space between them like shape-inside. ─────────── */
+.hc-squeeze-l,
+.hc-squeeze-r {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .hc-squeeze-l,
+  .hc-squeeze-r {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    width: 15rem;
+    height: 17rem;
+    padding: 1.25rem 1.4rem;
+    overflow: hidden;
+    isolation: isolate;
+    shape-margin: 1rem;
+  }
+  .hc-squeeze-l {
+    --sq: polygon(0 0, 58% 0, 100% 50%, 58% 100%, 0 100%);
+    float: left;
+    shape-outside: var(--sq);
+    clip-path: var(--sq);
+    background: linear-gradient(160deg, rgb(63 224 255 / 0.22), rgb(11 24 54 / 0.95) 70%);
+  }
+  .hc-squeeze-r {
+    --sq: polygon(42% 0, 100% 0, 100% 100%, 42% 100%, 0 50%);
+    float: right;
+    align-items: flex-end;
+    text-align: right;
+    shape-outside: var(--sq);
+    clip-path: var(--sq);
+    background: linear-gradient(200deg, rgb(79 227 193 / 0.22), rgb(11 24 54 / 0.95) 70%);
+  }
+  /* Keep captions on the flat part of each arrow, clear of the tip. */
+  .hc-squeeze-l > p,
+  .hc-squeeze-r > p {
+    max-width: 56%;
+  }
+  .hc-squeeze {
+    min-height: 17rem;
+    display: flow-root;
+  }
+}
+
+/* ── 3. Inverted clip-path: the frame is the rectangle minus a tag-shaped
+      window and a medical cross, so the photo shows only through those cut-outs
+      and the copy sits inside the tag. ──────────────────────────────────── */
+.hc-invert-frame {
+  --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 4% 6%, 96% 6%, 96% 94%, 4% 94%, 4% 6%, 0 0);
+  position: absolute;
+  inset: 0;
+  background: #050b18;
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .hc-invert-frame {
+    /* Outer ring, then the tag window, then the cross; each hole returns to
+       0 0 along the same line, a zero-area bridge, so evenodd cuts both. */
+    --cut: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      8% 12%, 62% 12%, 65% 18%, 65% 82%, 62% 88%, 8% 88%, 5% 82%, 5% 18%, 8% 12%,
+      0 0,
+      76.5% 26%, 83.5% 26%, 83.5% 41%, 89% 41%, 89% 59%, 83.5% 59%, 83.5% 74%, 76.5% 74%, 76.5% 59%, 71% 59%, 71% 41%, 76.5% 41%, 76.5% 26%,
+      0 0
+    );
+  }
+}
+.hc-invert-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 900px) {
+  .hc-invert-edge {
+    display: block;
+  }
+}
+
+/* ── 1. Circle float: shape-outside: circle(50%) on a decorative band ───── */
+.hc-circle {
+  display: none;
+}
+@media (min-width: 900px) {
+  .hc-circle {
+    display: block;
+    position: relative;
+    float: left;
+    width: 200px;
+    height: 200px;
+    margin-right: 0.5rem;
+    shape-outside: circle(50%);
+    shape-margin: 10px;
+    clip-path: circle(50%);
+    overflow: hidden;
+  }
+}
+@media (min-width: 1200px) {
+  .hc-circle {
+    width: 15rem;
+    height: 15rem;
+  }
+}
+
+/* ── 2. Polygon float with matching shape-outside + clip-path: a medical
+      cross the closing statement wraps. ─────────────────────────────────── */
+.hc-cross {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .hc-cross {
+    --plus: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
+    display: block;
+    float: right;
+    width: 11rem;
+    height: 11rem;
+    margin-left: 0.5rem;
+    shape-outside: var(--plus);
+    shape-margin: 1rem;
+    clip-path: var(--plus);
+    background: linear-gradient(135deg, #4fe3c1, #3fe0ff);
+  }
+}
+
+/* ── Decorative frames (no text wrap) ───────────────────────────────────── */
+.hc-arch {
+  border-radius: 50% 50% 1.5rem 1.5rem / 26% 26% 1.5rem 1.5rem;
+}
+.hc-tag {
+  clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 1.25rem, 100% 100%, 1.25rem 100%, 0 calc(100% - 1.25rem));
+}
+.hc-pill {
+  border-radius: 999px;
+}
+/* A heartbeat spike cut into the top edge of a section. */
+.hc-seam-top {
+  clip-path: polygon(0 3rem, 41% 3rem, 43.5% 1.6rem, 46% 4.4rem, 49.5% 0, 53% 5.4rem, 55.5% 2.2rem, 57.5% 3rem, 100% 3rem, 100% 100%, 0 100%);
+  margin-top: -3rem;
+  padding-top: 3rem;
+}
+.hc-cross-window {
+  clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
+}
+
+/* An ECG trace that runs on a loop. Paths set pathLength="100", so the dash
+   pattern is the same proportion of every trace whatever its real length. */
+.hc-ecg path {
+  stroke-dasharray: 62 38;
+  animation: hc-ecg 2.6s linear infinite;
+}
+@keyframes hc-ecg {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-ecg path {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

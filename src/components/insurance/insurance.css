@@ -1,0 +1,200 @@
+/*
+ * Insurance page shapes. Clip-path and shape-outside appear ONLY on the hero
+ * and decorative bands (hero lead, promise band, line-of-business band,
+ * roadmap statement, final CTA), never on body copy: solution cards,
+ * services, challenge panels and the FAQ are plain blocks. Each technique
+ * switches on only at the breakpoint where it has room; below that the
+ * element hides, so small screens get ordinary, readable text.
+ */
+
+/* ── 2. Shield float: identical shape-outside + clip-path polygon, so the
+      hero lead wraps the shield's exact slanted edges. xl screens only. ─── */
+.in-shield {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .in-shield {
+    --shield: polygon(50% 0, 100% 13%, 100% 56%, 50% 100%, 0 56%, 0 13%);
+    display: block;
+    position: relative;
+    float: right;
+    width: 13.5rem;
+    height: 16rem;
+    margin-left: 0.25rem;
+    shape-outside: var(--shield);
+    shape-margin: 1.1rem;
+    clip-path: var(--shield);
+    background: linear-gradient(160deg, #9aa8ff, #5ef2c2);
+  }
+  .in-shield-inner {
+    position: absolute;
+    inset: 4px;
+    clip-path: polygon(50% 0, 100% 13%, 100% 56%, 50% 100%, 0 56%, 0 13%);
+    overflow: hidden;
+  }
+}
+
+/* ── 3. Inverted clip-path: the frame is the rectangle minus a hexagon, so
+      the photo shows only through the hexagon and the promise lines sit in it. */
+.in-invert-frame {
+  --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 3% 4%, 97% 4%, 97% 96%, 3% 96%, 3% 4%);
+  position: absolute;
+  inset: 0;
+  background: #070b1c;
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .in-invert-frame {
+    --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 22% 8%, 78% 8%, 92% 50%, 78% 92%, 22% 92%, 8% 50%, 22% 8%);
+  }
+}
+.in-invert-edge {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .in-invert-edge {
+    display: block;
+  }
+}
+
+/* ── 1. Circle float: shape-outside: circle(50%) on a decorative band ───── */
+.in-circle {
+  display: none;
+}
+@media (min-width: 900px) {
+  .in-circle {
+    display: block;
+    position: relative;
+    float: right;
+    width: 200px;
+    height: 200px;
+    margin-left: 0.5rem;
+    shape-outside: circle(50%);
+    shape-margin: 10px;
+    clip-path: circle(50%);
+    overflow: hidden;
+  }
+}
+@media (min-width: 1200px) {
+  .in-circle {
+    width: 15rem;
+    height: 15rem;
+  }
+}
+
+/* ── 4. Two shaped floats, left and right, so the short roadmap statement
+      fills the space between them like shape-inside. lg screens only. ──── */
+.in-wing-l,
+.in-wing-r {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .in-wing-l,
+  .in-wing-r {
+    display: block;
+    width: 7rem;
+    height: 12rem;
+    shape-margin: 0.9rem;
+    background: linear-gradient(180deg, rgb(154 168 255 / 0.55), rgb(94 242 194 / 0.45));
+  }
+  .in-wing-l {
+    --wing: polygon(0 0, 100% 0, 38% 50%, 100% 100%, 0 100%);
+    float: left;
+    shape-outside: var(--wing);
+    clip-path: var(--wing);
+  }
+  .in-wing-r {
+    --wing: polygon(0 0, 100% 0, 100% 100%, 0 100%, 62% 50%);
+    float: right;
+    shape-outside: var(--wing);
+    clip-path: var(--wing);
+  }
+}
+
+/* ── 5. Organic SVG: external SVG for shape-outside; an inline SVG clipPath
+      with the INVERTED path (box minus blob) paints the coloured background,
+      and the photo sits in the blob itself. The heading wraps the outline. */
+.in-cover {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .in-cover {
+    display: block;
+    position: relative;
+    float: left;
+    width: 10rem;
+    height: 11rem;
+    margin-right: 0.5rem;
+    shape-outside: url("/industries/insurance/cover-blob.svg");
+    shape-image-threshold: 0.5;
+    shape-margin: 1.25rem;
+  }
+  .in-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: url("#in-cover-inverted");
+    background: radial-gradient(circle at 50% 45%, rgb(94 242 194 / 0.35), rgb(154 168 255 / 0.18) 55%, transparent 72%);
+  }
+  /* The blob's own rim, so it reads as a shape even while its photo loads. */
+  .in-cover-inner {
+    background: linear-gradient(160deg, #9aa8ff, #5ef2c2);
+  }
+  .in-cover-inner {
+    position: absolute;
+    inset: 0;
+    clip-path: url("#in-cover-clip");
+    overflow: hidden;
+  }
+}
+
+/* ── Decorative frames (no text wrap) ───────────────────────────────────── */
+.in-arch {
+  border-radius: 999px 999px 1.25rem 1.25rem;
+}
+.in-notch {
+  clip-path: polygon(0 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%);
+}
+.in-facet {
+  clip-path: polygon(1.2rem 0, 100% 0, 100% calc(100% - 1.2rem), calc(100% - 1.2rem) 100%, 0 100%, 0 1.2rem);
+}
+/* A wider ellipse on small screens, so the curve never reaches the eyebrow. */
+.in-seam-top {
+  clip-path: ellipse(260% 100% at 50% 100%);
+  margin-top: -3rem;
+  padding-top: 3rem;
+}
+@media (min-width: 1024px) {
+  .in-seam-top {
+    clip-path: ellipse(120% 100% at 50% 100%);
+  }
+}
+
+/* A soft scan line that sweeps a photo, like a document being read. */
+.in-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgb(94 242 194 / 0.28), transparent);
+  animation: in-scan 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes in-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(340%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in-scan {
+    animation: none;
+    display: none;
+  }
+}

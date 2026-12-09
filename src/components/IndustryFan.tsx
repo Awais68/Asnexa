@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { featuredIndustries } from "@/content/industries";
 import { preselectService } from "@/lib/brief-store";
 import { Photo } from "./Photo";
@@ -12,7 +10,8 @@ import { photo } from "@/lib/photos";
 
 /**
  * Featured industries as overlapping portrait cards.
- * - GSAP ScrollTrigger owns the one-time fan-out (transform on each slot).
+ * - One IntersectionObserver owns the one-time fan-out (a CSS transition on
+ *   the transform of each slot — no tween engine is loaded for it).
  * - Motion owns the active card's lift (transform on the inner card).
  * Different elements, so the two libraries never fight over a property.
  */
@@ -27,34 +26,66 @@ export function IndustryFan() {
 
   const go = (d: number) => setActive((a) => (a + d + n) % n);
 
+  /* One-time fan-out. This was a GSAP ScrollTrigger tween per slot; it is a
+     transition on an inline transform now, played by an observer, so the
+     cards fan out exactly as before without the page loading GSAP. */
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
+    const el = stage.current;
+    if (!el) return;
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+
+    const offset = (i: number) => i - (n - 1) / 2;
     const fanned = (i: number) => {
-      const o = i - (n - 1) / 2;
-      return { x: o * 158, y: Math.abs(o) * 14, rotation: o * 3.5 };
+      const o = offset(i);
+      return `translate3d(${o * 158}px, ${Math.abs(o) * 14}px, 0) rotate(${o * 3.5}deg)`;
     };
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      slots.current.forEach((el, i) => {
-        if (!el) return;
-        const o = i - (n - 1) / 2;
-        gsap.fromTo(
-          el,
-          { x: o * 26, y: 18, rotation: o * 1.2 },
-          {
-            ...fanned(i),
-            duration: 1.1,
-            ease: "power3.out",
-            delay: Math.abs(o) * 0.05,
-            scrollTrigger: { trigger: stage.current, start: "top 75%", once: true },
-          },
-        );
+    const slotEls = slots.current.filter((x): x is HTMLDivElement => Boolean(x));
+
+    const settle = () => {
+      slotEls.forEach((node, i) => {
+        node.style.transition = "";
+        node.style.transitionDelay = "";
+        node.style.transform = fanned(i);
       });
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      settle();
+      return () => {
+        slotEls.forEach((node) => {
+          node.style.transform = "";
+        });
+      };
+    }
+
+    slotEls.forEach((node, i) => {
+      const o = offset(i);
+      node.style.transition = "transform 1.1s cubic-bezier(0.215, 0.61, 0.355, 1)";
+      node.style.transitionDelay = `${Math.abs(o) * 0.05}s`;
+      node.style.transform = `translate3d(${o * 26}px, 18px, 0) rotate(${o * 1.2}deg)`;
     });
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: reduce)", () => {
-      slots.current.forEach((el, i) => el && gsap.set(el, fanned(i)));
-    });
-    return () => mm.revert();
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        slotEls.forEach((node, i) => {
+          node.style.transform = fanned(i);
+        });
+      },
+      // The old trigger fired when the stage reached 75% of the viewport.
+      { rootMargin: "0px 0px -25% 0px" },
+    );
+    io.observe(el);
+
+    return () => {
+      io.disconnect();
+      slotEls.forEach((node) => {
+        node.style.transition = "";
+        node.style.transitionDelay = "";
+        node.style.transform = "";
+      });
+    };
   }, [n]);
 
   return (
@@ -106,7 +137,7 @@ export function IndustryFan() {
                 onClick={() => !isActive && setActive(i)}
               >
                 <IndustryPhoto slug={ind.slug} chip={ind.sampleChip} active={isActive} />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/70 to-transparent p-5 pt-16 text-white">
+                <div className="absolute inset-x-0 bottom-0 bg-scrim-strong p-5 pt-10 text-on-photo">
                   <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-white/75">{ind.name}</p>
                   <p className="mt-1 font-display text-2xl font-semibold leading-tight">{ind.useCase.title}</p>
                   {isActive ? (

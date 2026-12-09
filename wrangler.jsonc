@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": "cloudflare/worker.mjs",
+  "name": "asnexa",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat", "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "asnexa"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "d1_databases": [
+    {
+      "binding": "LEADS_DB",
+      "database_name": "asnexa-leads",
+      "database_id": "b84081dc-0c49-4d0b-89ca-9f5f3478964a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Workers rate limiting: counters shared by every isolate in a Cloudflare
+  // location. period may only be 10 or 60 seconds. See src/pf/lib/rate-limit.ts.
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    },
+    {
+      "name": "CHAT_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ],
+  "vars": {
+    "SENDER_EMAIL": "AsNexa Website <noreply@mail.asnexatech.com>"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Roi() {
   return (
-    <section id="roi" aria-labelledby="roi-title" className="line-grid relative bg-warm py-20 sm:py-28">
+    <section id="roi" aria-labelledby="roi-title" className="line-grid relative bg-bg py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="roi-title"

@@ -24,5 +24,8 @@ export { SectionHeader } from "./SectionHeader";
 export { SiteFooter } from "./SiteFooter";
 export { SplitText } from "./SplitText";
 export { StatCounter, StatsStrip } from "./StatCounter";
+export { Testimonials } from "./Testimonials";
+export { ThemeProvider } from "./ThemeProvider";
+export { ThemeToggle } from "./ThemeToggle";
 export { SvgDefs, DS_ORGANIC_PATH, DS_BLOB_PATH } from "./SvgDefs";
 export { Timeline } from "./Timeline";

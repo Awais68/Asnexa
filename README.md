@@ -11,11 +11,24 @@ npm run dev          # http://localhost:3000
 npm run build && npm run start
 ```
 
-No API keys are needed. Optional environment variables are listed in `.env.example`:
+No API keys are needed. Optional environment variables are listed in `.env.example`.
+
+**Where values go.** OpenNext compiles every `.env*` file into the worker
+bundle, so `.env*` files hold public build values only: `.env.production`
+(committed) sets `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ALLOW_INDEXING`.
+Secrets go in `.dev.vars` (gitignored; read by `wrangler dev`/`preview` and,
+via `next.config.ts`, by `next dev`) and in production via
+`npx wrangler secret put <NAME>`.
+
+`npm run build`, `deploy`, `preview` and `upload` start with
+`scripts/check-env-files.mjs`, which fails the build if the repo root holds any
+`.env*` file other than `.env.example` and `.env.production`, or if
+`.env.production` has a key that is not `NEXT_PUBLIC_*`. See
+`docs/SECRETS-INCIDENTS.md`.
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Approved production origin. Turns on canonical URL, absolute OG URLs, sitemap entries and the Organization `url`/`logo`. | unset |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical tags, OG URLs, sitemap, robots and JSON-LD. | `https://asnexatech.com` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `true` **only** on the approved production deployment. Otherwise robots.txt disallows everything and pages send `noindex`. | `false` |
 | `NEXT_PUBLIC_PRIVACY_URL` | Approved privacy policy URL. Until it is set, the footer shows "Privacy Policy · Planned" with no link. | unset |
 
@@ -66,6 +79,32 @@ src/
 - Loops pause when offscreen (IntersectionObserver), in hidden tabs, when motion is off (`frameloop="demand"`), and the hero yields while the footer scene is visible, so the two loops never run together.
 - `prefers-reduced-motion` defaults motion off (user can opt in), and CSS animations stop. Visible "Pause/Play motion" in hero and footer.
 - One H1, landmarks, skip link, visible focus rings, 44px touch targets on primary controls, aria-live for demo progress and carousel, fixed aspect ratios to avoid layout shift.
+
+## Cloudflare: Next.js batcher patch (temporary)
+
+`patches/next+16.4.6.patch` (applied by `postinstall` via patch-package) gives
+every call to Next's `ResponseCache` `getBatcher` / `revalidateBatcher` a
+unique key. Unpatched, those batchers let a request join a render that another
+request started. On Cloudflare Workers a promise can only settle inside the
+request that created it, so when that first request ended early (an aborted
+prefetch is enough), every later request for the same page hung forever:
+500s and Error 1101, permanently per isolate. The only cost is that two
+simultaneous requests for one page render twice.
+
+`scripts/check-batcher-patch.mjs` runs in `npm run deploy` / `preview` /
+`upload` after the OpenNext build. It fails the build if any batcher in
+`.open-next` is unpatched, so an upgrade cannot silently drop the patch.
+
+**Remove this patch once the upstream fix ships in a release.** Tracking:
+[opennextjs-cloudflare#1464](https://github.com/opennextjs/opennextjs-cloudflare/issues/1464)
+and its fix PR [#1532](https://github.com/opennextjs/opennextjs-cloudflare/pull/1532).
+Both target the same bug class in the `"use cache"` dedupe, not the
+`ResponseCache` batcher patched here, so check the released fix also covers the
+batchers. To verify: delete the patch and the guard step, deploy, abandon a
+burst of in-flight requests (`curl --max-time 0.05`), then send 50 concurrent
+requests and watch `npx wrangler tail asnexa` for "promise was created by a
+request that has since ended". On a Next upgrade before then, regenerate the
+patch for the new version (the guard fails until you do).
 
 ## Future routes (documented only, not linked from phase 1)
 

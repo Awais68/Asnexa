@@ -1,4 +1,5 @@
 import type { FaqItem } from "./types";
+import { SITE_URL } from "@/pf/lib/site-url";
 
 /**
  * Copyright year. A literal, not `new Date()`: this version of Next.js treats
@@ -16,43 +17,161 @@ export const company = {
   shortName: "AsNexa",
   description:
     "AsNexa Technologies is an applied AI studio. We build voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that put them to work, for teams around the world.",
-  /** Approved production origin, e.g. https://asnexa.com. Set via env. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? null,
+  /**
+   * The <meta name="description"> / og / twitter default (153 chars, inside
+   * the ~155–160 Google shows). `description` above is the footer's visible
+   * copy and is longer than a snippet can hold, so the two are kept apart.
+   */
+  metaDescription:
+    "AsNexa is an applied AI studio building voice agents, chatbots, RAG assistants and automations, plus the web and mobile products they run in. Let\u2019s talk.",
+  /** Canonical origin (https://asnexatech.com). One source: pf/lib/site-url. */
+  siteUrl: SITE_URL,
   /** Indexing stays off unless explicitly enabled for production. */
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
   /** Approved privacy policy URL. Null means the link is shown as planned. */
   privacyPolicyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL ?? null,
   /** Verified public profiles only (LinkedIn etc.). */
-  sameAs: [] as string[],
+  sameAs: ["https://medium.com/@asnexatechnologies"] as string[],
   /** No verified contact endpoint, address or phone in phase one. */
   contactEndpoint: null as string | null,
+  /**
+   * Public enquiry inbox. Null until an address is approved for publication —
+   * the contact page renders the honest "not published yet" state rather than
+   * inventing one, and starts showing a real mailto: the moment this is set.
+   */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
 };
 
 /**
- * Social profiles shown in the footer. CONFIRM EACH URL before launch, then
- * copy the confirmed ones into `company.sameAs` for structured data.
+ * Social profiles shown in the footer: the founder's own, confirmed profiles
+ * (the same URLs as `profile.social` in src/pf/data/site.ts, copied rather
+ * than imported so this module does not pull the project list into every
+ * bundle). Unconfirmed company handles (linkedin.com/company/asnexa,
+ * x.com/asnexa, github.com/asnexa, …) stay out: they may belong to someone
+ * else or 404.
  */
 export const socials = [
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/asnexa" },
-  { id: "x", label: "X", href: "https://x.com/asnexa" },
-  { id: "github", label: "GitHub", href: "https://github.com/asnexa" },
-  { id: "medium", label: "Medium", href: "https://medium.com/@asnexa" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/asnexa" },
-  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/asnexa" },
-  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@asnexa" },
-  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@asnexa" },
-  { id: "dribbble", label: "Dribbble", href: "https://dribbble.com/asnexa" },
-  { id: "behance", label: "Behance", href: "https://www.behance.net/asnexa" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/awaisniaz-dev/" },
+  { id: "github", label: "GitHub", href: "https://github.com/Awais68" },
+  { id: "x", label: "X", href: "https://x.com/AwaisNiaz1709" },
+  { id: "medium", label: "Medium", href: "https://medium.com/@asnexatechnologies" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/awaisshaikh0002/" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/awais.shaikh.662440/" },
+  { id: "upwork", label: "Upwork", href: "https://www.upwork.com/freelancers/~01d046da6d1f21cfd6" },
+  { id: "fiverr", label: "Fiverr", href: "https://www.fiverr.com/funterboy809" },
 ] as const;
 
+/**
+ * One hero slide: a local image set in public/images/hero/ and the copy that
+ * belongs with it. Headline and subhead change with the picture, so each slide
+ * makes one point rather than the photo changing under a fixed sentence.
+ *
+ * Each image ships three files: `<image>-960.webp` and `<image>-1600.webp`
+ * (landscape, for tablets and desktops) and `<image>-m.webp`, a portrait crop
+ * centred on the subject so phones get the people and robots, not a sliver of
+ * wall.
+ */
+export type HeroSlide = {
+  /** Base name of the image set in public/images/hero/. */
+  image: string;
+  /** Real pixel width of the `-1600` file (some sources are narrower). */
+  width: number;
+  /** Describes the picture for anyone who cannot see it. */
+  alt: string;
+  /** Short label under the progress bars. */
+  caption: string;
+  lineOne: string;
+  lineTwo: string;
+  subhead: string;
+};
+
+/**
+ * The hero.
+ *
+ * Positioning, in order: agentic AI is the company. The first slide is the
+ * one that server-renders — so it carries the core claim and the <h1> that
+ * search engines read — and the slides after it stay inside the agent work
+ * (teammates, voice, front desk, retrieval, automation). Web and mobile
+ * engineering comes last and is framed as what the agents run inside.
+ */
 export const hero = {
-  eyebrow: "Applied AI studio · Web & mobile engineering",
-  lineOne: "AI agents for the work",
-  lineTwo: "that never stops.",
-  subhead:
-    "We design and ship voice agents, chatbots, RAG assistants and automations, then build the web and mobile products around them. For teams anywhere in the world.",
-  primaryCta: { label: "Start a Project", href: "#start" },
+  eyebrow: "Agentic AI Studio",
+  /** Short proof points shown beside the eyebrow. */
+  eyebrowTags: ["Autonomous agents", "Voice & chat", "Web & mobile"],
+  primaryCta: { label: "Request a Consultancy Session", href: "#start" },
   secondaryCta: { label: "See it working", href: "#demo" },
+  slides: [
+    {
+      image: "agentic-ai",
+      width: 1600,
+      alt: "Humanoid AI agents working with holographic documents in a bright office",
+      caption: "Agentic AI",
+      lineOne: "AI agents that own",
+      lineTwo: "the work, end to end.",
+      subhead:
+        "AsNexa is an agentic AI studio. We design, build and run autonomous agents that carry real work on your behalf — and the web and mobile products they run inside.",
+    },
+    {
+      image: "ai-teammates",
+      width: 1344,
+      alt: "A professional and a humanoid robot working side by side at a desk",
+      caption: "Digital teammates",
+      lineOne: "Digital teammates",
+      lineTwo: "beside your people.",
+      subhead:
+        "Agents that take on the repeatable part of a role — triage, data entry, follow-ups — so your team spends its time on the work that needs a person.",
+    },
+    {
+      image: "voice-agents",
+      width: 1344,
+      alt: "A support agent with a headset beside a holographic AI voice assistant",
+      caption: "Voice agents",
+      lineOne: "Voice agents that",
+      lineTwo: "answer every call.",
+      subhead:
+        "Inbound and outbound calls handled end to end, with handoff rules that pass a caller to your team — and a short summary with them.",
+    },
+    {
+      image: "front-desk",
+      width: 1600,
+      alt: "A friendly robot receptionist greeting visitors at an office front desk",
+      caption: "Front desk",
+      lineOne: "Agents that greet",
+      lineTwo: "every customer.",
+      subhead:
+        "Chat and front-desk agents that welcome, qualify and book — on your site, on WhatsApp and at the counter — day and night.",
+    },
+    {
+      image: "rag-assistants",
+      width: 1344,
+      alt: "A woman at her desk consulting a glowing AI knowledge assistant",
+      caption: "RAG assistants",
+      lineOne: "Assistants that answer",
+      lineTwo: "from your own sources.",
+      subhead:
+        "Retrieval systems that answer from your approved documents, cite them where available, and say when the answer is not in there.",
+    },
+    {
+      image: "automation",
+      width: 1600,
+      alt: "Robots moving tasks along an automated workflow while a person approves on a tablet",
+      caption: "Automation",
+      lineOne: "Automations that run",
+      lineTwo: "the work that repeats.",
+      subhead:
+        "Agentic workflows wired into the tools you already use through APIs, webhooks and MCP servers, with a person in the loop wherever that matters.",
+    },
+    {
+      image: "web-mobile",
+      width: 1600,
+      alt: "A team and a robot reviewing a product workflow on a large screen",
+      caption: "Web & mobile",
+      lineOne: "And the product",
+      lineTwo: "the agent lives in.",
+      subhead:
+        "Web and mobile engineering in support of the agents: the dashboards, apps and portals your team and your customers actually touch.",
+    },
+  ] satisfies HeroSlide[],
 };
 
 export const processSteps = [

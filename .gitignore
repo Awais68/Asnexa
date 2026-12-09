@@ -41,3 +41,22 @@ yarn-error.log*
 next-env.d.ts
 /.playwright-mcp
 !.env.example
+!.env.production
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+# Express backend (backend/) — its own dependencies and build output
+/backend/node_modules
+/backend/dist
+
+# The original portfolio, kept here as the source of the ported pages.
+# Not part of this app's build: next.config/tsconfig exclude it and
+# globals.css restricts Tailwind source detection to src/. Tracking it
+# would duplicate every file and its 137MB of public assets.
+/portfolio

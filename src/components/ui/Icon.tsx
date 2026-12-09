@@ -21,6 +21,7 @@ import {
   Plug,
   Scale,
   Server,
+  Shirt,
   Smartphone,
   Sparkles,
   Stethoscope,
@@ -60,6 +61,7 @@ const map: Record<IconName, LucideIcon> = {
   mic: Mic,
   cloud: Cloud,
   flag: Flag,
+  shirt: Shirt,
 };
 
 export function Icon({

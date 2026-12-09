@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { regions } from "@/content/regions";
 import { serviceBySlug } from "@/content/services";
@@ -72,13 +73,22 @@ export function MarketHelper() {
           </label>
         </div>
       </div>
-      <div aria-live="polite" className="flex flex-col justify-center bg-lav p-6 sm:p-8">
+      <div aria-live="polite" className="relative isolate flex min-h-[320px] flex-col justify-center overflow-hidden p-6 sm:p-8">
+        <Image
+          src="/agentic-ai/robot-human-analytics.webp"
+          alt=""
+          fill
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="-z-20 object-cover"
+        />
+        {/* Ink scrim so the copy keeps contrast over the photograph. */}
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[#0d0820]/70" />
         {svc ? (
           <>
-            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-violet">Suggested starting point</p>
-            <p className="mt-1 font-display text-3xl font-medium text-ink">{svc.name}</p>
-            <p className="mt-2 text-ink-2">{svc.summary}</p>
-            <p className="mt-3 text-sm text-ink-2">
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-lilac-2">Suggested starting point</p>
+            <p className="mt-1 font-display text-3xl font-medium text-white">{svc.name}</p>
+            <p className="mt-2 text-white/85">{svc.summary}</p>
+            <p className="mt-3 text-sm text-white/80">
               {region ? region.collaboration : "Remote collaboration, with meeting times agreed for your time zone."}
             </p>
             <div className="mt-6">
@@ -86,7 +96,7 @@ export function MarketHelper() {
             </div>
           </>
         ) : (
-          <p className="font-display text-xl italic text-ink-3">Pick a problem and we&apos;ll suggest where to begin.</p>
+          <p className="font-display text-2xl italic text-white">Pick a problem and we&apos;ll suggest where to begin.</p>
         )}
       </div>
     </div>

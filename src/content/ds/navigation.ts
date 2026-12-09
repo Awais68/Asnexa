@@ -6,6 +6,8 @@
  * those as labelled-but-inert items with a "Soon" badge rather than linking
  * into a 404 — so the map can be complete long before all 30+ pages are.
  */
+import { industries } from "@/content/industries";
+
 export interface SiteLink {
   label: string;
   href: string;
@@ -33,13 +35,17 @@ export const menus: SiteMenu[] = [
     intro: "Applied AI and the product engineering that puts it to work.",
     groups: [
       {
+        // Order is deliberate: the agent work leads, because it is the core
+        // of the company. See src/pf/data/capabilities.ts, which the About
+        // page renders from the same priority.
         heading: "Agentic systems",
         links: [
+          { label: "Digital FTE (AI Employee)", href: "/services/ai-agent-development", hint: "An AI employee that owns a role", ready: true },
           { label: "Enterprise AI Development", href: "/services/enterprise-ai", hint: "Governance, integration, operating model", ready: true },
-          { label: "AI Voice Agents", href: "/services/ai-voice-agents", hint: "Inbound and outbound call handling" },
-          { label: "AI Chatbots", href: "/services/ai-chatbots", hint: "Scoped conversational flows" },
-          { label: "RAG Assistants", href: "/services/rag-chatbots", hint: "Answers from your approved sources" },
-          { label: "Multi-Agent Orchestration", href: "/services/agent-orchestration", hint: "Planner, tools, handoff rules" },
+          { label: "AI Voice Agents", href: "/services/ai-voice-agents", hint: "Inbound and outbound call handling", ready: true },
+          { label: "RAG Chatbots", href: "/services/rag-chatbots", hint: "Answers from your approved sources", ready: true },
+          { label: "Generative AI Development", href: "/services/generative-ai-development", hint: "Custom LLM applications", ready: true },
+          { label: "Custom Agents & Automation", href: "/services/custom-agents-automation", hint: "Planner, tools, handoff rules", ready: true },
         ],
       },
       {
@@ -47,17 +53,19 @@ export const menus: SiteMenu[] = [
         links: [
           { label: "MLOps & Evaluation", href: "/services/mlops", hint: "Pipelines, evals, drift monitoring" },
           { label: "Data & Retrieval Engineering", href: "/services/data-engineering", hint: "Ingestion, chunking, vector stores" },
-          { label: "MCP & Systems Integration", href: "/services/mcp-integrations", hint: "Tools, APIs, webhooks" },
-          { label: "AI Workflow Automation", href: "/services/ai-automation", hint: "Back-office process automation" },
+          { label: "API Development & Integration", href: "/services/api-development-integration", hint: "Tools, APIs, webhooks", ready: true },
+          { label: "AI Workflow Automation", href: "/services/custom-agents-automation", hint: "Back-office process automation", ready: true },
           { label: "Model Observability", href: "/services/observability", hint: "Traces, cost and quality telemetry" },
         ],
       },
       {
         heading: "Product & advisory",
         links: [
-          { label: "Web Development", href: "/services/web-development" },
+          { label: "Web Development", href: "/services/nextjs-saas-development", hint: "Next.js products built to carry traffic", ready: true },
+          { label: "CMS & E-commerce", href: "/services/cms-ecommerce", hint: "Storefronts and editorial platforms", ready: true },
+          { label: "Technical Consulting & MVP", href: "/services/technical-consulting-mvp", hint: "Spec, architecture, first build", ready: true },
+          // No page yet; the nav says so rather than linking into a 404.
           { label: "Mobile App Development", href: "/services/mobile-app-development" },
-          { label: "AI Strategy & Consulting", href: "/services/ai-consulting" },
           { label: "AI Readiness Assessment", href: "/services/ai-readiness" },
         ],
       },
@@ -73,36 +81,48 @@ export const menus: SiteMenu[] = [
   {
     id: "industries",
     label: "Industries",
-    intro: "One concrete workflow per sector, not a logo wall.",
+    intro: "One concrete workflow per sector, not a logo wall. Every vertical below is a live page.",
     groups: [
       {
         heading: "Regulated",
         links: [
-          { label: "Healthcare", href: "/industries/healthcare" },
-          { label: "Financial Services", href: "/industries/finance" },
-          { label: "Insurance", href: "/industries/insurance" },
-          { label: "Legal", href: "/industries/legal" },
+          { label: "Healthcare", href: "/industries/healthcare", hint: "Appointment routing", ready: true },
+          { label: "Financial Services", href: "/industries/finance", hint: "Onboarding & document intelligence", ready: true },
+          { label: "Insurance", href: "/industries/insurance", hint: "Claims intake & policy support", ready: true },
+          { label: "Legal", href: "/industries/legal", hint: "Inbound matter triage", ready: true },
         ],
       },
       {
         heading: "Operations-heavy",
         links: [
-          { label: "Manufacturing", href: "/industries/manufacturing" },
-          { label: "Transportation & Logistics", href: "/industries/transportation" },
-          { label: "Construction", href: "/industries/construction" },
-          { label: "Retail & E-commerce", href: "/industries/retail" },
+          { label: "Manufacturing", href: "/industries/manufacturing", hint: "Maintenance request intake", ready: true },
+          { label: "Transportation & Logistics", href: "/industries/transportation", hint: "Shipment updates & dispatch", ready: true },
+          { label: "Supply Chain", href: "/industries/supply-chain", hint: "Exception triage & ETAs", ready: true },
+          { label: "Construction", href: "/industries/construction", hint: "Daily site reports", ready: true },
+          { label: "Retail & E-commerce", href: "/industries/retail", hint: "Order support & shopping help", ready: true },
+          { label: "Fashion", href: "/industries/fashion", hint: "Styling & size guidance", ready: true },
         ],
       },
       {
         heading: "Service-led",
         links: [
-          { label: "Real Estate", href: "/industries/real-estate" },
-          { label: "Hospitality", href: "/industries/hospitality" },
-          { label: "Education", href: "/industries/education" },
-          { label: "Professional Services", href: "/industries/professional-services" },
+          { label: "Real Estate", href: "/industries/real-estate", hint: "Lead follow-up", ready: true },
+          { label: "Hospitality", href: "/industries/hospitality", hint: "Guest request handling", ready: true },
+          { label: "Education", href: "/industries/education", hint: "Enrollment answers", ready: true },
+          { label: "Professional Services", href: "/industries/professional-services", hint: "Client onboarding", ready: true },
+          { label: "Marketing & Advertising", href: "/industries/marketing", hint: "Campaign & content ops", ready: true },
+          { label: "Sports", href: "/industries/sports", hint: "Event-day fan support", ready: true },
+          { label: "Travel & Tourism", href: "/industries/travel-tourism", hint: "Booking request capture", ready: true },
         ],
       },
     ],
+    featured: {
+      eyebrow: "Featured",
+      title: "AI that routes patients, not paperwork",
+      text: "See how an appointment-routing assistant books, reschedules and hands every clinical question to your staff.",
+      href: "/industries/healthcare",
+      cta: "Explore Healthcare",
+    },
   },
   {
     id: "platform",
@@ -115,23 +135,37 @@ export const menus: SiteMenu[] = [
           { label: "Reference Architecture", href: "/platform/architecture" },
           { label: "Security & Governance", href: "/platform/security" },
           { label: "Evaluation Framework", href: "/platform/evaluation" },
-          { label: "Technology Stack", href: "/platform/stack" },
+          { label: "Technology Stack", href: "/platform/stack", hint: "What we build with, and why", ready: true },
+        ],
+      },
+      {
+        heading: "Products",
+        links: [
+          { label: "Digital FTE", href: "/services/ai-agent-development", hint: "AI employee that owns a role", ready: true },
+          { label: "Customer Support Agent", href: "/projects/customer-support-agent", hint: "Cited first-line support", ready: true },
+          { label: "Tenancy MCP", href: "/services/custom-agents-automation", hint: "MCP server for tenancy data", ready: true },
+          { label: "Lead Generation GTM", href: "/projects/task-automation-engine", hint: "Source, enrich, first reply", ready: true },
+          { label: "LinkedIn Automation", href: "/services/custom-agents-automation", hint: "Drafted, you approve the send", ready: true },
         ],
       },
       {
         heading: "Company",
         links: [
-          { label: "About ASNEXA", href: "/company/about" },
+          { label: "About AsNexa", href: "/about", hint: "The company, and what we turn down", ready: true },
           { label: "How We Work", href: "/company/process" },
-          { label: "Careers", href: "/company/careers" },
-          { label: "Contact", href: "/#start", hint: "Project brief form", ready: true },
+          { label: "Careers", href: "/company/careers", hint: "Three open roles, two in the pipeline", ready: true },
+          { label: "Contact", href: "/contact", hint: "Book a call, or build a brief", ready: true },
         ],
       },
       {
         heading: "Resources",
         links: [
-          { label: "Insights", href: "/insights" },
-          { label: "Case Snapshots", href: "/work" },
+          { label: "Blog", href: "/blog", hint: "Write-ups, published on Medium", ready: true },
+          { label: "Portfolio", href: "/projects", hint: "Shipped work, with the problem stated", ready: true },
+          { label: "Case Studies", href: "/projects?filter=case-studies", hint: "Longer form, one system each", ready: true },
+          { label: "Tech Stack", href: "/platform/stack", hint: "What we build with, grouped by job", ready: true },
+          { label: "Insights", href: "/insights", hint: "Six pieces, all in draft", ready: true },
+          { label: "Case Snapshots", href: "/work", hint: "Illustrative scenarios, labelled", ready: true },
           { label: "Design System", href: "/design-system", hint: "Internal component reference", ready: true },
         ],
       },
@@ -139,50 +173,73 @@ export const menus: SiteMenu[] = [
   },
 ];
 
+/**
+ * Top-level links that sit beside the mega menus in the bar: the pages a
+ * visitor most often wants without opening a panel.
+ */
+export const directLinks: SiteLink[] = [
+  { label: "Portfolio", href: "/projects", ready: true },
+  { label: "Case Studies", href: "/case-studies", ready: true },
+  { label: "Blog", href: "/blog", ready: true },
+  { label: "Digital FTE (AI Employee)", href: "/services/ai-agent-development", ready: true },
+];
+
 export const footerColumns: SiteGroup[] = [
   {
     heading: "Services",
     links: [
+      { label: "Digital FTE (AI Employee)", href: "/services/ai-agent-development", ready: true },
       { label: "Enterprise AI Development", href: "/services/enterprise-ai", ready: true },
-      { label: "AI Voice Agents", href: "/services/ai-voice-agents" },
-      { label: "RAG Assistants", href: "/services/rag-chatbots" },
-      { label: "MLOps & Evaluation", href: "/services/mlops" },
-      { label: "AI Workflow Automation", href: "/services/ai-automation" },
+      { label: "AI Voice Agents", href: "/services/ai-voice-agents", ready: true },
+      { label: "RAG Chatbots", href: "/services/rag-chatbots", ready: true },
+      { label: "Web Development", href: "/services/nextjs-saas-development", ready: true },
+      { label: "Generative AI Development", href: "/services/generative-ai-development", ready: true },
+      { label: "CMS & E-commerce", href: "/services/cms-ecommerce", ready: true },
+      { label: "API Development & Integration", href: "/services/api-development-integration", ready: true },
+      { label: "All services", href: "/services", ready: true },
     ],
   },
   {
+    heading: "Products",
+    links: [
+      { label: "Digital FTE", href: "/services/ai-agent-development", ready: true },
+      { label: "Customer Support Agent", href: "/projects/customer-support-agent", ready: true },
+      { label: "Tenancy MCP", href: "/services/custom-agents-automation", ready: true },
+      { label: "Lead Generation GTM", href: "/projects/task-automation-engine", ready: true },
+      { label: "LinkedIn Automation", href: "/services/custom-agents-automation", ready: true },
+    ],
+  },
+  {
+    // Every industry page, so each one is linked from every page of the site.
     heading: "Industries",
-    links: [
-      { label: "Healthcare", href: "/industries/healthcare" },
-      { label: "Financial Services", href: "/industries/finance" },
-      { label: "Manufacturing", href: "/industries/manufacturing" },
-      { label: "Transportation & Logistics", href: "/industries/transportation" },
-      { label: "Retail & E-commerce", href: "/industries/retail" },
-    ],
+    links: industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}`, ready: true })),
   },
   {
-    heading: "Platform",
+    heading: "Work & writing",
     links: [
-      { label: "Reference Architecture", href: "/platform/architecture" },
-      { label: "Security & Governance", href: "/platform/security" },
-      { label: "Evaluation Framework", href: "/platform/evaluation" },
-      { label: "Technology Stack", href: "/platform/stack" },
+      { label: "Portfolio", href: "/projects", ready: true },
+      { label: "Case Studies", href: "/projects?filter=case-studies", ready: true },
+      { label: "Blog", href: "/blog", ready: true },
+      { label: "Platform stack", href: "/platform/stack", ready: true },
+      { label: "Case snapshots", href: "/work", ready: true },
     ],
   },
   {
     heading: "Company",
     links: [
-      { label: "About", href: "/company/about" },
+      { label: "About", href: "/about", ready: true },
       { label: "How We Work", href: "/company/process" },
-      { label: "Insights", href: "/insights" },
-      { label: "Contact", href: "/#start", ready: true },
+      { label: "Careers", href: "/company/careers", ready: true },
+      { label: "Insights", href: "/insights", ready: true },
+      { label: "Case snapshots", href: "/work", ready: true },
+      { label: "Contact", href: "/contact", ready: true },
     ],
   },
 ];
 
 /**
  * Primary conversion target, referenced by the nav, every CTA band and the
- * footer. Points at the project-brief section on the homepage until a
- * dedicated /contact route exists.
+ * footer. Points at /contact, whose brief builder keeps the `#start` id — so
+ * the older `/#start` links on the phase-one pages still land on a brief form.
  */
-export const primaryCta = { label: "Start a project", href: "/#start" };
+export const primaryCta = { label: "Request a Consultancy Session", href: "/contact" };

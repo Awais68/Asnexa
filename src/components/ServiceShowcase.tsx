@@ -87,7 +87,7 @@ function Card({
     >
       <article className="group relative flex h-full flex-col justify-end overflow-hidden rounded-[1.6rem] bg-plum-3 p-6 ring-1 ring-white/10 sm:p-7">
         {p && (
-          <span className="absolute inset-0 transition-transform duration-[900ms] ease-out group-hover:scale-110 group-focus-within:scale-110">
+          <span className="absolute inset-0 transition-transform duration-300 ease-out group-hover:scale-[1.05] group-focus-within:scale-[1.05]">
             <Photo
               photo={p}
               sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
@@ -95,11 +95,17 @@ function Card({
             />
           </span>
         )}
-        <span className="absolute inset-0 bg-gradient-to-t from-[#120a22] via-[#120a22]/75 to-[#120a22]/20" />
-        <span className="relative mb-auto self-start rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/85 backdrop-blur">
-          {groupLabel[s.group]}
-          {s.pendingApproval && " · Details pending"}
-        </span>
+        <span className="absolute inset-0 bg-scrim-strong" />
+        <div className="relative mb-auto flex flex-wrap items-center gap-2 self-start">
+          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/85 backdrop-blur">
+            {groupLabel[s.group]}
+          </span>
+          {s.pendingApproval && (
+            <span className="rounded-full border border-white/25 bg-black/20 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/70 backdrop-blur">
+              Soon
+            </span>
+          )}
+        </div>
         <h3
           id={`service-${s.slug}-title`}
           className={`relative font-display font-medium leading-[1.05] tracking-tight text-white ${big ? "text-4xl sm:text-5xl" : "text-2xl"}`}
@@ -120,15 +126,25 @@ function Card({
             </li>
           ))}
         </ul>
-        <a
-          href="#start"
-          onClick={() => preselectService(s.slug)}
-          className="relative mt-5 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-lilac-2 hover:text-white"
-        >
-          Start a {s.pendingApproval ? "conversation" : "project"}
-          <span className="sr-only"> about {s.name}</span>
-          <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
-        </a>
+        {s.pendingApproval ? (
+          <span
+            aria-disabled="true"
+            className="relative mt-5 inline-flex min-h-11 cursor-not-allowed items-center gap-2 self-start font-semibold text-white/55"
+          >
+            Details soon
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </span>
+        ) : (
+          <a
+            href="#start"
+            onClick={() => preselectService(s.slug)}
+            className="relative mt-5 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-lilac-2 hover:text-white"
+          >
+            Request a Consultancy Session
+            <span className="sr-only"> about {s.name}</span>
+            <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
+          </a>
+        )}
       </article>
     </motion.li>
   );

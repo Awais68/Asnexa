@@ -2,9 +2,13 @@ import type { FaqItem, IconName } from "./types";
 
 export interface ServicePageData {
   slug: string;
+  /** Page part of <title> when the service name alone is too generic; the layout template adds the brand. */
+  metaTitle?: string;
   headline: string;
   headlineAccent: string;
   description: string;
+  /** Meta description, 120–160 chars. Falls back to `description`. */
+  seoDescription?: string;
   benefits: { icon: IconName; title: string; text: string }[];
   process: { title: string; text: string }[];
   faqs: FaqItem[];
@@ -58,8 +62,13 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "ai-chatbots": {
     slug: "ai-chatbots",
+    seoDescription:
+      "Conversational AI chatbots that qualify leads, answer set FAQs, collect requests and guide visitors to the next step, on your website and messaging apps.",
+    // Distinct intent from /services/rag-chatbots: scripted lead and FAQ
+    // conversations, not answers retrieved from documents.
+    metaTitle: "AI Chatbots: Lead Qualification & FAQs",
     headline: "AI Chatbots for",
-    headlineAccent: "conversations that convert.",
+    headlineAccent: "lead qualification and FAQs.",
     description:
       "Conversational assistants for a defined purpose: qualifying a lead, answering set FAQs, collecting a request or guiding a visitor to the right next step — across your website and messaging channels.",
     benefits: [
@@ -102,8 +111,13 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "rag-chatbots": {
     slug: "rag-chatbots",
+    seoDescription:
+      "RAG chatbots that answer from your approved documents, cite the passage they used, and say so when they can't find an answer. Built by AsNexa.",
+    // Distinct intent from /services/ai-chatbots: answers retrieved from your
+    // documents with citations, not scripted flows.
+    metaTitle: "RAG Chatbots That Cite Your Documents",
     headline: "RAG Chatbots that",
-    headlineAccent: "answer from your sources.",
+    headlineAccent: "cite answers from your documents.",
     description:
       "Assistants that retrieve answers from your approved documents, cite the passage they drew from and say so when they cannot find an answer — giving your team and customers reliable, source-backed information.",
     benefits: [
@@ -146,6 +160,8 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "ai-automation": {
     slug: "ai-automation",
+    seoDescription:
+      "AI workflow automation that reads, sorts and routes information between your tools, from lead routing to document extraction, with a person on key steps.",
     headline: "AI Automation that",
     headlineAccent: "moves work between your tools.",
     description:
@@ -190,6 +206,8 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "mcp-integrations": {
     slug: "mcp-integrations",
+    seoDescription:
+      "Model Context Protocol servers that give AI assistants scoped, auditable access to your tools and data, so agents can act inside the systems you use.",
     headline: "MCP Integrations that",
     headlineAccent: "connect AI to your tools.",
     description:
@@ -234,6 +252,8 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "ai-consulting": {
     slug: "ai-consulting",
+    seoDescription:
+      "AI consulting workshops and prototypes that find where AI fits your operations, then a production build for the use cases worth pursuing. One team.",
     headline: "AI Consulting &",
     headlineAccent: "Custom AI Solutions.",
     description:
@@ -278,6 +298,8 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "web-development": {
     slug: "web-development",
+    seoDescription:
+      "Fast, accessible marketing sites, customer portals and web apps on a modern, maintainable stack, from landing pages to dashboards and e-commerce builds.",
     headline: "Web Development that",
     headlineAccent: "ships fast and scales.",
     description:
@@ -322,6 +344,8 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "mobile-app-development": {
     slug: "mobile-app-development",
+    seoDescription:
+      "iOS and Android apps from first prototype to store release, cross-platform or native, sharing code where it makes sense and built for real usage.",
     headline: "Mobile Apps from",
     headlineAccent: "prototype to store.",
     description:

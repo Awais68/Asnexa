@@ -23,8 +23,9 @@ export function Footer({ base = "" }: { base?: string }) {
     },
     {
       title: "Our Tech",
-      href: `${base}#technology`,
-      links: techCategories.slice(0, 5).map((t) => ({ label: t.name, href: `${base}#tech-${t.id}` })),
+      // The stack moved to its own page; these were home-page anchors.
+      href: "/platform/stack",
+      links: techCategories.slice(0, 5).map((t) => ({ label: t.name, href: `/platform/stack#tech-${t.id}` })),
     },
   ];
 
@@ -94,7 +95,7 @@ export function Footer({ base = "" }: { base?: string }) {
                   </a>
                 </li>
                 <li>
-                  <a href={`${base}#markets`} className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
+                  <a href="/about#where-we-work" className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
                     Markets we serve
                   </a>
                 </li>

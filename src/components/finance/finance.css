@@ -1,0 +1,118 @@
+/*
+ * Finance page shapes. Clip-path + shape-outside are used ONLY on hero and
+ * decorative bands, never on body copy, and each one switches on only at the
+ * breakpoint where it has room. Below that the element falls back to a plain
+ * block (or hides), so small screens get ordinary, readable text.
+ */
+
+/* ── 2. Polygon float: identical shape-outside + clip-path (hero) ───────── */
+.fin-hero-shape {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .fin-hero-shape {
+    --hero-poly: polygon(34% 0, 100% 0, 100% 100%, 0 100%, 12% 52%);
+    display: block;
+    position: relative;
+    float: right;
+    width: 14.5rem;
+    height: 15rem;
+    margin: 0.25rem 0 0.5rem 0;
+    shape-outside: var(--hero-poly);
+    shape-margin: 1.1rem;
+    clip-path: var(--hero-poly);
+    background: #3fe0ff;
+  }
+  /* The photo sits 3px inside the cyan fill, so the fill reads as a border
+     that follows the exact outline the text wraps around. */
+  .fin-hero-shape-inner {
+    position: absolute;
+    inset: 3px;
+    clip-path: var(--hero-poly);
+    overflow: hidden;
+  }
+}
+
+/* ── Angled photo frame (decorative, no text wrap) ──────────────────────── */
+.fin-angle-frame {
+  clip-path: polygon(0 4%, 50% 0, 100% 4%, 100% 96%, 50% 100%, 0 96%);
+}
+
+/* ── 3. Inverted clip-path: the leftover rectangle after the cut-out ────── */
+.fin-invert-frame {
+  --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 4% 5%, 96% 5%, 96% 95%, 4% 95%, 4% 5%);
+  position: absolute;
+  inset: 0;
+  background: #070b1a;
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .fin-invert-frame {
+    /* The cut-out is a chevron on the left; the copy sits inside it. */
+    --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 5% 12%, 56% 12%, 63% 50%, 56% 88%, 5% 88%, 5% 12%);
+  }
+}
+.fin-invert-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 900px) {
+  .fin-invert-edge {
+    display: block;
+  }
+}
+
+/* ── 4. Two floats with shape-outside: text fills the middle (shape-inside) ─ */
+.fin-inside {
+  text-align: center;
+}
+.fin-inside-left,
+.fin-inside-right {
+  display: none;
+}
+@media (min-width: 768px) {
+  .fin-inside-left,
+  .fin-inside-right {
+    display: block;
+    width: 32%;
+    height: 15rem;
+    shape-margin: 0.9rem;
+    background: rgb(63 224 255 / 0.1);
+    border: 0;
+  }
+  .fin-inside-left {
+    --l: polygon(0 0, 100% 0, 18% 50%, 100% 100%, 0 100%);
+    float: left;
+    shape-outside: var(--l);
+    clip-path: var(--l);
+  }
+  .fin-inside-right {
+    --r: polygon(0 0, 100% 0, 100% 100%, 0 100%, 82% 50%);
+    float: right;
+    shape-outside: var(--r);
+    clip-path: var(--r);
+  }
+  .fin-inside {
+    min-height: 15rem;
+  }
+}
+
+/* ── Arch cards (client types) ──────────────────────────────────────────── */
+.fin-arch {
+  clip-path: inset(0 round 999px 999px 1.5rem 1.5rem);
+}
+
+/* ── Notched glass card corner ─────────────────────────────────────────── */
+.fin-notch {
+  clip-path: polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 1.6rem 100%, 0 calc(100% - 1.6rem));
+}
+
+/* ── Section seams ──────────────────────────────────────────────────────── */
+.fin-seam-top {
+  clip-path: polygon(0 3.5rem, 22% 0, 58% 3rem, 100% 0.5rem, 100% 100%, 0 100%);
+  margin-top: -3.5rem;
+  padding-top: 3.5rem;
+}

@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
 import { canUse3D, usePrefs } from "@/lib/prefs";
 
 const GlassScene = dynamic(() => import("./GlassScene"), { ssr: false });
@@ -12,6 +13,10 @@ const GlassScene = dynamic(() => import("./GlassScene"), { ssr: false });
  */
 export function GlassVisual({ className = "" }: { className?: string }) {
   const prefs = usePrefs();
+  // `resolvedTheme` resolves "system" to the concrete theme, which is what the
+  // scene's palette is keyed to. It is only used as a change signal — the
+  // colours themselves come from the CSS tokens.
+  const { resolvedTheme } = useTheme();
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -54,7 +59,7 @@ export function GlassVisual({ className = "" }: { className?: string }) {
       <div className={`glass-orb-still transition-opacity duration-700 ${mount && ready ? "opacity-0" : "opacity-100"}`} />
       {mount && (
         <div className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}>
-          <GlassScene running={running} onReady={onReady} />
+          <GlassScene running={running} onReady={onReady} theme={resolvedTheme ?? "dark"} />
         </div>
       )}
     </div>

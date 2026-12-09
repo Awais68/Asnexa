@@ -1,4 +1,16 @@
-import { siBehance, siDribbble, siFacebook, siGithub, siInstagram, siMedium, siTiktok, siX, siYoutube } from "simple-icons";
+import {
+  siBehance,
+  siDribbble,
+  siFacebook,
+  siFiverr,
+  siGithub,
+  siInstagram,
+  siMedium,
+  siTiktok,
+  siUpwork,
+  siX,
+  siYoutube,
+} from "simple-icons";
 
 /** LinkedIn isn't in simple-icons, so its mark is inlined here. */
 const linkedin = {
@@ -17,6 +29,8 @@ export const socialIcons: Record<string, { hex: string; path: string }> = {
   tiktok: siTiktok,
   dribbble: siDribbble,
   behance: siBehance,
+  upwork: siUpwork,
+  fiverr: siFiverr,
 };
 
 export function SocialIcon({ id, className = "size-[18px]" }: { id: string; className?: string }) {

@@ -1,0 +1,104 @@
+# AsNexa Technologies
+
+> AsNexa Technologies — an applied AI studio founded by Awais Niaz. We build AI agents, voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that run them, for teams worldwide.
+
+AsNexa Technologies is an applied AI studio. We scope each system around one business outcome, wire it into the tools a team already uses, keep a human approval step on high-stakes actions, and log every action the system takes. We work remotely with clients in North America, the UK and Europe, the Middle East and Asia-Pacific.
+
+- Company: AsNexa Technologies
+- Founder: Awais Niaz
+- Website: https://asnexatech.com
+- Email: asnexatechnologies@gmail.com
+- Based in: Pakistan; serving clients worldwide
+- Medium: https://medium.com/@asnexatechnologies
+
+## Key pages
+
+- [Home](https://asnexatech.com): What we build, who for, and how an engagement runs.
+- [About](https://asnexatech.com/about): The studio, its founder Awais Niaz, how we work and where our clients are.
+- [Services](https://asnexatech.com/services): All 16 services with scope and process.
+- [Industries](https://asnexatech.com/#industries): 14 industries we build AI systems for.
+- [Work](https://asnexatech.com/work): How we deliver: discovery, build, launch and operate.
+- [Projects](https://asnexatech.com/projects): 30 shipped projects, each with problem, solution, stack and results.
+- [Insights](https://asnexatech.com/insights): Notes on building and running AI agents in production.
+- [Blog](https://asnexatech.com/blog): Articles, published on Medium.
+- [Careers](https://asnexatech.com/company/careers): Open roles and how we hire.
+- [Contact](https://asnexatech.com/contact): Email asnexatechnologies@gmail.com; we reply within 1 business day.
+
+## Services
+
+- [All services](https://asnexatech.com/services): overview of every service, how an engagement runs, and FAQs.
+- [Enterprise AI Development](https://asnexatech.com/services/enterprise-ai): We design, build and run AI systems for organisations with real data, real users and real auditors. Each one is scoped around a business outcome, wired into the tools you already run, and measured from the first week…
+- [AI Voice Agents](https://asnexatech.com/services/ai-voice-agents): Inbound and outbound phone agents that answer on the first ring, complete the task the caller rang about, and hand the rest to a person with the context attached. Every call is transcribed.
+- [Digital FTE (AI Employee) Development](https://asnexatech.com/services/ai-agent-development): Digital FTEs are AI employees that own a role end to end. We build them on OpenAI Agents SDK, LangGraph and n8n, scoped, permissioned and supervised.
+- [Custom Agents & Automation](https://asnexatech.com/services/custom-agents-automation): Task-specific AI agents and automations wired into the tools you already use, from n8n workflows to bespoke agents, so routine work runs on its own.
+- [Next.js SaaS Development](https://asnexatech.com/services/nextjs-saas-development): Full-stack SaaS built with Next.js and TypeScript, from MVP to production. You approve a written spec before any code, then we ship on maintainable infra.
+- [CMS & E-commerce](https://asnexatech.com/services/cms-ecommerce): Custom storefronts and headless CMS builds shaped around how your business runs: fast, performance-tuned commerce your team can edit without code.
+- [Technical Consulting & MVP](https://asnexatech.com/services/technical-consulting-mvp): Spec-first technical consulting, architecture reviews and rapid MVP builds for early-stage products: a clear plan and a working MVP before a full build.
+- [API Development & Integration](https://asnexatech.com/services/api-development-integration): REST and GraphQL APIs, third-party integrations and webhooks that connect your product to the tools your users rely on, documented and built to last.
+- [Generative AI Development](https://asnexatech.com/services/generative-ai-development): Custom LLM applications, RAG systems and multi-agent workflows built for production, each starting from a written spec of what it will and won't do.
+- [AI Chatbots](https://asnexatech.com/services/ai-chatbots): Conversational AI chatbots that qualify leads, answer set FAQs, collect requests and guide visitors to the next step, on your website and messaging apps.
+- [RAG Chatbots](https://asnexatech.com/services/rag-chatbots): RAG chatbots that answer from your approved documents, cite the passage they used, and say so when they can't find an answer. Built by AsNexa.
+- [AI Automation](https://asnexatech.com/services/ai-automation): AI workflow automation that reads, sorts and routes information between your tools, from lead routing to document extraction, with a person on key steps.
+- [MCP Integrations](https://asnexatech.com/services/mcp-integrations): Model Context Protocol servers that give AI assistants scoped, auditable access to your tools and data, so agents can act inside the systems you use.
+- [AI Consulting & Custom AI Solutions](https://asnexatech.com/services/ai-consulting): AI consulting workshops and prototypes that find where AI fits your operations, then a production build for the use cases worth pursuing. One team.
+- [Web Development](https://asnexatech.com/services/web-development): Fast, accessible marketing sites, customer portals and web apps on a modern, maintainable stack, from landing pages to dashboards and e-commerce builds.
+- [Mobile App Development](https://asnexatech.com/services/mobile-app-development): iOS and Android apps from first prototype to store release, cross-platform or native, sharing code where it makes sense and built for real usage.
+
+## Industries
+
+- [AI Appointment Routing for Healthcare](https://asnexatech.com/industries/healthcare): We build voice and chat assistants for clinics that book, reschedule and route appointments, and pass every clinical question to your staff.
+- [AI Intake Triage for Legal Teams](https://asnexatech.com/industries/legal): We build AI intake for law firms: it collects matter details, sorts inquiries by practice area and queues each one for an attorney to review.
+- [AI Lead Follow-Up for Real Estate](https://asnexatech.com/industries/real-estate): We build AI follow-up for real estate teams: it replies to listing inquiries out of hours, qualifies the lead and offers viewing slots to confirm.
+- [AI Event-Day Fan Support for Sports Venues](https://asnexatech.com/industries/sports): We build event-day assistants for sports venues that answer fan questions on gates, parking and bag policy straight from your published guides.
+- [AI Shipment Updates and Dispatch for Transportation](https://asnexatech.com/industries/transportation): We build AI for transport and logistics teams that looks up shipment status, flags delays to dispatch and keeps customers updated by voice and chat.
+- [AI Booking Requests for Travel & Tourism](https://asnexatech.com/industries/travel-tourism): We build assistants for travel companies that capture trip requests (dates, party size, preferences) and hand your agents a tidy brief to quote.
+- [AI Order Support and Shopping Help for Retail](https://asnexatech.com/industries/retail): We build AI for retailers that handles order status, returns and product questions around the clock, and escalates complex cases to your team.
+- [AI Client Onboarding and Document Intelligence for Finance](https://asnexatech.com/industries/finance): We build AI for financial firms that automates client onboarding, chases missing documents and answers policy questions from approved sources.
+- [AI Claims Intake and Policy Support for Insurance](https://asnexatech.com/industries/insurance): We build AI for insurers that captures claim details, answers coverage questions from approved policy documents and escalates to licensed agents.
+- [AI Enrollment Answers for Education](https://asnexatech.com/industries/education): We build assistants for schools and colleges that answer program and admissions questions from approved course documents, with a link to the source.
+- [AI Maintenance Request Intake for Manufacturing](https://asnexatech.com/industries/manufacturing): We build AI for manufacturers that turns shop-floor reports into structured maintenance tickets and looks up part numbers from your catalogue.
+- [AI Guest Request Handling for Hospitality](https://asnexatech.com/industries/hospitality): We build voice and chat agents for hotels and venues that answer reservation questions and route in-stay guest requests to the right team.
+- [AI Daily Site Reports for Construction](https://asnexatech.com/industries/construction): We build AI for construction firms that collects crew updates by form or voice note and compiles one daily site report for the project lead.
+- [AI Client Onboarding for Professional Services](https://asnexatech.com/industries/professional-services): We build AI onboarding for agencies and consultancies that sends welcome steps, collects kickoff details and sets up project records in your tools.
+
+## Projects
+
+- [Digital FTE Dashboard](https://asnexatech.com/projects/digital-fte-dashboard): A real-time dashboard we built to track Digital FTE performance, agent activity and approvals across clients, with Oracle and Odoo data in one view.
+- [KSOR](https://asnexatech.com/projects/ksor-knowledge-system-of-record): KSOR keeps company knowledge as governed markdown and serves it to AI agents over MCP, with citations, and declines when the record has no answer.
+- [Axiomra](https://asnexatech.com/projects/axiomra): Website for Axiomra, a US custom AI company: a Three.js and GSAP front end, an AI chat assistant, and an Express and MongoDB backend that captures leads.
+- [Upwork Automation](https://asnexatech.com/projects/upwork-automation): A private Upwork automation that finds jobs, vets clients, scores fit and drafts proposals. Every client-facing action waits for a typed human approval.
+- [SN Collections](https://asnexatech.com/projects/sn-collections): A luxury fashion store with an AI support agent that answers from live order, stock and payment data, plus Stripe and cash-on-delivery checkout.
+- [Customer Support Agent](https://asnexatech.com/projects/customer-support-agent): A support agent grounded in the help centre and past tickets. It resolves routine requests through scoped APIs and escalates the rest with full context.
+- [AI Chatbot Builder](https://asnexatech.com/projects/ai-chatbot-builder): A chatbot SaaS that lets agencies embed branded assistants on client sites, answering from custom knowledge bases with RAG and Qdrant vector search.
+- [Task Automation Engine](https://asnexatech.com/projects/task-automation-engine): An AI task engine that validates and routes incoming work automatically, built on Redpanda event streaming with smart task lists and generated workflows.
+- [OpenAI Workflow Automation](https://asnexatech.com/projects/openai-workflow-automation): An OpenAI-powered workflow engine that runs multi-step processes with rule-based routing, decision steps and direct calls to external APIs and services.
+- [GTM100 Campaign Manager](https://asnexatech.com/projects/gtm100-campaign-manager): An AI go-to-market campaign manager that runs multi-channel campaigns, targets audiences and tracks performance from one dashboard. Case study by AsNexa.
+- [AI Chatbot (Chainlit)](https://asnexatech.com/projects/ai-chatbot-chainlit): A conversational AI chatbot built on Chainlit that keeps context across a conversation and answers in natural language. A compact build by AsNexa Technologies.
+- [AI Recipe Generator](https://asnexatech.com/projects/ai-recipe-generator): A recipe platform that generates recipes with AI, hosts chef profiles and offers an interactive cooking assistant. A consumer AI build by AsNexa Technologies.
+- [Movie Ticket Booking](https://asnexatech.com/projects/movie-ticket-booking): A movie ticket booking site: choose a city and seats for films now showing, reserve early access to upcoming releases, and apply promo codes at checkout.
+- [Leather ERP](https://asnexatech.com/projects/leather-erp): An ERP for a leather manufacturer that tracks raw hides, materials, production, stock and orders in one system, replacing the spreadsheets the team ran on.
+- [E-Commerce Storefront](https://asnexatech.com/projects/e-commerce-storefront): An e-commerce storefront for a retail client with catalogue, cart, checkout and order management, built for fast page loads and a checkout people finish.
+- [One Sight Analytics Dashboard](https://asnexatech.com/projects/one-sight-analytics-dashboard): An admin analytics dashboard that puts sales, customer insight, inventory forecasts and business performance in one view for an operations team.
+- [Azure Cloud Dashboard](https://asnexatech.com/projects/azure-cloud-dashboard): An Azure monitoring and management dashboard that tracks cloud resources, performance metrics and deployments in one place. A DevOps build by AsNexa.
+- [Grafana Monitoring Stack](https://asnexatech.com/projects/grafana-monitoring-stack): A Grafana monitoring stack for real-time observability: infrastructure metrics, alerting and custom dashboards for cloud environments. Built by AsNexa.
+- [Docker & Kubernetes Ops](https://asnexatech.com/projects/docker-kubernetes-ops): Container operations on Docker and Kubernetes with automated deployments, scaling and cluster monitoring. A DevOps case study from AsNexa Technologies.
+- [Ronin E-Warranty System & Management Dashboard](https://asnexatech.com/projects/ronin-e-warranty-management-dashboard): A warranty platform for Ronin with automated claims and verification, live agent monitoring, and a self-service portal where customers track claims.
+- [Widget OS Dashboard](https://asnexatech.com/projects/widget-os-dashboard): A widget-based dashboard for managing micro-apps, user settings and system resources, with a drag-and-drop widget builder for custom workspace layouts.
+- [Al-Quran Learning Platform](https://asnexatech.com/projects/al-quran-learning-platform): A Quran learning platform with AI progress tracking, personalised learning paths, teacher dashboards and online payments for enrolment. Built by AsNexa.
+- [Odoo Integration Hub](https://asnexatech.com/projects/odoo-integration-hub): An Odoo integration hub that syncs ERP data both ways with external platforms and automates invoicing, product catalogues and recipe management.
+- [Obsidian Plugin Suite](https://asnexatech.com/projects/obsidian-plugin-suite): A suite of Obsidian plugins that adds automation workflows, smart templates and organisation tools for power users of the note-taking app. Built by AsNexa.
+- [Jewelry Vara E-Commerce](https://asnexatech.com/projects/jewelry-vara-e-commerce): A premium jewellery storefront with custom catalogue layouts, high-resolution hero imagery and a checkout that stays out of the way. Built by AsNexa.
+- [School LMS Platform](https://asnexatech.com/projects/school-lms-platform): A school learning management system with course enrolment, faculty management and a multi-subject curriculum. An education platform built by AsNexa.
+- [E-commerce Marketplace](https://asnexatech.com/projects/ecommerce-marketplace): A fashion retail marketplace with product catalogue, cart and a responsive design that works on any screen. An e-commerce build by AsNexa Technologies.
+- [Physical AI Robotics Book](https://asnexatech.com/projects/physical-ai-robotics-book): An open learning platform for physical AI and humanoid robotics: eight modules from AI basics to kinematics, sensors and control, on Docusaurus.
+- [Blue Sea Chat App](https://asnexatech.com/projects/blue-sea-chat-app-2): Blue Sea, a real-time chat and messaging app with instant delivery and a clean modern interface. A real-time web build by AsNexa Technologies.
+- [SkinTone For Glow SkinCare](https://asnexatech.com/projects/skintone-glow-skincare): A skincare storefront built around full-bleed product photography: one scroll through collection, ingredients, impact and reviews into a single cart.
+
+## Founder
+
+- [Awais Niaz](https://asnexatech.com/about): founder of AsNexa Technologies. LinkedIn https://www.linkedin.com/in/awaisniaz-dev/, GitHub https://github.com/Awais68.
+
+## Optional
+
+- [Full content for LLMs](https://asnexatech.com/llms-full.txt): every service, industry and project on this site as plain text.
+- [Sitemap](https://asnexatech.com/sitemap.xml)

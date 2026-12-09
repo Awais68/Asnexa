@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft } from "lucide-react";
-import { Photo, PhotoCredit } from "./Photo";
+import { Photo } from "./Photo";
 import { Logo } from "./Logo";
 import type { PhotoRecord } from "@/lib/photos";
 
@@ -36,7 +36,7 @@ export function IndustryWelcome({ name, photo }: { name: string; photo: PhotoRec
           </div>
         </motion.div>
       )}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#120a22]/75 via-[#120a22]/55 to-[#120a22]/90" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-scrim-strong" aria-hidden="true" />
 
       <header className="flex items-center justify-between px-5 py-5 sm:px-10">
         <Link href="/" aria-label="AsNexa Technologies home" className="rounded-lg">
@@ -70,7 +70,7 @@ export function IndustryWelcome({ name, photo }: { name: string; photo: PhotoRec
           </span>
           <motion.span
             aria-hidden="true"
-            className="mt-8 block h-px origin-left bg-gradient-to-r from-lilac via-white/40 to-transparent"
+            className="mt-8 block h-px origin-left bg-lilac"
             initial={reduce ? { opacity: 0 } : { scaleX: 0 }}
             animate={reduce ? { opacity: 1 } : { scaleX: 1 }}
             transition={{ duration: 1.4, delay: 1 + letters.length * 0.045, ease }}
@@ -78,9 +78,6 @@ export function IndustryWelcome({ name, photo }: { name: string; photo: PhotoRec
         </h1>
       </div>
 
-      {photo && (
-        <PhotoCredit photo={photo} className="absolute bottom-4 right-5 text-[0.7rem] text-white/50 sm:right-10" />
-      )}
     </main>
   );
 }

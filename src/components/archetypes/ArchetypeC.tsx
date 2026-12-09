@@ -12,10 +12,18 @@ import type { ArchetypeCProps } from "./types";
  * overflow-x by default and only has `overflow-x: visible` applied once the
  * pinned behaviour actually takes over.
  *
- * Clip-path technique 2: each card's figure is clipped with polygon() and the
- * same polygon is set as shape-outside, so the tag list beneath it wraps to the
- * angled edge rather than to a rectangle.
+ * Every card used to clip its figure with the same polygon (technique 2), so
+ * six cards in a row read as one card repeated six times. They now cycle
+ * through six figure treatments instead — angled float, full-bleed head,
+ * circular float, arch, notched band, side strip — each with its own hover
+ * move, defined under `.rail-fig` in globals.css. Technique 2 is still in the
+ * set; it is now one of six rather than all of them.
  */
+const FIGURES = ["poly", "band", "disc", "arch", "notch", "strip"] as const;
+
+/** Treatments that span the card's full width, above the padded body. */
+const FULL_BLEED = new Set<string>(["band", "notch"]);
+
 export function ArchetypeC({
   eyebrow,
   title,
@@ -32,37 +40,53 @@ export function ArchetypeC({
 
       <div className="mt-12">
         <ol className="hrail pb-4" aria-label={title}>
-          {items.map((item) => (
-            <GlassCard key={item.index} as="li" interactive padding="none" className="group overflow-hidden">
-              <div className="flow-root p-7">
-                {/* Technique 2: identical polygon() for clip-path and shape-outside,
-                    so the copy below wraps to the angled edge of the figure. */}
-                {item.image && (
-                  <KitImage
-                    slot={item.image}
-                    sizes="(min-width: 640px) 16rem, 82vw"
-                    className="shape-poly"
-                  />
-                )}
-                <span className="font-mono text-sm text-cyan">{item.index}</span>
-                <h3 className="mt-3 font-display text-d3 font-medium leading-tight text-cream">{item.title}</h3>
-                <p className="mt-3 leading-relaxed text-cream-2">{item.body}</p>
-                {item.tags && (
-                  <ul className="mt-5 flex flex-wrap gap-2" aria-label="Focus areas">
-                    {item.tags.map((t) => (
-                      <li key={t} className="rounded-full border border-white/12 px-3 py-1 text-xs text-cream-2">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </GlassCard>
-          ))}
+          {items.map((item, i) => {
+            const variant = FIGURES[i % FIGURES.length];
+            const full = FULL_BLEED.has(variant);
+            const figure = item.image ? (
+              <KitImage
+                slot={item.image}
+                sizes="(min-width: 640px) 30rem, 82vw"
+                className={`rail-fig rail-fig--${variant}`}
+              />
+            ) : null;
+
+            return (
+              <GlassCard
+                key={item.index}
+                as="li"
+                interactive
+                padding="none"
+                className="group overflow-hidden"
+              >
+                {full && figure}
+                <div className="flow-root p-7">
+                  {!full && figure}
+                  <span className="font-mono text-sm text-accent">{item.index}</span>
+                  <h3 className="mt-3 font-display text-d3 font-medium leading-tight text-text">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-muted">{item.body}</p>
+                  {item.tags && (
+                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Focus areas">
+                      {item.tags.map((t) => (
+                        <li
+                          key={t}
+                          className="rounded-full border border-line-strong px-3 py-1 text-xs text-muted"
+                        >
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </GlassCard>
+            );
+          })}
         </ol>
       </div>
 
-      <p className="shell mt-6 font-mono text-xs uppercase tracking-[0.2em] text-cream-3">
+      <p className="shell mt-6 font-mono text-xs uppercase tracking-[0.2em] text-faint">
         <span className="lg:hidden">Swipe to browse →</span>
         <span className="hidden lg:inline">Keep scrolling →</span>
       </p>

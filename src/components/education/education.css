@@ -1,0 +1,161 @@
+/*
+ * Education page shapes and accents. Clip-path and shape-outside appear ONLY
+ * on the hero and decorative bands (hero lead, impact band, mid CTA, final
+ * CTA), never on body copy such as services, challenges or the FAQ. Each one
+ * switches on only at the breakpoint where it has room; below that the
+ * element hides or becomes a plain block, so small screens get ordinary,
+ * readable text.
+ *
+ * Techniques used:  1 circle float (hero)
+ *                   4 two polygon floats, "shape-inside" (impact band)
+ *                   3 inverted clip-path (mid CTA)
+ *                   5 external SVG shape-outside + inline clipPath (final CTA)
+ */
+
+.ed-page {
+  --ed-ink: #070818;
+  --ed-ink-2: #0d0f2a;
+  --ed-lilac: #c4a7ff;
+  --ed-mint: #7cf5c8;
+}
+
+/* ── 1. Circle float: shape-outside: circle(50%) ─────────────────────────── */
+.ed-circle {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .ed-circle {
+    display: block;
+    position: relative;
+    float: right;
+    width: 200px;
+    height: 200px;
+    margin: 0.25rem 0 0.5rem 1rem;
+    shape-outside: circle(50%);
+    shape-margin: 10px;
+    clip-path: circle(50%);
+    overflow: hidden;
+  }
+}
+
+/* ── 4. Two floats, left and right, each with a polygon shape-outside, so the
+      band's short statement fills the space between them like an open book. */
+.ed-page-l,
+.ed-page-r {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .ed-page-l,
+  .ed-page-r {
+    display: block;
+    width: 7.5rem;
+    height: 15rem;
+    shape-margin: 1rem;
+    background: var(--ed-lilac);
+    opacity: 0.9;
+  }
+  .ed-page-l {
+    --shape: polygon(0 0, 100% 12%, 30% 50%, 100% 88%, 0 100%);
+    float: left;
+    shape-outside: var(--shape);
+    clip-path: var(--shape);
+  }
+  .ed-page-r {
+    --shape: polygon(100% 0, 0 12%, 70% 50%, 0 88%, 100% 100%);
+    float: right;
+    shape-outside: var(--shape);
+    clip-path: var(--shape);
+    background: var(--ed-mint);
+  }
+}
+
+/* ── 3. Inverted clip-path: the frame is the rectangle minus an open-book
+      outline, so the photo only shows through the book and the copy sits in it. */
+.ed-invert-frame {
+  --cut: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 4% 6%, 96% 6%, 96% 94%, 4% 94%, 4% 6%);
+  position: absolute;
+  inset: 0;
+  background: var(--ed-ink);
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .ed-invert-frame {
+    --cut: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      6% 16%, 28% 10%, 50% 18%, 72% 10%, 94% 16%, 94% 90%, 72% 84%, 50% 92%, 28% 84%, 6% 90%, 6% 16%
+    );
+  }
+}
+.ed-invert-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 900px) {
+  .ed-invert-edge {
+    display: block;
+  }
+}
+
+/* ── 5. Organic SVG: external SVG for shape-outside, inline SVG clipPath for
+      clip-path, same path, so the closing statement wraps the blob exactly. */
+.ed-blob {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .ed-blob {
+    display: block;
+    position: relative;
+    float: right;
+    width: 16rem;
+    height: 15rem;
+    margin: 0 0 0.5rem 0;
+    shape-outside: url("/industries/education/learn-blob.svg");
+    shape-image-threshold: 0.5;
+    shape-margin: 1.25rem;
+    clip-path: url("#ed-blob-clip");
+    background: var(--ed-lilac);
+  }
+  .ed-blob-inner {
+    position: absolute;
+    inset: 5px;
+    clip-path: url("#ed-blob-clip");
+    overflow: hidden;
+  }
+}
+
+/* ── Decorative frames (no text wrap) ───────────────────────────────────── */
+/* A page with its top-right corner folded. */
+.ed-fold {
+  clip-path: polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 0 100%);
+}
+/* The hero's lower edge dips in a shallow V, like an open book's spine. */
+.ed-seam-v {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 50% 100%, 0 calc(100% - 3rem));
+}
+/* Arched windows for the stakeholder photos. */
+.ed-arch {
+  border-radius: 999px 999px 1.5rem 1.5rem / 10rem 10rem 1.5rem 1.5rem;
+}
+/* A folder tab for the product panel. */
+.ed-tab {
+  clip-path: polygon(0 1.25rem, 1.25rem 0, 40% 0, calc(40% + 1.25rem) 1.25rem, 100% 1.25rem, 100% 100%, 0 100%);
+}
+
+/* A hand-drawn chalk underline, drawn in by GSAP via stroke-dashoffset. */
+.ed-chalk path {
+  fill: none;
+  stroke: var(--ed-mint);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Ruled-paper texture on the intro, built from repeated hairlines as a
+   box-shadow stack would be too heavy: a tiled SVG keeps it to one request. */
+.ed-ruled {
+  background-image: url("/industries/education/ruled.svg");
+  background-size: 100% 2.25rem;
+}

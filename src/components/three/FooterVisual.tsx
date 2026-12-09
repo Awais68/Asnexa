@@ -47,16 +47,16 @@ export function FooterVisual() {
       <svg
         viewBox="0 0 1200 400"
         preserveAspectRatio="none"
-        className={`absolute inset-x-0 bottom-0 h-[70%] w-full transition-opacity duration-700 ${mount && ready ? "opacity-0" : "opacity-60"}`}
+        className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${mount && ready ? "opacity-0" : "opacity-60"}`}
       >
-        {Array.from({ length: 9 }, (_, i) => (
+        {Array.from({ length: 18 }, (_, i) => (
           <path
             key={i}
-            d={`M0 ${220 + i * 14} C 250 ${150 + i * 10}, 450 ${300 + i * 6}, 700 ${210 + i * 12} S 1050 ${150 + i * 8}, 1200 ${230 + i * 10}`}
+            d={`M0 ${20 + i * 22} C 250 ${-30 + i * 22}, 450 ${60 + i * 21}, 700 ${10 + i * 22} S 1050 ${-20 + i * 22}, 1200 ${30 + i * 21}`}
             fill="none"
             stroke="#B9A4FF"
-            strokeOpacity={0.08 + i * 0.025}
-            strokeWidth="1.2"
+            strokeOpacity={0.1 + i * 0.015}
+            strokeWidth="1.6"
             strokeDasharray="2 6"
           />
         ))}

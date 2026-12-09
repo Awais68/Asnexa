@@ -1,13 +1,14 @@
 import { Timeline } from "@/components/kit/Timeline";
 import { Button } from "@/components/kit/Button";
-import { SplitText } from "@/components/kit/SplitText";
 import { KitImage } from "@/components/kit/KitImage";
 import type { ArchetypeFProps } from "./types";
+import { HeroSection } from "./HeroShell";
 
 /**
- * Archetype F — pinned timeline / process hero.
+ * Archetype F — shared carousel hero + pinned timeline.
  *
- * The statement column is held with CSS `position: sticky` (desktop) while the
+ * The hero is the site-wide HeroSection, cropped to F's notched box. Below it
+ * the statement column is held with CSS `position: sticky` (desktop) while the
  * numbered phases scroll past it. No JavaScript is involved, so the effect
  * cannot overrun its section, and the layout is identical with motion off.
  *
@@ -23,40 +24,37 @@ export function ArchetypeF({
 }: ArchetypeFProps & { idPrefix?: string; headingAs?: "h1" | "h2" }) {
   const hid = `${idPrefix}hero-h`;
   return (
-    <section aria-labelledby={hid} className="relative isolate overflow-hidden py-16 sm:py-24">
+    <>
+    <HeroSection hero={hero} shape="notched" headingId={hid} headingAs={Heading} />
+
+    <section aria-labelledby={`${idPrefix}process-h`} className="relative isolate overflow-hidden py-16 sm:py-24">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="navy-aurora absolute inset-0 opacity-80" />
-        <div className="navy-grid absolute inset-0" />
+        <div className="field-grid absolute inset-0" />
       </div>
 
       <div className="shell grid gap-14 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="flow-root">
+            {/* The heading sits ABOVE the float and the figure after it, so the
+                headline gets the full column width and only the lead wraps to
+                the diagonal. Floating the figure first would squeeze a display
+                headline into one word per line in a column this narrow. */}
+            <h2
+              id={`${idPrefix}process-h`}
+              data-reveal
+              className="font-display text-d2 font-medium text-balance text-text"
+            >
+              {hero.eyebrow}
+            </h2>
             {hero.image && (
               <KitImage
                 slot={hero.image}
-                sizes="(min-width: 768px) 24rem, 100vw"
+                sizes="(min-width: 768px) 20rem, 100vw"
                 priority
-                className="shape-poly"
+                className="shape-poly shape-poly-narrow mt-7"
               />
             )}
-            <p data-hero-in className="font-mono text-eyebrow font-medium uppercase text-cyan-soft">
-              {hero.eyebrow}
-            </p>
-            <Heading
-              id={hid}
-              data-hero-in
-              data-split
-              className="mt-5 font-display text-d1 font-medium text-balance text-cream"
-            >
-              <SplitText lines={hero.titleLines} />
-              {hero.accentLine && (
-                <span className="split-line">
-                  <span className="accent-text">{hero.accentLine}</span>
-                </span>
-              )}
-            </Heading>
-            <p data-hero-in className="mt-6 leading-relaxed text-pretty text-cream-2">
+            <p data-hero-in className="mt-6 leading-relaxed text-pretty text-muted">
               {hero.lead}
             </p>
           </div>
@@ -75,5 +73,6 @@ export function ArchetypeF({
         <Timeline phases={phases} label="Delivery phases" variant="rail" />
       </div>
     </section>
+    </>
   );
 }

@@ -17,6 +17,7 @@
  * rule at a glance.
  */
 import type { BentoTile, ImageSlot, Phase, PullQuote, ShowcaseItem, Stat } from "@/content/ds/kit-types";
+import type { HeroChip, HeroShape, HeroSlideSpec } from "@/content/hero";
 
 export type ArchetypeId = "A" | "B" | "C" | "D" | "E" | "F";
 
@@ -24,7 +25,7 @@ export type ArchetypeId = "A" | "B" | "C" | "D" | "E" | "F";
 export interface HeroContent {
   eyebrow: string;
   titleLines: string[];
-  /** Final line, rendered in the accent gradient. */
+  /** Final line, rendered in the solid accent colour. */
   accentLine?: string;
   lead: string;
   primary: { label: string; href: string };
@@ -32,6 +33,13 @@ export interface HeroContent {
   /** Small proof chips under the buttons. Keep to three. */
   chips?: string[];
   image?: ImageSlot;
+  /**
+   * The shared hero: background carousel slides, the stat chips that go in the
+   * glass box, and the crop that box is cut to. Supplied by every real page;
+   * omit it and the archetype falls back to its pre-carousel hero, which is
+   * what /design-system renders its six demos with.
+   */
+  media?: { slides: HeroSlideSpec[]; chips?: HeroChip[]; shape: HeroShape };
 }
 
 export interface ArchetypeAProps {

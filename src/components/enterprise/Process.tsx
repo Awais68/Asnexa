@@ -30,12 +30,12 @@ export function Process() {
   return (
     <section aria-labelledby="ent-process" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div data-reveal className="mx-auto max-w-3xl text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-lilac">How we deliver</p>
+        <div data-reveal className="max-w-5xl">
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-soft">How we deliver</p>
           <h2 id="ent-process" className="mt-3 font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl">
-            A production-first <em className="text-lilac">framework</em>
+            A production-first <em className="text-accent-soft">framework</em>
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-white/75">
+          <p className="mt-5 text-lg leading-relaxed text-muted">
             Every phase has a clear output, a named owner and a checkpoint, so leadership always knows where the work stands.
           </p>
         </div>
@@ -58,12 +58,12 @@ export function Process() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => go(i)}
                   className={`flex min-h-12 w-full items-center gap-4 rounded-xl px-4 py-2.5 text-left transition-colors ${
-                    on ? "bg-white/[0.08] text-white" : "text-white/70 hover:bg-white/[0.04] hover:text-white"
+                    on ? "bg-raise-2 text-text" : "text-muted hover:bg-raise hover:text-text"
                   }`}
                 >
                   <span
                     className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs transition-colors ${
-                      on ? "border-lilac bg-lilac text-ink" : "border-white/20"
+                      on ? "border-accent-2 bg-accent-2 text-on-accent" : "border-line-strong"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -90,14 +90,14 @@ export function Process() {
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="flex-1"
               >
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-lilac">
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent-soft">
                   Phase {active + 1} of {n}
                 </p>
                 <h3 className="mt-3 font-display text-3xl font-medium leading-tight">{step.title}</h3>
-                <p className="mt-4 leading-relaxed text-white/78">{step.body}</p>
-                <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-sm">
-                  <FileCheck2 aria-hidden="true" className="size-4 text-lilac" />
-                  <span className="text-white/70">Output:</span> {step.output}
+                <p className="mt-4 leading-relaxed text-muted">{step.body}</p>
+                <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-raise px-4 py-2 text-sm">
+                  <FileCheck2 aria-hidden="true" className="size-4 text-accent-soft" />
+                  <span className="text-muted">Output:</span> {step.output}
                 </p>
               </motion.div>
             </AnimatePresence>
@@ -106,7 +106,7 @@ export function Process() {
                 type="button"
                 onClick={() => go(active - 1)}
                 aria-label="Previous phase"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 hover:bg-white/10"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-line hover:bg-raise-2"
               >
                 <ArrowLeft aria-hidden="true" className="size-4" />
               </button>
@@ -114,13 +114,13 @@ export function Process() {
                 type="button"
                 onClick={() => go(active + 1)}
                 aria-label="Next phase"
-                className="inline-flex size-11 items-center justify-center rounded-full bg-lilac text-ink hover:bg-lilac-2"
+                className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2 text-on-accent hover:bg-accent-2-2"
               >
                 <ArrowRight aria-hidden="true" className="size-4" />
               </button>
-              <div className="ml-auto h-1 w-32 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+              <div className="ml-auto h-1 w-32 overflow-hidden rounded-full bg-raise-2" aria-hidden="true">
                 <div
-                  className="h-full rounded-full bg-lilac transition-[width] duration-500"
+                  className="h-full rounded-full bg-accent-2 transition-[width] duration-500"
                   style={{ width: `${((active + 1) / n) * 100}%` }}
                 />
               </div>

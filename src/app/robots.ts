@@ -2,15 +2,28 @@ import type { MetadataRoute } from "next";
 import { company } from "@/content/site";
 
 /**
- * Indexing is opt-in: set NEXT_PUBLIC_SITE_URL and NEXT_PUBLIC_ALLOW_INDEXING=true
- * only on the approved production deployment.
+ * NEXT_PUBLIC_ALLOW_INDEXING (set in .env.production) gates everything: a
+ * build without it disallows all crawlers. With it, every crawler may read
+ * the whole site, and the AI crawlers are named so their access is explicit
+ * rather than inherited from the wildcard.
  */
+const AI_CRAWLERS = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "PerplexityBot",
+  "Google-Extended",
+];
+
 export default function robots(): MetadataRoute.Robots {
-  if (!company.allowIndexing || !company.siteUrl) {
+  if (!company.allowIndexing) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: [
+      { userAgent: "*", allow: "/" },
+      ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/" })),
+    ],
     sitemap: `${company.siteUrl}/sitemap.xml`,
   };
 }
