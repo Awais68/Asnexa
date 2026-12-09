@@ -7,6 +7,7 @@ export const travelTourism: IndustryPageContent = {
   heroLead:
     "Assistants that capture trip requests (dates, party size, preferences) at any hour and hand a tidy brief to a travel agent to quote.",
   heroAlt: "Travellers in an airport terminal",
+  heroImage: "/images/hero/travel-singapore.webp",
   intro: {
     title: "Travel software that turns every inquiry into",
     highlight: "a brief your agents can quote",

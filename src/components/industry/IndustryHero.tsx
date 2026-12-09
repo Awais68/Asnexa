@@ -24,16 +24,31 @@ export function IndustryHero({ industry, page }: { industry: Industry; page: Ind
 
   return (
     <section aria-labelledby="industry-hero-title" className="theme-dark relative overflow-hidden bg-bg text-text">
-      <HeroMotion accent={industry.palette.from} className="ind-hero flex items-center">
+      {/* The hero reads as a clean, context-matched photo backdrop: the Three.js
+          wave field is off here (wave={false}); only the subtle GSAP entrance
+          plays. A page may override the keyed Unsplash photo with a local
+          destination image via page.heroImage. */}
+      <HeroMotion accent={industry.palette.from} wave={false} className="ind-hero flex items-center">
         <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
           <div data-hero-photo className="absolute inset-0 will-change-transform">
-            <KitImage
-              fill
-              priority
-              slot={{ photoKey: keys.hero, alt: "" }}
-              sizes="100vw"
-              treatment="none"
-            />
+            {page.heroImage ? (
+              <Image
+                src={page.heroImage}
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+            ) : (
+              <KitImage
+                fill
+                priority
+                slot={{ photoKey: keys.hero, alt: "" }}
+                sizes="100vw"
+                treatment="none"
+              />
+            )}
           </div>
           {/* One flat veil, strong enough for AA on white type at any point. */}
           <div className="absolute inset-0 bg-scrim-strong" />
