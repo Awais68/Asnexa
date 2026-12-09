@@ -1328,6 +1328,12 @@ html[data-motion="on"] .marquee__track {
   overflow: hidden;
 }
 
+/* Technique 2, compact: a landscape crop for a figure beside a short block
+   of copy (the RAG page's service rows), so the float does not outrun it. */
+.shape-poly.shape-poly-compact {
+  aspect-ratio: 5 / 4;
+}
+
 /* 3 — inverted (evenodd) clip-path: a panel with a notch cut out of it */
 .shape-cutout {
   clip-path: polygon(
@@ -1397,6 +1403,9 @@ html[data-motion="on"] .marquee__track {
     .shape-poly-narrow {
       width: 38%;
       margin-right: 1.25rem;
+    }
+    .shape-poly-compact {
+      width: 40%;
     }
     .shape-poly-right {
       --poly: polygon(26% 0, 100% 0, 100% 100%, 0 100%);

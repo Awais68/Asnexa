@@ -126,8 +126,8 @@
     display: block;
     position: relative;
     float: left;
-    width: 14rem;
-    height: 15rem;
+    width: 10rem;
+    height: 11rem;
     margin-right: 0.5rem;
     shape-outside: url("/industries/insurance/cover-blob.svg");
     shape-image-threshold: 0.5;
@@ -138,7 +138,11 @@
     position: absolute;
     inset: 0;
     clip-path: url("#in-cover-inverted");
-    background: radial-gradient(circle at 70% 30%, rgb(94 242 194 / 0.28), rgb(154 168 255 / 0.12) 70%);
+    background: radial-gradient(circle at 50% 45%, rgb(94 242 194 / 0.35), rgb(154 168 255 / 0.18) 55%, transparent 72%);
+  }
+  /* The blob's own rim, so it reads as a shape even while its photo loads. */
+  .in-cover-inner {
+    background: linear-gradient(160deg, #9aa8ff, #5ef2c2);
   }
   .in-cover-inner {
     position: absolute;
@@ -158,10 +162,16 @@
 .in-facet {
   clip-path: polygon(1.2rem 0, 100% 0, 100% calc(100% - 1.2rem), calc(100% - 1.2rem) 100%, 0 100%, 0 1.2rem);
 }
+/* A wider ellipse on small screens, so the curve never reaches the eyebrow. */
 .in-seam-top {
-  clip-path: ellipse(120% 100% at 50% 100%);
+  clip-path: ellipse(260% 100% at 50% 100%);
   margin-top: -3rem;
   padding-top: 3rem;
+}
+@media (min-width: 1024px) {
+  .in-seam-top {
+    clip-path: ellipse(120% 100% at 50% 100%);
+  }
 }
 
 /* A soft scan line that sweeps a photo, like a document being read. */

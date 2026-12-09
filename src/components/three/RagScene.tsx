@@ -36,7 +36,7 @@ export default function RagScene({ running, onReady, theme, stage }: Props) {
       aria-hidden="true"
       dpr={[1, 1.5]}
       frameloop={running ? "always" : "demand"}
-      camera={{ position: [0, 0.6, 7.2], fov: 40 }}
+      camera={{ position: [0, 0.6, 8.6], fov: 40 }}
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       style={{ position: "absolute", inset: 0 }}
     >
@@ -121,7 +121,7 @@ function Field({ onReady, theme, running, stage }: Props) {
     const centers: THREE.Vector3[] = [];
     for (let c = 0; c < CLUSTERS; c++) {
       const a = (c / CLUSTERS) * Math.PI * 2 + 0.4;
-      centers.push(new THREE.Vector3(Math.cos(a) * 2.3, (r() - 0.5) * 1.4, Math.sin(a) * 1.5));
+      centers.push(new THREE.Vector3(Math.cos(a) * 2, (r() - 0.5) * 1.3, Math.sin(a) * 1.4));
     }
     const home = new Float32Array(NODES * 3);
     const start = new Float32Array(NODES * 3);
@@ -132,7 +132,7 @@ function Field({ onReady, theme, running, stage }: Props) {
       cluster[i] = c;
       const ctr = centers[c];
       // Gaussian-ish spread around the centre.
-      const g = () => (r() + r() + r() - 1.5) * 0.62;
+      const g = () => (r() + r() + r() - 1.5) * 0.5;
       home[i * 3] = ctr.x + g();
       home[i * 3 + 1] = ctr.y + g();
       home[i * 3 + 2] = ctr.z + g();
@@ -259,7 +259,7 @@ function Field({ onReady, theme, running, stage }: Props) {
         const lit = isHit ? c.probe : 0;
         // Retrieved chunks swell and take the highlight colour; the rest dim a
         // little while a query is live, so the eye goes to the hits.
-        const scale = (0.85 + lit * 1.25 + (isHit ? Math.sin(t * 4 + ph) * 0.12 * lit : 0)) * (0.4 + e * 0.6);
+        const scale = (0.8 + lit * 0.75 + (isHit ? Math.sin(t * 4 + ph) * 0.12 * lit : 0)) * (0.4 + e * 0.6);
         dummy.position.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
         dummy.scale.setScalar(scale);
         dummy.updateMatrix();
@@ -360,7 +360,7 @@ function Field({ onReady, theme, running, stage }: Props) {
         </mesh>
 
         <instancedMesh ref={nodes} args={[undefined, undefined, NODES]}>
-          <icosahedronGeometry args={[0.05, 1]} />
+          <icosahedronGeometry args={[0.04, 1]} />
           <meshBasicMaterial toneMapped={false} />
         </instancedMesh>
 

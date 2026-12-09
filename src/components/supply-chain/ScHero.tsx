@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ArrowRight, Boxes } from "lucide-react";
 import { scHero } from "@/content/pages/supply-chain";
@@ -82,12 +82,15 @@ export function ScHero({ background, inset }: { background: ReactNode; inset: Re
 
           <h1 id="sc-hero-title" className="mt-6 max-w-3xl font-display text-[2.3rem] font-medium leading-[1.05] tracking-[-0.025em] sm:text-6xl">
             {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <span data-sh="word" className={`inline-block ${i >= accentFrom ? "text-[var(--sc)]" : ""}`}>
-                  {w}
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span data-sh="word" className={`inline-block ${i >= accentFrom ? "text-[var(--sc)]" : ""}`}>
+                    {w}
+                  </span>
                 </span>
+                {/* The space sits outside the inline-block, which would strip it. */}
                 {i < words.length - 1 && " "}
-              </span>
+              </Fragment>
             ))}
           </h1>
 

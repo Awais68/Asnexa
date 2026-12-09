@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ArrowRight, HeartPulse } from "lucide-react";
 import { healthcareHero } from "@/content/pages/healthcare";
@@ -91,19 +91,23 @@ export function HealthHero({ background, inset }: { background: ReactNode; inset
           </p>
 
           <h1 id="hc-hero-title" className="mt-6 max-w-3xl font-display text-[2.4rem] font-medium leading-[1.05] tracking-[-0.025em] sm:text-6xl">
+            {/* The space sits between the word masks: inside an inline-block a
+                trailing space collapses and the words run together. */}
             {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <span data-hh="word" className={`inline-block ${i >= accentFrom ? "bg-gradient-to-r from-[#4fe3c1] to-accent bg-clip-text text-transparent" : ""}`}>
-                  {w}
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span data-hh="word" className={`inline-block ${i >= accentFrom ? "bg-gradient-to-r from-[#4fe3c1] to-accent bg-clip-text text-transparent" : ""}`}>
+                    {w}
+                  </span>
                 </span>
                 {i < words.length - 1 && " "}
-              </span>
+              </Fragment>
             ))}
           </h1>
 
           {/* An ECG trace under the title: fades in, then the CSS loop draws it. */}
           <svg data-hh="trace" aria-hidden="true" viewBox="0 0 200 40" className={`mt-5 h-8 w-56 ${s.ecg}`} fill="none">
-            <path d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="#4fe3c1" strokeWidth="1.6" strokeLinejoin="round" />
+            <path pathLength="100" d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="#4fe3c1" strokeWidth="1.6" strokeLinejoin="round" />
           </svg>
 
           {/* Technique 5: an organic cell. shape-outside reads the external SVG,
@@ -164,7 +168,7 @@ export function HealthHero({ background, inset }: { background: ReactNode; inset
               <span className="text-[#4fe3c1]">72 bpm</span>
             </div>
             <svg viewBox="0 0 200 40" className={`mt-2 h-10 w-full ${s.ecg}`} fill="none">
-              <path d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="#3fe0ff" strokeWidth="1.4" strokeLinejoin="round" />
+              <path pathLength="100" d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="#3fe0ff" strokeWidth="1.4" strokeLinejoin="round" />
             </svg>
           </div>
         </div>

@@ -297,7 +297,7 @@ export const healthcareSizes = {
 };
 
 export const healthcareWhy = {
-  eyebrow: "Why choose Asnexa?",
+  eyebrow: "Why choose AsNexa?",
   title: "AI healthcare software development services built around how you work",
   items: [
     { title: "Compliance is the starting point, not the retrofit", body: "HIPAA, GDPR and SOC 2 controls are reviewed with your compliance team and designed into the architecture from the first sprint: least-privilege access, encrypted PHI, de-identified training data and immutable audit trails." },
@@ -327,7 +327,7 @@ export const healthcareCta = {
     media: { photo: "hc-band", alt: "" } as HealthMedia,
   },
   final: {
-    title: "Grow smarter, care faster with Asnexa",
+    title: "Grow smarter, care faster with AsNexa",
     body: "Talk to our engineers about how custom AI healthcare software can lift administrative load, shorten diagnosis and keep patient data safe.",
     media: { photo: "hc-final", alt: "" } as HealthMedia,
   },

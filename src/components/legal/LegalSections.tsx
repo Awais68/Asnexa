@@ -21,7 +21,7 @@ import { s } from "./shapes";
 export function LegalIntro() {
   const [before, after] = legalIntro.title.split(legalIntro.highlight);
   return (
-    <section aria-labelledby="lg-intro" className="relative bg-bg-deep py-24 sm:py-32">
+    <section aria-labelledby="lg-intro" className="relative overflow-x-clip bg-bg-deep py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-10 lg:grid-cols-2">
         <div>
           <SectionHeader

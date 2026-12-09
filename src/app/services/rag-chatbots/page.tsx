@@ -156,7 +156,11 @@ export default function RagChatbotsPage() {
                 className="absolute -right-40 top-10 -z-10 size-[38rem] rounded-full bg-accent-2/20 blur-3xl"
               />
               <div className="shell grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-                <HeroCopy hero={ragHero} headingId="rag-hero-h" />
+                <HeroCopy
+                  hero={ragHero}
+                  headingId="rag-hero-h"
+                  titleClassName="text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1.02] tracking-[-0.03em]"
+                />
                 <div data-hero-in className="mx-auto w-full max-w-md lg:max-w-none">
                   <RagChatDemo turns={ragDemo} />
                 </div>
@@ -220,7 +224,7 @@ export default function RagChatbotsPage() {
                     <RagMediaImage
                       media={s.media}
                       sizes="(min-width: 768px) 40vw, 100vw"
-                      className={`shape-poly ${s.side === "right" ? "shape-poly-right" : ""}`}
+                      className={`shape-poly shape-poly-compact ${s.side === "right" ? "shape-poly-right" : ""}`}
                     />
                     <div className="pt-2 sm:px-2 md:pt-6">
                       <p className="font-mono text-eyebrow uppercase tracking-[0.18em] text-accent-soft">
@@ -388,9 +392,9 @@ export default function RagChatbotsPage() {
                     <RagMediaImage media={ragStageMedia} sizes="(min-width: 768px) 44vw, 100vw" fill treatment="soft" />
                   </div>
                 </figure>
-                <ol data-stagger className="space-y-5">
+                <ol data-stagger className="space-y-4">
                   {ragStages.map((s, i) => (
-                    <li key={s.title} data-stagger-item className="rounded-2xl border border-line bg-panel/70 p-6">
+                    <li key={s.title} data-stagger-item className="py-3">
                       <p className="font-mono text-eyebrow uppercase tracking-[0.18em] text-accent-soft">
                         {String(i + 1).padStart(2, "0")}
                       </p>

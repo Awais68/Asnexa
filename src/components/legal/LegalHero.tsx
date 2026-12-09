@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ArrowRight, Scale } from "lucide-react";
 import { legalHero } from "@/content/pages/legal";
@@ -28,10 +28,10 @@ export function LegalHero({ background, inset }: { background: ReactNode; inset:
           .from("[data-lh='lead']", { y: 18, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.85")
           .from("[data-lh='cta']", { y: 14, opacity: 0, duration: 0.5, stagger: 0.08 }, "-=0.4")
           // Chips arrive like pages being dealt onto a desk.
-          .from("[data-lh='chip']", { y: 40, rotate: (i) => (i % 2 ? 6 : -6), opacity: 0, duration: 0.8, stagger: 0.16 }, "-=0.6");
+          .from("[data-lh='chip']", { y: 40, opacity: 0, duration: 0.8, stagger: 0.16 }, "-=0.6");
 
         gsap.utils.toArray<HTMLElement>("[data-lh='chip']").forEach((el, i) => {
-          gsap.to(el, { y: i % 2 ? 8 : -8, rotate: i % 2 ? 0.8 : -0.8, duration: 3.4 + i * 0.5, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1.8 });
+          gsap.to(el, { y: i % 2 ? 8 : -8, duration: 3.4 + i * 0.5, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1.8 });
         });
         gsap.to("[data-lh='bg']", { scale: 1.07, yPercent: -2, ease: "none", duration: 24, yoyo: true, repeat: -1 });
       }, root);
@@ -82,15 +82,19 @@ export function LegalHero({ background, inset }: { background: ReactNode; inset:
 
           <h1
             id="legal-hero-title"
-            className="mt-6 max-w-3xl font-display text-[2.3rem] font-medium leading-[1.06] tracking-[-0.025em] sm:text-[3.6rem]"
+            className="mt-6 max-w-3xl font-display text-[2.3rem] font-medium leading-[1.06] tracking-[-0.025em] text-balance sm:text-[3.6rem]"
           >
+            {/* The space sits outside each clipping box: inside an inline-block it
+                is trailing white space and collapses, gluing the words together. */}
             {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <span data-lh="word" className={`inline-block ${i >= accentFrom ? "text-accent" : ""}`}>
-                  {w}
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span data-lh="word" className={`inline-block ${i >= accentFrom ? "text-accent" : ""}`}>
+                    {w}
+                  </span>
                 </span>
                 {i < words.length - 1 && " "}
-              </span>
+              </Fragment>
             ))}
           </h1>
 
@@ -136,7 +140,7 @@ export function LegalHero({ background, inset }: { background: ReactNode; inset:
             <li
               key={c}
               data-lh="chip"
-              className={`lglass absolute flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-text ${s.folio}`}
+              className={`lglass absolute flex items-center gap-3 rounded-xl bg-[#070b18]/70 px-4 py-3 text-sm text-text ${s.folio}`}
               style={{ top: `${6 + i * 32}%`, left: `${i === 1 ? 0 : 18}%` }}
             >
               <span className={`size-2 rounded-full ${i === 1 ? "bg-[#d9b26a]" : "bg-accent"}`} />

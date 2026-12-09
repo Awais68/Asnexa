@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { insuranceHero } from "@/content/pages/insurance";
@@ -76,15 +76,18 @@ export function InsuranceHero({ background, inset }: { background: ReactNode; in
             className="mt-6 max-w-3xl font-display text-[2.4rem] font-medium leading-[1.05] tracking-[-0.025em] sm:text-6xl"
           >
             {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <span
-                  data-ih="word"
-                  className={`inline-block ${i >= accentFrom ? "bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2] bg-clip-text text-transparent" : ""}`}
-                >
-                  {w}
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span
+                    data-ih="word"
+                    className={`inline-block ${i >= accentFrom ? "bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2] bg-clip-text text-transparent" : ""}`}
+                  >
+                    {w}
+                  </span>
                 </span>
+                {/* The space sits outside the inline-block, where it can't collapse. */}
                 {i < words.length - 1 && " "}
-              </span>
+              </Fragment>
             ))}
           </h1>
 

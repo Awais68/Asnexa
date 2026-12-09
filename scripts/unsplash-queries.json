@@ -858,7 +858,7 @@
     "query": "signing contract house keys"
   },
   "re-ch-maint": {
-    "query": "apartment maintenance repair technician"
+    "query": "plumber fixing kitchen sink"
   },
   "re-ch-systems": {
     "query": "cluttered office desk paperwork laptop"
@@ -1011,7 +1011,7 @@
     "query": "legal documents folders stack"
   },
   "lg-sol-practice": {
-    "query": "law firm office conference room"
+    "query": "lawyer calendar planner desk"
   },
   "lg-sol-case": {
     "query": "attorney case files desk"
@@ -1038,16 +1038,16 @@
     "query": "analytics dashboard charts screen"
   },
   "lg-mid": {
-    "query": "courthouse interior columns"
+    "query": "supreme court building marble"
   },
   "lg-svc-consulting": {
     "query": "business consultants boardroom meeting"
   },
   "lg-svc-app": {
-    "query": "tablet secure app lock screen"
+    "query": "lawyer using tablet office"
   },
   "lg-svc-modern": {
-    "query": "modern office workstation monitor"
+    "query": "cloud migration engineer laptop server"
   },
   "lg-band": {
     "query": "judge gavel wooden desk"
@@ -1065,7 +1065,7 @@
     "query": "courtroom interior benches"
   },
   "lg-sec-alsp": {
-    "query": "paralegal working documents office"
+    "query": "legal assistant laptop paperwork"
   },
   "lg-final": {
     "query": "old law books library shelf"
@@ -1074,10 +1074,10 @@
     "query": "clothing boutique interior night lights"
   },
   "rt-hero-inset": {
-    "query": "shopping bags colorful store"
+    "query": "woman holding shopping bags"
   },
   "rt-intro": {
-    "query": "shopping mall escalators crowd"
+    "query": "shopping mall interior atrium shoppers"
   },
   "rt-sol-store": {
     "query": "supermarket aisle shelves"
@@ -1437,7 +1437,7 @@
     "query": "radiologist reading scan screen"
   },
   "in-final-inset": {
-    "query": "hands protecting paper house"
+    "query": "family under umbrella"
   },
   "sc-sol-analytics": {
     "query": "analytics dashboard monitor charts"

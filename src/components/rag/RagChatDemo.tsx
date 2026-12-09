@@ -71,7 +71,7 @@ export function RagChatDemo({ turns }: { turns: DemoTurn[] }) {
   return (
     <div ref={ref} className="relative">
       {/* the field, bleeding out behind the window */}
-      <div aria-hidden="true" className="absolute -inset-10 -z-10 sm:-inset-16">
+      <div aria-hidden="true" className="absolute -inset-6 -z-10">
         <RagVisual stage={stage} className="absolute inset-0 opacity-90" />
       </div>
 

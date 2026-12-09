@@ -149,7 +149,7 @@ export function RetrievalLoop({ stages }: { stages: RetrievalStage[] }) {
       </div>
 
       {/* ── the figure, held by CSS sticky ─────────────────────────────────── */}
-      <div className="order-1 lg:sticky lg:top-24 lg:order-2 lg:self-start">
+      <div className="order-1 lg:sticky lg:top-[calc(var(--header-h)+5.5rem)] lg:order-2 lg:self-start">
         <div data-glass className="lglass glass-distort relative isolate aspect-square overflow-hidden rounded-glass-lg">
           <RagVisual stage={active} className="absolute inset-0" />
           <p className="absolute left-5 top-5 font-mono text-eyebrow uppercase tracking-[0.18em] text-accent-soft">

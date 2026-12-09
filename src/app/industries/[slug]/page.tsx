@@ -23,7 +23,7 @@ function resolveIndustry(slug: string) {
 }
 
 /** Verticals with their own static route (src/app/industries/<slug>/page.tsx). */
-const BESPOKE = new Set(["finance", "transportation", "real-estate", "retail", "legal", "insurance", "education"]);
+const BESPOKE = new Set(["finance", "healthcare", "transportation", "real-estate", "retail", "legal", "insurance", "education"]);
 
 export function generateStaticParams() {
   const base = industries.filter((i) => !BESPOKE.has(i.slug)).map((i) => ({ slug: i.slug }));

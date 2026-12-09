@@ -317,7 +317,7 @@ export function InsuranceRoadmap() {
           <ul data-float className="lglass absolute -left-4 bottom-8 space-y-2 rounded-2xl px-5 py-4 text-sm text-text">
             {["Sequenced plan", "Cost range", "What stays human"].map((t) => (
               <li key={t} className="flex items-center gap-2">
-                <Check aria-hidden="true" className="size-4 text-[#5ef2c2]" /> {t}
+                <Check aria-hidden="true" className="size-4 text-accent-2" /> {t}
               </li>
             ))}
           </ul>
@@ -381,13 +381,13 @@ export function InsuranceFinalCta() {
         <div data-reveal>
           <div aria-hidden="true" className={s.cover}>
             <div className={s.coverInner}>
-              <InsuranceImage media={c.inset} sizes="224px" />
+              <InsuranceImage media={c.inset} sizes="160px" />
             </div>
           </div>
           <h2 id="in-final" className="pt-4 font-display text-4xl font-medium leading-[1.08] text-balance sm:text-6xl">
             {c.title}
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted">{c.body}</p>
+          <p className="clear-both pt-5 text-lg leading-relaxed text-muted">{c.body}</p>
         </div>
         <div data-reveal data-reveal-delay="0.15" className="clear-both mt-10 flex flex-wrap gap-3">
           <Link

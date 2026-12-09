@@ -15,6 +15,7 @@ export function HeroCopy({
   align = "left",
   headingId = "hero-h",
   headingAs: Heading = "h1",
+  titleClassName = "text-d1",
 }: {
   hero: HeroContent;
   align?: "left" | "center";
@@ -22,6 +23,8 @@ export function HeroCopy({
   headingId?: string;
   /** Drop to h2 when the hero is not the page's own top-level heading. */
   headingAs?: "h1" | "h2";
+  /** Type size for the headline. A split hero with artwork beside it needs less than d1. */
+  titleClassName?: string;
 }) {
   const centered = align === "center";
   return (
@@ -33,7 +36,7 @@ export function HeroCopy({
         id={headingId}
         data-hero-in
         data-split
-        className="mt-5 font-display text-d1 font-medium text-balance text-text"
+        className={`mt-5 font-display ${titleClassName} font-medium text-balance text-text`}
       >
         <SplitText lines={hero.titleLines} />
         {hero.accentLine && (

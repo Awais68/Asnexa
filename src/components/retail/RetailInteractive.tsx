@@ -309,27 +309,18 @@ export function RetailStack() {
   );
 }
 
-/* ── Retail formats: numbered rows that rise in on scroll; on hover a rose
+/* ── Retail formats: numbered rows that stagger in on scroll; on hover a rose
       wash sweeps across the row and the arrow slides out. ────────────────── */
 export function RetailFormats() {
-  const reduce = useReducedMotion();
   return (
     <section aria-labelledby="rt-formats" className="bg-surface py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <SectionHeader id="rt-formats" eyebrow={retailFormats.eyebrow} title={retailFormats.title} />
-        <motion.ol
-          className="mt-14 border-t border-border"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.08 } } }}
-        >
+        {/* Rows rise in through MotionProvider's data-stagger, so the server
+            HTML stays fully visible without JavaScript. */}
+        <ol data-stagger className="mt-14 border-t border-border">
           {retailFormats.items.map((it, i) => (
-            <motion.li
-              key={it.title}
-              variants={{ hidden: { opacity: 0, y: reduce ? 0 : 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}
-              className="border-b border-border"
-            >
+            <li key={it.title} data-stagger-item className="border-b border-border">
               <Link
                 href="/#start"
                 className="group relative grid items-center gap-3 overflow-hidden px-2 py-7 sm:grid-cols-[4rem_minmax(0,0.9fr)_minmax(0,1.6fr)_3rem] sm:gap-6"
@@ -345,9 +336,9 @@ export function RetailFormats() {
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </span>
               </Link>
-            </motion.li>
+            </li>
           ))}
-        </motion.ol>
+        </ol>
         <Link href="/projects" className="mt-10 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-2 px-6 font-semibold text-on-accent shadow-[var(--shadow-accent)]">
           See our project work <ArrowUpRight aria-hidden="true" className="size-4" />
         </Link>

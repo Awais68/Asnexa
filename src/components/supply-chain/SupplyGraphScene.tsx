@@ -110,7 +110,7 @@ function Rig() {
   });
 
   return (
-    <group ref={group} position={[3, -1.3, -1]} scale={0.9}>
+    <group ref={group} position={[4.6, -1.5, -1.5]} scale={0.82}>
       <Floor />
       <Sweep />
       <Arcs arcs={arcs} />

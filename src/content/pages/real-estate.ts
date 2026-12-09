@@ -41,7 +41,7 @@ export const estateIntro = {
     "A property deal stalls in familiar places: a valuation argued down from a stale comparable, a lead left waiting overnight, a contract re-keyed into a third system, a maintenance request nobody owns. We build software that removes those stalls and leaves your agents and managers with the work that needs a person.",
     "Your portfolio ends up in one place: pipeline by agent, market movement, maintenance due, compliance dates and cash position. Every model is chosen for its job and tested against your own historical deals before anyone relies on it.",
   ],
-  media: { photo: "re-intro", alt: "A city skyline with construction cranes at sunset" } as EstateMedia,
+  media: { photo: "re-intro", alt: "A city skyline with construction cranes against a fiery sunset" } as EstateMedia,
 };
 
 /** The life of a property, as we design for it: process, not market statistics. */
@@ -71,17 +71,17 @@ export const estateChallenges = {
     {
       title: "Leads that go cold overnight",
       body: "Most enquiries arrive in the evening and at weekends, when agents are out on viewings. We build assistants that reply in seconds, answer from the listing, ask your qualifying questions and offer viewing slots from the agent's calendar.",
-      media: { photo: "re-ch-leads", alt: "A real estate agent on a phone call at a desk" } as EstateMedia,
+      media: { photo: "re-ch-leads", alt: "A man in glasses taking a call on his smartphone" } as EstateMedia,
     },
     {
       title: "Valuations argued from stale comps",
       body: "A price backed by last year's comparables loses the negotiation. Valuation tools read live sales, condition and location signals together and show the evidence, so the number holds up in the room.",
-      media: { photo: "re-ch-valuation", alt: "An aerial view of a suburban neighbourhood of houses" } as EstateMedia,
+      media: { photo: "re-ch-valuation", alt: "An aerial view of a suburban neighbourhood with winding streets" } as EstateMedia,
     },
     {
       title: "Contracts re-keyed three times",
       body: "Offers, IDs, searches and contracts arrive as PDFs and photos. Document AI reads them once, fills the deal record and flags missing items and approaching deadlines.",
-      media: { photo: "re-ch-paper", alt: "A contract being signed next to a set of house keys" } as EstateMedia,
+      media: { photo: "re-ch-paper", alt: "A small model house on a table" } as EstateMedia,
     },
     {
       title: "Maintenance nobody owns",
@@ -91,12 +91,12 @@ export const estateChallenges = {
     {
       title: "Six systems, no single view",
       body: "Listings, CRM, accounts and property management rarely talk to each other. We connect them to one data model, so occupancy, yield and pipeline mean the same thing in every report.",
-      media: { photo: "re-ch-systems", alt: "An office desk covered in paperwork beside a laptop" } as EstateMedia,
+      media: { photo: "re-ch-systems", alt: "An office table with a pile of papers" } as EstateMedia,
     },
     {
       title: "Arrears spotted too late",
       body: "Missed rent shows up at month end, after the options have narrowed. Early-warning tools watch payment patterns and prompt a conversation while there is still time to agree a plan.",
-      media: { photo: "re-ch-tenants", alt: "The balconies of a residential apartment building" } as EstateMedia,
+      media: { photo: "re-ch-tenants", alt: "A tall residential building against the sky" } as EstateMedia,
     },
   ],
 };
@@ -116,7 +116,7 @@ export const estateAreas = {
         ["Unpredictable market performance", "Predictive analytics"],
         ["Market trend uncertainty", "AI market trends dashboard"],
       ],
-      media: { photo: "re-area-analytics", alt: "A laptop showing an analytics chart on a desk" } as EstateMedia,
+      media: { photo: "re-area-analytics", alt: "A person working on a laptop showing charts and dashboards" } as EstateMedia,
     },
     {
       title: "Client and sales management",
@@ -127,7 +127,7 @@ export const estateAreas = {
         ["Limited marketing reach", "Campaign and marketing tools"],
         ["High client churn", "AI client retention tools"],
       ],
-      media: { photo: "re-area-crm", alt: "A real estate agent meeting clients at a table" } as EstateMedia,
+      media: { photo: "re-area-crm", alt: "Two men in shirts talking and smiling in a meeting" } as EstateMedia,
     },
     {
       title: "Transactions and finance",
@@ -138,7 +138,7 @@ export const estateAreas = {
         ["Investment analysis by spreadsheet", "Investment analysis software"],
         ["Risk assessment gaps", "AI risk assessment tools"],
       ],
-      media: { photo: "re-area-transact", alt: "A model house beside keys and paperwork" } as EstateMedia,
+      media: { photo: "re-area-transact", alt: "A hand holding house keys over miniature houses" } as EstateMedia,
     },
     {
       title: "Communication and collaboration",
@@ -148,7 +148,7 @@ export const estateAreas = {
         ["Projects hard to coordinate", "Project collaboration tools"],
         ["Limited access on the go", "Mobile real estate apps"],
       ],
-      media: { photo: "re-area-collab", alt: "Engineers in hard hats talking on a construction site" } as EstateMedia,
+      media: { photo: "re-area-collab", alt: "Workers in hard hats on a construction site" } as EstateMedia,
     },
     {
       title: "Listings and property search",

@@ -40,7 +40,7 @@ export const legalIntro = {
     "We turn document-heavy legal operations into governed, searchable systems. Law firms, in-house legal teams, alternative legal service providers and compliance functions use what we build to review faster without putting client confidentiality at risk.",
     "We start from the way your practice already runs. We connect to the document management, billing and practice systems you trust, then add automation and AI only where they remove real effort. Every system leaves an evidence trail: who saw what, which clause a model flagged and why, so a partner, a regulator or opposing counsel can follow it.",
   ],
-  media: { photo: "lg-intro", alt: "A lawyer reviewing a contract beside a laptop" } as LegalMedia,
+  media: { photo: "lg-intro", alt: "A lawyer showing a document to a client across a desk" } as LegalMedia,
 };
 
 /** The principle, as a matter's life: process, not market statistics. */
@@ -114,52 +114,52 @@ export const legalSolutions = {
     {
       title: "Document management and automation",
       body: "Search, version control and template-driven drafting that pulls matter data into documents without retyping.",
-      media: { photo: "lg-sol-docs", alt: "Stacks of document folders on a desk" } as LegalMedia,
+      media: { photo: "lg-sol-docs", alt: "A stack of thick document binders" } as LegalMedia,
     },
     {
       title: "Legal practice management",
       body: "Matters, tasks, calendars and deadlines in one place, with court and limitation dates calculated and tracked.",
-      media: { photo: "lg-sol-practice", alt: "A conference room in a law office" } as LegalMedia,
+      media: { photo: "lg-sol-practice", alt: "An open monthly planner on a wooden desk" } as LegalMedia,
     },
     {
       title: "Case management software",
       body: "Litigation timelines, chronologies, exhibits and court filings organised around each case and its people.",
-      media: { photo: "lg-sol-case", alt: "Case files spread across a desk" } as LegalMedia,
+      media: { photo: "lg-sol-case", alt: "An open filing cabinet drawer packed with case files" } as LegalMedia,
     },
     {
       title: "Client CRM and intake",
       body: "Inquiry capture, conflict checks and engagement letters that move a prospect to a matter in one flow.",
-      media: { photo: "lg-sol-crm", alt: "A lawyer shaking hands with a client in an office" } as LegalMedia,
+      media: { photo: "lg-sol-crm", alt: "Two people shaking hands over a laptop" } as LegalMedia,
     },
     {
       title: "Billing and time capture",
       body: "Time suggested from calendars, emails and documents, checked against billing guidelines before the invoice goes out.",
-      media: { photo: "lg-sol-billing", alt: "A calculator resting on invoices and paperwork" } as LegalMedia,
+      media: { photo: "lg-sol-billing", alt: "A calculator and a pen resting on printed figures" } as LegalMedia,
     },
     {
       title: "Legal hold and eDiscovery",
       body: "Hold notices, custodian tracking, collection and AI-assisted review with defensible logs at every step.",
-      media: { photo: "lg-sol-ediscovery", alt: "Rows of servers in a data centre" } as LegalMedia,
+      media: { photo: "lg-sol-ediscovery", alt: "A corridor lined with blue storage racks" } as LegalMedia,
     },
     {
       title: "Contract lifecycle management",
       body: "Request, draft, negotiate, sign and renew, with clause extraction and obligation tracking after signature.",
-      media: { photo: "lg-sol-clm", alt: "A hand signing a contract with a pen" } as LegalMedia,
+      media: { photo: "lg-sol-clm", alt: "A person signing paperwork at a table" } as LegalMedia,
     },
     {
       title: "Legal accounting software",
       body: "Trust and client account ledgers, disbursements and reconciliations kept in line with your accounting rules.",
-      media: { photo: "lg-sol-accounting", alt: "A spreadsheet of accounts open on a laptop" } as LegalMedia,
+      media: { photo: "lg-sol-accounting", alt: "A laptop showing an accounts dashboard" } as LegalMedia,
     },
     {
       title: "Legal compliance software",
       body: "Regulatory obligations, policy attestations and retention schedules monitored, with exceptions routed to an owner.",
-      media: { photo: "lg-sol-compliance", alt: "A compliance checklist on a clipboard" } as LegalMedia,
+      media: { photo: "lg-sol-compliance", alt: "A hand holding a pen while reviewing a checklist" } as LegalMedia,
     },
     {
       title: "Legal analytics",
       body: "Matter profitability, workload, cycle times and outcome trends on dashboards built from your own data.",
-      media: { photo: "lg-sol-analytics", alt: "Charts on an analytics dashboard" } as LegalMedia,
+      media: { photo: "lg-sol-analytics", alt: "A laptop showing an analytics dashboard with bar charts" } as LegalMedia,
     },
   ],
 };
@@ -172,7 +172,7 @@ export const legalServices = {
       title: "Legal software consulting",
       body: "We map your current workflows, find where automation genuinely saves hours, and recommend AI that fits the systems you already run. We will also tell you which processes are not worth automating.",
       points: ["Workflow and data audit", "Build, buy or integrate advice", "A first phase you can measure"],
-      media: { photo: "lg-svc-consulting", alt: "Consultants meeting around a boardroom table" } as LegalMedia,
+      media: { photo: "lg-svc-consulting", alt: "A boardroom with a long table and white chairs" } as LegalMedia,
     },
     {
       title: "Legal app development",
@@ -236,27 +236,27 @@ export const legalSectors = {
     {
       title: "Law firms and chambers",
       body: "Matter, document and billing systems for firms of every size, from boutique practices to multi-office firms.",
-      media: { photo: "lg-sec-firms", alt: "Lawyers meeting in a law office" } as LegalMedia,
+      media: { photo: "lg-sec-firms", alt: "Lawyers meeting a client across a table" } as LegalMedia,
     },
     {
       title: "Corporate legal departments",
       body: "Contract lifecycle, request intake, spend tracking and outside counsel management for in-house teams.",
-      media: { photo: "lg-sec-corporate", alt: "A corporate team in discussion around a table" } as LegalMedia,
+      media: { photo: "lg-sec-corporate", alt: "Three colleagues in discussion at a table" } as LegalMedia,
     },
     {
       title: "Government and public sector",
       body: "Records, case and policy systems built for transparency, accessibility and strict retention rules.",
-      media: { photo: "lg-sec-gov", alt: "The columned facade of a government building" } as LegalMedia,
+      media: { photo: "lg-sec-gov", alt: "A white public building with columns" } as LegalMedia,
     },
     {
       title: "Courts and judiciary",
       body: "Filing, scheduling and case-flow tools that cut backlogs while keeping every step on the record.",
-      media: { photo: "lg-sec-courts", alt: "Benches inside a courtroom" } as LegalMedia,
+      media: { photo: "lg-sec-courts", alt: "Wooden benches inside a courtroom" } as LegalMedia,
     },
     {
       title: "Legal service providers",
       body: "Review platforms, managed services tooling and client reporting for ALSPs and legal process outsourcers.",
-      media: { photo: "lg-sec-alsp", alt: "A paralegal working through documents in an office" } as LegalMedia,
+      media: { photo: "lg-sec-alsp", alt: "A laptop open on a wooden desk" } as LegalMedia,
     },
   ],
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { eduHero } from "@/content/pages/education";
@@ -85,12 +85,14 @@ export function EduHero({ background, inset }: { background: ReactNode; inset: R
             className="mt-6 max-w-3xl font-display text-[2.4rem] font-medium leading-[1.05] tracking-[-0.025em] sm:text-6xl"
           >
             {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <span data-eh="word" className={`inline-block ${i >= accentFrom ? "text-[#c4a7ff]" : ""}`}>
-                  {w}
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span data-eh="word" className={`inline-block ${i >= accentFrom ? "text-[#c4a7ff]" : ""}`}>
+                    {w}
+                  </span>
                 </span>
                 {i < words.length - 1 && " "}
-              </span>
+              </Fragment>
             ))}
           </h1>
 

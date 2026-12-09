@@ -134,25 +134,25 @@ export const retailSolutions = {
       title: "Customer experience and engagement",
       body: "Personalise every interaction and automate the service work behind it. Recommendations, loyalty and assisted selling that raise basket size without raising headcount.",
       points: ["CRM for retail", "Loyalty programmes", "Shopping assistants and chat", "Recommendation engines"],
-      media: { photo: "rt-sol-cx", alt: "A customer paying with a card at a tablet point-of-sale terminal" } as RetailMedia,
+      media: { photo: "rt-sol-cx", alt: "A customer paying by card at a shop counter" } as RetailMedia,
     },
     {
       title: "E-commerce and unified commerce",
       body: "Storefronts, marketplaces and order management on one stock pool. Buy online, pick up in store, ship from store and returns anywhere, all from the same order record.",
       points: ["Headless storefronts", "Order management", "BOPIS and ship-from-store", "Marketplace integrations"],
-      media: { photo: "rt-sol-ecom", alt: "A person shopping online with a credit card at a laptop" } as RetailMedia,
+      media: { photo: "rt-sol-ecom", alt: "A person with a laptop and a credit card, shopping online" } as RetailMedia,
     },
     {
       title: "Security, loss prevention and compliance",
       body: "Protect margin and customer data at the same time. Fraud detection across transactions and returns, tax and regulatory reporting that reconciles itself, and access control that survives an audit.",
       points: ["Fraud and shrink detection", "Compliance reporting", "Tax and VAT reporting", "Identity and access management"],
-      media: { photo: "rt-sol-security", alt: "Security cameras mounted under the roof of a retail building" } as RetailMedia,
+      media: { photo: "rt-sol-security", alt: "A cluster of security cameras" } as RetailMedia,
     },
     {
       title: "Demand forecasting and replenishment",
       body: "Forecast at store-SKU level and let replenishment follow it. Fewer stockouts, less dead stock, and buyers handed a number they can defend.",
       points: ["Store-SKU forecasting", "Automated replenishment", "Markdown optimisation", "Returns and exchange automation"],
-      media: { photo: "rt-sol-demand", alt: "A worker scanning stock with a tablet in a stockroom" } as RetailMedia,
+      media: { photo: "rt-sol-demand", alt: "Two staff walking through a warehouse aisle lined with stocked shelving" } as RetailMedia,
     },
   ],
 };
@@ -243,22 +243,22 @@ export const retailStakeholders = {
     {
       title: "Retailers and brands",
       body: "Merchandising, pricing and assortment decisions backed by the same numbers finance uses.",
-      media: { photo: "rt-who-brands", alt: "A woman browsing clothes on a rail in a boutique" } as RetailMedia,
+      media: { photo: "rt-who-brands", alt: "A woman choosing clothes from a rail in a shop" } as RetailMedia,
     },
     {
       title: "Store operators",
       body: "Rosters, tasks and stock counts that fit the shift, on a device staff already carry.",
-      media: { photo: "rt-who-stores", alt: "A store associate checking stock on a tablet between shelves" } as RetailMedia,
+      media: { photo: "rt-who-stores", alt: "A shop worker holding a tablet and a product on the shop floor" } as RetailMedia,
     },
     {
       title: "Supply partners",
       body: "Shared forecasts and lead-time visibility, so nobody is planning off a purchase order alone.",
-      media: { photo: "rt-who-supply", alt: "Boxes stacked on pallets in a distribution warehouse" } as RetailMedia,
+      media: { photo: "rt-who-supply", alt: "Cardboard boxes and packaging supplies in a warehouse" } as RetailMedia,
     },
     {
       title: "Shoppers",
       body: "Faster checkout, honest availability and recommendations that read like they were picked by a person.",
-      media: { photo: "rt-who-shoppers", alt: "A shopper carrying paper shopping bags along a street" } as RetailMedia,
+      media: { photo: "rt-who-shoppers", alt: "A shopper holding a paper bag on a city street" } as RetailMedia,
     },
   ],
 };

@@ -44,8 +44,8 @@ const CYAN = new THREE.Color("#3fe0ff");
 const BRASS = new THREE.Color("#d9b26a");
 const PAPER = new THREE.Color("#c9d6f2");
 
-const SHEETS = 54;
-const HELIX = { radius: 2.5, bottom: -1.6, top: 3.2, turns: 2.6 };
+const SHEETS = 40;
+const HELIX = { radius: 2.2, bottom: -1.5, top: 2.9, turns: 2.4 };
 
 function Rig() {
   const group = useRef<THREE.Group>(null);
@@ -62,7 +62,7 @@ function Rig() {
   });
 
   return (
-    <group ref={group} position={[3.1, -0.6, 0]} scale={0.92}>
+    <group ref={group} position={[3.9, -0.5, -1.2]} scale={0.82}>
       <Scale />
       <Sheets scan={scan} />
       <ScanRing ref={scan} />
@@ -181,8 +181,8 @@ function Sheets({ scan }: { scan: React.RefObject<THREE.Mesh | null> }) {
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, SHEETS]}>
       {/* A4 proportions, very thin. */}
-      <boxGeometry args={[0.3, 0.42, 0.006]} />
-      <meshStandardMaterial roughness={0.6} metalness={0.05} emissive="#0b2a4a" emissiveIntensity={0.5} transparent opacity={0.92} />
+      <boxGeometry args={[0.24, 0.34, 0.006]} />
+      <meshStandardMaterial roughness={0.6} metalness={0.05} emissive="#0b2a4a" emissiveIntensity={0.5} transparent opacity={0.7} depthWrite={false} />
     </instancedMesh>
   );
 }

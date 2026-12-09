@@ -35,7 +35,7 @@ function Highlight({ title, highlight, className = "text-accent-2" }: { title: s
 export function HealthIntro() {
   const c = healthcareIntro;
   return (
-    <section aria-labelledby="hc-intro" className={`relative bg-bg-deep py-24 sm:py-32 ${s.seamTop}`}>
+    <section aria-labelledby="hc-intro" className={`relative overflow-x-clip bg-bg-deep py-24 sm:py-32 ${s.seamTop}`}>
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div>
           <SectionHeader id="hc-intro" eyebrow={c.eyebrow} title={<Highlight title={c.title} highlight={c.highlight} />} />
@@ -88,7 +88,7 @@ export function HealthShift() {
             </div>
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#050b18]/85 to-transparent" />
             <svg aria-hidden="true" viewBox="0 0 200 40" className={`absolute bottom-6 left-6 h-10 w-60 ${s.ecg}`} fill="none">
-              <path d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="#4fe3c1" strokeWidth="1.6" strokeLinejoin="round" />
+              <path pathLength="100" d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="#4fe3c1" strokeWidth="1.6" strokeLinejoin="round" />
             </svg>
           </div>
           <ul data-stagger className="grid gap-5">
@@ -300,7 +300,7 @@ export function HealthBenefits() {
               className={`lglass glass-distort group relative overflow-hidden p-7 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 ${s.tag}`}
             >
               <svg aria-hidden="true" viewBox="0 0 200 40" className={`absolute right-5 top-6 h-6 w-28 opacity-40 transition-opacity group-hover:opacity-100 ${s.ecg}`} fill="none">
-                <path d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="currentColor" className="text-accent-2" strokeWidth="2" strokeLinejoin="round" />
+                <path pathLength="100" d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="currentColor" className="text-accent-2" strokeWidth="2" strokeLinejoin="round" />
               </svg>
               <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2">
                 {String(i + 1).padStart(2, "0")}

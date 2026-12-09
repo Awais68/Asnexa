@@ -75,7 +75,7 @@ function Rig() {
   });
 
   return (
-    <group ref={group} position={[x, 0, 0]}>
+    <group ref={group} position={[x, -0.2, 0]} scale={0.78}>
       <group ref={helix}>
         <Strands scan={scan} />
         <Rungs />
@@ -209,19 +209,30 @@ function ScanRing({ scan }: { scan: RefObject<number> }) {
   );
 }
 
+/** Seeded PRNG (mulberry32): the same particle field on every render. */
+function rng(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function Particles() {
   const COUNT = 240;
   const points = useRef<THREE.Points>(null);
   const { geometry, speed } = useMemo(() => {
     const pos = new Float32Array(COUNT * 3);
     const spd = new Float32Array(COUNT);
+    const rand = rng(7);
     for (let i = 0; i < COUNT; i++) {
-      const r = 1.6 + Math.random() * 2.6;
-      const a = Math.random() * Math.PI * 2;
+      const r = 1.6 + rand() * 2.6;
+      const a = rand() * Math.PI * 2;
       pos[i * 3] = Math.cos(a) * r;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * HEIGHT * 1.2;
+      pos[i * 3 + 1] = (rand() - 0.5) * HEIGHT * 1.2;
       pos[i * 3 + 2] = Math.sin(a) * r;
-      spd[i] = 0.12 + Math.random() * 0.3;
+      spd[i] = 0.12 + rand() * 0.3;
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));

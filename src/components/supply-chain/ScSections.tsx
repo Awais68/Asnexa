@@ -88,7 +88,7 @@ export function ScRole() {
       <div className="mx-auto max-w-6xl px-5 sm:px-10">
         <div data-reveal>
           <div aria-hidden="true" className={s.blob}>
-            <ScImage media={r.blob} sizes="272px" />
+            <ScImage media={r.blob} sizes="208px" />
             <div data-blob="invert" />
             <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="absolute inset-0 size-full">
               <path d={BLOB_PATH} fill="none" stroke="#5ef2c0" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
@@ -98,9 +98,11 @@ export function ScRole() {
           <h2 id="sc-role" className="mt-4 font-display text-4xl font-medium leading-[1.1] text-balance sm:text-5xl">
             {r.statement}
           </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{r.body}</p>
         </div>
-        <div className="clear-both" />
+        {/* Body copy clears the blob: only the eyebrow and statement wrap it. */}
+        <p data-reveal className="clear-both max-w-2xl pt-6 text-lg leading-relaxed text-muted">
+          {r.body}
+        </p>
 
         <dl data-stagger className="mt-14 grid gap-5 sm:grid-cols-3">
           {r.figures.map((f) => (

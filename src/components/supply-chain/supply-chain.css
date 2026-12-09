@@ -50,12 +50,16 @@
     display: block;
     position: relative;
     float: left;
-    width: 17rem;
-    height: 17rem;
+    width: 13rem;
+    height: 13rem;
     margin-right: 0.5rem;
     shape-outside: url("/industries/supply-chain/network-blob.svg");
     shape-image-threshold: 0.5;
     shape-margin: 1.25rem;
+    /* Positioned floats paint above inline text; the inverted overlay fills
+       the box's corners, so keep it behind the wrapped copy (the section is
+       an isolated stacking context, so this stays above its background). */
+    z-index: -1;
   }
   .sc-blob > [data-blob="invert"] {
     position: absolute;

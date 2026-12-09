@@ -293,7 +293,8 @@ export function EduProducts({ images }: { images: ReactNode[] }) {
 }
 
 /* ── Technologies (dark): four glass cards that tilt toward the pointer
-      (Framer motion values + springs), revealed by a GSAP stagger. ──────── */
+      (Framer motion values + springs) and rise in with a GSAP stagger while
+      GSAP scrubs the rule above them. ──────────────────────────────────── */
 const techIcons = [Brain, BarChart3, Sparkles, Cpu];
 
 function TiltCard({ children, className }: { children: ReactNode; className: string }) {
@@ -302,24 +303,30 @@ function TiltCard({ children, className }: { children: ReactNode; className: str
   const y = useMotionValue(0.5);
   const rx = useSpring(useTransform(y, [0, 1], [7, -7]), { stiffness: 200, damping: 20 });
   const ry = useSpring(useTransform(x, [0, 1], [-7, 7]), { stiffness: 200, damping: 20 });
+  // The <li> is GSAP's (entrance); the inner div is Framer's (tilt), so the
+  // two never fight over one transform and the server HTML stays visible.
   return (
-    <motion.li
-      data-tc
-      data-glass
-      style={reduce ? undefined : { rotateX: rx, rotateY: ry, transformPerspective: 800 }}
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        x.set((e.clientX - r.left) / r.width);
-        y.set((e.clientY - r.top) / r.height);
-      }}
-      onPointerLeave={() => {
-        x.set(0.5);
-        y.set(0.5);
-      }}
-      className={className}
-    >
-      {children}
-    </motion.li>
+    <li data-tc className="flex [perspective:800px]">
+      <motion.div
+        data-glass
+        // Always the same style on server and client; reduced motion just
+        // never moves the values off centre.
+        style={{ rotateX: rx, rotateY: ry }}
+        onPointerMove={(e) => {
+          if (reduce) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          x.set((e.clientX - r.left) / r.width);
+          y.set((e.clientY - r.top) / r.height);
+        }}
+        onPointerLeave={() => {
+          x.set(0.5);
+          y.set(0.5);
+        }}
+        className={`w-full ${className}`}
+      >
+        {children}
+      </motion.div>
+    </li>
   );
 }
 
@@ -376,25 +383,19 @@ export function EduTech() {
   );
 }
 
-/* ── Stakeholders: arched photo windows. On hover or focus the arch lifts,
-      the photo zooms and the caption slides up (Framer variants). ──────── */
+/* ── Stakeholders: arched photo windows, revealed by the page's data-stagger.
+      On hover the arch lifts and the photo zooms (Framer variants). ─────── */
 export function EduStakeholders({ images }: { images: ReactNode[] }) {
   const reduce = useReducedMotion();
   return (
     <section aria-labelledby="ed-who" className="bg-bg py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <SectionHeader id="ed-who" eyebrow={eduStakeholders.eyebrow} title={eduStakeholders.title} />
-        <motion.ul
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.08 } } }}
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <ul data-stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {eduStakeholders.items.map((it, i) => (
             <motion.li
               key={it.title}
-              variants={{ hidden: { opacity: 0, y: reduce ? 0 : 40 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } }}
+              data-stagger-item
               whileHover="hover"
               className="group"
             >
@@ -414,7 +415,7 @@ export function EduStakeholders({ images }: { images: ReactNode[] }) {
               </motion.div>
             </motion.li>
           ))}
-        </motion.ul>
+        </ul>
       </div>
     </section>
   );

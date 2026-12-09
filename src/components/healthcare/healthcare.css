@@ -78,6 +78,11 @@
     clip-path: var(--sq);
     background: linear-gradient(200deg, rgb(79 227 193 / 0.22), rgb(11 24 54 / 0.95) 70%);
   }
+  /* Keep captions on the flat part of each arrow, clear of the tip. */
+  .hc-squeeze-l > p,
+  .hc-squeeze-r > p {
+    max-width: 56%;
+  }
   .hc-squeeze {
     min-height: 17rem;
     display: flow-root;
@@ -186,14 +191,15 @@
   clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
 }
 
-/* An ECG trace that draws itself on a loop. */
+/* An ECG trace that runs on a loop. Paths set pathLength="100", so the dash
+   pattern is the same proportion of every trace whatever its real length. */
 .hc-ecg path {
-  stroke-dasharray: 220 600;
-  animation: hc-ecg 2.8s linear infinite;
+  stroke-dasharray: 62 38;
+  animation: hc-ecg 2.6s linear infinite;
 }
 @keyframes hc-ecg {
   from {
-    stroke-dashoffset: 820;
+    stroke-dashoffset: 100;
   }
   to {
     stroke-dashoffset: 0;

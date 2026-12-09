@@ -18,7 +18,6 @@ import {
   healthcareRecord,
   healthcareServices,
   healthcareSettings,
-  healthcareShift,
   healthcareSolutions,
 } from "@/content/pages/healthcare";
 import { Voices } from "@/components/industry/Voices";
@@ -53,7 +52,7 @@ import {
 
 const PATH = "/industries/healthcare";
 const ind = industries.find((i) => i.slug === "healthcare")!;
-const TITLE = "Custom AI Healthcare Software Development";
+const TITLE = "AI Healthcare Software Development";
 const DESC =
   "Custom AI healthcare software: ambient documentation, imaging AI, clinical decision support, telehealth and RCM, HIPAA-ready and integrated with your EHR.";
 
