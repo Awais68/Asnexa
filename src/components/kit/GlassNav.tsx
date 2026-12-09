@@ -119,6 +119,12 @@ export function GlassNav() {
   }, [drawer]);
 
   const active = menus.find((m) => m.id === open);
+  /* The bar is "raised" once the page scrolls or a menu opens — the same flag
+     that turns the glass solid. Transparent over the dark hero, the labels are
+     white; raised over the theme surface, they take the theme foreground
+     (near-black in light, near-white in dark). Hover / open tints light blue. */
+  const raised = scrolled || !!open;
+  const labelColor = raised ? "text-text" : "text-white";
 
   return (
     <header
@@ -161,10 +167,8 @@ export function GlassNav() {
                     }}
                     onFocus={() => cancelHoverClose()}
                     onClick={() => setOpen(on ? null : m.id)}
-                    className={`nav-trigger inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold tracking-[-0.01em] transition-[background-color,color] duration-300 ${
-                      on
-                        ? "bg-raise-2 text-text"
-                        : "text-muted hover:bg-raise hover:text-text"
+                    className={`nav-trigger inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-[0.98rem] font-semibold tracking-[-0.01em] transition-[background-color,color] duration-300 ${
+                      on ? "bg-raise-2 text-[#86b7ff]" : `${labelColor} hover:bg-raise hover:text-[#86b7ff]`
                     }`}
                   >
                     {m.label}
@@ -180,7 +184,7 @@ export function GlassNav() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="nav-trigger inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-sm font-semibold tracking-[-0.01em] text-muted transition-[background-color,color] duration-300 hover:bg-raise hover:text-text"
+                  className={`nav-trigger inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-[0.98rem] font-semibold tracking-[-0.01em] transition-[background-color,color] duration-300 ${labelColor} hover:bg-raise hover:text-[#86b7ff]`}
                 >
                   {l.label}
                 </Link>

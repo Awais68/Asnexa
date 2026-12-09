@@ -25,10 +25,14 @@ export function HeroMotion({
   children,
   accent,
   className = "",
+  wave: waveEnabled = true,
 }: {
   children: React.ReactNode;
   accent: string;
   className?: string;
+  /** Render the Three.js wave field behind the hero. Off = a clean static
+   *  photo backdrop with only the subtle GSAP entrance. */
+  wave?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const wave = useRef<WaveApi | null>(null);
@@ -70,7 +74,7 @@ export function HeroMotion({
             scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
           });
         };
-        swell();
+        if (waveEnabled) swell();
 
         // Slow idle breathing on the organic panel, decorative only.
         gsap.to("[data-organic-inner]", { y: -10, rotate: 1.2, duration: 5, yoyo: true, repeat: -1, ease: "sine.inOut" });
@@ -86,11 +90,11 @@ export function HeroMotion({
       cancelled = true;
       revert?.();
     };
-  }, [live]);
+  }, [live, waveEnabled]);
 
   return (
     <div ref={root} className={`relative isolate ${className}`}>
-      {live && webgl && <IndustryWave color={accent} apiRef={wave} />}
+      {waveEnabled && live && webgl && <IndustryWave color={accent} apiRef={wave} />}
       {children}
     </div>
   );

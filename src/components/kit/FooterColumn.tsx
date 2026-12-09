@@ -21,7 +21,7 @@ export function FooterColumn({ group }: { group: SiteGroup }) {
 
   return (
     <nav aria-label={group.heading}>
-      <p className="font-display text-lg font-semibold tracking-wide text-white">{group.heading}</p>
+      <p className="font-display text-xl font-semibold tracking-wide text-white">{group.heading}</p>
       <span aria-hidden="true" className="mt-1.5 block h-0.5 w-8 rounded-full bg-lilac" />
       <ul id={listId} className="mt-2">
         {group.links.map((l, i) => (
@@ -52,7 +52,7 @@ export function FooterColumn({ group }: { group: SiteGroup }) {
 function FooterItem({ link }: { link: SiteLink }) {
   if (!link.ready) {
     return (
-      <span className="inline-flex min-h-8 items-center gap-2 text-sm text-white/70">
+      <span className="inline-flex min-h-8 items-center gap-2 text-[0.95rem] text-white/70">
         {link.label}
         <span className="rounded-full border border-white/20 px-1.5 py-0.5 font-mono text-[0.58rem] uppercase tracking-wider text-white/65">
           soon
@@ -76,7 +76,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   return (
     <Link
       href={href}
-      className="group inline-flex min-h-8 items-center text-sm text-white/90 transition-colors hover:text-white"
+      className="group inline-flex min-h-8 items-center text-[0.95rem] text-white/90 transition-colors hover:text-white"
     >
       <span className="relative block overflow-hidden py-0.5">
         <span className="block transition-transform duration-300 ease-out-soft group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">

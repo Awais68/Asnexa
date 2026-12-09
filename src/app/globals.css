@@ -337,14 +337,15 @@ html[data-motion="on"] .kenburns-slow {
   inset: 0;
   padding: 2px;
   border-radius: inherit;
+  /* Golden running light: warm amber through pale champagne and back. */
   background: conic-gradient(
     from var(--run-angle),
-    #b9a4ff,
-    #22d3ee,
-    #34d399,
-    #fbbf24,
-    #f472b6,
-    #b9a4ff
+    #f5b31b,
+    #ffd766,
+    #fff3c4,
+    #e6a01a,
+    #ffcf4d,
+    #f5b31b
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -368,6 +369,13 @@ html[data-motion="on"] .cta:focus-visible::after,
 html[data-motion="on"] .border-run:hover::after,
 html[data-motion="on"] .border-run:focus-visible::after {
   animation: border-run 2s linear infinite;
+}
+/* "Request a Consultancy Session" and the other primary CTAs shift to a deeper
+   violet on hover, so the fill changes colour under the golden running border
+   while the arrow slides forward. */
+.border-run:hover,
+.border-run:focus-visible {
+  background-color: #5a3fd6;
 }
 
 /* ---------- 3D logo mark ---------- */
@@ -1203,7 +1211,10 @@ html[data-motion="on"] .marquee__track {
     }
   }
 
-  /* A hairline that slides out under the label of the hovered / open trigger. */
+  /* A hairline that slides out under the label of the hovered / open trigger.
+     The label colour itself is driven from the nav component's scroll state
+     (white over the dark hero, theme foreground once raised, light blue on
+     hover / open), so it lives on the elements as utilities rather than here. */
   .nav-trigger {
     position: relative;
     isolation: isolate;
@@ -1216,7 +1227,8 @@ html[data-motion="on"] .marquee__track {
     bottom: 0.4rem;
     height: 2px;
     border-radius: 9999px;
-    background: var(--accent-soft);
+    /* Light-blue underline under the hovered / open nav trigger. */
+    background: #86b7ff;
     opacity: 0;
     transform: scaleX(0);
     transform-origin: center;
@@ -2075,8 +2087,8 @@ html[data-motion="on"] .orbit-title__spin {
 /* The mark at the centre. It breathes rather than spins: the two rings are
    already turning, and a third rotation at the focal point reads as noise. */
 .orbit__core-mark {
-  width: 38%;
-  max-width: 4.5rem;
+  width: 52%;
+  max-width: 6rem;
   height: auto;
 }
 html[data-motion="on"] .orbit__core-mark {
@@ -2098,7 +2110,8 @@ html[data-motion="on"] .orbit__core-mark {
   position: absolute;
   inset: -6%;
   border-radius: 9999px;
-  border: 1px solid var(--border-strong);
+  /* Light-purple ripple that leaves the core like a wave. */
+  border: 2px solid #c6b4ff;
   pointer-events: none;
 }
 html[data-motion="on"] .orbit__core::after {

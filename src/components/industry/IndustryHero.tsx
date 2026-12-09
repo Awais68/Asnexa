@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import { Button, KitImage } from "@/components/kit";
 import { Icon } from "@/components/ui/Icon";

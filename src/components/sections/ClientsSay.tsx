@@ -1,6 +1,21 @@
 import { Quote, Star } from "lucide-react";
 import { clientReviews, clientsSay } from "@/content/pages/clients";
-import { GlassCard, Section, SectionHeader } from "@/components/kit";
+import { GlassCard, Section } from "@/components/kit";
+
+/**
+ * Per-card "shining" tints. Each is a soft colored light bloomed behind the
+ * glass, so the row reads as a set of jewel-toned glass panels rather than one
+ * flat grid. Kept low-opacity and placed in the corners so the quote stays the
+ * most legible thing on the card.
+ */
+const CARD_GLOWS = [
+  { a: "rgba(124,92,255,0.55)", b: "rgba(59,224,255,0.30)" }, // violet / cyan
+  { a: "rgba(59,224,255,0.50)", b: "rgba(94,234,212,0.30)" }, // cyan / teal
+  { a: "rgba(236,72,153,0.48)", b: "rgba(124,92,255,0.30)" }, // pink / violet
+  { a: "rgba(94,234,212,0.50)", b: "rgba(129,140,248,0.30)" }, // teal / indigo
+  { a: "rgba(251,146,60,0.48)", b: "rgba(236,72,153,0.28)" }, // amber / pink
+  { a: "rgba(129,140,248,0.55)", b: "rgba(59,224,255,0.28)" }, // indigo / cyan
+] as const;
 
 /**
  * Real client reviews, on the kit's own material.
@@ -24,19 +39,28 @@ function Stars({ count }: { count: number }) {
 export function ClientsSay() {
   return (
     <Section id="clients" labelledBy="clients-h" tone="raised">
-      <SectionHeader
-        id="clients-h"
-        eyebrow={clientsSay.eyebrow}
-        title={clientsSay.title}
-        intro={clientsSay.intro}
-      />
+      {/* Centred heading block, by request — the one section on the home page
+          that reads from the middle out. */}
+      <div data-reveal className="mx-auto max-w-3xl text-center">
+        <p className="font-mono text-eyebrow font-medium uppercase text-accent-soft">
+          {clientsSay.eyebrow}
+        </p>
+        <h2 id="clients-h" className="mt-3 font-display text-d2 font-medium text-balance text-text">
+          {clientsSay.title}
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
+          {clientsSay.intro}
+        </p>
+      </div>
 
       <ul
         data-stagger
         aria-label="Client reviews from Fiverr and Upwork"
         className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
       >
-        {clientReviews.map((review) => (
+        {clientReviews.map((review, i) => {
+          const glow = CARD_GLOWS[i % CARD_GLOWS.length];
+          return (
           // A <ul> may only hold <li>s; the <li> is the grid item and the
           // card fills it, so the layout is unchanged.
           <li key={`${review.name}-${review.quote.slice(0, 24)}`} className="flex">
@@ -44,8 +68,21 @@ export function ClientsSay() {
             as="figure"
             data-stagger-item
             interactive
-            className="flex w-full flex-col"
+            lift
+            className="group/review flex w-full flex-col overflow-hidden"
           >
+            {/* Two bloomed lights, opposite corners, behind the glass. They
+                brighten on hover; the quote above them keeps full contrast. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-14 -top-14 -z-10 size-44 rounded-full opacity-70 blur-2xl transition-opacity duration-500 group-hover/review:opacity-100"
+              style={{ background: `radial-gradient(circle, ${glow.a}, transparent 70%)` }}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 -left-12 -z-10 size-40 rounded-full opacity-60 blur-2xl transition-opacity duration-500 group-hover/review:opacity-90"
+              style={{ background: `radial-gradient(circle, ${glow.b}, transparent 70%)` }}
+            />
             <div className="flex items-center justify-between">
               <Quote aria-hidden="true" className="size-6 text-accent" />
               <Stars count={review.rating} />
@@ -71,7 +108,8 @@ export function ClientsSay() {
             </figcaption>
           </GlassCard>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </Section>
   );

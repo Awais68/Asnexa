@@ -169,7 +169,7 @@ function Globe({ running }: { running: boolean }) {
   });
 
   return (
-    <group position={[5.4, -1.6, -1]} rotation={[0.35, -1.9, 0.12]} scale={0.9}>
+    <group position={[7.1, -1.3, -1]} rotation={[0.35, -1.9, 0.12]} scale={0.95}>
       <group ref={group}>
         <points geometry={points}>
           <shaderMaterial

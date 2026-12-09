@@ -59,6 +59,13 @@ export interface IndustryPageContent {
   heroLead: string;
   /** Alt text for the hero photo (`industry-<slug>`). */
   heroAlt: string;
+  /**
+   * Optional local background image for the hero, served from /public (e.g.
+   * "/images/hero/travel-singapore.webp"). When set it replaces the Unsplash
+   * `industry-<slug>` photo as the hero backdrop — used when a specific,
+   * destination-led image is wanted over the generic keyed photo.
+   */
+  heroImage?: string;
   intro: {
     title: string;
     /** Trailing words of the title painted in the accent colour. */

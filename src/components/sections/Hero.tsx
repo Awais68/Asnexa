@@ -9,10 +9,14 @@ import { CtaButton } from "@/components/ui/CtaButton";
  * slide and change together (see HeroStage).
  */
 export function Hero() {
+  // Full-bleed hero. The bar floats transparently over the top of it (the
+  // section is pulled up under the sticky nav with a negative margin), and the
+  // photo runs edge to edge; only the copy column is held to the site's 1500px
+  // measure so it lines up with every section below.
   return (
-    <section aria-labelledby="hero-title" className="px-3 pb-6 pt-2 sm:px-5">
-      <div className="on-dark relative isolate mx-auto max-w-[1500px] overflow-hidden rounded-[2rem] text-white">
-        <div className="relative flex min-h-[44rem] flex-col justify-start lg:justify-center px-6 pb-10 pt-20 sm:min-h-[48rem] sm:px-12 sm:pt-28 lg:min-h-[52rem] lg:px-16 lg:pb-12 lg:pt-36">
+    <section aria-labelledby="hero-title" className="relative -mt-20 pb-6">
+      <div className="on-dark relative isolate overflow-hidden text-white">
+        <div className="mx-auto flex min-h-[46rem] max-w-[1500px] flex-col justify-start px-6 pb-10 pt-28 sm:min-h-[50rem] sm:px-12 sm:pt-32 lg:min-h-[54rem] lg:justify-center lg:px-16 lg:pb-12 lg:pt-40">
           <p className="hero-eyebrow inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1.5 self-start rounded-full py-1.5 pl-2 pr-2 text-white sm:pr-4 backdrop-blur-md">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em]">
               <span className="relative flex size-2" aria-hidden="true">

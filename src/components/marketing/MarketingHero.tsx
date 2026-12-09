@@ -77,7 +77,7 @@ export function MarketingHero() {
             {words.map((w, i) => (
               <Fragment key={i}>
                 <span className="inline-block overflow-hidden pb-1 align-bottom">
-                  <span data-mh="word" className={`inline-block ${i >= accentFrom ? "bg-gradient-to-r from-[#ff5fa2] to-[#3fe0ff] bg-clip-text text-transparent" : ""}`}>
+                  <span data-mh="word" className={`inline-block ${i >= accentFrom ? "text-[#ff5fa2]" : ""}`}>
                     {w}
                   </span>
                 </span>

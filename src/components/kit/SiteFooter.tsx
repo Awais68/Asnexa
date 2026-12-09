@@ -20,7 +20,7 @@ export function SiteFooter() {
     <footer className="on-dark relative isolate overflow-hidden bg-plum text-white">
       <FooterVisual />
       <div className="relative">
-        <div className="shell grid gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] lg:gap-10 lg:py-10">
+        <div className="shell grid gap-8 py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,2.5fr)] lg:gap-10 lg:py-10">
           <div>
             {/* Logo on top, centred over the call to action right under it. */}
             <div className="inline-flex flex-col items-center gap-4">
@@ -31,7 +31,7 @@ export function SiteFooter() {
                 {primaryCta.label}
               </Button>
             </div>
-            <p className="mt-4 max-w-sm text-sm text-white/75">{company.description}</p>
+            <p className="mt-4 max-w-none text-[0.95rem] leading-relaxed text-white/75">{company.description}</p>
             <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Social profiles">
               {socials.map((s) => (
                 <li key={s.id}>
@@ -51,7 +51,9 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 xl:grid-cols-5">
+          {/* Sitemap columns, dropped a little below the top edge so they sit
+              level as a band rather than hard against the logo row. */}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 xl:grid-cols-5 lg:mt-6">
             {footerColumns.map((col) => (
               <FooterColumn key={col.heading} group={col} />
             ))}

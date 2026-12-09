@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
@@ -36,7 +36,7 @@ const BACKDROP: { key: string; className: string; sizes: string }[] = [
   },
   {
     key: "hero-voice",
-    className: "bottom-[-8%] left-[38%] hidden size-[18rem] sm:block sm:size-[22rem]",
+    className: "bottom-[-8%] left-[38%] size-[16rem] sm:size-[22rem]",
     sizes: "22rem",
   },
 ];
@@ -73,7 +73,6 @@ export function Orbit({
 }) {
   const prefs = usePrefs();
   const root = useRef<HTMLDivElement>(null);
-  const [tab, setTab] = useState<"services" | "industries">("services");
 
   /* Scroll nudges the diagram's scale a little as it passes.
      This used to be a GSAP ScrollTrigger scrub that also drove `--orbit-speed`,
@@ -193,60 +192,6 @@ export function Orbit({
     </div>
   );
 
-  const tabs = (
-    <div className="mt-8 md:hidden">
-      <div role="tablist" aria-label="Services and industries" className="flex gap-2">
-        {(["services", "industries"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            id={`${id}-tab-${key}`}
-            aria-selected={tab === key}
-            aria-controls={`${id}-panel-${key}`}
-            onClick={() => setTab(key)}
-            className={`min-h-11 flex-1 rounded-full border px-4 text-sm font-semibold capitalize transition-colors ${
-              tab === key
-                ? "border-accent-2 bg-accent-2 text-on-accent"
-                : "border-line bg-panel text-muted"
-            }`}
-          >
-            {key}
-          </button>
-        ))}
-      </div>
-      {(["services", "industries"] as const).map((key) => (
-        <div
-          key={key}
-          role="tabpanel"
-          id={`${id}-panel-${key}`}
-          aria-labelledby={`${id}-tab-${key}`}
-          hidden={tab !== key}
-          className="mt-5"
-        >
-          <ul className="grid gap-2">
-            {(key === "services" ? services : industries).map((item) => (
-              <li key={item.slug}>
-                <Link
-                  href={item.href}
-                  className="flex items-start gap-3 rounded-2xl border border-line bg-panel px-4 py-3"
-                >
-                  <span className="orbit-chip__icon mt-0.5" aria-hidden="true">
-                    <Icon name={item.icon} className="size-3.5" />
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-text">{item.name}</span>
-                    <span className="mt-0.5 block text-sm leading-snug text-muted">{item.summary}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-
   return (
     <section ref={root} aria-labelledby={`${id}-h`} className="section relative isolate overflow-hidden">
       <div aria-hidden="true" className="orbit-field">
@@ -283,14 +228,15 @@ export function Orbit({
         </div>
 
         {/* With motion off, the diagram is replaced by the two lists outright —
-            not hidden with CSS, so nothing spins and nothing is off-centre. */}
+            not hidden with CSS, so nothing spins and nothing is off-centre.
+            With motion on it runs at every width — just smaller on phones, so
+            both rings fit the screen with room to spare. */}
         {!prefs.motion ? (
           <div className="mt-12">{lists}</div>
         ) : (
           <>
-            {tabs}
-            <div className="mt-10 hidden md:block">
-              <div className="mx-auto w-full max-w-[46rem]">
+            <div className="mt-8 md:mt-10">
+              <div className="mx-auto w-full max-w-[17rem] px-2 sm:max-w-[24rem] lg:max-w-[32rem]">
                 <div className="orbit">
                   {/* Decorative ring guides. */}
                   <svg
@@ -299,8 +245,8 @@ export function Orbit({
                     aria-hidden="true"
                     focusable="false"
                   >
-                    <circle cx="50" cy="50" r="31" fill="none" stroke="var(--border)" strokeWidth="0.2" />
-                    <circle cx="50" cy="50" r="46" fill="none" stroke="var(--border)" strokeWidth="0.2" />
+                    <circle cx="50" cy="50" r="31" fill="none" stroke="#c6b4ff" strokeOpacity="0.5" strokeWidth="0.3" />
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="#c6b4ff" strokeOpacity="0.5" strokeWidth="0.3" />
                   </svg>
 
                   <div className="orbit__ring orbit__ring--outer">{ring(industries, 46, true)}</div>
