@@ -180,7 +180,7 @@ export function Contact() {
                 <>
                   <div className="mb-6">
                     <h3 className="font-display text-xl font-semibold text-[var(--color-text)]">
-                      Connect with me
+                      Connect With Me
                     </h3>
                     <p className="mt-1 text-sm text-[var(--color-text-muted)]">
                       Have a project in mind or want to discuss opportunities?
@@ -373,7 +373,7 @@ function SuccessMessage({ name, onReset }: { name: string; onReset: () => void }
         <CheckCircle className="h-8 w-8 text-[var(--color-online)]" />
       </m.div>
       <h4 className="font-display text-2xl font-semibold text-[var(--color-text)]">
-        Message sent!
+        Message Sent!
       </h4>
       <p className="mt-2 max-w-xs text-sm text-[var(--color-text-muted)]">
         Thanks for reaching out

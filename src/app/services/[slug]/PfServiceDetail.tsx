@@ -12,7 +12,7 @@ import { breadcrumbNode, graph, offersFromTiers, serviceNode } from "@/pf/lib/sc
 
 // These slugs have their own bespoke routes under /services, skip them here so
 // no two pages claim the same path at build time.
-const BESPOKE_SLUGS = ["generative-ai-development", "ai-agent-development"];
+const BESPOKE_SLUGS = ["generative-ai-development", "ai-agent-development", "custom-agents-automation"];
 
 /**
  * The portfolio service slugs this component can render. Exported so the

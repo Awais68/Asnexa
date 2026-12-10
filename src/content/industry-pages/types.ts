@@ -60,12 +60,17 @@ export interface IndustryPageContent {
   /** Alt text for the hero photo (`industry-<slug>`). */
   heroAlt: string;
   /**
-   * Optional local background image for the hero, served from /public (e.g.
-   * "/images/hero/travel-singapore.webp"). When set it replaces the Unsplash
-   * `industry-<slug>` photo as the hero backdrop — used when a specific,
-   * destination-led image is wanted over the generic keyed photo.
+   * Optional curated local images (served from /public), by slot. Any slot set
+   * here overrides its Unsplash manifest key; omitted slots fall back to the
+   * synced photo. `solutions` and `who` are positional, matching the arrays
+   * below; a `null`/`undefined` entry keeps that row's synced photo.
    */
-  heroImage?: string;
+  localPhotos?: {
+    hero?: string;
+    intro?: string;
+    solutions?: (string | null | undefined)[];
+    who?: (string | null | undefined)[];
+  };
   intro: {
     title: string;
     /** Trailing words of the title painted in the accent colour. */

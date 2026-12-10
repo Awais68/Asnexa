@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, FileCheck2 } from "lucide-react";
@@ -28,12 +29,16 @@ export function Process() {
   };
 
   return (
-    <section aria-labelledby="ent-process" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section aria-labelledby="ent-process" className="theme-dark section relative isolate overflow-hidden bg-bg text-text">
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Image src="/images/redesign/ent/path-to-production.webp" alt="" fill sizes="100vw" className="object-cover opacity-60" />
+        <div className="absolute inset-0 bg-scrim-strong" />
+      </div>
+      <div className="shell">
         <div data-reveal className="max-w-5xl">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-soft">How we deliver</p>
-          <h2 id="ent-process" className="mt-3 font-display text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl">
-            A production-first <em className="text-accent-soft">framework</em>
+          <p className="font-mono text-eyebrow font-medium uppercase text-accent-soft">How we deliver</p>
+          <h2 id="ent-process" className="mt-3 font-display text-d2 font-medium text-balance text-text">
+            A Production-First Framework
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Every phase has a clear output, a named owner and a checkpoint, so leadership always knows where the work stands.
@@ -57,10 +62,18 @@ export function Process() {
                   aria-controls={`${base}-panel`}
                   tabIndex={on ? 0 : -1}
                   onClick={() => go(i)}
-                  className={`flex min-h-12 w-full items-center gap-4 rounded-xl px-4 py-2.5 text-left transition-colors ${
-                    on ? "bg-raise-2 text-text" : "text-muted hover:bg-raise hover:text-text"
+                  className={`relative flex min-h-12 w-full items-center gap-4 rounded-xl px-4 py-2.5 text-left transition-colors ${
+                    on ? "text-text" : "text-muted hover:bg-raise hover:text-text"
                   }`}
                 >
+                  {on && (
+                    <motion.span
+                      layoutId="ent-phase-pill"
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 rounded-xl border border-line bg-raise-2"
+                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
                   <span
                     className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs transition-colors ${
                       on ? "border-accent-2 bg-accent-2 text-on-accent" : "border-line-strong"
@@ -79,7 +92,7 @@ export function Process() {
             role="tabpanel"
             aria-labelledby={`${base}-t${active}`}
             data-glass
-            className="lglass flex min-h-[22rem] flex-col overflow-hidden rounded-[1.75rem] p-7 sm:p-9"
+            className="lglass-thin glass-distort flex min-h-[22rem] flex-col overflow-hidden rounded-[1.75rem] p-7 sm:p-9"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -90,13 +103,13 @@ export function Process() {
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="flex-1"
               >
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent-soft">
+                <p className="font-mono text-eyebrow uppercase text-accent-soft">
                   Phase {active + 1} of {n}
                 </p>
                 <h3 className="mt-3 font-display text-3xl font-medium leading-tight">{step.title}</h3>
                 <p className="mt-4 leading-relaxed text-muted">{step.body}</p>
                 <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-raise px-4 py-2 text-sm">
-                  <FileCheck2 aria-hidden="true" className="size-4 text-accent-soft" />
+                  <FileCheck2 aria-hidden="true" className="size-4 text-accent" />
                   <span className="text-muted">Output:</span> {step.output}
                 </p>
               </motion.div>
@@ -114,7 +127,7 @@ export function Process() {
                 type="button"
                 onClick={() => go(active + 1)}
                 aria-label="Next phase"
-                className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2 text-on-accent hover:bg-accent-2-2"
+                className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2 text-on-accent hover:brightness-110"
               >
                 <ArrowRight aria-hidden="true" className="size-4" />
               </button>

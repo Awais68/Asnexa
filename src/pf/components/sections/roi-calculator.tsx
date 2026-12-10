@@ -139,7 +139,7 @@ export function RoiCalculator() {
                     <Calculator className="h-4 w-4 text-[var(--color-accent)]" />
                   </span>
                   <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">
-                    Your numbers
+                    Your Numbers
                   </h3>
                 </div>
                 <button
@@ -207,7 +207,7 @@ export function RoiCalculator() {
           <GsapReveal x={24} y={24} delay={0.08}>
             <div className="flex h-full flex-col rounded-2xl border border-[var(--color-accent)]/35 bg-[var(--color-surface)] p-6 shadow-[0_0_60px_-30px_var(--color-accent)] sm:p-8">
               <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">
-                Projected first year
+                Projected First Year
               </h3>
 
               <div className="mt-6 grid grid-cols-2 gap-4">

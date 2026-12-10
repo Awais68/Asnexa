@@ -13,7 +13,7 @@ export function Technology() {
           <SectionHeading
             id="technology-title"
             eyebrow="Our tech"
-            title="The right stack for the job, not a logo wall."
+            title="The Right Stack for the Job, Not a Logo Wall."
             intro="We pick tools per project based on your team, your systems and what needs to last. Here is what we reach for most, grouped by the job it does."
           />
           <p className="font-mono text-sm text-faint lg:text-right">

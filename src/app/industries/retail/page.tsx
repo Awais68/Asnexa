@@ -12,7 +12,6 @@ import { RetailImage } from "@/components/retail/RetailImage";
 import { RetailFormats, RetailImpact, RetailSoftware, RetailStack, RetailStakeholders } from "@/components/retail/RetailInteractive";
 import {
   RetailBand,
-  RetailCredits,
   RetailFinalCta,
   RetailIntro,
   RetailMidCta,
@@ -87,9 +86,8 @@ export default function RetailPage() {
             <RetailBand />
             <RetailStack />
             <RetailFormats />
-            <Faq id="retail-faq" eyebrow="Retail questions" title="Frequently asked questions" items={retailFaq} />
+            <Faq id="retail-faq" eyebrow="Retail questions" title="Frequently Asked Questions" items={retailFaq} />
             <RetailFinalCta />
-            <RetailCredits media={retailAllMedia} />
           </main>
         </MotionProvider>
         <SiteFooter />

@@ -20,17 +20,17 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const PROMISES = [
   {
     icon: Clock3,
-    title: "Reply within 1 business day",
+    title: "Reply Within 1 Business Day",
     body: "Every message is read by a person on our team, not a funnel. You get a real answer, including when the honest answer is “this isn't a fit”.",
   },
   {
     icon: FileText,
-    title: "A written spec before code",
+    title: "A Written Spec Before Code",
     body: "The first deliverable is a document: scope, architecture, and what is explicitly out of scope. You approve it before anything is built.",
   },
   {
     icon: ShieldCheck,
-    title: "No pitch deck, no lock-in",
+    title: "No Pitch Deck, No Lock-In",
     body: "The consultation is 30 minutes of scoping. If an off-the-shelf tool solves it cheaper, we will tell you that instead of selling a build.",
   },
 ];
@@ -39,17 +39,17 @@ const PROMISES = [
 const STEPS = [
   {
     n: "01",
-    title: "You send the brief",
+    title: "You Send the Brief",
     body: "The form below takes about ninety seconds. The more concrete the workflow, the sharper the first reply.",
   },
   {
     n: "02",
-    title: "We scope it live",
+    title: "We Scope It Live",
     body: "A 30-minute call to pin down what the system must do, what it must never do, and where a human stays in the loop.",
   },
   {
     n: "03",
-    title: "You get the spec",
+    title: "You Get the Spec",
     body: "A written scope with architecture, milestones, and a fixed price. Build starts only once you sign off on it.",
   },
 ];
@@ -291,7 +291,7 @@ function ConsultationForm() {
                 <CheckCircle2 className="h-8 w-8 text-[var(--color-online)]" />
               </span>
               <h2 className="mt-6 font-display text-2xl font-semibold">
-                Request received
+                Request Received
               </h2>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--color-text-muted)]">
                 We&apos;ll reply to your email within 1 business day with a

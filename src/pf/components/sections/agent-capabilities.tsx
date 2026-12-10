@@ -9,42 +9,42 @@ import { GsapReveal, GsapStagger, GsapWords } from "@/pf/components/motion/gsap-
  */
 const CAPABILITIES = [
   {
-    title: "Multi-agent orchestration",
+    title: "Multi-Agent Orchestration",
     copy: "A planner agent that delegates to specialists, with a shared memory layer so context survives handoffs.",
     image: "/agentic-ai/hero-agent-graph.jpg",
     alt: "Multiple AI agents coordinating tasks across one shared workspace",
     tags: ["OpenAI Agents SDK", "LangGraph", "Task routing"],
   },
   {
-    title: "Retrieval on your own data",
+    title: "Retrieval on Your Own Data",
     copy: "Vector search over your documents, tickets, and records so answers cite the source instead of guessing.",
     image: "/agentic-ai/rag-as-a-service.jpg",
     alt: "Search over an internal knowledge base returning cited answers",
     tags: ["Qdrant", "Embeddings", "Citations"],
   },
   {
-    title: "Human-in-the-loop guardrails",
+    title: "Human-In-The-Loop Guardrails",
     copy: "Anything irreversible stops for approval. Everything else runs unattended, with the reasoning kept on record.",
     image: "/agentic-ai/human-in-the-loop.jpg",
     alt: "Person approving an AI-drafted action before it is executed",
     tags: ["Approvals", "Policy checks", "Audit trail"],
   },
   {
-    title: "Tool calling into real systems",
+    title: "Tool Calling Into Real Systems",
     copy: "Agents that actually write to Odoo, Oracle, Slack, and your CRM, not chat windows that produce suggestions.",
     image: "/agentic-ai/agent-tool-calling.jpg",
     alt: "AI agent calling connected business tools and APIs",
     tags: ["REST", "Webhooks", "n8n"],
   },
   {
-    title: "Observability from day one",
+    title: "Observability From Day One",
     copy: "Every run traced: prompt, retrieval, tool call, cost. When output drifts, you can see exactly where.",
     image: "/agentic-ai/agent-observability.jpg",
     alt: "Trace dashboard showing agent runs, latency, and token cost",
     tags: ["Traces", "Evals", "Cost tracking"],
   },
   {
-    title: "Deployment that survives you",
+    title: "Deployment That Survives You",
     copy: "Containerised, versioned, and documented, so the system keeps running whether or not we are on the call.",
     image: "/agentic-ai/agent-runtime-infra.jpg",
     alt: "Production infrastructure running containerised agent workloads",
@@ -63,7 +63,7 @@ export function AgentCapabilities() {
             </p>
           </GsapReveal>
           <GsapWords
-            text="What every engagement actually ships with"
+            text="What Every Engagement Actually Ships With"
             highlight="actually ships with"
             className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
           />

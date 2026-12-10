@@ -60,7 +60,7 @@ export const services: Service[] = [
     icon: "workflow",
     summary:
       "Workflows that read, sort and route information between your tools, with a person reviewing the steps that matter.",
-    includes: ["Lead & ticket routing", "Document data extraction", "Human review checkpoints"],
+    includes: ["Lead & ticket routing", "Document Data Extraction", "Human Review Checkpoints"],
     futureRoute: "/services/ai-automation",
   },
   {
@@ -71,7 +71,7 @@ export const services: Service[] = [
     icon: "plug",
     summary:
       "Model Context Protocol servers that let AI assistants use your tools and data through scoped, auditable access.",
-    includes: ["Custom MCP servers", "Scoped tool permissions", "Connector maintenance"],
+    includes: ["Custom MCP Servers", "Scoped Tool Permissions", "Connector Maintenance"],
     futureRoute: "/services/mcp-integrations",
   },
   {
@@ -81,7 +81,7 @@ export const services: Service[] = [
     icon: "compass",
     summary:
       "Workshops and prototypes to find where AI fits your operations, then a custom build for the use cases worth pursuing.",
-    includes: ["Opportunity mapping", "Proof-of-concept builds", "Build vs. buy guidance"],
+    includes: ["Opportunity Mapping", "Proof-Of-Concept Builds", "Build vs. Buy Guidance"],
     futureRoute: "/services/ai-consulting",
   },
   {
@@ -101,7 +101,7 @@ export const services: Service[] = [
     icon: "globe",
     summary:
       "Fast, accessible marketing sites, portals and web apps built on a modern, maintainable stack.",
-    includes: ["Marketing sites & portals", "Customer dashboards", "CMS & e-commerce builds"],
+    includes: ["Marketing sites & portals", "Customer Dashboards", "CMS & e-commerce builds"],
     futureRoute: "/services/web-development",
   },
   {
@@ -111,7 +111,7 @@ export const services: Service[] = [
     icon: "smartphone",
     summary:
       "iOS and Android apps, from first prototype to store release, sharing code where it makes sense.",
-    includes: ["Cross-platform or native", "Offline-friendly flows", "Store submission support"],
+    includes: ["Cross-Platform or Native", "Offline-Friendly Flows", "Store Submission Support"],
     futureRoute: "/services/mobile-app-development",
   },
 ];

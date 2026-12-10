@@ -32,7 +32,6 @@ import {
 import {
   InsuranceBand,
   InsuranceBenefits,
-  InsuranceCredits,
   InsuranceFinalCta,
   InsuranceIntro,
   InsuranceMidCta,
@@ -115,27 +114,8 @@ export default function InsurancePage() {
             <InsuranceSegments />
             <InsuranceStack />
             <InsurancePillars />
-            <Faq id="insurance-faq" eyebrow="Insurance questions" title="Frequently asked questions" items={insuranceFaq} />
+            <Faq id="insurance-faq" eyebrow="Insurance questions" title="Frequently Asked Questions" items={insuranceFaq} />
             <InsuranceFinalCta />
-            <InsuranceCredits
-              media={[
-                insuranceHero.media,
-                insuranceHero.inset,
-                insuranceIntro.media,
-                insurancePromise.media,
-                ...insuranceChallenges.items.map((i) => i.media),
-                ...insuranceSolutions.items.map((i) => i.media),
-                insuranceCta.mid.media,
-                insuranceCta.mid.inset,
-                ...insuranceServices.items.map((i) => i.media),
-                insuranceBand.media,
-                ...insuranceRoles.items.map((i) => i.media),
-                ...insuranceLines.items.map((i) => i.media),
-                insuranceCta.roadmap.media,
-                insuranceCta.final.media,
-                insuranceCta.final.inset,
-              ]}
-            />
           </main>
         </MotionProvider>
         <SiteFooter />

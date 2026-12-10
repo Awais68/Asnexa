@@ -30,7 +30,7 @@ export function Approach() {
             <SectionHeading
               id="about-title"
               eyebrow="About · How we work"
-              title="Small, senior teams. Working software early."
+              title="Small, Senior Teams. Working Software Early."
               intro="AsNexa Technologies is a product and applied-AI studio. We keep scope tight, show progress in working builds rather than slide decks, and design every AI system with a human in the loop where it counts."
             />
             <ol className="mt-10 space-y-3">

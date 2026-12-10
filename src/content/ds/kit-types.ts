@@ -61,6 +61,12 @@ export interface ImageSlot {
   /** Specific, descriptive alt text. Use "" only for purely decorative art. */
   alt: string;
   caption?: string;
+  /**
+   * Optional local image served from /public. When set, it is used instead of
+   * the Unsplash `photoKey` lookup. Lets a slot carry a curated project image
+   * without a manifest entry.
+   */
+  src?: string;
 }
 
 export interface LinkItem {

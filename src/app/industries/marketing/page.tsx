@@ -17,7 +17,6 @@ import {
 } from "@/content/pages/marketing";
 import "@/components/marketing/marketing.css";
 import { FinanceImage as MediaImage } from "@/components/finance/FinanceImage";
-import { FinanceCredits as PhotoCredits } from "@/components/finance/FinanceSections";
 import { MarketingHero } from "@/components/marketing/MarketingHero";
 import {
   MarketingChallenges,
@@ -112,21 +111,8 @@ export default function MarketingPage() {
             <MarketingBenefits />
             <MarketingSegments />
             <MarketingStack />
-            <Faq id="marketing-faq" eyebrow="Marketing questions" title="Frequently asked questions" items={marketingFaq} />
+            <Faq id="marketing-faq" eyebrow="Marketing questions" title="Frequently Asked Questions" items={marketingFaq} />
             <MarketingFinalCta />
-            <PhotoCredits
-              media={[
-                marketingIntro.media,
-                ...marketingChallenges.items.map((i) => i.media),
-                ...marketingSolutions.items.map((i) => i.media),
-                marketingManifesto.media,
-                ...marketingEngagement.steps.map((i) => i.media),
-                marketingCta.mid.media,
-                ...marketingStakeholders.items.map((i) => i.media),
-                ...marketingSectors.items.map((i) => i.media),
-                marketingCta.final.media,
-              ]}
-            />
           </main>
         </MotionProvider>
         <SiteFooter />

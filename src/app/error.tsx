@@ -21,7 +21,7 @@ export default function Error({
           Error
         </p>
         <h1 className="mt-3 font-display text-3xl font-bold text-[var(--color-text)]">
-          Something went wrong
+          Something Went Wrong
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
           An unexpected error occurred while rendering this page. You can try

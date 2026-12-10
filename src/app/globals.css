@@ -811,6 +811,11 @@ html[data-motion="on"] .marquee__track {
   --accent-2: #5a33d6;
   --accent-2-soft: #4a28b8;
   --on-accent: #ffffff;
+  /* Type sitting on the `--accent` fill specifically. `--on-accent` is
+     correct on `--accent-2` in both themes, but the dark theme's `--accent`
+     is a bright cyan that white type cannot clear (1.58:1), so the accent
+     fill carries its own foreground. */
+  --on-accent-1: #ffffff;
   /* The only two non-accent hues in the system: form validation, and the
      "this is a simulation / sample data" notice. */
   --danger: #a4221a;
@@ -833,6 +838,12 @@ html[data-motion="on"] .marquee__track {
   --nav-gloss-edge: rgb(255 255 255 / 1);
   --nav-gloss-ring: rgb(90 51 214 / 0.06);
   --nav-gloss-sheen: rgb(255 255 255 / 0.55);
+  /* Nav trigger labels. Over the hero the bar is transparent, so the label
+     colour is the theme's own, not the surface's: deep navy on the light
+     deck, near-white on the dark one. The hover / open colour is the same
+     light blue in both themes and is also what the trigger underline uses. */
+  --nav-label: #16246b;
+  --nav-label-hover: #86b7ff;
   --glass-border-flat: rgb(90 51 214 / 0.16);
   --glass-inset: rgb(255 255 255 / 0.9);
   --glass-opaque: rgb(255 255 255 / 0.96);
@@ -887,11 +898,19 @@ html[data-motion="on"] .marquee__track {
 .theme-dark {
   color-scheme: dark;
 
-  --bg: #060b1a;
-  --bg-deep: #02060f;
-  --surface: #0a1226;
-  --panel: #121c3c;
-  --edge: #1b2854;
+  /* The dark ground is a soft dark navy-slate, NOT near-black. The first
+     pass ran #060b1a / #02060f, which at normal screen brightness read as
+     pure black: the surface steps between --bg, --surface and --panel were
+     under 2% luminance apart, so cards, bands and the page all collapsed
+     into one flat sheet and nothing had an edge. This ramp keeps the same
+     navy hue and the same ORDER (bg < surface < panel), but lifts the whole
+     set clear of black and widens the gaps between the steps, so a card
+     reads as a card without needing a border to prove it. */
+  --bg: #151a28;
+  --bg-deep: #0e1220;
+  --surface: #1b2133;
+  --panel: #232a40;
+  --edge: #333c57;
 
   --text: #f7f3ec;
   --muted: #d9d4cc;
@@ -904,6 +923,8 @@ html[data-motion="on"] .marquee__track {
   --accent-2: #7354f5;
   --accent-2-soft: #b9a4ff;
   --on-accent: #ffffff;
+  /* Near-black navy on the bright cyan fill: white reaches 1.58:1 there. */
+  --on-accent-1: #04202a;
   --danger: #ffa49a;
   --notice: #ffd48a;
 
@@ -914,18 +935,20 @@ html[data-motion="on"] .marquee__track {
 
   --glass-bg: rgb(255 255 255 / 0.07);
   --glass-bg-thin: rgb(255 255 255 / 0.04);
-  --nav-gloss-bg: rgb(12 19 46 / 0.72);
-  --nav-solid-bg: #0c132e;
+  --nav-gloss-bg: rgb(27 33 51 / 0.78);
+  --nav-solid-bg: #1a2032;
   --nav-gloss-border: rgb(255 255 255 / 0.2);
   --nav-gloss-edge: rgb(255 255 255 / 0.38);
   --nav-gloss-ring: rgb(124 92 255 / 0.18);
   --nav-gloss-sheen: rgb(255 255 255 / 0.06);
+  --nav-label: #eef2ff;
+  --nav-label-hover: #9ec8ff;
   --glass-border-flat: rgb(255 255 255 / 0.14);
   --glass-inset: rgb(255 255 255 / 0.22);
-  --glass-opaque: rgb(19 28 66 / 0.94);
-  --glass-panel-bg: #0a1024;
+  --glass-opaque: rgb(35 42 64 / 0.94);
+  --glass-panel-bg: #1b2133;
   --glass-panel-sheen: rgb(255 255 255 / 0.14);
-  --orbit-veil: rgb(6 11 26 / 0.8);
+  --orbit-veil: rgb(21 26 40 / 0.86);
 
   --shadow-glass: 0 30px 60px -30px rgb(0 0 0 / 0.7);
   --shadow-lift: 0 40px 80px -36px rgb(0 0 0 / 0.8);
@@ -972,6 +995,7 @@ html[data-motion="on"] .marquee__track {
   --color-accent-2: var(--accent-2);
   --color-accent-2-soft: var(--accent-2-soft);
   --color-on-accent: var(--on-accent);
+  --color-on-accent-1: var(--on-accent-1);
   --color-on-photo: var(--on-photo);
   --color-danger: var(--danger);
   --color-notice: var(--notice);
@@ -1161,14 +1185,15 @@ html[data-motion="on"] .marquee__track {
   .nav-bar {
     position: relative;
     isolation: isolate;
-    background: var(--glass-bg-thin);
-    border: 1px solid var(--glass-border-flat);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow:
-      inset 0 1px 0 var(--glass-inset),
-      inset 0 -1px 0 var(--border),
-      var(--shadow-nav);
+    /* Over the hero the bar is fully transparent with only a top hairline —
+       no fill, no blur, no side or bottom edge. The raised state below adds
+       the fill and the full border back once the page scrolls. */
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--glass-border-flat);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
     transition:
       background-color 0.35s var(--ease-out-soft),
       border-color 0.35s var(--ease-out-soft),
@@ -1182,7 +1207,7 @@ html[data-motion="on"] .marquee__track {
      read through the bar as the page scrolled under it. */
   .nav-bar[data-raised="true"] {
     background: var(--nav-solid-bg);
-    border-color: var(--nav-gloss-border);
+    border: 1px solid var(--nav-gloss-border);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow:
@@ -1205,10 +1230,21 @@ html[data-motion="on"] .marquee__track {
   .nav-bar[data-raised="true"]::before {
     opacity: 1;
   }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .nav-bar {
-      background: var(--glass-opaque);
-    }
+
+  /* Over the hero the bar has no fill, and the hero is a photograph of
+     unknown luminance. On the light deck the nav type is deep navy and
+     survives a bright photo on its own. On the dark deck it is near-white,
+     which vanishes the moment the photo behind it is bright — the logo
+     wordmark and every trigger label with it. A soft dark halo under the
+     type carries it over any frame, and costs nothing once the bar is
+     raised onto its own solid fill, where it is removed again. */
+  [data-theme="dark"] .nav-bar:not([data-raised="true"]) {
+    text-shadow:
+      0 1px 2px rgb(3 6 14 / 0.75),
+      0 2px 14px rgb(3 6 14 / 0.65);
+  }
+  [data-theme="dark"] .nav-bar:not([data-raised="true"]) img {
+    filter: drop-shadow(0 2px 10px rgb(3 6 14 / 0.7));
   }
 
   /* A hairline that slides out under the label of the hovered / open trigger.
@@ -1227,8 +1263,9 @@ html[data-motion="on"] .marquee__track {
     bottom: 0.4rem;
     height: 2px;
     border-radius: 9999px;
-    /* Light-blue underline under the hovered / open nav trigger. */
-    background: #86b7ff;
+    /* Light-blue underline under the hovered / open nav trigger. Same token
+       as the hovered label, so the two can never drift apart. */
+    background: var(--nav-label-hover);
     opacity: 0;
     transform: scaleX(0);
     transform-origin: center;
@@ -1272,6 +1309,32 @@ html[data-motion="on"] .marquee__track {
   html[data-motion="off"] .nav-panel {
     animation: none;
   }
+}
+
+/* ---------- Back to top ----------
+   The control is mounted and unmounted rather than faded, so the entrance is
+   an animation on mount. Suppressed for a visitor who asks for less motion,
+   and for the site's own motion toggle. */
+@keyframes scroll-top-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.scroll-top {
+  animation: scroll-top-in 0.28s var(--ease-out-soft) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top {
+    animation: none;
+  }
+}
+html[data-motion="off"] .scroll-top {
+  animation: none;
 }
 
 /* ---------- Background fields ----------
@@ -2195,3 +2258,150 @@ html[data-motion="on"] .orbit-field__tile {
 [data-theme="dark"] .theme-icon-moon { display: none; }
 :root:not([data-theme="dark"]) .theme-icon-sun { display: none; }
 :root:not([data-theme="dark"]) .theme-icon-moon { display: block; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   /services/ai-voice-agents — page-specific chrome
+   ──────────────────────────────────────────────────────────────────────────
+   The page is organised around ONE idea: the line. A hairline rail runs down
+   the left gutter and is drawn by scroll (GSAP writes --line-p), the hero's
+   media sits on an angled polygon whose clip-path is matched exactly by the
+   solid plate behind it, and the oscilloscope scene carries the same angle.
+
+   Everything here is token-only and gradient-free: the depth is surface steps,
+   hairlines, blur and one solid plate. Every clip-path is decorative — it is
+   applied to a figure or a plate, never to a container of body copy — and
+   each one collapses below 768px.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ---------- The call line ----------
+   One hairline track with an accent segment on top. GSAP scrubs --line-p from
+   0 to 1 across the section stack; with motion off the custom property is
+   never written and the segment simply stays at its 0 height, leaving the
+   quiet hairline behind. Hidden below 1280px, where there is no gutter for it. */
+.callline {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .callline {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* Centred in the shell's own left padding at every width up to 1440px. */
+    left: calc(max(0px, (100% - 90rem) / 2) + 1.4rem);
+    width: 1px;
+    background-color: var(--border);
+    pointer-events: none;
+  }
+  .callline__run {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1px;
+    height: 100%;
+    transform-origin: top center;
+    transform: scaleY(var(--line-p, 0));
+    background-color: var(--accent-2);
+  }
+  /* The write head: a small solid disc that rides the end of the run. */
+  .callline__head {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--line-p, 0) * 100%);
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.25rem 0 0 -0.25rem;
+    border-radius: 9999px;
+    background-color: var(--accent-2);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  /* A node per section, so the rail reads as the turns of one call. */
+  .callline__node {
+    position: absolute;
+    left: 50%;
+    width: 0.3rem;
+    height: 0.3rem;
+    margin-left: -0.15rem;
+    border-radius: 9999px;
+    background-color: var(--border-strong);
+  }
+}
+
+/* ---------- Technique: polygon clip-path + a plate cut to the same polygon ---
+   `.voice-cut` is the figure; `.voice-plate` is the solid accent plate offset
+   behind it and cut by the identical polygon, so the two shapes read as one
+   object with a lit edge. Both are decorative. Below 768px the cut is dropped
+   and the figure is a plain rounded frame, because a 5% slice off a 360px-wide
+   image is noise rather than shape. */
+.voice-cut {
+  position: relative;
+  border-radius: var(--radius-glass);
+  overflow: hidden;
+}
+.voice-plate {
+  display: none;
+}
+@media (min-width: 768px) {
+  .voice-cut {
+    --cut: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+    border-radius: 0;
+    clip-path: var(--cut);
+  }
+  .voice-plate {
+    display: block;
+    position: absolute;
+    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+    z-index: -1;
+    clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+    background-color: var(--accent-2);
+    opacity: 0.16;
+  }
+  /* Mirrored, for the figure that sits on the other side of a row. */
+  .voice-cut-flip {
+    --cut: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+  }
+  .voice-cut-flip + .voice-plate,
+  .voice-plate-flip {
+    clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+    inset: 1.25rem 1.25rem -1.25rem -1.25rem;
+  }
+}
+
+/* The GSAP figure wipe. The element is laid out and painted normally; the
+   wipe only animates `clip-path` on a wrapper, so no layout is touched and
+   nothing is hidden from a visitor who never gets the script. */
+.voice-wipe[data-wipe="hold"] {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* ---------- Oscilloscope still ----------
+   What everyone sees in place of the hero scene: one baseline hairline and
+   two traces drawn as a row of solid bars, caller above and agent below. Both
+   colours are --three-* tokens, so it is correct in either theme. */
+.scope-still {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 8%;
+}
+.scope-still::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background-color: color-mix(in oklab, var(--three-wire) 40%, transparent);
+}
+.scope-still__tick {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 3px;
+  border-radius: 1px;
+  height: calc(6% + var(--h) * 1%);
+  background-color: color-mix(in oklab, var(--three-ring-a) 70%, transparent);
+}
+.scope-still__tick:nth-child(even) {
+  background-color: color-mix(in oklab, var(--three-ring-b) 70%, transparent);
+}

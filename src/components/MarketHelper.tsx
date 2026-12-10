@@ -40,7 +40,7 @@ export function MarketHelper() {
   return (
     <div className="grid overflow-hidden rounded-[1.75rem] border border-ink/8 bg-white lg:grid-cols-[1fr_1fr]">
       <div className="p-6 sm:p-8">
-        <h3 className="font-display text-2xl font-medium text-ink">Find a starting point</h3>
+        <h3 className="font-display text-2xl font-medium text-ink">Find a Starting Point</h3>
         <p className="mt-1 text-sm text-ink-2">Two quick choices. Nothing is sent anywhere.</p>
         <div className="mt-6 grid gap-4">
           <label className="block">

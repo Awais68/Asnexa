@@ -1,0 +1,37 @@
+/* /services/custom-agents-automation — page-local styles, imported once by the page.
+   Colours come from the site tokens; the hero ground is the same #070b1a the
+   industry heroes use. */
+
+/* ---------- Hero: two floats framing centred copy ----------
+   A left and a right float whose inner edges slant inward. Each float's
+   shape-outside and clip-path are the same polygon, so the centred lead wraps
+   exactly the visible edge and the paragraph narrows line by line, like many
+   tasks funnelling into one governed lane. Tablet and up only: on a phone the
+   floats would leave too narrow a measure, so they are removed. */
+.agt-funnel {
+  display: none;
+}
+@media (min-width: 768px) {
+  .agt-funnel {
+    display: block;
+    position: relative;
+    width: 27%;
+    height: 11.5rem;
+    shape-margin: 1.1rem;
+  }
+  .agt-funnel--l {
+    float: left;
+    clip-path: polygon(0 0, 12% 0, 100% 100%, 0 100%);
+    shape-outside: polygon(0 0, 12% 0, 100% 100%, 0 100%);
+  }
+  .agt-funnel--r {
+    float: right;
+    clip-path: polygon(88% 0, 100% 0, 100% 100%, 0 100%);
+    shape-outside: polygon(88% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* The graph stage under the hero copy: a hairline floor the 3D graph sits on. */
+.agt-stage {
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}

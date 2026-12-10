@@ -11,8 +11,8 @@ import { pageHeroes } from "../hero";
 
 export const insightsHero: HeroContent = {
   eyebrow: "Insights",
-  titleLines: ["Notes from the", "half of AI work"],
-  accentLine: "nobody demos.",
+  titleLines: ["Notes From the", "Half of AI Work"],
+  accentLine: "Nobody Demos.",
   lead:
     "We write about evaluation sets, retrieval that returns the wrong passage, integration surfaces and the governance conversation that decides whether anything ships. Long, specific, and occasionally about something that did not work.",
   primary: { label: "Talk to us instead", href: "/contact" },
@@ -27,27 +27,27 @@ export const insightsHero: HeroContent = {
 /** The editorial process, as the pinned timeline beside the hero. */
 export const editorialProcess: Phase[] = [
   {
-    title: "It starts as a problem we hit",
+    title: "It Starts as a Problem We Hit",
     body: "Every piece begins with something that cost us time on a real engagement — a retrieval failure we did not predict, an evaluation design that turned out to be measuring the wrong thing.",
     output: "A working note, usually written while still annoyed.",
   },
   {
-    title: "We check it generalises",
+    title: "We Check It Generalises",
     body: "One occurrence is an anecdote. We hold a draft until the same problem has appeared in a second context, or until we can explain mechanically why it will.",
     output: "A claim we are willing to defend in a comments thread.",
   },
   {
-    title: "Client specifics come out",
+    title: "Client Specifics Come Out",
     body: "Anything identifying a client, their data or their systems is removed and the example rebuilt generically. If a piece cannot survive that, it does not get written.",
     output: "A draft containing no client-identifying detail.",
   },
   {
-    title: "Someone argues with it",
+    title: "Someone Argues With It",
     body: "A second engineer reads it specifically to disagree. Pieces that only survive because nobody checked the reasoning are the ones that age worst.",
     output: "A reviewed draft, often considerably shorter.",
   },
   {
-    title: "It gets a date and stays fixed",
+    title: "It Gets a Date and Stays Fixed",
     body: "Published with a date. Material changes are appended as updates rather than edited in silently, because quietly rewriting a bad prediction is how a blog becomes worthless.",
     output: "A dated article with a visible change history.",
   },
@@ -56,7 +56,7 @@ export const editorialProcess: Phase[] = [
 export const articles: Article[] = [
   {
     slug: "evaluation-sets-before-prompts",
-    title: "Write the evaluation set before you write the prompt",
+    title: "Write the Evaluation Set Before You Write the Prompt",
     dek: "Labelling a hundred real cases is slow, political, and the only thing that separates a measurable improvement from a demo that happened to go well. A practical guide to building one, including what to do when your experts disagree with each other.",
     topic: "Evaluation",
     minutes: 14,
@@ -65,7 +65,7 @@ export const articles: Article[] = [
   },
   {
     slug: "retrieval-returns-wrong-passage",
-    title: "Your retrieval is fine. Your chunking is the problem.",
+    title: "Your Retrieval Is Fine. Your Chunking Is the Problem.",
     dek: "Most 'the model hallucinated' reports we investigate turn out to be retrieval returning a technically relevant passage that answers a different question. How to tell the two apart, and why chunk boundaries matter more than embedding choice.",
     topic: "Retrieval",
     minutes: 11,
@@ -74,7 +74,7 @@ export const articles: Article[] = [
   },
   {
     slug: "designing-the-refusal",
-    title: "Designing the refusal: what your agent must not decide",
+    title: "Designing the Refusal: What Your Agent Must Not Decide",
     dek: "The decision that determines whether a system is safe to deploy is usually made last, informally, by whoever is writing the prompt that week. A method for naming the refusal conditions during scoping and enforcing them in the schema rather than the instructions.",
     topic: "Governance",
     minutes: 9,
@@ -83,7 +83,7 @@ export const articles: Article[] = [
   },
   {
     slug: "voice-agents-handoff",
-    title: "The handoff is the product: voice agents that know when to stop",
+    title: "The Handoff Is the Product: Voice Agents That Know When to Stop",
     dek: "Deflection rate is the metric everyone asks for and the easiest one to game. What to measure instead, how to detect distress and ambiguity cheaply, and why a rising handoff rate is often good news.",
     topic: "Voice",
     minutes: 12,
@@ -92,7 +92,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cost-per-resolution",
-    title: "Cost per resolution, not cost per token",
+    title: "Cost per Resolution, Not Cost per Token",
     dek: "Token pricing is the least useful number in an AI budget. A model for working out what a resolved case actually costs, including the retrieval, the retries, the human review time and the cases the system got wrong.",
     topic: "Economics",
     minutes: 10,
@@ -101,7 +101,7 @@ export const articles: Article[] = [
   },
   {
     slug: "fewer-agents-than-the-diagram",
-    title: "You need fewer agents than the architecture diagram suggests",
+    title: "You Need Fewer Agents Than the Architecture Diagram Suggests",
     dek: "Multi-agent systems are easy to draw and hard to debug. When orchestration genuinely earns its complexity, when a single well-scoped call with three tools beats it, and how to tell which you have before you build it.",
     topic: "Architecture",
     minutes: 13,
@@ -123,22 +123,22 @@ export const topics = [
 /** Editorial standards, stated as commitments. */
 export const standards = [
   {
-    title: "No client is identifiable",
+    title: "No Client Is Identifiable",
     body: "Examples are rebuilt generically. If a piece needs a specific client's circumstances to make sense, it does not get published — with or without their permission.",
     icon: "lock" as const,
   },
   {
-    title: "No ghostwritten bylines",
+    title: "No Ghostwritten Bylines",
     body: "Pieces are written by the people who did the work, and the model-assisted parts are drafting and editing, not the reasoning. Where a tool shaped a piece materially, the piece says so.",
     icon: "sparkles" as const,
   },
   {
-    title: "Corrections are visible",
+    title: "Corrections Are Visible",
     body: "A material change is appended with a date, not edited in silently. The original claim stays legible, including when it was wrong.",
     icon: "activity" as const,
   },
   {
-    title: "No gated downloads",
+    title: "No Gated Downloads",
     body: "Nothing here sits behind an email form. If something is worth reading it is worth reading without a lead-capture step in front of it.",
     icon: "compass" as const,
   },
@@ -191,8 +191,8 @@ export const insightsFaqs: FaqEntry[] = [
 ];
 
 export const insightsCta = {
-  title: "Would rather just ask",
-  accent: "someone directly?",
+  title: "Would Rather Just Ask",
+  accent: "Someone Directly?",
   body:
     "Most of these pieces started as an answer to a question on a call. If you have the question now, skip the queue and send it to us.",
   primary: { label: "Start a conversation", href: "/contact" },

@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/pf/lib/seo";
 import { company } from "@/content/site";
 import { enterpriseFaqs, enterpriseHero } from "@/content/enterprise-ai";
-import { photo } from "@/lib/photos";
 import { breadcrumbNode, graph, serviceNode } from "@/pf/lib/schema";
 import { LdScript } from "@/pf/components/JsonLd";
-import { GlassNav, SiteFooter, SvgDefs } from "@/components/kit";
-import { GlassDefs } from "@/components/enterprise/GlassDefs";
-import { MotionRoot } from "@/components/enterprise/MotionRoot";
+import { CTABand, Faq, FaqJsonLd, GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
+import "@/components/enterprise/enterprise.css";
 import { EnterpriseHero } from "@/components/enterprise/EnterpriseHero";
 import { PlatformMarquee } from "@/components/enterprise/PlatformMarquee";
 import { StatsRow } from "@/components/enterprise/StatsRow";
@@ -15,8 +13,6 @@ import { Principle } from "@/components/enterprise/Principle";
 import { Challenges } from "@/components/enterprise/Challenges";
 import { Solutions } from "@/components/enterprise/Solutions";
 import { Process } from "@/components/enterprise/Process";
-import { EnterpriseFaq } from "@/components/enterprise/EnterpriseFaq";
-import { EnterpriseCta } from "@/components/enterprise/EnterpriseCta";
 
 /** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
 const pageTitle = "Enterprise AI Development Services";
@@ -47,49 +43,36 @@ const serviceJsonLd = graph(
   ])
 );
 
-function FaqJsonLd() {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: enterpriseFaqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
-  );
-}
-
 export default function EnterpriseAiPage() {
   return (
     <>
       <LdScript data={serviceJsonLd} />
-      <FaqJsonLd />
-      <GlassDefs />
+      <FaqJsonLd items={enterpriseFaqs} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <div className="theme-root min-h-dvh">
         <SvgDefs />
         <GlassNav />
-        <MotionRoot>
-          <main id="main" tabIndex={-1} className="ent on-dark theme-dark outline-none">
-            <EnterpriseHero photo={photo("service-mcp-integrations") ?? null} />
+        <MotionProvider>
+          <main id="main" tabIndex={-1} className="outline-none">
+            <EnterpriseHero />
             <PlatformMarquee />
             <StatsRow />
-            <Principle photo={photo("industry-professional-services") ?? null} />
+            <Principle />
             <Challenges />
-            <Solutions photo={photo("service-ai-consulting") ?? null} />
+            <Solutions />
             <Process />
-            <EnterpriseFaq />
-            <EnterpriseCta />
+            <Faq id="ent-faq" eyebrow="Enterprise AI, answered" title="Frequently Asked Questions" items={enterpriseFaqs} />
+            <CTABand
+              title="Ready to build AI that works in production?"
+              body="Tell us the workflow and the outcome you need. We will map where AI returns the most and what it takes to run it safely."
+              primary={{ label: "Book an enterprise AI assessment", href: "/#start" }}
+              secondary={{ label: "See the service lines", href: "#solutions" }}
+              footnote="One call, no pitch deck, and a clear picture of what is possible."
+            />
           </main>
-        </MotionRoot>
+        </MotionProvider>
         <SiteFooter />
       </div>
     </>

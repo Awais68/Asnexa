@@ -9,6 +9,7 @@ import { ArrowUpRight, BarChart3, Brain, CircleCheck, Cpu, Plus, Sparkles } from
 import { SectionHeader } from "@/components/kit";
 import { eduChallenges, eduImpact, eduOrgs, eduProducts, eduStack, eduStakeholders, eduTech } from "@/content/pages/education";
 import { s } from "./shapes";
+import { titleCase } from "@/lib/title-case";
 
 const spring = { type: "spring", stiffness: 320, damping: 30 } as const;
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -266,7 +267,7 @@ export function EduProducts({ images }: { images: ReactNode[] }) {
                 className="flex flex-col justify-center p-8 sm:p-10"
               >
                 <motion.h3 variants={{ hidden: { y: reduce ? 0 : 12, opacity: 0 }, show: { y: 0, opacity: 1 } }} className="font-display text-3xl font-medium">
-                  {it.label}
+                  {titleCase(it.label)}
                 </motion.h3>
                 <motion.p variants={{ hidden: { y: reduce ? 0 : 12, opacity: 0 }, show: { y: 0, opacity: 1 } }} className="mt-4 leading-relaxed text-muted">
                   {it.body}

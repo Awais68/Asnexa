@@ -28,7 +28,7 @@ export function Services() {
             tone="light"
             title={
               <>
-                What we build, and what we <em className="text-lilac-2">put AI to work on.</em>
+                What We Build, and What We <em className="text-lilac-2">Put AI to Work On.</em>
               </>
             }
           />
@@ -53,7 +53,7 @@ export function Services() {
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent-soft">Plain answer</p>
               <h3 className="mt-2 font-display text-3xl font-medium leading-tight text-text sm:text-4xl">
-                Chatbot or <em className="text-accent-soft">RAG chatbot?</em>
+                Chatbot or <em className="text-accent-soft">RAG Chatbot?</em>
               </h3>
             </div>
             <div className="border-t border-line pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">

@@ -8,14 +8,20 @@ import { screens, slotKeys, type IndustryPageContent, type ScreenKey } from "@/c
 import { techCategories } from "@/content/technology";
 import { projectCount } from "@/pf/data/projects";
 import { testimonials } from "@/pf/data/site";
+import { titleCase, titleCaseParts } from "@/lib/title-case";
 
 type Props = { industry: Industry; page: IndustryPageContent };
 
-const Highlight = ({ title, highlight }: { title: string; highlight: string }) => (
-  <>
-    {title} <span className="accent-text">{highlight}</span>
-  </>
-);
+/** Heading with an accented tail. Both halves are title-cased together, so an
+ *  industry name dropped into either one reads in Title Case. */
+const Highlight = ({ title, highlight }: { title: string; highlight: string }) => {
+  const [head, tail] = titleCaseParts([title, ` ${highlight}`]);
+  return (
+    <>
+      {head} <span className="accent-text">{tail.trimStart()}</span>
+    </>
+  );
+};
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -45,7 +51,7 @@ export function IndustryIntro({ industry, page }: Props) {
           <div className="lglass rounded-glass-lg p-2.5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-glass">
               <div data-drift="-6" className="absolute -inset-y-[8%] inset-x-0">
-                <KitImage fill slot={{ photoKey: keys.intro, alt: page.intro.alt }} sizes="(min-width:1024px) 40vw, 100vw" treatment="none" />
+                <KitImage fill slot={{ photoKey: keys.intro, alt: page.intro.alt, src: page.localPhotos?.intro }} sizes="(min-width:1024px) 40vw, 100vw" treatment="none" />
               </div>
             </div>
           </div>
@@ -80,7 +86,7 @@ export function IndustrySolutions({ industry, page }: Props) {
       <SectionHeader
         id="solutions-h"
         eyebrow={`What ${page.noun} software do we build?`}
-        title={<Highlight title="Custom AI-powered" highlight={`${industry.name.toLowerCase()} software development`} />}
+        title={<Highlight title="Custom AI-Powered" highlight={`${industry.name} Software Development`} />}
       />
       <ol className="mt-16 space-y-20 lg:space-y-28">
         {page.solutions.map((s, i) => {
@@ -92,7 +98,7 @@ export function IndustrySolutions({ industry, page }: Props) {
                   <div data-clip-reveal={flip ? "right" : "left"} className="ind-frame">
                     <KitImage
                       fill
-                      slot={{ photoKey: keys.solution(i), alt: s.alt }}
+                      slot={{ photoKey: keys.solution(i), alt: s.alt, src: page.localPhotos?.solutions?.[i] ?? undefined }}
                       sizes="(min-width:1024px) 45vw, 100vw"
                       treatment="none"
                     />
@@ -125,11 +131,11 @@ export function IndustrySolutions({ industry, page }: Props) {
 
 /* ── 5. Stack: sticky intro + stacking capability cards ─────────────────── */
 const STACK: { id: string; title: string; body: (noun: string) => string }[] = [
-  { id: "ai", title: "AI agents & language models", body: (n) => `Agents that read, decide and act inside your ${n} workflows, grounded in your own data and evaluated against real cases before launch.` },
-  { id: "voice", title: "Voice & conversation", body: (n) => `Phone and chat assistants that answer ${n} customers in natural language, and hand over to a person with a summary when they should.` },
-  { id: "integration", title: "Automation & integration", body: () => "Connectors, webhooks and MCP servers that let the AI work inside the CRM, ERP and tools your team already uses." },
-  { id: "frontend", title: "Web & product engineering", body: (n) => `Fast, accessible web and mobile products that put the AI in front of ${n} customers and staff where they already work.` },
-  { id: "cloud", title: "Cloud, monitoring & handover", body: () => "Repeatable deployments, traces and dashboards, then source code, runbooks and evaluation sets handed to your team." },
+  { id: "ai", title: "AI Agents & Language Models", body: (n) => `Agents that read, decide and act inside your ${n} workflows, grounded in your own data and evaluated against real cases before launch.` },
+  { id: "voice", title: "Voice & Conversation", body: (n) => `Phone and chat assistants that answer ${n} customers in natural language, and hand over to a person with a summary when they should.` },
+  { id: "integration", title: "Automation & Integration", body: () => "Connectors, webhooks and MCP servers that let the AI work inside the CRM, ERP and tools your team already uses." },
+  { id: "frontend", title: "Web & Product Engineering", body: (n) => `Fast, accessible web and mobile products that put the AI in front of ${n} customers and staff where they already work.` },
+  { id: "cloud", title: "Cloud, Monitoring & Handover", body: () => "Repeatable deployments, traces and dashboards, then source code, runbooks and evaluation sets handed to your team." },
 ];
 
 export function IndustryStack({ industry, page }: Props) {
@@ -140,7 +146,7 @@ export function IndustryStack({ industry, page }: Props) {
           <SectionHeader
             id="technology-h"
             eyebrow={`Which technologies do we use for ${page.noun}?`}
-            title={<Highlight title="The technologies we build on for" highlight={`${industry.name.toLowerCase()} AI`} />}
+            title={<Highlight title="The Technologies We Build on for" highlight={`${industry.name} AI`} />}
             intro="One production toolchain under every build, chosen per project for the job rather than the trend."
           />
           <div data-reveal className="mt-8">
@@ -192,7 +198,7 @@ export function IndustryBenefits({ industry, page }: Props) {
       <SectionHeader
         id="benefits-h"
         eyebrow="What can AI improve for you?"
-        title={<Highlight title="How AI can simplify your" highlight={`${industry.name.toLowerCase()} operations`} />}
+        title={<Highlight title="How AI Can Simplify Your" highlight={`${industry.name} operations`} />}
       />
       <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {page.benefits.map((b, i) => (
@@ -245,7 +251,7 @@ export function IndustryWho({ industry, page }: Props) {
         id="who-h"
         eyebrow="Who benefits"
         align="center"
-        title={<Highlight title="Built around every" highlight={`stakeholder in ${page.noun}`} />}
+        title={<Highlight title="Built Around Every" highlight={`Stakeholder in ${page.noun}`} />}
       />
       <ul data-stagger className="mt-12 grid gap-6 md:grid-cols-3">
         {page.who.map((w, i) => (
@@ -254,7 +260,7 @@ export function IndustryWho({ industry, page }: Props) {
               <div className="group relative aspect-[4/3] overflow-hidden rounded-[1.25rem]">
                 <KitImage
                   fill
-                  slot={{ photoKey: keys.who(i), alt: w.alt }}
+                  slot={{ photoKey: keys.who(i), alt: w.alt, src: page.localPhotos?.who?.[i] ?? undefined }}
                   sizes="(min-width:768px) 33vw, 100vw"
                   treatment="none"
                   className="[&_img]:group-hover:scale-105"
@@ -275,8 +281,8 @@ export function IndustryWho({ industry, page }: Props) {
 /* ── 9. Business sizes: ruled list ──────────────────────────────────────── */
 const SIZES = [
   { icon: Sprout, title: "Startups", body: (n: string) => `From idea to a working MVP: we help ${n} startups validate the concept, build the first release and refine it after launch.` },
-  { icon: TrendingUp, title: "Scale-ups", body: (n: string) => `As volume grows, we automate the work that doesn't scale and connect the tools your ${n} team has outgrown.` },
-  { icon: Building2, title: "Small and mid-sized businesses", body: () => "Replace spreadsheets and manual follow-up with focused AI tools that pay for themselves, without an internal AI team." },
+  { icon: TrendingUp, title: "Scale-Ups", body: (n: string) => `As volume grows, we automate the work that doesn't scale and connect the tools your ${n} team has outgrown.` },
+  { icon: Building2, title: "Small and Mid-Sized Businesses", body: () => "Replace spreadsheets and manual follow-up with focused AI tools that pay for themselves, without an internal AI team." },
   { icon: Rocket, title: "Enterprises", body: () => "Production AI inside existing systems of record, with security review, audit trails and a handover your engineers can own." },
 ];
 
@@ -286,7 +292,7 @@ export function IndustrySizes({ industry, page }: Props) {
       <SectionHeader
         id="sizes-h"
         eyebrow="Who do we work with?"
-        title={<Highlight title="The range of" highlight={`${industry.name.toLowerCase()} businesses we support`} />}
+        title={<Highlight title="The Range of" highlight={`${industry.name} Businesses We Support`} />}
       />
       <ol data-stagger className="mt-12 border-t border-line">
         {SIZES.map((s, i) => (
@@ -319,9 +325,9 @@ export function IndustrySizes({ industry, page }: Props) {
 export function IndustryWhyUs({ page }: Props) {
   const avg = testimonials.reduce((a, t) => a + t.rating, 0) / Math.max(1, testimonials.length);
   const pillars = [
-    { icon: Cable, title: "Integration first", body: "Most of the work is connecting to the systems you already run. We map them first and tell you early if one has no workable path." },
-    { icon: Handshake, title: `Built for ${page.noun}`, body: `Workflows, guardrails and evaluation sets shaped around how ${page.noun} teams actually work, not a generic chatbot.` },
-    { icon: MessagesSquare, title: "A direct line to the engineer", body: "You talk to the person writing the code, from the first call to the handover. No account-manager relay." },
+    { icon: Cable, title: "Integration First", body: "Most of the work is connecting to the systems you already run. We map them first and tell you early if one has no workable path." },
+    { icon: Handshake, title: titleCase(`Built for ${page.noun}`), body: `Workflows, guardrails and evaluation sets shaped around how ${page.noun} teams actually work, not a generic chatbot.` },
+    { icon: MessagesSquare, title: "A Direct Line to the Engineer", body: "You talk to the person writing the code, from the first call to the handover. No account-manager relay." },
   ];
   const figures = [
     { value: projectCount, suffix: "+", label: "Projects shipped" },
@@ -333,7 +339,7 @@ export function IndustryWhyUs({ page }: Props) {
     <section aria-labelledby="why-h" className="theme-dark section relative overflow-hidden bg-bg text-text">
       <div aria-hidden="true" data-drift="-14" className="absolute left-1/2 top-0 -z-0 size-[36rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
       <div className="shell relative">
-        <SectionHeader id="why-h" eyebrow="Why choose us for your next project?" title="Working with us is an investment in your future" />
+        <SectionHeader id="why-h" eyebrow="Why choose us for your next project?" title="Working With Us Is an Investment in Your Future" />
         <ul data-stagger className="mt-12 grid gap-5 md:grid-cols-3">
           {pillars.map((p, i) => (
             <GlassCard key={p.title} as="li" interactive padding="md" data-stagger-item>
@@ -379,7 +385,7 @@ export function IndustryFinalCta({ industry }: Props) {
           <div aria-hidden="true" data-drift="6" className="ind-squeeze__r bg-accent" />
           <div className="py-6 text-center lg:py-14">
             <h2 id="final-cta-h" className="font-display text-d2 font-medium text-balance text-text">
-              Steer your {industry.name.toLowerCase()} business forward with a partner you can trust
+              Steer Your {titleCase(industry.name)} Business Forward With a Partner You Can Trust
             </h2>
             <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-muted">
               A written spec, a fixed first release and the code in your hands at the end.

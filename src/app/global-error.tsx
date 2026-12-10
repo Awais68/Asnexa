@@ -41,7 +41,7 @@ export default function GlobalError({
             Critical error
           </p>
           <h1 style={{ fontSize: 24, margin: "16px 0 8px" }}>
-            Something went wrong
+            Something Went Wrong
           </h1>
           <p style={{ fontSize: 14, lineHeight: 1.6, color: "#a1a1aa" }}>
             An unexpected error crashed the application. Please try again.

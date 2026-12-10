@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
+import { titleCase } from "@/lib/title-case";
 import { screens, type IndustryBuild } from "@/content/industry-pages";
 
 const spring = { type: "spring", stiffness: 420, damping: 34 } as const;
@@ -62,7 +63,7 @@ export function BuildTabs({ builds, industryName }: { builds: IndustryBuild[]; i
         <div data-reveal className="max-w-5xl">
           <p className="font-mono text-eyebrow font-medium uppercase text-accent-soft">What we build</p>
           <h2 id="builds-h" className="mt-3 font-display text-d2 font-medium text-balance text-text">
-            Building AI-powered {industryName.toLowerCase()} solutions with the latest technology
+            Building AI-Powered {titleCase(industryName)} Solutions With the Latest Technology
           </h2>
         </div>
 

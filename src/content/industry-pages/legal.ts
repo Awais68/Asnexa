@@ -18,7 +18,7 @@ export const legal: IndustryPageContent = {
   },
   impact: {
     title: "What legal intake is",
-    highlight: "built to deliver",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against, measured against your own intake data during the pilot.",
     stats: [
       { value: "24/7", label: "Inquiry response", note: "Every new inquiry acknowledged and questioned at once, by design." },
@@ -88,7 +88,7 @@ export const legal: IndustryPageContent = {
   ],
   who: [
     { title: "Attorneys", body: "Matter summaries ready to review instead of first calls to run.", alt: "An attorney in an office" },
-    { title: "Small and mid-sized firms", body: "Big-firm responsiveness without hiring an intake team.", alt: "A small law firm team" },
+    { title: "Small and Mid-Sized Firms", body: "Big-firm responsiveness without hiring an intake team.", alt: "A small law firm team" },
     { title: "Legal operations leaders", body: "Intake, routing and conversion data across every office.", alt: "A legal operations meeting" },
   ],
   faqs: [

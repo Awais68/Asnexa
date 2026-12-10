@@ -140,8 +140,8 @@ const nextjsSaas: ServicePageContent = {
       credit: { name: "Mohammad Rahmani", url: "https://unsplash.com/photos/nBXwqxjDa5c" },
     },
     badge: "Next.js SaaS Development",
-    title: "Turn a product idea into a SaaS that survives its first real users",
-    highlight: "a SaaS that survives",
+    title: "Turn a Product Idea Into a SaaS That Survives Its First Real Users",
+    highlight: "a SaaS That Survives",
     description:
       "Full-stack SaaS products built with Next.js 16, TypeScript, and Postgres. Auth, billing, multi-tenancy, and the admin surfaces your team will actually live in — specified in writing before a line of code exists, then shipped in reviewable slices you can follow week to week.",
     stats: [
@@ -166,30 +166,30 @@ const nextjsSaas: ServicePageContent = {
   },
   problem: {
     eyebrow: "Why most SaaS builds stall",
-    title: "The demo ships. The product is where it falls over.",
-    highlight: "The product is where it falls over.",
+    title: "The Demo Ships. The Product Is Where It Falls Over.",
+    highlight: "The Product Is Where It Falls Over.",
     intro:
       "Getting a screen on the internet is easy now. What breaks teams is everything after: the second customer with different requirements, the first refund, the first data export request, the first engineer who has to read the code.",
     listTitle: "The problems we get called in to fix:",
     items: [
       {
-        title: "No spec, so scope moves every week",
+        title: "No Spec, So Scope Moves Every Week",
         copy: "Work starts from a Figma file and a conversation. Six weeks in, nobody can say what 'done' means, and every review adds a feature.",
       },
       {
-        title: "Auth and billing bolted on last",
+        title: "Auth and Billing Bolted on Last",
         copy: "Tenancy, roles, and subscription state get retrofitted into a schema that never planned for them. That rewrite costs more than the original build.",
       },
       {
-        title: "A database that only works for one customer",
+        title: "A Database That Only Works for One Customer",
         copy: "No tenant boundary, no soft deletes, no audit columns. The second serious account exposes all three at once.",
       },
       {
-        title: "Nothing is typed end to end",
+        title: "Nothing Is Typed End to End",
         copy: "The API returns one shape, the UI expects another, and the mismatch is only found in production by a user.",
       },
       {
-        title: "No deploy story",
+        title: "No Deploy Story",
         copy: "One environment, manual deploys, no preview URLs. Every release is a risk nobody wants to take on a Friday.",
       },
     ],
@@ -207,13 +207,13 @@ const nextjsSaas: ServicePageContent = {
   },
   offerings: {
     eyebrow: "What Next.js SaaS development covers",
-    title: "End to end SaaS product development",
-    highlight: "SaaS product development",
+    title: "End to End SaaS Product Development",
+    highlight: "SaaS Product Development",
     intro:
       "From the first architecture call to the handover doc, every stage of the build is covered. Each service is scoped to your product, not lifted from a template.",
     items: [
       {
-        name: "Product spec & architecture",
+        name: "Product Spec & Architecture",
         copy: "Before anything is built, we write down what the product does: user roles, core flows, the data model, and what is explicitly out of scope for v1. You get an architecture decision record covering the framework, database, hosting, and third-party services, plus an honest read on what should be bought instead of built.",
         bullets: [
           "Feature spec with acceptance criteria",
@@ -286,8 +286,8 @@ const nextjsSaas: ServicePageContent = {
   },
   expertise: {
     eyebrow: "Our Next.js expertise",
-    title: "Every layer of the stack, chosen for a reason",
-    highlight: "chosen for a reason",
+    title: "Every Layer of the Stack, Chosen for a Reason",
+    highlight: "Chosen for a Reason",
     intro:
       "We stay on mainstream, well-maintained tooling so the product is still supportable in three years by an engineer who has never met us.",
     groups: [
@@ -351,13 +351,13 @@ const nextjsSaas: ServicePageContent = {
   },
   capabilities: {
     eyebrow: "What gets built",
-    title: "The surfaces that make a SaaS a business",
-    highlight: "a business",
+    title: "The Surfaces That Make a SaaS a Business",
+    highlight: "a Business",
     intro:
       "Beyond the marketing site and the main app, a working SaaS needs a handful of unglamorous surfaces. These are the ones we build every time.",
     items: [
       {
-        title: "Multi-tenant application core",
+        title: "Multi-Tenant Application Core",
         copy: "Organisations, members, invitations, and roles, with tenant isolation enforced in the data layer so a missing filter cannot leak another customer's rows. Users can belong to several organisations and switch without logging out.",
         bullets: [
           "Organisation and workspace model",
@@ -370,7 +370,7 @@ const nextjsSaas: ServicePageContent = {
         caption: "Tenancy in the schema, not in a filter",
       },
       {
-        title: "Subscription billing that handles the edge cases",
+        title: "Subscription Billing That Handles the Edge Cases",
         copy: "Plans, trials, seats, usage metering, and upgrades — all reconciled against Stripe as the source of truth. Access is derived from subscription state, so an expired card downgrades cleanly instead of leaving an account in limbo.",
         bullets: [
           "Trials, seats, and usage-based plans",
@@ -383,7 +383,7 @@ const nextjsSaas: ServicePageContent = {
         caption: "Stripe as the source of truth for access",
       },
       {
-        title: "Dashboards & analytics your users trust",
+        title: "Dashboards & Analytics Your Users Trust",
         copy: "The reporting layer customers log in for: filtered views, date ranges, exports, and charts that stay honest at scale. Heavy aggregates run server-side and cache, so a big account does not make the page crawl.",
         bullets: [
           "Server-rendered, cached aggregates",
@@ -396,7 +396,7 @@ const nextjsSaas: ServicePageContent = {
         caption: "Aggregates cached server-side, not recomputed per view",
       },
       {
-        title: "AI features that belong in the product",
+        title: "AI Features That Belong in the Product",
         copy: "Where it genuinely helps: drafting, summarising, extraction, semantic search, or an in-product copilot with tool access. Built with structured output, evaluation on your own data, and a cost model — not a chat box bolted onto the sidebar.",
         bullets: [
           "Structured, schema-validated output",
@@ -409,7 +409,7 @@ const nextjsSaas: ServicePageContent = {
         caption: "Evaluated on your data before it ships",
       },
       {
-        title: "Performance, SEO & accessibility",
+        title: "Performance, SEO & Accessibility",
         copy: "Core Web Vitals treated as an acceptance criterion rather than a post-launch cleanup. Server components keep bundles small, images and fonts are budgeted, metadata and structured data are generated from the same source as the content.",
         bullets: [
           "Core Web Vitals budget per route",
@@ -424,7 +424,7 @@ const nextjsSaas: ServicePageContent = {
     ],
   },
   midCta: {
-    title: "Not sure whether you need an MVP or the real thing?",
+    title: "Not Sure Whether You Need an MVP or the Real Thing?",
     copy: "Most founders arrive with a feature list and no spec. Book a free 30-minute call and we will separate the v1 that proves the idea from the v2 that scales it, and put a realistic number and timeline on both. No sales pitch, no commitment.",
     label: "Book a free scoping call",
   },
@@ -436,20 +436,20 @@ const nextjsSaas: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real projects. Real builds.",
-    title: "SaaS and platform work we have shipped",
-    highlight: "we have shipped",
+    title: "SaaS and Platform Work We Have Shipped",
+    highlight: "We Have Shipped",
     intro:
       "Each of these started with a written spec and ended with a system someone is still operating. Problem, solution, and our role on every one.",
   },
   industries: {
     eyebrow: "Where these products run",
-    title: "SaaS built for the way your sector works",
-    highlight: "the way your sector works",
+    title: "SaaS Built for the Way Your Sector Works",
+    highlight: "the Way Your Sector Works",
     intro:
       "The framework is the same everywhere. The data model, the compliance surface, and the roles are not.",
     items: [
       {
-        name: "Education & training",
+        name: "Education & Training",
         copy: "Platforms with students, instructors, cohorts, scheduling, and payment — where the hardest part is usually the timetable, not the video player.",
         bullets: [
           "Student, teacher, and admin role separation",
@@ -512,28 +512,28 @@ const nextjsSaas: ServicePageContent = {
   },
   process: {
     eyebrow: "How the build runs",
-    title: "A spec-first process you can follow week to week",
-    highlight: "you can follow week to week",
+    title: "A Spec-First Process You Can Follow Week to Week",
+    highlight: "You Can Follow Week to Week",
     intro:
       "No black box. You approve the spec, then watch the product arrive in slices you can click.",
     steps: [
       {
-        title: "Discovery call",
+        title: "Discovery Call",
         copy: "We go through the idea, the users, the constraints, and the deadline. If Next.js is the wrong answer for what you described, we say so on this call rather than after invoicing you.",
         outputs: ["Problem statement", "Constraint list", "Honest fit assessment"],
       },
       {
-        title: "Written spec",
+        title: "Written Spec",
         copy: "Roles, flows, screens, data model, integrations, and an explicit out-of-scope list. This is the document the whole engagement is measured against, and nothing gets built until you approve it.",
         outputs: ["Feature spec", "Data model", "Out-of-scope list"],
       },
       {
-        title: "Architecture & setup",
+        title: "Architecture & Setup",
         copy: "Repository, environments, CI, database, auth, and the design tokens go in first. Preview deployments are live before the first feature, so every later change is reviewable in a browser.",
         outputs: ["Repo and CI", "Environments", "Preview deploys"],
       },
       {
-        title: "Build in slices",
+        title: "Build in Slices",
         copy: "Vertical slices, each one shippable: a flow end to end rather than half of five features. You get a preview URL per slice and can redirect priorities between them.",
         outputs: ["Weekly preview URL", "Slice demo", "Updated scope board"],
       },
@@ -548,7 +548,7 @@ const nextjsSaas: ServicePageContent = {
         outputs: ["Production deploy", "Monitoring and alerts", "Rollback plan"],
       },
       {
-        title: "Handover & support",
+        title: "Handover & Support",
         copy: "Written documentation, a runbook, and a walkthrough with whoever inherits the code. Optional retainer for ongoing work, but you are never locked in by missing knowledge.",
         outputs: ["Handover docs", "Runbook", "Optional retainer"],
       },
@@ -556,25 +556,25 @@ const nextjsSaas: ServicePageContent = {
   },
   why: {
     eyebrow: "Why work with us",
-    title: "One engineer who owns the whole build",
-    highlight: "owns the whole build",
+    title: "One Engineer Who Owns the Whole Build",
+    highlight: "Owns the Whole Build",
     intro:
       "You are not handed to a junior after the sales call, because there is no sales call and no bench. The person who writes the spec writes the code.",
     points: [
       {
-        title: "Spec-first, always",
+        title: "Spec-First, Always",
         copy: "Every engagement starts with a written spec you approve. It ends scope arguments before they start, because 'is this in scope' has a documented answer.",
       },
       {
-        title: "Typed from database to button",
+        title: "Typed From Database to Button",
         copy: "TypeScript end to end with generated types from the schema, so a rename in the database breaks the build rather than the customer's afternoon.",
       },
       {
-        title: "Built to be handed over",
+        title: "Built to Be Handed Over",
         copy: "Conventional structure, no clever abstractions, and documentation aimed at the next engineer. Your code should not depend on us being available.",
       },
       {
-        title: "Honest about scope",
+        title: "Honest About Scope",
         copy: "If a feature is not worth its cost, or an off-the-shelf product does it better, that goes in the spec instead of on the invoice.",
       },
     ],
@@ -586,7 +586,7 @@ const nextjsSaas: ServicePageContent = {
     ],
   },
   bottomCta: {
-    title: "Have a product spec, or just a problem?",
+    title: "Have a Product Spec, or Just a Problem?",
     copy: "Either is a fine place to start. Send what you have and you will get an honest read on scope, stack, and timeline — before you commit to anything.",
     label: "Talk about your SaaS build",
   },
@@ -1070,8 +1070,8 @@ const cmsEcommerce: ServicePageContent = {
       credit: { name: "Oleksii S", url: "https://unsplash.com/photos/23gXCebItDQ" },
     },
     badge: "CMS & E-commerce Development",
-    title: "A storefront your team can edit and your customers can finish",
-    highlight: "and your customers can finish",
+    title: "A Storefront Your Team Can Edit and Your Customers Can Finish",
+    highlight: "and Your Customers Can Finish",
     description:
       "Headless commerce and content platforms built on Next.js. A modelled catalogue, a checkout that survives real payment edge cases, and an editing experience your marketing team can use without opening a ticket.",
     stats: [
@@ -1095,30 +1095,30 @@ const cmsEcommerce: ServicePageContent = {
   },
   problem: {
     eyebrow: "Why storefronts underperform",
-    title: "The theme looked fine. The funnel is where the money leaks.",
-    highlight: "The funnel is where the money leaks.",
+    title: "The Theme Looked Fine. The Funnel Is Where the Money Leaks.",
+    highlight: "The Funnel Is Where the Money Leaks.",
     intro:
       "Most underperforming stores do not have a design problem. They have a content model that cannot express the catalogue, and a checkout that fails quietly on the cases that matter.",
     listTitle: "The problems we get called in to fix:",
     items: [
       {
-        title: "Every content change needs a developer",
+        title: "Every Content Change Needs a Developer",
         copy: "A price, a banner, or a landing page becomes a ticket. Marketing stops shipping because shipping is somebody else's queue.",
       },
       {
-        title: "A content model that fights the catalogue",
+        title: "A Content Model That Fights the Catalogue",
         copy: "Variants, bundles, regional pricing, and made-to-order items get forced into a schema that never planned for them, so the workarounds become the system.",
       },
       {
-        title: "Checkout that fails silently",
+        title: "Checkout That Fails Silently",
         copy: "Declined cards, expired sessions, out-of-stock races, and tax edge cases end in a blank page. Nobody finds out except the customer who left.",
       },
       {
-        title: "Slow product and category pages",
+        title: "Slow Product and Category Pages",
         copy: "Unoptimised images, client-side rendering of everything, and no caching strategy. The score is fine on the homepage and terrible where people actually buy.",
       },
       {
-        title: "SEO that was never modelled",
+        title: "SEO That Was Never Modelled",
         copy: "Duplicate URLs, missing canonicals, no product structured data, and a sitemap generated by hand. Organic traffic never arrives.",
       },
     ],
@@ -1136,13 +1136,13 @@ const cmsEcommerce: ServicePageContent = {
   },
   offerings: {
     eyebrow: "What commerce and content work covers",
-    title: "End to end storefront and content platform builds",
-    highlight: "storefront and content platform builds",
+    title: "End to End Storefront and Content Platform Builds",
+    highlight: "Storefront and Content Platform Builds",
     intro:
       "Catalogue, content, checkout, and the operational surfaces behind them. Scoped to your business rather than to a theme's assumptions.",
     items: [
       {
-        name: "Content modelling & CMS setup",
+        name: "Content Modelling & CMS Setup",
         copy: "The schema comes before the screens: products, variants, collections, editorial pages, and reusable blocks, designed so an editor can compose a new landing page without asking for a code change. Roles, previews, and publishing workflow included.",
         bullets: [
           "Sanity or headless CMS schema design",
@@ -1215,8 +1215,8 @@ const cmsEcommerce: ServicePageContent = {
   },
   expertise: {
     eyebrow: "Commerce expertise",
-    title: "The layers a storefront is actually made of",
-    highlight: "actually made of",
+    title: "The Layers a Storefront Is Actually Made Of",
+    highlight: "Actually Made Of",
     intro:
       "Headless means you choose each layer. These are the ones we build on, picked for editor experience and long-term maintenance rather than novelty.",
     groups: [
@@ -1278,13 +1278,13 @@ const cmsEcommerce: ServicePageContent = {
   },
   capabilities: {
     eyebrow: "What gets built",
-    title: "The surfaces that decide whether a store works",
-    highlight: "whether a store works",
+    title: "The Surfaces That Decide Whether a Store Works",
+    highlight: "Whether a Store Works",
     intro:
       "Every commerce build comes down to the same handful of screens. These are the ones we spend the most time on.",
     items: [
       {
-        title: "Product and category experiences",
+        title: "Product and Category Experiences",
         copy: "Category pages that stay fast with thousands of SKUs, and product pages where variants, stock, delivery estimates, and media all agree with each other. Server-rendered and cached, so the tenth filter click is as fast as the first.",
         bullets: [
           "Cached, server-rendered listings",
@@ -1297,7 +1297,7 @@ const cmsEcommerce: ServicePageContent = {
         caption: "The tenth filter click as fast as the first",
       },
       {
-        title: "Cart, checkout and recovery",
+        title: "Cart, Checkout and Recovery",
         copy: "A checkout designed around failure: declined payments, expired sessions, stock changing mid-flow, address validation, and guest checkout — each with a screen that tells the customer what to do next instead of a blank page.",
         bullets: [
           "Guest and account checkout paths",
@@ -1310,7 +1310,7 @@ const cmsEcommerce: ServicePageContent = {
         caption: "Every failure state has a designed screen",
       },
       {
-        title: "An editing experience marketing can use",
+        title: "An Editing Experience Marketing Can Use",
         copy: "Composable page blocks, live previews, scheduled publishing, and campaign landing pages an editor can assemble alone. The content team stops filing tickets and starts shipping.",
         bullets: [
           "Composable block-based pages",
@@ -1323,7 +1323,7 @@ const cmsEcommerce: ServicePageContent = {
         caption: "No deploy needed to launch a campaign page",
       },
       {
-        title: "Back-office and fulfilment surfaces",
+        title: "Back-Office and Fulfilment Surfaces",
         copy: "Orders, returns, warranty claims, and customer records surfaced where your operations team works, and synced with the ERP so finance and fulfilment see the same numbers.",
         bullets: [
           "Order and fulfilment dashboards",
@@ -1336,7 +1336,7 @@ const cmsEcommerce: ServicePageContent = {
         caption: "Finance and fulfilment reading the same record",
       },
       {
-        title: "Search, personalisation and merchandising",
+        title: "Search, Personalisation and Merchandising",
         copy: "Search that tolerates typos, filters that reflect the catalogue, and merchandising rules that let your team promote a collection without a developer. Recommendations built from your own behaviour data.",
         bullets: [
           "Typo-tolerant, faceted search",
@@ -1351,7 +1351,7 @@ const cmsEcommerce: ServicePageContent = {
     ],
   },
   midCta: {
-    title: "Replatforming, or fixing what you have?",
+    title: "Replatforming, or Fixing What You Have?",
     copy: "Both are valid, and the wrong choice is expensive. Book a free 30-minute call and we will look at your current stack, your catalogue complexity, and your team's workflow, then tell you which one your situation actually calls for.",
     label: "Book a free storefront review",
   },
@@ -1363,20 +1363,20 @@ const cmsEcommerce: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real storefronts. Real catalogues.",
-    title: "Commerce and content work we have shipped",
-    highlight: "we have shipped",
+    title: "Commerce and Content Work We Have Shipped",
+    highlight: "We Have Shipped",
     intro:
       "Storefronts, marketplaces, and the operational systems behind them. Problem, solution, and our role on every build.",
   },
   industries: {
     eyebrow: "Where these storefronts run",
-    title: "Same platform, different catalogue rules",
-    highlight: "different catalogue rules",
+    title: "Same Platform, Different Catalogue Rules",
+    highlight: "Different Catalogue Rules",
     intro:
       "The build pattern is consistent. What changes is how the catalogue is structured and what happens after the order.",
     items: [
       {
-        name: "Fashion & apparel",
+        name: "Fashion & Apparel",
         copy: "Size and colour variants, seasonal collections, lookbooks, and a returns rate that makes the post-purchase flow as important as the product page.",
         bullets: [
           "Size, colour, and fit variants",
@@ -1439,43 +1439,43 @@ const cmsEcommerce: ServicePageContent = {
   },
   process: {
     eyebrow: "How commerce builds run",
-    title: "Model the catalogue before you design the page",
-    highlight: "before you design the page",
+    title: "Model the Catalogue Before You Design the Page",
+    highlight: "Before You Design the Page",
     intro:
       "Getting the content model right first is what stops the third month turning into a rewrite.",
     steps: [
       {
-        title: "Catalogue & content audit",
+        title: "Catalogue & Content Audit",
         copy: "We go through what you sell, how it varies, how it is priced, and how your team currently edits it. This is where the awkward cases surface — bundles, made-to-order, regional stock.",
         outputs: ["Catalogue inventory", "Variant and pricing rules", "Editor workflow notes"],
       },
       {
-        title: "Content model & spec",
+        title: "Content Model & Spec",
         copy: "Schemas for products, collections, and editorial content, plus the page templates and the block library editors will compose from. Signed off before design starts.",
         outputs: ["CMS schema", "Block library", "Template spec"],
       },
       {
-        title: "Design system",
+        title: "Design System",
         copy: "Tokens, components, and the key templates — home, listing, product, cart, checkout — designed against the real catalogue rather than filler content.",
         outputs: ["Design tokens", "Component library", "Key templates"],
       },
       {
-        title: "Storefront build",
+        title: "Storefront Build",
         copy: "Templates built server-first with caching per route, wired to the CMS and commerce provider, reviewed on a preview URL as each template lands.",
         outputs: ["Live preview URL", "Template walkthroughs", "Caching plan"],
       },
       {
-        title: "Checkout & integrations",
+        title: "Checkout & Integrations",
         copy: "Payments, tax, shipping, and the back-office sync, tested against real failure cases: declines, stock races, partial fulfilment, and refunds.",
         outputs: ["Checkout test matrix", "ERP sync", "Refund and returns flows"],
       },
       {
-        title: "Content migration & training",
+        title: "Content Migration & Training",
         copy: "Existing content and products migrated with redirects mapped, then a working session so your team can publish confidently on day one.",
         outputs: ["Migration report", "Redirect map", "Editor training"],
       },
       {
-        title: "Launch & optimise",
+        title: "Launch & Optimise",
         copy: "Cutover with monitoring, then a tuning window on search, merchandising, and page performance using real traffic.",
         outputs: ["Launch checklist", "Vitals report", "Search tuning notes"],
       },
@@ -1483,25 +1483,25 @@ const cmsEcommerce: ServicePageContent = {
   },
   why: {
     eyebrow: "Why work with us",
-    title: "A storefront your team owns after launch",
-    highlight: "your team owns after launch",
+    title: "A Storefront Your Team Owns After Launch",
+    highlight: "Your Team Owns After Launch",
     intro:
       "The success condition is not launch day. It is whether your marketing team can run a campaign in March without calling anyone.",
     points: [
       {
-        title: "The content model comes first",
+        title: "The Content Model Comes First",
         copy: "Design follows the schema, not the other way round. That is what stops the workaround pile from becoming the architecture.",
       },
       {
-        title: "Failure states are designed",
+        title: "Failure States Are Designed",
         copy: "Declines, stock races, and expired sessions get real screens. Most abandoned carts are a UX gap, not a pricing problem.",
       },
       {
-        title: "Editors are the primary users",
+        title: "Editors Are the Primary Users",
         copy: "If your team cannot build a landing page alone, the CMS is not finished, regardless of how good the developer API is.",
       },
       {
-        title: "Measured, not assumed",
+        title: "Measured, Not Assumed",
         copy: "Funnel events, search queries, and vitals are instrumented from launch, so optimisation is based on your data rather than best practice articles.",
       },
     ],
@@ -1513,7 +1513,7 @@ const cmsEcommerce: ServicePageContent = {
     ],
   },
   bottomCta: {
-    title: "Outgrown your current storefront?",
+    title: "Outgrown Your Current Storefront?",
     copy: "Tell us what you sell and where the current setup gets in the way. You will get an honest read on whether replatforming is worth it, and what it would take.",
     label: "Talk about your storefront",
   },
@@ -1533,8 +1533,8 @@ const consultingMvp: ServicePageContent = {
       credit: { name: "Compagnons", url: "https://unsplash.com/photos/_dJCBtdUu74" },
     },
     badge: "Technical Consulting & MVP",
-    title: "Find out what to build before you pay to build it",
-    highlight: "before you pay to build it",
+    title: "Find Out What to Build Before You Pay to Build It",
+    highlight: "Before You Pay to Build It",
     description:
       "Spec-first consulting, architecture reviews, and rapid MVP builds for early-stage products. You get a written technical plan, a costed roadmap, and — if it makes sense — a working MVP that tests the riskiest assumption first.",
     stats: [
@@ -1559,30 +1559,30 @@ const consultingMvp: ServicePageContent = {
   },
   problem: {
     eyebrow: "Why early builds go wrong",
-    title: "Most failed MVPs were built correctly. They were just the wrong build.",
-    highlight: "They were just the wrong build.",
+    title: "Most Failed MVPs Were Built Correctly. They Were Just the Wrong Build.",
+    highlight: "They Were Just the Wrong Build.",
     intro:
       "The expensive mistake is rarely bad code. It is six months of good code aimed at an assumption nobody tested, on a stack chosen by whoever was available.",
     listTitle: "The problems we get called in to fix:",
     items: [
       {
-        title: "A feature list instead of a hypothesis",
+        title: "A Feature List Instead of a Hypothesis",
         copy: "Twenty features, no statement of what would prove the idea works. Everything is priority one, so nothing is.",
       },
       {
-        title: "An architecture chosen by habit",
+        title: "An Architecture Chosen by Habit",
         copy: "Microservices and Kubernetes for a product with no users, or a no-code stack for something that clearly needs custom logic. Both cost months.",
       },
       {
-        title: "AI added because it is expected",
+        title: "AI Added Because It Is Expected",
         copy: "A model bolted onto a workflow where a form and a rule would have been faster, cheaper, and more predictable.",
       },
       {
-        title: "No idea what the build should cost",
+        title: "No Idea What the Build Should Cost",
         copy: "Quotes range 5x between agencies because the brief is vague enough that everyone is pricing a different product.",
       },
       {
-        title: "A codebase the next team refuses to inherit",
+        title: "A Codebase the Next Team Refuses to Inherit",
         copy: "An MVP written to be thrown away, then not thrown away. Every later feature costs more than the last.",
       },
     ],
@@ -1600,13 +1600,13 @@ const consultingMvp: ServicePageContent = {
   },
   offerings: {
     eyebrow: "What consulting and MVP work covers",
-    title: "Advice you can act on, and a build that proves it",
-    highlight: "and a build that proves it",
+    title: "Advice You Can Act on, and a Build That Proves It",
+    highlight: "and a Build That Proves It",
     intro:
       "Engagements range from a single architecture review to a full MVP. Each one ends in a document you own.",
     items: [
       {
-        name: "Product & technical discovery",
+        name: "Product & Technical Discovery",
         copy: "A structured pass over the idea: who the user is, what job the product does, what has to be true for it to work, and which of those assumptions is most likely to be wrong. That last one becomes what the MVP tests.",
         bullets: [
           "User and job-to-be-done framing",
@@ -1679,8 +1679,8 @@ const consultingMvp: ServicePageContent = {
   },
   expertise: {
     eyebrow: "Where the advice comes from",
-    title: "Recommendations grounded in systems we have shipped",
-    highlight: "systems we have shipped",
+    title: "Recommendations Grounded in Systems We Have Shipped",
+    highlight: "Systems We Have Shipped",
     intro:
       "We only advise on stacks we have run in production. Where a question falls outside that, we say so rather than improvising.",
     groups: [
@@ -1742,13 +1742,13 @@ const consultingMvp: ServicePageContent = {
   },
   capabilities: {
     eyebrow: "What you walk away with",
-    title: "Deliverables you own, not a dependency on us",
-    highlight: "not a dependency on us",
+    title: "Deliverables You Own, Not a Dependency on Us",
+    highlight: "Not a Dependency on Us",
     intro:
       "Every engagement produces artefacts you can hand to an agency, an in-house team, or an investor.",
     items: [
       {
-        title: "The written technical plan",
+        title: "The Written Technical Plan",
         copy: "A document covering the recommended architecture, the alternatives considered, the data model, the integration surface, and the reasoning behind each decision — so a future engineer can disagree with it on the merits rather than guessing.",
         bullets: [
           "Architecture decision records",
@@ -1761,7 +1761,7 @@ const consultingMvp: ServicePageContent = {
         caption: "Decisions with their reasoning attached",
       },
       {
-        title: "A costed, sequenced roadmap",
+        title: "A Costed, Sequenced Roadmap",
         copy: "Phases with effort ranges, dependencies, and what each one unlocks — so you can fund the next three months rather than the whole vision, and know what you are deferring.",
         bullets: [
           "Phased delivery plan",
@@ -1774,7 +1774,7 @@ const consultingMvp: ServicePageContent = {
         caption: "Fund a phase, not the whole vision",
       },
       {
-        title: "An MVP that answers a question",
+        title: "An MVP That Answers a Question",
         copy: "A working product scoped to the riskiest assumption, instrumented so the result is measurable. Built on a production stack, with the deliberate shortcuts written down so they can be repaid on purpose.",
         bullets: [
           "Scoped to one testable hypothesis",
@@ -1787,7 +1787,7 @@ const consultingMvp: ServicePageContent = {
         caption: "Built to be extended, not thrown away",
       },
       {
-        title: "An honest build-vs-buy assessment",
+        title: "An Honest Build-Vs-Buy Assessment",
         copy: "For each component: build it, buy it, or defer it — with the reasoning and the cost. The most valuable output of a consulting engagement is often the features it removes from the plan.",
         bullets: [
           "Component-by-component assessment",
@@ -1800,7 +1800,7 @@ const consultingMvp: ServicePageContent = {
         caption: "Sometimes the best deliverable is a shorter plan",
       },
       {
-        title: "A codebase and team review",
+        title: "A Codebase and Team Review",
         copy: "For products already underway: a review of the code, the architecture, and the delivery process, with findings ranked by risk and a remediation plan you can actually sequence.",
         bullets: [
           "Code and architecture review",
@@ -1815,7 +1815,7 @@ const consultingMvp: ServicePageContent = {
     ],
   },
   midCta: {
-    title: "Not sure if you need advice or a build?",
+    title: "Not Sure If You Need Advice or a Build?",
     copy: "Most founders book a call expecting a quote and leave with a shorter plan. Book a free 30 minutes: describe the idea, and you will get an honest read on the riskiest assumption, the realistic cost, and whether building is even the next step.",
     label: "Book a free technical call",
   },
@@ -1827,20 +1827,20 @@ const consultingMvp: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real builds behind the advice",
-    title: "Products we have specced and shipped",
-    highlight: "specced and shipped",
+    title: "Products We Have Specced and Shipped",
+    highlight: "Specced and Shipped",
     intro:
       "The recommendations come from systems that are running, not from a framework deck. Problem, solution, and our role on each.",
   },
   industries: {
     eyebrow: "Who we work with",
-    title: "Stages where a technical counterpart pays for itself",
-    highlight: "pays for itself",
+    title: "Stages Where a Technical Counterpart Pays for Itself",
+    highlight: "Pays for Itself",
     intro:
       "The advice is the same discipline every time. What changes is how much of the plan is a build.",
     items: [
       {
-        name: "Pre-seed founders",
+        name: "Pre-Seed Founders",
         copy: "Non-technical founders who need a plan credible enough to raise on, and small enough to fund now.",
         bullets: [
           "Technical plan for investor conversations",
@@ -1903,13 +1903,13 @@ const consultingMvp: ServicePageContent = {
   },
   process: {
     eyebrow: "How an engagement runs",
-    title: "From first call to a plan you can act on",
-    highlight: "a plan you can act on",
+    title: "From First Call to a Plan You Can Act On",
+    highlight: "a Plan You Can Act On",
     intro:
       "Short, structured, and ending in documents you own. Most consulting engagements finish inside two weeks.",
     steps: [
       {
-        title: "Intro call",
+        title: "Intro Call",
         copy: "Free, thirty minutes. The idea, the constraints, the deadline, and the budget reality. If we are not the right team for it, that gets said here.",
         outputs: ["Fit assessment", "Scope sketch", "Next-step recommendation"],
       },
@@ -1919,27 +1919,27 @@ const consultingMvp: ServicePageContent = {
         outputs: ["Assumption register", "Existing-system notes", "Question list"],
       },
       {
-        title: "Options analysis",
+        title: "Options Analysis",
         copy: "Two or three viable technical directions, each with effort, cost, risk, and what it forecloses. Recommending one is the job, but you see the alternatives.",
         outputs: ["Option comparison", "Cost ranges", "Recommendation"],
       },
       {
-        title: "Written plan",
+        title: "Written Plan",
         copy: "The architecture, data model, integrations, and roadmap, written to be handed to any developer. Delivered as a document, then walked through live.",
         outputs: ["Technical plan", "Roadmap", "Walkthrough session"],
       },
       {
-        title: "MVP scoping",
+        title: "MVP Scoping",
         copy: "If a build follows, the plan narrows to the smallest slice that tests the riskiest assumption, with acceptance criteria and a fixed scope.",
         outputs: ["MVP spec", "Acceptance criteria", "Fixed-scope quote"],
       },
       {
-        title: "Build & instrument",
+        title: "Build & Instrument",
         copy: "The MVP is built in weekly reviewable slices, instrumented so the question it exists to answer is actually measurable.",
         outputs: ["Weekly preview", "Instrumentation plan", "Slice demos"],
       },
       {
-        title: "Review & decide",
+        title: "Review & Decide",
         copy: "What the MVP showed, what it did not, and a recommendation on continuing, pivoting, or stopping — including when stopping is the right call.",
         outputs: ["Findings review", "Next-phase plan", "Honest go/no-go"],
       },
@@ -1947,25 +1947,25 @@ const consultingMvp: ServicePageContent = {
   },
   why: {
     eyebrow: "Why work with us",
-    title: "An engineer who will talk you out of work",
-    highlight: "talk you out of work",
+    title: "An Engineer Who Will Talk You Out of Work",
+    highlight: "Talk You Out of Work",
     intro:
       "The recommendation that removes a feature is worth more than the one that adds three, and it is the harder thing for a vendor to say.",
     points: [
       {
-        title: "You own the deliverable",
+        title: "You Own the Deliverable",
         copy: "The plan is written to be executed by anyone. If you take it to another developer, it works just as well — that is the point.",
       },
       {
-        title: "Advice from a builder",
+        title: "Advice From a Builder",
         copy: "We ship the stacks we recommend. Estimates come from having done the work, not from a spreadsheet of industry averages.",
       },
       {
-        title: "Costs modelled, not hand-waved",
+        title: "Costs Modelled, Not Hand-Waved",
         copy: "Hosting, tokens, third-party services, and maintenance are estimated at realistic volumes before you commit to a direction.",
       },
       {
-        title: "Straight answers about AI",
+        title: "Straight Answers About AI",
         copy: "Including the frequent one: this workflow does not need a model, it needs a form and a rule, and that will be faster and cheaper.",
       },
     ],
@@ -1977,7 +1977,7 @@ const consultingMvp: ServicePageContent = {
     ],
   },
   bottomCta: {
-    title: "Have an idea and no technical counterpart?",
+    title: "Have an Idea and No Technical Counterpart?",
     copy: "Describe what you are trying to build and what you are unsure about. You will get an honest read on scope, risk, and the smallest next step — for free.",
     label: "Book a free technical call",
   },
@@ -1997,8 +1997,8 @@ const apiDevelopment: ServicePageContent = {
       credit: { name: "Scott Rodgerson", url: "https://unsplash.com/photos/PSpf_XgOM5w" },
     },
     badge: "API Development & Integration",
-    title: "APIs built to be maintained, not just to pass a demo",
-    highlight: "not just to pass a demo",
+    title: "APIs Built to Be Maintained, Not Just to Pass a Demo",
+    highlight: "Not Just to Pass a Demo",
     description:
       "REST and GraphQL APIs, third-party integrations, and webhook infrastructure designed contract-first. Versioning, authentication, rate limiting, idempotency, and generated documentation — so the integration still works after both sides ship changes.",
     stats: [
@@ -2023,30 +2023,30 @@ const apiDevelopment: ServicePageContent = {
   },
   problem: {
     eyebrow: "Why integrations rot",
-    title: "The integration worked on Monday. Nobody changed anything.",
-    highlight: "Nobody changed anything.",
+    title: "The Integration Worked on Monday. Nobody Changed Anything.",
+    highlight: "Nobody Changed Anything.",
     intro:
       "Integrations rarely fail loudly. They drift: a field is renamed, a rate limit tightens, a webhook is retried, and the mismatch surfaces weeks later as bad data nobody can trace.",
     listTitle: "The problems we get called in to fix:",
     items: [
       {
-        title: "No contract, so both sides guessed",
+        title: "No Contract, So Both Sides Guessed",
         copy: "The API was documented after it was built, from the implementation. Every consumer discovered the real shape by trial and error.",
       },
       {
-        title: "Webhooks that double-process",
+        title: "Webhooks That Double-Process",
         copy: "No idempotency key, no dedupe. A provider retry creates a second order, a second charge, or a second email to the customer.",
       },
       {
-        title: "Breaking changes shipped without a version",
+        title: "Breaking Changes Shipped Without a Version",
         copy: "A field type changes and three consumers break at once, with no deprecation window and no way to roll back just that change.",
       },
       {
-        title: "Auth and rate limiting bolted on",
+        title: "Auth and Rate Limiting Bolted On",
         copy: "Keys shared between environments, no scoping, no per-consumer limits — so one client's bad loop degrades the API for everyone.",
       },
       {
-        title: "No visibility when it fails",
+        title: "No Visibility When It Fails",
         copy: "No request logs, no correlation IDs, no replay. Debugging an integration issue means asking the other side to check their side.",
       },
     ],
@@ -2064,13 +2064,13 @@ const apiDevelopment: ServicePageContent = {
   },
   offerings: {
     eyebrow: "What API work covers",
-    title: "Design, build, integrate, and keep it running",
-    highlight: "and keep it running",
+    title: "Design, Build, Integrate, and Keep It Running",
+    highlight: "and Keep It Running",
     intro:
       "New APIs, integrations into someone else's, or repairing the one that is already causing incidents.",
     items: [
       {
-        name: "API design & contract definition",
+        name: "API Design & Contract Definition",
         copy: "Resources, verbs, payload shapes, error taxonomy, pagination, and filtering agreed before implementation. The OpenAPI or GraphQL schema is written first and becomes the single source of truth that both types and docs are generated from.",
         bullets: [
           "OpenAPI 3.1 or GraphQL SDL first",
@@ -2143,8 +2143,8 @@ const apiDevelopment: ServicePageContent = {
   },
   expertise: {
     eyebrow: "API expertise",
-    title: "The layers that decide whether an API ages well",
-    highlight: "whether an API ages well",
+    title: "The Layers That Decide Whether an API Ages Well",
+    highlight: "Whether an API Ages Well",
     intro:
       "Endpoints are the easy part. Contracts, idempotency, and observability are what make an API survive its second year.",
     groups: [
@@ -2208,13 +2208,13 @@ const apiDevelopment: ServicePageContent = {
   },
   capabilities: {
     eyebrow: "What gets built",
-    title: "The pieces that make an integration dependable",
-    highlight: "an integration dependable",
+    title: "The Pieces That Make an Integration Dependable",
+    highlight: "an Integration Dependable",
     intro:
       "These are the components we build on almost every API engagement, and the ones missing from most of the integrations we are asked to repair.",
     items: [
       {
-        title: "A contract that generates everything else",
+        title: "A Contract That Generates Everything Else",
         copy: "One schema, from which server types, client types, validation, and reference documentation are all generated. A field cannot exist in the implementation without existing in the contract, so the docs cannot drift.",
         bullets: [
           "Single source-of-truth schema",
@@ -2227,7 +2227,7 @@ const apiDevelopment: ServicePageContent = {
         caption: "Docs cannot drift from a generated contract",
       },
       {
-        title: "Idempotent, replayable writes",
+        title: "Idempotent, Replayable Writes",
         copy: "Every write accepts an idempotency key and stores the result, so a retry after a timeout returns the original response instead of creating a duplicate. The single most common cause of double-charges and duplicate records, removed by design.",
         bullets: [
           "Idempotency keys on all writes",
@@ -2240,7 +2240,7 @@ const apiDevelopment: ServicePageContent = {
         caption: "A retry returns the original result, not a duplicate",
       },
       {
-        title: "Versioning and deprecation paths",
+        title: "Versioning and Deprecation Paths",
         copy: "Additive changes by default, explicit versions when a break is unavoidable, and deprecation headers with a real sunset window — so your consumers get notice rather than an incident.",
         bullets: [
           "Additive-first change policy",
@@ -2253,7 +2253,7 @@ const apiDevelopment: ServicePageContent = {
         caption: "Notice, not an incident",
       },
       {
-        title: "Observability across the boundary",
+        title: "Observability Across the Boundary",
         copy: "Correlation IDs propagated through every hop, structured request logs, latency and error dashboards per endpoint and per consumer, and alerting on the leading indicators rather than the outage itself.",
         bullets: [
           "Correlation IDs end to end",
@@ -2266,7 +2266,7 @@ const apiDevelopment: ServicePageContent = {
         caption: "Alert on the leading indicator, not the outage",
       },
       {
-        title: "Integration adapters that isolate the vendor",
+        title: "Integration Adapters That Isolate the Vendor",
         copy: "Third-party APIs wrapped behind an internal interface, so a provider change, a migration, or a second provider in a new region is a contained piece of work rather than a search-and-replace across the codebase.",
         bullets: [
           "Vendor logic behind one interface",
@@ -2281,7 +2281,7 @@ const apiDevelopment: ServicePageContent = {
     ],
   },
   midCta: {
-    title: "Building an API, or fixing one that keeps paging you?",
+    title: "Building an API, or Fixing One That Keeps Paging You?",
     copy: "Book a free 30-minute call. Bring the schema, the incident, or just the integration that keeps drifting, and you will get a concrete read on what is wrong and what it would take to make it dependable.",
     label: "Book a free API review",
   },
@@ -2293,20 +2293,20 @@ const apiDevelopment: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real integrations. Real systems.",
-    title: "API and integration work we have shipped",
-    highlight: "we have shipped",
+    title: "API and Integration Work We Have Shipped",
+    highlight: "We Have Shipped",
     intro:
       "ERP hubs, workflow APIs, and the plumbing behind them. Problem, solution, and our role on every build.",
   },
   industries: {
     eyebrow: "Where these APIs run",
-    title: "Same discipline, different failure modes",
-    highlight: "different failure modes",
+    title: "Same Discipline, Different Failure Modes",
+    highlight: "Different Failure Modes",
     intro:
       "Contract, idempotency, and observability are constant. What changes is what a failure costs.",
     items: [
       {
-        name: "Fintech & payments",
+        name: "Fintech & Payments",
         copy: "Where a duplicate write is a duplicate charge, and reconciliation is a legal requirement rather than a nice-to-have.",
         bullets: [
           "Idempotent transaction handling",
@@ -2369,23 +2369,23 @@ const apiDevelopment: ServicePageContent = {
   },
   process: {
     eyebrow: "How API work runs",
-    title: "Contract first, then everything generates from it",
-    highlight: "then everything generates from it",
+    title: "Contract First, Then Everything Generates From It",
+    highlight: "Then Everything Generates From It",
     intro:
       "The order matters. Writing the contract last is what produces documentation nobody trusts.",
     steps: [
       {
-        title: "Consumer discovery",
+        title: "Consumer Discovery",
         copy: "Who calls this API, what they are trying to do, and what their failure tolerance is. An internal API and a public one are different products.",
         outputs: ["Consumer list", "Use-case inventory", "SLA expectations"],
       },
       {
-        title: "Contract design",
+        title: "Contract Design",
         copy: "Resources, payloads, errors, pagination, and auth written as an OpenAPI or GraphQL schema and reviewed by whoever will consume it — before anything is implemented.",
         outputs: ["OpenAPI / SDL schema", "Error taxonomy", "Consumer sign-off"],
       },
       {
-        title: "Mock & validate",
+        title: "Mock & Validate",
         copy: "A mock server from the contract, so consumers can start integrating in parallel and design problems surface while they are still cheap to fix.",
         outputs: ["Mock endpoints", "Example payloads", "Early feedback"],
       },
@@ -2400,12 +2400,12 @@ const apiDevelopment: ServicePageContent = {
         outputs: ["Rate-limit config", "Load test report", "Failure-mode notes"],
       },
       {
-        title: "Documentation & release",
+        title: "Documentation & Release",
         copy: "Generated reference, a quickstart that actually works when followed literally, a Postman collection, and optionally a typed SDK.",
         outputs: ["Reference docs", "Quickstart guide", "Postman / SDK"],
       },
       {
-        title: "Monitor & iterate",
+        title: "Monitor & Iterate",
         copy: "Dashboards per endpoint and consumer, alerting on error and latency budgets, and a versioning policy for the changes that come next.",
         outputs: ["Dashboards", "Alert rules", "Versioning policy"],
       },
@@ -2413,25 +2413,25 @@ const apiDevelopment: ServicePageContent = {
   },
   why: {
     eyebrow: "Why work with us",
-    title: "APIs written for the engineer who inherits them",
-    highlight: "the engineer who inherits them",
+    title: "APIs Written for the Engineer Who Inherits Them",
+    highlight: "the Engineer Who Inherits Them",
     intro:
       "An API is a promise to other developers. The measure is whether someone can integrate from the docs alone, without a call.",
     points: [
       {
-        title: "Contract before implementation",
+        title: "Contract Before Implementation",
         copy: "The schema is written and reviewed first, so documentation is generated rather than remembered — and it cannot silently drift.",
       },
       {
-        title: "Safe to retry by default",
+        title: "Safe to Retry by Default",
         copy: "Idempotency keys, dedupe, and replay on every write path. Duplicate charges and duplicate records are a design failure, not bad luck.",
       },
       {
-        title: "Observable across the boundary",
+        title: "Observable Across the Boundary",
         copy: "Correlation IDs and structured logs mean an integration issue is debugged from your own dashboards instead of an email chain.",
       },
       {
-        title: "Built for handover",
+        title: "Built for Handover",
         copy: "Conventional structure, generated docs, and a Postman collection. Your next engineer does not need us to explain it.",
       },
     ],
@@ -2443,7 +2443,7 @@ const apiDevelopment: ServicePageContent = {
     ],
   },
   bottomCta: {
-    title: "Have an API to build, or one that keeps breaking?",
+    title: "Have an API to Build, or One That Keeps Breaking?",
     copy: "Send the schema, the incident report, or just a description of the two systems that will not stay in agreement. You will get a concrete read on the fix.",
     label: "Talk about your API",
   },
@@ -2463,8 +2463,8 @@ const generativeAi: ServicePageContent = {
       credit: { name: "Max Petrunin", url: "https://unsplash.com/photos/KKx5r-w1dPo" },
     },
     badge: "Generative AI Development",
-    title: "Generative AI systems built for production, not for the demo",
-    highlight: "not for the demo",
+    title: "Generative AI Systems Built for Production, Not for the Demo",
+    highlight: "Not for the Demo",
     description:
       "Custom LLM applications, RAG pipelines, copilots, and multi-agent workflows — designed against a written spec, evaluated on your own data, cost-modelled before launch, and shipped with the monitoring needed to keep them honest.",
     stats: [
@@ -2489,30 +2489,30 @@ const generativeAi: ServicePageContent = {
   },
   problem: {
     eyebrow: "Why GenAI pilots stall",
-    title: "The demo works. Production is a different problem.",
-    highlight: "Production is a different problem.",
+    title: "The Demo Works. Production Is a Different Problem.",
+    highlight: "Production Is a Different Problem.",
     intro:
       "Almost every stalled generative AI project we have looked at failed for the same handful of reasons, and none of them were about model quality.",
     listTitle: "The problems we get called in to fix:",
     items: [
       {
-        title: "No evaluation, so no way to tell if it got worse",
+        title: "No Evaluation, So No Way to Tell If It Got Worse",
         copy: "Without a scored test set, every prompt change is a guess and every regression ships silently until a user complains.",
       },
       {
-        title: "Answers that cannot be traced to a source",
+        title: "Answers That Cannot Be Traced to a Source",
         copy: "If the system cannot cite where a fact came from, nobody in a regulated or high-stakes workflow can act on it.",
       },
       {
-        title: "Token cost nobody modelled",
+        title: "Token Cost Nobody Modelled",
         copy: "A pilot costing cents per run becomes a serious line item once it touches real volume, and by then the architecture assumes it.",
       },
       {
-        title: "Nothing wired into the systems of record",
+        title: "Nothing Wired Into the Systems of Record",
         copy: "Output that lands in a chat window still leaves a human copying it into the CRM. The work was moved, not removed.",
       },
       {
-        title: "No boundary on what the model may do",
+        title: "No Boundary on What the Model May Do",
         copy: "Unscoped tool access and no approval gate. It works until the day it takes an action nobody wanted and nobody can undo.",
       },
     ],
@@ -2530,13 +2530,13 @@ const generativeAi: ServicePageContent = {
   },
   offerings: {
     eyebrow: "What generative AI work covers",
-    title: "From use-case selection to a system you can operate",
-    highlight: "a system you can operate",
+    title: "From Use-Case Selection to a System You Can Operate",
+    highlight: "a System You Can Operate",
     intro:
       "Strategy, build, evaluation, and the operational layer. Every stage produces something you own.",
     items: [
       {
-        name: "GenAI strategy & use-case selection",
+        name: "GenAI Strategy & Use-Case Selection",
         copy: "We find the one workflow where generative AI actually pays for itself, then write down what success looks like before anything is built. You get a scoped spec, a cost model, and an honest read on what the technology will not solve.",
         bullets: [
           "Workflow audit and use-case shortlist",
@@ -2609,8 +2609,8 @@ const generativeAi: ServicePageContent = {
   },
   expertise: {
     eyebrow: "Generative AI expertise",
-    title: "The layers where accuracy is won or lost",
-    highlight: "accuracy is won or lost",
+    title: "The Layers Where Accuracy Is Won or Lost",
+    highlight: "Accuracy Is Won or Lost",
     intro:
       "We stay on mainstream, well-maintained tooling so the system is still supportable in three years, by someone who is not us.",
     groups: [
@@ -2659,7 +2659,7 @@ const generativeAi: ServicePageContent = {
         name: "Evaluation & operations",
         copy: "The instrumentation that tells you whether last week's prompt change made things better or quietly worse.",
         chips: [
-          "Evaluation harnesses",
+          "Evaluation Harnesses",
           "Regression suites",
           "Tracing",
           "Token accounting",
@@ -2673,13 +2673,13 @@ const generativeAi: ServicePageContent = {
   },
   capabilities: {
     eyebrow: "What gets built",
-    title: "Generative AI systems people actually use twice",
-    highlight: "people actually use twice",
+    title: "Generative AI Systems People Actually Use Twice",
+    highlight: "People Actually Use Twice",
     intro:
       "The difference between a system that gets adopted and one that gets demoed is usually in this list.",
     items: [
       {
-        title: "Retrieval over your own knowledge",
+        title: "Retrieval Over Your Own Knowledge",
         copy: "Documents, tickets, policies, and records turned into an answerable corpus. Hybrid retrieval and re-ranking tuned against real questions, with every answer citing the passage it came from so a reader can verify it in one click.",
         bullets: [
           "Ingestion and chunking per document type",
@@ -2692,7 +2692,7 @@ const generativeAi: ServicePageContent = {
         caption: "Every answer traceable to a passage",
       },
       {
-        title: "Structured extraction and generation",
+        title: "Structured Extraction and Generation",
         copy: "Model output constrained to a schema your code can consume: extracted fields, classifications, or generated records that are validated before they are written anywhere, with low-confidence cases queued for review.",
         bullets: [
           "Schema-constrained output",
@@ -2705,7 +2705,7 @@ const generativeAi: ServicePageContent = {
         caption: "Validated before it is written anywhere",
       },
       {
-        title: "In-product copilots",
+        title: "In-Product Copilots",
         copy: "Assistants embedded where the work happens, with the same context and permissions as the user, streaming responses, and tool access scoped so it can draft anything but only execute what it is allowed to.",
         bullets: [
           "Shares the user's context and permissions",
@@ -2718,7 +2718,7 @@ const generativeAi: ServicePageContent = {
         caption: "Drafts anything, executes only what it may",
       },
       {
-        title: "Evaluation harnesses",
+        title: "Evaluation Harnesses",
         copy: "A scored test set built from your real cases, run on every prompt or model change, so quality is a number that moves rather than an opinion. Regressions are caught in CI instead of by a customer.",
         bullets: [
           "Test set built from your real cases",
@@ -2731,7 +2731,7 @@ const generativeAi: ServicePageContent = {
         caption: "Quality as a number that moves",
       },
       {
-        title: "Cost control and model routing",
+        title: "Cost Control and Model Routing",
         copy: "Per-feature token accounting, semantic caching for repeated questions, and routing so simple requests never reach the expensive model. Cost becomes a dial you can turn rather than a bill you discover.",
         bullets: [
           "Per-feature token dashboards",
@@ -2746,7 +2746,7 @@ const generativeAi: ServicePageContent = {
     ],
   },
   midCta: {
-    title: "Not sure whether your use case is ready for a model?",
+    title: "Not Sure Whether Your Use Case Is Ready for a Model?",
     copy: "Most teams have a workflow in mind and no way to judge feasibility. Book a free 30-minute call: describe it, and you will get an honest read on what is technically possible with the data you already have, what it would cost per run, and whether a simpler approach wins.",
     label: "Book a free GenAI review",
   },
@@ -2758,20 +2758,20 @@ const generativeAi: ServicePageContent = {
   ],
   work: {
     eyebrow: "Real systems. Real data.",
-    title: "Generative AI work we have shipped",
-    highlight: "we have shipped",
+    title: "Generative AI Work We Have Shipped",
+    highlight: "We Have Shipped",
     intro:
       "Assistants, retrieval systems, and agent workflows running against real content. Problem, solution, and our role on each.",
   },
   industries: {
     eyebrow: "Where these systems run",
-    title: "Same architecture, different tolerance for a wrong answer",
-    highlight: "different tolerance for a wrong answer",
+    title: "Same Architecture, Different Tolerance for a Wrong Answer",
+    highlight: "Different Tolerance for a Wrong Answer",
     intro:
       "Retrieval, evaluation, and guardrails are constant. What changes is how much a mistake costs and who has to sign off.",
     items: [
       {
-        name: "Customer support & service",
+        name: "Customer Support & Service",
         copy: "Drafted replies grounded in your own knowledge base, with escalation on anything the system is not confident about.",
         bullets: [
           "Grounded, cited draft replies",
@@ -2807,7 +2807,7 @@ const generativeAi: ServicePageContent = {
         alt: "Healthcare professionals using AI assisted document summarisation",
       },
       {
-        name: "Education & training",
+        name: "Education & Training",
         copy: "Content generation, assessment support, and tutoring assistants grounded in an approved curriculum rather than the open internet.",
         bullets: [
           "Curriculum-grounded generation",
@@ -2834,23 +2834,23 @@ const generativeAi: ServicePageContent = {
   },
   process: {
     eyebrow: "How GenAI builds run",
-    title: "Evaluate before you scale, cost it before you commit",
-    highlight: "cost it before you commit",
+    title: "Evaluate Before You Scale, Cost It Before You Commit",
+    highlight: "Cost It Before You Commit",
     intro:
       "The sequence is what keeps a pilot from becoming a sunk cost.",
     steps: [
       {
-        title: "Use-case selection",
+        title: "Use-Case Selection",
         copy: "We look at candidate workflows and pick the one with the clearest payback and the most tolerant failure mode. Some candidates get ruled out here, which is the point.",
         outputs: ["Use-case shortlist", "Payback estimate", "Feasibility read"],
       },
       {
-        title: "Data & feasibility review",
+        title: "Data & Feasibility Review",
         copy: "What data exists, what state it is in, and whether it can actually support the answers you want. Most RAG disappointments are data problems discovered late.",
         outputs: ["Data inventory", "Quality assessment", "Retrieval plan"],
       },
       {
-        title: "Evaluation set first",
+        title: "Evaluation Set First",
         copy: "Before building the system, we write the questions and the expected answers. That set defines 'working' and becomes the regression suite.",
         outputs: ["Scored test set", "Acceptance thresholds", "Baseline scores"],
       },
@@ -2860,17 +2860,17 @@ const generativeAi: ServicePageContent = {
         outputs: ["Working prototype", "Eval scores", "Cost per run"],
       },
       {
-        title: "Harden & integrate",
+        title: "Harden & Integrate",
         copy: "Guardrails, injection testing, PII handling, tool scoping, and integration into the systems where the output has to land.",
         outputs: ["Guardrail suite", "Integration wiring", "Security review"],
       },
       {
-        title: "Deploy with monitoring",
+        title: "Deploy With Monitoring",
         copy: "Production deployment with tracing, token accounting, quality sampling, and alerting on cost and latency budgets.",
         outputs: ["Production deploy", "Cost dashboards", "Quality sampling"],
       },
       {
-        title: "Tune & extend",
+        title: "Tune & Extend",
         copy: "A tuning window against real traffic, then the next use case with the retrieval and evaluation infrastructure already in place.",
         outputs: ["Tuning report", "Updated eval set", "Next use-case plan"],
       },
@@ -2878,25 +2878,25 @@ const generativeAi: ServicePageContent = {
   },
   why: {
     eyebrow: "Why work with us",
-    title: "GenAI systems that keep working after the launch post",
-    highlight: "after the launch post",
+    title: "GenAI Systems That Keep Working After the Launch Post",
+    highlight: "After the Launch Post",
     intro:
       "Anyone can produce an impressive demo now. The engineering is in everything that makes it dependable on the two-hundredth run.",
     points: [
       {
-        title: "Evaluation before enthusiasm",
+        title: "Evaluation Before Enthusiasm",
         copy: "A scored test set exists before the system does, so quality is measured rather than asserted and regressions are caught in CI.",
       },
       {
-        title: "Cost modelled up front",
+        title: "Cost Modelled Up Front",
         copy: "Token cost per run is estimated before architecture is committed, and instrumented per feature after launch.",
       },
       {
-        title: "Grounded and citable",
+        title: "Grounded and Citable",
         copy: "Retrieved answers carry their sources. If a system cannot show its working, it will not be trusted with real decisions.",
       },
       {
-        title: "Scoped autonomy",
+        title: "Scoped Autonomy",
         copy: "Tool permissions per action and approval gates on anything irreversible. Autonomy is earned incrementally, not granted at launch.",
       },
     ],
@@ -2908,7 +2908,7 @@ const generativeAi: ServicePageContent = {
     ],
   },
   bottomCta: {
-    title: "Have a workflow you think a model could take over?",
+    title: "Have a Workflow You Think a Model Could Take Over?",
     copy: "Describe it in a few lines. You will get an honest read on feasibility with the data you have, a rough cost per run, and whether a simpler approach would win.",
     label: "Talk about your GenAI build",
   },
@@ -3259,7 +3259,7 @@ const ragChatbot: ServicePageContent = {
         alt: "Financial documents being queried with citation-backed retrieval",
       },
       {
-        name: "Education & training",
+        name: "Education & Training",
         copy: "Tutoring and study assistants grounded in an approved curriculum rather than whatever the model absorbed from the open internet.",
         bullets: [
           "Curriculum-grounded answers",
@@ -3535,7 +3535,7 @@ const voiceAgents: ServicePageContent = {
         ],
       },
       {
-        name: "Telephony & transport",
+        name: "Telephony & Transport",
         copy: "Getting audio in and out reliably, on the numbers your customers already call.",
         chips: [
           "Twilio",
@@ -3697,7 +3697,7 @@ const voiceAgents: ServicePageContent = {
         alt: "Voice support agent handling order status calls",
       },
       {
-        name: "Healthcare & clinics",
+        name: "Healthcare & Clinics",
         copy: "Front-desk load — appointments, reminders, and intake — with clinical judgement kept firmly on the human side of the line.",
         bullets: [
           "Appointment and reminder handling",

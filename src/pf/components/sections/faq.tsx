@@ -26,7 +26,7 @@ export function Faq({ path }: { path: string }) {
         <SectionHeading
           align="center"
           eyebrow="Questions we get"
-          title="Frequently asked questions"
+          title="Frequently Asked Questions"
         />
 
         <Reveal delay={0.1} className="mt-12">

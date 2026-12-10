@@ -5,6 +5,7 @@ import { StatCounter } from "@/components/kit/StatCounter";
 import { icon } from "@/components/kit/icons";
 import type { ArchetypeBProps } from "./types";
 import { HeroSection } from "./HeroShell";
+import { titleCase } from "@/lib/title-case";
 
 const spans: Record<NonNullable<Parameters<typeof tileSpan>[0]>, string> = {
   "1x1": "",
@@ -41,7 +42,7 @@ export function ArchetypeB({
     <section aria-labelledby={`${idPrefix}tiles-h`} className="section relative isolate overflow-hidden">
       <div className="shell">
         <h2 id={`${idPrefix}tiles-h`} className="sr-only">
-          {hero.eyebrow}
+          {titleCase(hero.eyebrow)}
         </h2>
 
         <ul data-stagger className="grid auto-rows-[minmax(11rem,auto)] gap-4 sm:grid-cols-2 lg:grid-cols-4">

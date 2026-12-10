@@ -13,7 +13,6 @@ import { FinanceChallenges, FinanceSectors, FinanceSignal, FinanceStack } from "
 import {
   FinanceBenefits,
   FinanceClients,
-  FinanceCredits,
   FinanceFinalCta,
   FinanceIntro,
   FinanceMidCta,
@@ -93,18 +92,10 @@ export default function FinancePage() {
             <Faq
               id="finance-faq"
               eyebrow="Finance questions"
-              title="Frequently asked questions"
+              title="Frequently Asked Questions"
               items={financeFaq}
             />
             <FinanceFinalCta />
-            <FinanceCredits
-              media={[
-                ...financeChallenges.items.map((i) => i.media),
-                ...financeSolutions.items.map((i) => i.media),
-                ...financeClients.items.map((i) => i.media),
-                ...financeSectors.items.map((i) => i.media),
-              ]}
-            />
           </main>
         </MotionProvider>
         <SiteFooter />

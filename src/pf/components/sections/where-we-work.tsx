@@ -29,8 +29,8 @@ export function WhereWeWork() {
       <div className="mx-auto max-w-[1560px] px-6 sm:px-8 lg:px-12">
         <SectionHeading
           eyebrow="Where we work"
-          title="Clients all over the world, one remote team."
-          gradientWord="one remote team."
+          title="Clients All Over the World, One Remote Team."
+          gradientWord="One Remote Team."
           description="We work with teams on every continent through video workshops, shared boards and async updates, with meeting times agreed for your time zone up front."
         />
 

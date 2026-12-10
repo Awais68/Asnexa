@@ -54,7 +54,7 @@ export function IndustryTemplate({ industry, page }: { industry: Industry; page:
       <Voices reviews={testimonials} />
       <WorkRail slugs={page.projects} noun={page.noun} />
       <IndustryWhyUs {...props} />
-      <Faq id="industry-faq" eyebrow={`${industry.name} questions`} title="Frequently asked questions" items={page.faqs} />
+      <Faq id="industry-faq" eyebrow={`${industry.name} questions`} title="Frequently Asked Questions" items={page.faqs} />
       <IndustryFinalCta {...props} />
     </ScrollFx>
   );

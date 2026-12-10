@@ -7,9 +7,24 @@ export const professionalServices: IndustryPageContent = {
   heroLead:
     "AI onboarding that sends welcome steps, collects kickoff details and sets up project records across your tools, so a new client starts on day one.",
   heroAlt: "Consultants in a meeting",
+  localPhotos: {
+    hero: "/industries/professional-services/hero-team.jpg",
+    intro: "/industries/professional-services/intro-brainstorm.jpg",
+    solutions: [
+      "/industries/professional-services/sol-kickoff.jpg",
+      "/industries/professional-services/sol-pmboard.jpg",
+      "/industries/professional-services/sol-consulting.jpg",
+      "/industries/professional-services/sol-handshake.jpg",
+    ],
+    who: [
+      "/industries/professional-services/who-founder.jpg",
+      "/industries/professional-services/who-team.jpg",
+      "/industries/professional-services/who-partners.jpg",
+    ],
+  },
   intro: {
-    title: "Professional services software that onboards clients and",
-    highlight: "keeps delivery on track",
+    title: "Professional Services Software That Onboards Clients and",
+    highlight: "Keeps Delivery on Track",
     paragraphs: [
       "Every new client means the same setup: welcome emails, kickoff questionnaires, contracts, a project in the PM tool, a channel in Slack and a folder in Drive. We build automations that do it in minutes and agents that collect what's missing without anyone chasing.",
       "Partners and account leads stay in charge of the relationship. The system handles the admin, drafts the status updates and flags risks, and every client-facing message can be reviewed before it goes out.",
@@ -17,8 +32,8 @@ export const professionalServices: IndustryPageContent = {
     alt: "Consultants meeting in an office",
   },
   impact: {
-    title: "What a services automation is",
-    highlight: "built to deliver",
+    title: "What a Services Automation Is",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against, measured against your own onboarding data in the pilot.",
     stats: [
       { value: "< 1 day", label: "Signed contract to kickoff-ready", note: "Design target for full project setup, measured in the pilot." },
@@ -28,7 +43,7 @@ export const professionalServices: IndustryPageContent = {
   },
   solutions: [
     {
-      title: "Client onboarding automation",
+      title: "Client Onboarding Automation",
       body: "Welcome steps, kickoff questionnaires and contracts sent automatically, and missing details chased until the file is complete.",
       points: [
         { title: "Welcome sequence", body: "Sent the moment a deal closes" },
@@ -39,7 +54,7 @@ export const professionalServices: IndustryPageContent = {
       alt: "A client kickoff meeting at an agency",
     },
     {
-      title: "Project setup across your tools",
+      title: "Project Setup Across Your Tools",
       body: "Projects, channels, folders and billing records created across your stack from one trigger, named and structured the same way every time.",
       points: [
         { title: "PM tool setup", body: "Projects and tasks from a template" },
@@ -50,7 +65,7 @@ export const professionalServices: IndustryPageContent = {
       alt: "A project management board on a laptop",
     },
     {
-      title: "Status reporting",
+      title: "Status Reporting",
       body: "Weekly status updates drafted from your PM tool, time tracking and messages, ready for the account lead to review and send.",
       points: [
         { title: "Drafted updates", body: "From real project data" },
@@ -61,7 +76,7 @@ export const professionalServices: IndustryPageContent = {
       alt: "An accountant consulting with a client",
     },
     {
-      title: "Knowledge and proposals",
+      title: "Knowledge and Proposals",
       body: "Past proposals, case studies and methods searchable in seconds, with first drafts of new proposals written from your own material.",
       points: [
         { title: "Searchable knowledge", body: "Across proposals and methods" },
@@ -73,7 +88,7 @@ export const professionalServices: IndustryPageContent = {
     },
   ],
   builds: [
-    { label: "Ops dashboard", title: "Every client and project at a glance", body: "Onboarding status, project health, utilisation and open risks on one dashboard for partners.", bullets: ["Onboarding pipeline", "Project health", "Weekly summary"], screen: "dashboard" },
+    { label: "Ops dashboard", title: "Every Client and Project at a Glance", body: "Onboarding status, project health, utilisation and open risks on one dashboard for partners.", bullets: ["Onboarding pipeline", "Project health", "Weekly summary"], screen: "dashboard" },
     { label: "Integrations", title: "Connected to the tools you already use", body: "CRM, PM tools, Slack, Drive and accounting connected through logged APIs, webhooks and MCP servers.", bullets: ["CRM-triggered setup", "Delivery log", "Retries and alerts"], screen: "api" },
     { label: "Knowledge", title: "Your methods in one editable place", body: "Playbooks, templates and case studies managed in an editor, so proposals and answers always use the current version.", bullets: ["Edit without a developer", "Approval before publishing", "Version history"], screen: "cms" },
     { label: "Billing", title: "Invoices matched to the work", body: "Invoices checked against contracts and time records, with mismatches queued for the account lead.", bullets: ["Contract matching", "Exceptions to review", "Approval logged"], screen: "matching" },
@@ -87,9 +102,9 @@ export const professionalServices: IndustryPageContent = {
     { title: "Knowledge that stays", body: "Methods and lessons are kept, not lost when people leave." },
   ],
   who: [
-    { title: "Agency founders", body: "A business that scales without more admin staff.", alt: "An agency founder in an office" },
-    { title: "Consulting teams", body: "More time on client work, less on setup and reporting.", alt: "A consulting team workshop" },
-    { title: "Partners and practice leads", body: "Pipeline, delivery and utilisation data in one view.", alt: "Professional services partners meeting" },
+    { title: "Agency Founders", body: "A business that scales without more admin staff.", alt: "An agency founder in an office" },
+    { title: "Consulting Teams", body: "More time on client work, less on setup and reporting.", alt: "A consulting team workshop" },
+    { title: "Partners and Practice Leads", body: "Pipeline, delivery and utilisation data in one view.", alt: "Professional services partners meeting" },
   ],
   faqs: [
     { q: "Which tools do you integrate with?", a: "Common CRMs, PM tools, Slack, Google Workspace, Microsoft 365 and accounting systems, through their APIs or MCP servers we write for them." },
@@ -99,5 +114,5 @@ export const professionalServices: IndustryPageContent = {
     { q: "How long does a first release take?", a: "An onboarding automation typically takes three to five weeks from the approved spec." },
   ],
   projects: ["upwork-automation", "gtm100-campaign-manager", "ksor-knowledge-system-of-record", "openai-workflow-automation"],
-  cta: { title: "Start every client on day one", body: "Walk us through your onboarding checklist. We'll come back with a spec and a first release." },
+  cta: { title: "Start Every Client on Day One", body: "Walk us through your onboarding checklist. We'll come back with a spec and a first release." },
 };

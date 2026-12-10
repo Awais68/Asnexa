@@ -416,7 +416,7 @@ function Roles() {
             <Eyebrow>Roles you can staff</Eyebrow>
           </GsapReveal>
           <GsapWords
-            text="Seven jobs a Digital FTE can hold down"
+            text="Seven Jobs a Digital FTE Can Hold Down"
             highlight="hold down"
             className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
           />
@@ -500,7 +500,7 @@ function MidCta() {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--color-accent)]/14 via-transparent to-transparent" />
                 <div className="relative">
                   <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                    Not sure which role should go autonomous first?
+                    Not Sure Which Role Should Go Autonomous First?
                   </h2>
                   <p className="mt-3 max-w-lg text-[var(--color-text-muted)]">
                     Bring the process you want off your team&apos;s desk. You
@@ -550,7 +550,7 @@ function Cases() {
             <Eyebrow>Shipped work</Eyebrow>
           </GsapReveal>
           <GsapWords
-            text="Systems already running this way"
+            text="Systems Already Running This Way"
             highlight="already running"
             className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
           />
@@ -723,7 +723,7 @@ function Comparison() {
             <div className="flex items-center gap-2.5">
               <UserRound className="h-4 w-4 text-[var(--color-text-muted)]" />
               <h3 className="font-display text-base font-semibold">
-                Keep this with a person
+                Keep This With a Person
               </h3>
             </div>
             <ul className="mt-5 space-y-2.5">
@@ -739,7 +739,7 @@ function Comparison() {
             <div className="flex items-center gap-2.5">
               <Zap className="h-4 w-4 text-[var(--color-accent)]" />
               <h3 className="font-display text-base font-semibold">
-                Hand this to the agent
+                Hand This to the Agent
               </h3>
             </div>
             <ul className="mt-5 space-y-2.5">
@@ -876,7 +876,7 @@ function Process() {
             <Eyebrow>How the build runs</Eyebrow>
           </GsapReveal>
           <GsapWords
-            text="Seven steps from role audit to handover"
+            text="Seven Steps From Role Audit to Handover"
             highlight="to handover"
             className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
           />
@@ -942,7 +942,7 @@ function Guardrails() {
             <Eyebrow>Control</Eyebrow>
           </GsapReveal>
           <GsapWords
-            text="Autonomy your security review will actually approve"
+            text="Autonomy Your Security Review Will Actually Approve"
             highlight="will actually approve"
             className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
           />
@@ -1013,7 +1013,7 @@ function Pricing() {
             <Eyebrow>Engagements</Eyebrow>
           </GsapReveal>
           <GsapWords
-            text="Three ways to put one on the payroll"
+            text="Three Ways to Put One on the Payroll"
             highlight="on the payroll"
             className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
           />
@@ -1079,7 +1079,7 @@ function FaqAndCta() {
           <Eyebrow>Digital FTEs, answered</Eyebrow>
         </GsapReveal>
         <GsapWords
-          text="The questions that come up on the first call"
+          text="The Questions That Come Up on the First Call"
           highlight="the first call"
           className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
         />
@@ -1098,7 +1098,7 @@ function FaqAndCta() {
         <GsapReveal y={24} delay={0.1}>
           <div className="bg-aurora-soft relative mt-16 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center sm:p-12">
             <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-              An employee that finishes the work. Not another pilot.
+              An Employee That Finishes the Work. Not Another Pilot.
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-[var(--color-text-muted)]">
               Bring one role. You get a written scope, an honest cost, and a

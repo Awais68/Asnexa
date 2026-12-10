@@ -3,6 +3,7 @@ import { Button } from "@/components/kit/Button";
 import { KitImage } from "@/components/kit/KitImage";
 import type { ArchetypeFProps } from "./types";
 import { HeroSection } from "./HeroShell";
+import { titleCase } from "@/lib/title-case";
 
 /**
  * Archetype F — shared carousel hero + pinned timeline.
@@ -44,7 +45,7 @@ export function ArchetypeF({
               data-reveal
               className="font-display text-d2 font-medium text-balance text-text"
             >
-              {hero.eyebrow}
+              {titleCase(hero.eyebrow)}
             </h2>
             {hero.image && (
               <KitImage

@@ -221,7 +221,7 @@ export function ProjectBrief() {
             aria-labelledby={`${id}-summary-title`}
           >
             <h3 id={`${id}-summary-title`} className="font-display text-2xl font-semibold text-text">
-              Your brief is ready to copy
+              Your Brief Is Ready to Copy
             </h3>
             <p className="mt-1 text-muted">It has not been sent anywhere. Copy it and keep it handy for your first conversation with us.</p>
             <pre className="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-2xl border border-line bg-panel p-5 font-mono text-sm leading-relaxed text-muted">

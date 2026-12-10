@@ -129,14 +129,14 @@ export const capabilityTiers: {
   {
     id: "core",
     label: "Core",
-    heading: "Agents, and the people who deploy them",
+    heading: "Agents, and the People Who Deploy Them",
     intro:
       "This is the company. Every engagement in this tier ends with a system that does work on its own, or an engineer embedded with your team building one.",
   },
   {
     id: "platform",
     label: "Platform",
-    heading: "The products the agents live inside",
+    heading: "The Products the Agents Live Inside",
     intro:
       "Software that puts the above in front of a user. Taken on its own merits as well — but an agent with nowhere to run is a demo.",
   },

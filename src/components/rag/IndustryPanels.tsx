@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { RagIndustry } from "@/content/pages/rag-chatbots";
+import { glassBlur } from "./glass";
 
 /**
  * Industries as an expanding panel row: one wide panel and six narrow ones on
@@ -37,10 +38,7 @@ export function IndustryPanels({ industries, images }: { industries: RagIndustry
             >
               <motion.div layout transition={spring} className="absolute inset-0 -z-10">
                 {images[i]}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-scrim-strong via-scrim/60 to-transparent"
-                />
+                <div aria-hidden="true" className={`absolute inset-0 transition-colors duration-500 ${isOpen ? "bg-scrim/40" : "bg-scrim"}`} />
               </motion.div>
 
               <button
@@ -53,7 +51,19 @@ export function IndustryPanels({ industries, images }: { industries: RagIndustry
                 <span className="sr-only">{ind.name}: show details</span>
               </button>
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-5 sm:p-6">
+              {/* Liquid-glass caption: a flat dark veil under the type instead of a gradient fade, so
+                  contrast is the same at every point and it holds in both themes. */}
+              <div
+                className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3 sm:p-4 ${isOpen ? "" : "lg:p-5"}`}
+              >
+                <div
+                  className={`rounded-2xl p-3 sm:p-4 ${
+                    isOpen
+                      ? "border border-white/15 bg-scrim-strong"
+                      : ""
+                  }`}
+                  style={isOpen ? glassBlur : undefined}
+                >
                 <motion.h3
                   layout="position"
                   transition={spring}
@@ -87,6 +97,7 @@ export function IndustryPanels({ industries, images }: { industries: RagIndustry
                     </motion.div>
                   )}
                 </AnimatePresence>
+                </div>
               </div>
             </motion.li>
           );

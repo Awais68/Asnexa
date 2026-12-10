@@ -6,6 +6,7 @@ import { Bot, FileText, SendHorizontal, UserRound } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
 import { RagVisual } from "@/components/three/RagVisual";
 import type { DemoTurn } from "@/content/pages/rag-chatbots";
+import { glassBlur } from "./glass";
 
 const spring = { type: "spring", stiffness: 320, damping: 28 } as const;
 
@@ -79,6 +80,7 @@ export function RagChatDemo({ turns }: { turns: DemoTurn[] }) {
         aria-hidden="true"
         data-glass
         className="lglass glass-distort relative overflow-hidden rounded-glass-lg shadow-2xl"
+        style={glassBlur}
       >
         {/* window chrome */}
         <div className="flex items-center gap-3 border-b border-line px-5 py-4">
@@ -119,7 +121,7 @@ export function RagChatDemo({ turns }: { turns: DemoTurn[] }) {
                     className={`inline-block rounded-2xl px-4 py-2.5 text-left text-sm leading-relaxed ${
                       t.from === "user"
                         ? "rounded-tr-md bg-accent-2 text-on-accent"
-                        : "rounded-tl-md border border-line bg-raise text-text"
+                        : "rounded-tl-md border border-line bg-panel text-text shadow-sm"
                     }`}
                   >
                     {t.text}
@@ -161,7 +163,7 @@ export function RagChatDemo({ turns }: { turns: DemoTurn[] }) {
                 <span className="inline-flex size-7 items-center justify-center rounded-full bg-accent/15 text-accent">
                   <Bot className="size-3.5" />
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-2xl rounded-tl-md border border-line bg-raise px-4 py-3">
+                <span className="inline-flex items-center gap-2 rounded-2xl rounded-tl-md border border-line bg-panel px-4 py-3">
                   {[0, 1, 2].map((d) => (
                     <motion.span
                       key={d}
@@ -179,7 +181,7 @@ export function RagChatDemo({ turns }: { turns: DemoTurn[] }) {
 
         {/* composer */}
         <div className="flex items-center gap-2 border-t border-line px-4 py-3">
-          <span className="flex-1 truncate rounded-full border border-line bg-raise px-4 py-2.5 text-sm text-faint">
+          <span className="flex-1 truncate rounded-full border border-line bg-panel px-4 py-2.5 text-sm text-faint">
             Ask about returns, shipping, warranty…
           </span>
           <span className="inline-flex size-10 items-center justify-center rounded-full bg-accent-2 text-on-accent">

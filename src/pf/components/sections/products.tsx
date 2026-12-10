@@ -27,8 +27,8 @@ export function Products() {
         <SectionHeading
           align="center"
           eyebrow="Products"
-          title="Systems we already run"
-          gradientWord="already run"
+          title="Systems We Already Run"
+          gradientWord="Already Run"
           description="Built once, configured per client. These are running products, not proposals — where a service is scoped to your brief, a product starts from something that already works."
         />
 

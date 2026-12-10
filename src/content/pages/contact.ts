@@ -11,8 +11,8 @@ import { pageHeroes } from "../hero";
 
 export const contactHero: HeroContent = {
   eyebrow: "Start a project",
-  titleLines: ["Book a call about", "one workflow,"],
-  accentLine: "not a roadmap.",
+  titleLines: ["Book a Call About", "One Workflow,"],
+  accentLine: "Not a Roadmap.",
   lead:
     "Thirty minutes, no deck. Tell us the job that needs doing and who does it today; we will tell you whether AI is the right tool, what the narrow first slice looks like, and roughly what it costs. If the answer is that you should not build it, you will get that answer too.",
   primary: { label: "Build a project brief", href: "#start" },
@@ -143,8 +143,8 @@ export const contactFaqs: FaqEntry[] = [
 ];
 
 export const contactCta = {
-  title: "Send the brief,",
-  accent: "and we will read it properly.",
+  title: "Send the Brief,",
+  accent: "and We Will Read It Properly.",
   body:
     "Not a form that disappears into a CRM. A person reads what you send and replies with a view on whether this is work we should take on.",
   primary: { label: "Build your brief", href: "#start" },

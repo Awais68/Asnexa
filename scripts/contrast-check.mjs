@@ -103,8 +103,10 @@ const pairs = [
   ["on-photo", "photo-floor", 4.5, "a tile title or caption sitting on a photo"],
   ["notice", "bg", 4.5, "\"simulation / sample data\" notice on the page"],
   ["notice", "panel", 4.5, "\"sample source\" step inside a demo panel"],
-  // Both accent fills, because a button label can sit on either.
-  ["on-accent", "accent", 4.5, "button label on the accent fill"],
+  // Both accent fills, because a button label can sit on either. They do NOT
+  // share a foreground: the dark theme's `--accent` is a bright cyan that only
+  // near-black type can clear, so the first fill has its own `--on-accent-1`.
+  ["on-accent-1", "accent", 4.5, "button label on the accent fill"],
   ["on-accent", "accent-2", 4.5, "button label on the second accent fill"],
   // Photos: a flat scrim over an image of unknown luminance, so each veil is
   // checked against its own worst case — the veil composited over white.

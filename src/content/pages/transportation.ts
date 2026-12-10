@@ -13,7 +13,7 @@ export type TransportMedia = { photo: string; alt: string };
 
 export const transportHero = {
   eyebrow: "AI for transportation and logistics",
-  title: "Custom transportation software for networks that never stop",
+  title: "Custom Transportation Software for Networks That Never Stop",
   lead:
     "We build dispatch, tracking, freight and fleet software for carriers, 3PLs, shippers and transit operators. AI reads the documents, watches every milestone and warns your team before a delay becomes a phone call. Dispatchers approve every change that moves a vehicle.",
   note: "Built around your TMS, your lanes and your drivers, not a template.",
@@ -24,8 +24,8 @@ export const transportHero = {
 
 export const transportIntro = {
   eyebrow: "What you get",
-  title: "Software that moves freight, fleets and people with less waste",
-  highlight: "less waste",
+  title: "Software That Moves Freight, Fleets and People With Less Waste",
+  highlight: "Less Waste",
   paragraphs: [
     "Transport runs on thin margins and a thousand small hand-offs: a check call, a POD photo, a rate confirmation, a customer asking where their load is. Every one of them is a chance for something to slip. We build software that catches those moments and handles the routine ones itself.",
     "We start from the way your network already runs. We connect to the TMS, telematics and carrier feeds you trust, then add automation and AI only where they remove real effort. Anything that needs judgement goes to a dispatcher with the facts already gathered.",
@@ -36,7 +36,7 @@ export const transportIntro = {
 /** How a load moves through what we build: process, not market statistics. */
 export const transportFlow = {
   eyebrow: "One load, end to end",
-  title: "Every milestone watched, every exception routed",
+  title: "Every Milestone Watched, Every Exception Routed",
   lead:
     "We design transport systems around the life of a load, so each event has an owner and every decision can be traced back to the data behind it.",
   stops: [
@@ -55,10 +55,10 @@ export const transportFlow = {
 
 export const transportChallenges = {
   eyebrow: "The problems we solve",
-  title: "Solving the problems transport operators actually have",
+  title: "Solving the Problems Transport Operators Actually Have",
   items: [
     {
-      title: "Nobody can see the whole network",
+      title: "Nobody Can See the Whole Network",
       body: "Loads live in the TMS, positions in telematics, updates in email and the rest in someone's head. We bring them into one live view, so dispatch sees an exception the moment it happens instead of at the next check call.",
       media: { photo: "tr-ch-visibility", alt: "Seats facing a bank of monitors inside a command vehicle" } as TransportMedia,
     },
@@ -92,46 +92,46 @@ export const transportChallenges = {
 
 export const transportSolutions = {
   eyebrow: "What we build",
-  title: "Tailored transportation software for every part of the network",
+  title: "Tailored Transportation Software for Every Part of the Network",
   lead: "Each system is built for your operation and your data. Start with one workflow, prove it, then extend.",
   items: [
     {
-      title: "Transportation management systems",
+      title: "Transportation Management Systems",
       body: "Order intake, load building, carrier selection, tendering and settlement in one system your planners actually like using.",
       media: { photo: "tr-sol-tms", alt: "A woman working at a desk on an industrial floor" } as TransportMedia,
     },
     {
-      title: "Fleet management and telematics",
+      title: "Fleet Management and Telematics",
       body: "Live positions, driver hours, maintenance schedules and vehicle health from the telematics you already run.",
       media: { photo: "tr-sol-fleet", alt: "A fleet of trucks parked in rows" } as TransportMedia,
     },
     {
-      title: "Freight forwarding and brokerage",
+      title: "Freight Forwarding and Brokerage",
       body: "Quoting, booking, document handling and shipment tracking across carriers and modes, with margins visible per load.",
       media: { photo: "tr-sol-freight", alt: "An aircraft on the airport apron" } as TransportMedia,
     },
     {
-      title: "Port and container tracking",
+      title: "Port and Container Tracking",
       body: "Container status, vessel ETAs, demurrage warnings and gate events pulled together for planners and customers.",
       media: { photo: "tr-sol-port", alt: "Shipping containers stacked at a busy port at sunset" } as TransportMedia,
     },
     {
-      title: "Public transit and mobility",
+      title: "Public Transit and Mobility",
       body: "Service planning, real-time passenger information and disruption messaging for bus and rail operators.",
       media: { photo: "tr-sol-transit", alt: "A city bus on a busy street" } as TransportMedia,
     },
     {
-      title: "Micromobility and vehicle sharing",
+      title: "Micromobility and Vehicle Sharing",
       body: "Booking apps, fleet rebalancing, battery and maintenance workflows for scooters, bikes and shared cars.",
       media: { photo: "tr-sol-micro", alt: "Two people riding kick scooters in the city" } as TransportMedia,
     },
     {
-      title: "Ride-hailing and taxi dispatch",
+      title: "Ride-Hailing and Taxi Dispatch",
       body: "Rider and driver apps, dispatch logic, fare rules and support assistants that answer from trip data.",
       media: { photo: "tr-sol-ride", alt: "A taxi on a city street at night" } as TransportMedia,
     },
     {
-      title: "Rail freight operations",
+      title: "Rail Freight Operations",
       body: "Wagon tracking, consist planning, yard events and customer notifications on one connected platform.",
       media: { photo: "tr-sol-rail", alt: "A train on the rail tracks" } as TransportMedia,
     },
@@ -140,28 +140,28 @@ export const transportSolutions = {
 
 export const transportServices = {
   eyebrow: "How we deliver",
-  title: "Transportation software development services sized to your operation",
+  title: "Transportation Software Development Services Sized to Your Operation",
   items: [
     {
-      title: "Custom transportation software development",
+      title: "Custom Transportation Software Development",
       body: "Full products built around your operation: TMS modules, dispatch boards, driver apps and customer portals, designed with the people who will use them.",
       points: ["Discovery with dispatchers and drivers", "Web, mobile and back-office apps", "Built to run 24/7 with monitoring"],
       media: { photo: "tr-svc-custom", alt: "A desk with monitors showing code" } as TransportMedia,
     },
     {
-      title: "MVP and proof-of-concept builds",
+      title: "MVP and Proof-Of-Concept Builds",
       body: "Test an idea on one lane, one depot or one customer before you commit. We ship a working pilot quickly and measure it against your own data.",
       points: ["Scope agreed before we start", "Working pilot in weeks, not quarters", "Clear go or no-go measures"],
       media: { photo: "tr-svc-mvp", alt: "A product team sketching screens on a whiteboard" } as TransportMedia,
     },
     {
-      title: "Integration, telematics and API engineering",
+      title: "Integration, Telematics and API Engineering",
       body: "TMS, ELD, telematics, carrier APIs, EDI and accounting systems connected through logged, retried integrations that tell you when something fails.",
       points: ["EDI 204, 214 and 210 flows", "Telematics and ELD feeds", "Webhook and failure logs"],
       media: { photo: "tr-svc-integration", alt: "A driver with a computer mounted on the dashboard" } as TransportMedia,
     },
     {
-      title: "Legacy modernisation and cloud migration",
+      title: "Legacy Modernisation and Cloud Migration",
       body: "Move off ageing on-premise systems step by step. We wrap what works in APIs, migrate data safely and retire the old parts only when the new ones are proven.",
       points: ["No big-bang cutover", "Data migrated and reconciled", "Old and new run side by side"],
       media: { photo: "tr-svc-legacy", alt: "Close-up of server cooling fans in a data centre" } as TransportMedia,
@@ -171,33 +171,33 @@ export const transportServices = {
 
 export const transportBand = {
   eyebrow: "Road, rail, sea, air and the last mile",
-  title: "We build custom transportation software for every way things move",
+  title: "We Build Custom Transportation Software for Every Way Things Move",
   body: "Different modes, the same need: know where everything is, act on exceptions early and keep customers informed.",
   media: { photo: "tr-circle", alt: "" } as TransportMedia,
 };
 
 export const transportBenefits = {
   eyebrow: "Why it pays off",
-  title: "Benefits of AI-powered transportation software",
+  title: "Benefits of AI-Powered Transportation Software",
   items: [
-    { title: "Fewer status calls", body: "Customers get updates before they think to ask, and answers when they do." },
-    { title: "Faster exception handling", body: "Dispatch hears about a delay in seconds, with options ready to approve." },
-    { title: "Less empty running", body: "Backhaul and spare capacity surface while there is still time to use them." },
-    { title: "Cleaner billing", body: "Invoices are matched to rates and PODs before they are paid." },
-    { title: "Drivers back on the road", body: "Voice check-ins and in-app capture replace calls and typing." },
-    { title: "Decisions you can trace", body: "Every alert, suggestion and approval is logged with the data behind it." },
+    { title: "Fewer Status Calls", body: "Customers get updates before they think to ask, and answers when they do." },
+    { title: "Faster Exception Handling", body: "Dispatch hears about a delay in seconds, with options ready to approve." },
+    { title: "Less Empty Running", body: "Backhaul and spare capacity surface while there is still time to use them." },
+    { title: "Cleaner Billing", body: "Invoices are matched to rates and PODs before they are paid." },
+    { title: "Drivers Back on the Road", body: "Voice check-ins and in-app capture replace calls and typing." },
+    { title: "Decisions You Can Trace", body: "Every alert, suggestion and approval is logged with the data behind it." },
   ],
 };
 
 export const transportCta = {
   mid: {
     eyebrow: "Looking for something else?",
-    title: "Your network is not a template",
+    title: "Your Network Is Not a Template",
     body: "If your operation does not fit a category above, good. Tell us the workflow that costs your team the most time and we will show you where software helps and where it should not.",
     media: { photo: "tr-band", alt: "" } as TransportMedia,
   },
   final: {
-    title: "Tell us what your fleet needs to run better",
+    title: "Tell Us What Your Fleet Needs to Run Better",
     body: "Talk to the engineers who will build it. No sales script, just a clear plan and a first phase you can measure.",
     media: { photo: "tr-final", alt: "" } as TransportMedia,
   },
@@ -205,7 +205,7 @@ export const transportCta = {
 
 export const transportSectors = {
   eyebrow: "Who we support",
-  title: "Explore the range of transport operators we support",
+  title: "Explore the Range of Transport Operators We Support",
   items: [
     {
       title: "Carriers, hauliers and fleet owners",
@@ -237,7 +237,7 @@ export const transportSectors = {
 
 export const transportStack = {
   eyebrow: "Technology",
-  title: "Expertise in advanced development technologies",
+  title: "Expertise in Advanced Development Technologies",
   tabs: [
     { label: "AI and ML", items: ["Claude", "GPT", "Gemini", "LangGraph", "OpenAI Agents SDK", "OR-Tools", "XGBoost", "PyTorch", "Document AI", "Voice agents"] },
     { label: "Maps and telematics", items: ["Google Maps Platform", "Mapbox", "HERE", "OSRM", "Samsara", "Geotab", "Motive", "GTFS / GTFS-RT"] },

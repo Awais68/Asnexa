@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, CircleCheck, Handshake, Plug, ShieldCheck } from "lucide-react";
 import { SectionHeader } from "@/components/kit";
-import { photo } from "@/lib/photos";
 import {
   scBenefits,
   scCta,
@@ -415,24 +414,3 @@ export function ScFinalCta() {
   );
 }
 
-/** Unsplash credits for every synced photo the page shows. */
-export function ScCredits({ media }: { media: ScMedia[] }) {
-  const credits = media
-    .map((m) => ("photo" in m ? photo(m.photo) : undefined))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    .filter((p, i, all) => all.findIndex((q) => q.author === p.author) === i);
-  if (!credits.length) return null;
-  return (
-    <p className="theme-dark bg-[var(--sc-night)] px-5 pb-10 text-center text-xs text-faint sm:px-10">
-      Photos on Unsplash by{" "}
-      {credits.map((p, i) => (
-        <span key={p.id}>
-          <a href={p.photoUrl} className="underline underline-offset-2 hover:text-text" rel="noopener" target="_blank">
-            {p.author}
-          </a>
-          {i < credits.length - 1 ? ", " : "."}
-        </span>
-      ))}
-    </p>
-  );
-}

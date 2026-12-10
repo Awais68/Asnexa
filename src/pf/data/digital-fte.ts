@@ -13,7 +13,7 @@ import { projectCount } from "./projects.ts";
 
 export const fteHero = {
   eyebrow: "Digital FTE (AI Employee) Development",
-  title: "Hire an AI employee that clocks in and never clocks out",
+  title: "Hire an AI Employee That Clocks in and Never Clocks Out",
   description:
     "A Digital FTE is not a chatbot. It is a scoped role that reads your inboxes, your ERP, and your ticket queue, does the repeatable part of a job end to end, and escalates the rest with its reasoning attached. Built spec-first, so you approve what it will and won't do before it touches anything.",
   image: "/agentic-ai/digital-fte-hero-console.png",
@@ -52,7 +52,7 @@ export const fteHero = {
 
 export const fteProblem = {
   eyebrow: "Where the payroll hours actually go",
-  title: "Your team is not slow. The handoffs are.",
+  title: "Your Team Is Not Slow. The Handoffs Are.",
   description:
     "Every operations team we have looked at loses the same hours in the same four places, and none of them are the part of the job you hired that person for.",
   image: "/agentic-ai/enterprise-ai-strategy.jpg",
@@ -60,19 +60,19 @@ export const fteProblem = {
     "An operations team standing over a connected map of the systems their work passes between",
   items: [
     {
-      title: "The work stalls between systems, not inside them",
+      title: "The Work Stalls Between Systems, Not Inside Them",
       copy: "CRM, ERP, inbox, and spreadsheet each do their job fine. A person is the glue: copying a value, checking a policy, chasing a status. That cost never shows up on any tool's invoice.",
     },
     {
-      title: "Rule-based automation dies on the first exception",
+      title: "Rule-Based Automation Dies on the First Exception",
       copy: "A recorded script breaks the moment a field moves or a supplier sends a different format, so someone ends up reviewing the automation as well as doing the work.",
     },
     {
-      title: "A chatbot answers; it does not finish the job",
+      title: "A Chatbot Answers; It Does Not Finish the Job",
       copy: "Explaining the refund policy is not issuing the refund. Deflection numbers look good while the queue length stays exactly where it was.",
     },
     {
-      title: "Nobody signs off on work they cannot audit",
+      title: "Nobody Signs Off on Work They Cannot Audit",
       copy: "The blocker on most agent projects is not accuracy. It is accountability. Without scoped permissions, a log, and a human checkpoint on the risky steps, the rollout stops at the security review.",
     },
   ],
@@ -82,7 +82,7 @@ export const fteProblem = {
 
 export const fteDefinition = {
   eyebrow: "What a Digital FTE actually is",
-  title: "A role you scope and staff, not a tool you have to drive",
+  title: "A Role You Scope and Staff, Not a Tool You Have to Drive",
   copy: "The unit of delivery here is a job description, not a feature list. We write down the role, the systems it may touch, the decisions it may make alone, and the ones that stop for a human. Then it runs that role on your infrastructure.",
   contrasts: [
     {
@@ -108,7 +108,7 @@ export const fteDefinition = {
 
 export const fteLoop = {
   eyebrow: "Inside one shift",
-  title: "Observe, decide, act, report, then round again",
+  title: "Observe, Decide, Act, Report, Then Round Again",
   copy: "An agent is not one call to a model. It is a loop: it reads the whole situation, writes down the next move and why, executes against your real systems, then records what actually happened so the next pass is better informed.",
   image: "/agentic-ai/hero-autonomous-agent.jpg",
   imageAlt: "An operations control room monitoring autonomous agent activity",
@@ -149,7 +149,7 @@ export const fteLoop = {
 
 export const fteEngineering = {
   eyebrow: "How it is actually engineered",
-  title: "Loop, harness, and graph engineering: the three layers that decide reliability",
+  title: "Loop, Harness, and Graph Engineering: The Three Layers That Decide Reliability",
   copy: "Picking a good model is the easy part, and it is not where agents fail. What separates a demo from something an operations lead will sign off on is the engineering around the model: how often it is allowed to think again, what it is handed and what it may touch, and whether its control flow is written down or improvised. These are the three layers we build every Digital FTE on.",
   image: "/agentic-ai/hero-agent-graph.jpg",
   imageAlt:
@@ -207,7 +207,7 @@ export const fteEngineering = {
 
 export const fteRoles = [
   {
-    title: "Operations analyst",
+    title: "Operations Analyst",
     copy: "The Monday-morning role. It reconciles the week across your systems, audits what moved against what should have moved, and lands a briefing in your inbox before anyone opens a laptop, with the exceptions ranked and the reasoning attached.",
     bullets: [
       "Cross-system reconciliation on a schedule",
@@ -218,7 +218,7 @@ export const fteRoles = [
     alt: "An executive reviewing an automatically generated operations briefing",
   },
   {
-    title: "Finance & invoice clerk",
+    title: "Finance & Invoice Clerk",
     copy: "Three-way matching between invoice, purchase order, and goods receipt, with the clean cases going straight through and only genuine discrepancies reaching a person. Approvals above your threshold still stop for a named owner.",
     bullets: [
       "Invoice, PO, and receipt matched automatically",
@@ -229,7 +229,7 @@ export const fteRoles = [
     alt: "A finance team reviewing invoice and purchase order documents",
   },
   {
-    title: "Inbox & comms handler",
+    title: "Inbox & Comms Handler",
     copy: "Watches Gmail, WhatsApp, and the shared inboxes; classifies what arrives, drafts the reply in your voice against your own policies, files the attachment where it belongs, and flags anything that needs a human before it goes out.",
     bullets: [
       "Multi-channel monitoring (Gmail, WhatsApp, shared inboxes)",
@@ -240,7 +240,7 @@ export const fteRoles = [
     alt: "An AI assistant handling multi-channel business conversations",
   },
   {
-    title: "Customer support agent",
+    title: "Customer Support Agent",
     copy: "Grounded in your help centre and past tickets, so it resolves the routine request end to end by issuing the change, not just explaining it, and escalates the rest with the full context already attached.",
     bullets: [
       "Retrieval over your real help centre and ticket history",
@@ -251,7 +251,7 @@ export const fteRoles = [
     alt: "A support specialist working through a queue of customer requests",
   },
   {
-    title: "Back-office data operator",
+    title: "Back-Office Data Operator",
     copy: "The copy-paste role nobody wants: pulling values between Oracle, Odoo, spreadsheets, and your CRM, validating them against the source, and keeping both sides in step without a nightly export ritual.",
     bullets: [
       "ERP and CRM write-backs with idempotent retries",
@@ -262,7 +262,7 @@ export const fteRoles = [
     alt: "An operator supervising automated data flows between business systems",
   },
   {
-    title: "Task & project coordinator",
+    title: "Task & Project Coordinator",
     copy: "Ingests incoming work, validates it, and routes it to the right owner with a deadline. The intake-to-assignment pipeline runs as an event stream instead of a person triaging a queue.",
     bullets: [
       "Event-driven intake with automatic validation",
@@ -273,7 +273,7 @@ export const fteRoles = [
     alt: "A developer building an automated task routing pipeline",
   },
   {
-    title: "Multi-agent operations team",
+    title: "Multi-Agent Operations Team",
     copy: "When one role is not enough: a supervisor that decomposes the job, specialists that own each step, and shared memory so context survives the handoff. It is the same structure you would use if you were hiring three people instead of one.",
     bullets: [
       "Supervisor plus specialist topology",
@@ -289,7 +289,7 @@ export const fteRoles = [
 
 export const fteCapabilities = {
   eyebrow: "Built for what actually gets approved",
-  title: "The parts nobody demos, that decide whether it ships",
+  title: "The Parts Nobody Demos, That Decide Whether It Ships",
   copy: "Model quality is rarely what stops an agent reaching production. These are the layers that get it through a security review.",
   rows: [
     {
@@ -331,7 +331,7 @@ export const fteCapabilities = {
 
 export const fteComparison = {
   eyebrow: "Headcount maths",
-  title: "The honest comparison, including where a person still wins",
+  title: "The Honest Comparison, Including Where a Person Still Wins",
   copy: "A Digital FTE is not a replacement for judgement, relationships, or accountability. It is a replacement for the repeatable half of a role, and it is worth being precise about which half.",
   humanWins: [
     "Judgement calls with no precedent to reason from",
@@ -348,7 +348,7 @@ export const fteComparison = {
 /* ── Industries ───────────────────────────────────────────── */
 
 export const fteIndustries = {
-  title: "Where the first Digital FTE usually lands",
+  title: "Where the First Digital FTE Usually Lands",
   copy: "The pattern repeats across sectors: high-volume repeatable work, a system of record nobody wants to touch twice, and a person acting as the bridge between two tools.",
   image: "/agentic-ai/case-study-supply-chain.jpg",
   imageAlt:
@@ -372,7 +372,7 @@ export const fteIndustries = {
 /* ── Stack ────────────────────────────────────────────────── */
 
 export const fteStack = {
-  title: "The runtime behind the role",
+  title: "The Runtime Behind the Role",
   copy: "Chosen for boring reasons: everything here is something we have run in production and can hand over without a translation layer.",
   image: "/agentic-ai/agent-runtime-infra.jpg",
   imageAlt:
@@ -409,31 +409,31 @@ export const fteStack = {
 
 export const fteProcess = [
   {
-    title: "Role audit",
+    title: "Role Audit",
     copy: "We map the job as it is really performed, including the shortcuts nobody documented, and score each step by volume, cost, and risk to find where an agent earns its keep.",
   },
   {
-    title: "Written spec",
+    title: "Written Spec",
     copy: "A job description for the agent: scope, systems, decisions it owns, decisions it escalates, and what it will refuse to do. You approve it before any code exists.",
   },
   {
-    title: "Evaluation set",
+    title: "Evaluation Set",
     copy: "A scored set of your real cases, agreed up front, so quality is a number that moves rather than an opinion argued about later.",
   },
   {
-    title: "Prototype on real data",
+    title: "Prototype on Real Data",
     copy: "A working agent runs against your sample data early, so you see its actual behaviour, and its actual failure modes, while changing course is still cheap.",
   },
   {
-    title: "Integration & guardrails",
+    title: "Integration & Guardrails",
     copy: "Scoped credentials, tool layer, approval gates, fallback paths, and tracing go in before the pilot, not after someone asks for them.",
   },
   {
-    title: "Supervised pilot",
+    title: "Supervised Pilot",
     copy: "The agent runs beside your existing process on live traffic. You watch its decisions, its cost, and its edge cases with nothing at stake operationally.",
   },
   {
-    title: "Rollout & handover",
+    title: "Rollout & Handover",
     copy: "Staged cutover with monitoring, cost ceilings, and a documented rollback. Then the codebase, prompts, and runbooks are handed to your team. You own all of it.",
   },
 ];
@@ -441,7 +441,7 @@ export const fteProcess = [
 /* ── Guardrails ───────────────────────────────────────────── */
 
 export const fteGuardrails = {
-  title: "Autonomy with a hand on the brake",
+  title: "Autonomy With a Hand on the Brake",
   copy: "Every Digital FTE ships with the controls that make an operations lead comfortable signing off on it.",
   items: [
     "Explicit permission boundaries defined before deployment, not discovered after",
@@ -461,19 +461,19 @@ export const fteGuardrails = {
 
 export const fteDifferentiators = [
   {
-    title: "Spec before code, every time",
+    title: "Spec Before Code, Every Time",
     copy: "You approve a written role definition first, so the argument about what was promised never happens on delivery day.",
   },
   {
-    title: "Built for production, not for a demo",
+    title: "Built for Production, Not for a Demo",
     copy: "Integrated with your real systems from the first sprint. A prototype that only works on curated sample data is not a milestone.",
   },
   {
-    title: "You own the whole thing",
+    title: "You Own the Whole Thing",
     copy: "Codebase, prompts, evaluation set, and infrastructure access hand over on delivery. No vendor lock, no black box.",
   },
   {
-    title: "We will tell you when it is the wrong answer",
+    title: "We Will Tell You When It Is the Wrong Answer",
     copy: "If a scheduled job, a better form, or a smaller script solves your problem, you hear that on the first call rather than after the invoice.",
   },
 ];
@@ -490,43 +490,43 @@ export const fteCaseStudySlugs = [
 
 export const fteFaqs = [
   {
-    q: "What is a Digital FTE, in one sentence?",
+    q: "What Is a Digital FTE, in One Sentence?",
     a: "A Digital FTE is an AI employee scoped to a role rather than a feature: it reads your systems, decides the next action, executes it through permissioned tools, and reports what it did, with anything outside its written boundary escalated to a named person.",
   },
   {
-    q: "How is this different from a chatbot or an RPA script?",
+    q: "How Is This Different From a Chatbot or an RPA Script?",
     a: "A chatbot answers and hands the work back to a person. An RPA script replays a fixed sequence and breaks on the first exception. A Digital FTE reasons about the situation, acts on your systems of record, and knows when to stop and escalate instead of guessing.",
   },
   {
-    q: "What can it actually do on its own?",
+    q: "What Can It Actually Do on Its Own?",
     a: "Well-defined, repeatable work: triage, cross-system reconciliation, data entry and validation, reporting, drafting, routing, and status chasing. Judgement-heavy or reputationally sensitive decisions stay behind a human approval gate by design.",
   },
   {
-    q: "How do you stop it going off the rails?",
+    q: "How Do You Stop It Going Off the Rails?",
     a: "Four layers: an approved written spec with explicit boundaries, scoped credentials so it can only touch what its role needs, approval gates on high-stakes actions, and a fallback path that escalates with the full trace when it hits a case it was not designed for.",
   },
   {
-    q: "Do I own the agent when it is delivered?",
+    q: "Do I Own the Agent When It Is Delivered?",
     a: "Yes. You own the full codebase, prompts, evaluation set, and infrastructure access on delivery. The system keeps running whether or not we are on the call.",
   },
   {
-    q: "Does my data leave my environment?",
+    q: "Does My Data Leave My Environment?",
     a: "Only if you want it to. Cloud, on-premise, and hybrid deployments are all supported, including open-weight models running entirely inside your network when data cannot leave. Your data is never used to train models.",
   },
   {
-    q: "How long does the first Digital FTE take?",
+    q: "How Long Does the First Digital FTE Take?",
     a: "A single-workflow starter agent is typically a two-week build; a multi-step production agent with several integrations is typically four weeks. The spec and evaluation set come first, so the build starts against agreed acceptance criteria.",
   },
   {
-    q: "What happens after it goes live?",
+    q: "What Happens After It Goes Live?",
     a: "The retainer covers ongoing operation, continuous tuning against the evaluation set, priority support, and monthly reporting. Without a retainer you still get documentation and runbooks so your own team can run it.",
   },
   {
-    q: "Can it work alongside my existing tools instead of replacing them?",
+    q: "Can It Work Alongside My Existing Tools Instead of Replacing Them?",
     a: "That is the normal case. The agent is wired into Oracle, Odoo, your CRM, your ticketing system, and your inboxes through their APIs. Nothing gets replaced. The manual bridging between them does.",
   },
   {
-    q: "What if the workflow does not justify an agent?",
+    q: "What If the Workflow Does Not Justify an Agent?",
     a: "Then we say so on the first call. Some problems are a scheduled job, a better form, or a fixed integration. We would rather lose the scope than sell an agent that cannot pay for itself.",
   },
 ];

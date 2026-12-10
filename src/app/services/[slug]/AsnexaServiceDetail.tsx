@@ -11,6 +11,7 @@ import { serviceHero } from "@/content/hero";
 import type { HeroContent } from "@/components/archetypes/types";
 import { GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
 import { serviceNode } from "@/pf/lib/schema";
+import { titleCase } from "@/lib/title-case";
 
 /** Slugs that have their own bespoke Asnexa route under /services. */
 const slugsWithDedicatedPage = ["enterprise-ai", "ai-voice-agents", "rag-chatbots"];
@@ -105,7 +106,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
         <section aria-labelledby="includes-title" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">What you get</p>
           <h2 id="includes-title" className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-            What&apos;s included
+            What&apos;s Included
           </h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {service.includes.map((item) => (
@@ -122,7 +123,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">Benefits</p>
             <h2 id="benefits-title" className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-              Why teams choose this service
+              Why Teams Choose This Service
             </h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {page.benefits.map((b) => (
@@ -142,7 +143,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
         <section aria-labelledby="process-title" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">How it works</p>
           <h2 id="process-title" className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-            From discovery to launch
+            From Discovery to Launch
           </h2>
           <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {page.process.map((step, i) => (
@@ -162,7 +163,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">FAQ</p>
             <h2 id="faq-title" className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-              Common questions about {service.name.toLowerCase()}
+              Common Questions About {titleCase(service.name)}
             </h2>
             <dl className="mt-10 grid gap-6 lg:grid-cols-2">
               {page.faqs.map((f) => (
@@ -180,7 +181,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
           <section aria-labelledby="related-title" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">Also in {groupLabel}</p>
             <h2 id="related-title" className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-              Related services
+              Related Services
             </h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {relatedServices.map((s) => (

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import { Button, KitImage } from "@/components/kit";
 import { Icon } from "@/components/ui/Icon";
@@ -24,35 +23,20 @@ export function IndustryHero({ industry, page }: { industry: Industry; page: Ind
 
   return (
     <section aria-labelledby="industry-hero-title" className="theme-dark relative overflow-hidden bg-bg text-text">
-      {/* The hero reads as a clean, context-matched photo backdrop: the Three.js
-          wave field is off here (wave={false}); only the subtle GSAP entrance
-          plays. A page may override the keyed Unsplash photo with a local
-          destination image via page.heroImage. */}
-      <HeroMotion accent={industry.palette.from} wave={false} className="ind-hero flex items-center">
+      <HeroMotion className="ind-hero flex items-center">
         <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
           <div data-hero-photo className="absolute inset-0 will-change-transform">
-            {page.heroImage ? (
-              <Image
-                src={page.heroImage}
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover"
-              />
-            ) : (
-              <KitImage
-                fill
-                priority
-                slot={{ photoKey: keys.hero, alt: "" }}
-                sizes="100vw"
-                treatment="none"
-              />
-            )}
+            <KitImage
+              fill
+              priority
+              slot={{ photoKey: keys.hero, alt: "", src: page.localPhotos?.hero }}
+              sizes="100vw"
+              treatment="none"
+            />
           </div>
-          {/* One flat veil, strong enough for AA on white type at any point. */}
+          {/* A single flat veil over the vertical's photograph — strong enough
+              for AA on cream type, light enough that the photo still reads. */}
           <div className="absolute inset-0 bg-scrim-strong" />
-          <div className="absolute inset-0 bg-bg/40" />
         </div>
 
         <div className="shell relative z-10 pb-20 pt-[calc(var(--header-h)+4rem)] sm:pb-28">

@@ -12,7 +12,7 @@ export function StartProject() {
               id="start-title"
               className="mt-3 font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.02em] text-text sm:text-5xl"
             >
-              Tell us what you want to build.
+              Tell Us What You Want to Build.
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">
               Answer a few questions and we&apos;ll turn them into a short, structured brief: the same one we use to kick

@@ -25,7 +25,15 @@ export interface SiteMenu {
   label: string;
   intro: string;
   groups: SiteGroup[];
-  featured?: { eyebrow: string; title: string; text: string; href: string; cta: string };
+  featured?: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    href: string;
+    cta: string;
+    /** Thumbnail shown at the top of the featured card in the mega menu. */
+    image?: { src: string; alt: string };
+  };
 }
 
 export const menus: SiteMenu[] = [
@@ -38,7 +46,7 @@ export const menus: SiteMenu[] = [
         // Order is deliberate: the agent work leads, because it is the core
         // of the company. See src/pf/data/capabilities.ts, which the About
         // page renders from the same priority.
-        heading: "Agentic systems",
+        heading: "Agentic Systems",
         links: [
           { label: "Digital FTE (AI Employee)", href: "/services/ai-agent-development", hint: "An AI employee that owns a role", ready: true },
           { label: "Enterprise AI Development", href: "/services/enterprise-ai", hint: "Governance, integration, operating model", ready: true },
@@ -76,6 +84,7 @@ export const menus: SiteMenu[] = [
       text: "Governance, audit trails, legacy integration and an operating model for the day after launch.",
       href: "/services/enterprise-ai",
       cta: "Explore Enterprise AI",
+      image: { src: "/images/hero/agentic-ai-960.webp", alt: "Enterprise AI systems in operation" },
     },
   },
   {
@@ -122,6 +131,7 @@ export const menus: SiteMenu[] = [
       text: "See how an appointment-routing assistant books, reschedules and hands every clinical question to your staff.",
       href: "/industries/healthcare",
       cta: "Explore Healthcare",
+      image: { src: "/industries/healthcare/neural-care.webp", alt: "AI assistant routing patient appointments" },
     },
   },
   {

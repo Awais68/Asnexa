@@ -16,8 +16,8 @@ const ILLUSTRATIVE = "Illustrative scenario written by AsNexa. Not a delivered c
 
 export const workHero: HeroContent = {
   eyebrow: "Case snapshots",
-  titleLines: ["Six workflows,"],
-  accentLine: "worked through honestly.",
+  titleLines: ["Six Workflows,"],
+  accentLine: "Worked Through Honestly.",
   lead:
     "We have no client-approved case studies to publish yet, so we did the next most useful thing: wrote out six workflows the way we would actually scope them — the constraint, the approach, the measures, and the part we would refuse to automate. Every one is labelled as illustrative, on the card.",
   primary: { label: "Discuss your workflow", href: "/contact" },
@@ -27,18 +27,18 @@ export const workHero: HeroContent = {
 
 export const heroTiles: BentoTile[] = [
   {
-    title: "Written by us, not delivered for a client",
+    title: "Written by Us, Not Delivered for a Client",
     body: "Every snapshot on this page is a scenario. When a client approves a real one, it will replace a scenario and say so.",
     icon: "shield",
     span: "2x1",
   },
   {
-    title: "The measures are the point",
+    title: "The Measures Are the Point",
     body: "Each one names what we would measure and what counts as failure — the part that usually goes missing from a case study.",
     icon: "gauge",
   },
   {
-    title: "Control room",
+    title: "Control Room",
     image: { photoKey: "work-hero", alt: "A control room with wall-mounted monitors showing dashboards" },
     span: "1x2",
   },
@@ -51,7 +51,7 @@ export const heroTiles: BentoTile[] = [
     },
   },
   {
-    title: "Each one names its refusal",
+    title: "Each One Names Its Refusal",
     body: "What the system is not allowed to decide on its own, and who signs instead.",
     icon: "lock",
     span: "2x1",
@@ -62,7 +62,7 @@ export const snapshots: CaseSnapshot[] = [
   {
     index: "01",
     sector: "Healthcare",
-    title: "After-hours booking calls, triaged before the morning",
+    title: "After-Hours Booking Calls, Triaged Before the Morning",
     challenge:
       "A multi-site clinic group loses appointments overnight. Voicemail is cleared at 8am, by which time a share of callers have booked elsewhere, and urgent symptoms sit unread in a queue alongside prescription queries.",
     approach:
@@ -79,7 +79,7 @@ export const snapshots: CaseSnapshot[] = [
   {
     index: "02",
     sector: "Transportation & logistics",
-    title: "Where-is-my-load, answered from the telematics feed",
+    title: "Where-Is-My-Load, Answered From the Telematics Feed",
     challenge:
       "A freight operator's dispatch team spends its mornings answering status calls that the tracking data could already answer, and its afternoons on the exceptions that actually need a human — in that order, which is the wrong order.",
     approach:
@@ -96,7 +96,7 @@ export const snapshots: CaseSnapshot[] = [
   {
     index: "03",
     sector: "Insurance",
-    title: "First notice of loss captured in one call",
+    title: "First Notice of Loss Captured in One Call",
     challenge:
       "Claims arrive by phone in a form nobody can process: a narrative, half the policy number, and three facts the adjuster will need that were never asked for. The second call to collect them costs more than the first.",
     approach:
@@ -113,7 +113,7 @@ export const snapshots: CaseSnapshot[] = [
   {
     index: "04",
     sector: "Legal operations",
-    title: "A contract review pass that cites its own clauses",
+    title: "A Contract Review Pass That Cites Its Own Clauses",
     challenge:
       "An in-house team reviews hundreds of supplier contracts a quarter against a playbook that exists mostly in two people's heads. The bottleneck is not judgement; it is finding the clause that matters in a forty-page document.",
     approach:
@@ -130,7 +130,7 @@ export const snapshots: CaseSnapshot[] = [
   {
     index: "05",
     sector: "Field service",
-    title: "Shift notes that become a searchable maintenance history",
+    title: "Shift Notes That Become a Searchable Maintenance History",
     challenge:
       "Ten years of maintenance knowledge sits in handwritten job sheets, photos on engineers' phones and an email thread per site. The planner's real question — has this failed here before — takes a day to answer, so nobody asks it.",
     approach:
@@ -147,7 +147,7 @@ export const snapshots: CaseSnapshot[] = [
   {
     index: "06",
     sector: "Retail & e-commerce",
-    title: "Order and returns handled, with a hard stop before money moves",
+    title: "Order and Returns Handled, With a Hard Stop Before Money Moves",
     challenge:
       "Seasonal volume triples and the support queue with it. Most of the queue is four questions. The remainder includes refunds, which is exactly where an automated mistake becomes a chargeback and a complaint.",
     approach:
@@ -166,27 +166,27 @@ export const snapshots: CaseSnapshot[] = [
 /** How a measure becomes a measure. */
 export const measurementRules: Phase[] = [
   {
-    title: "Name the failure first",
+    title: "Name the Failure First",
     body: "Before a target, we write down what counts as a wrong answer for this workflow, and who it lands on. A system with no defined failure cannot be evaluated, only admired.",
     output: "A written failure definition, agreed with the team that owns the workflow.",
   },
   {
-    title: "Label real cases",
+    title: "Label Real Cases",
     body: "A hundred or more cases from the actual history, with the right answer attached by someone qualified to say so. Disagreements get resolved here, not after launch.",
     output: "A versioned evaluation set with inter-rater disagreements logged.",
   },
   {
-    title: "Score before building",
+    title: "Score Before Building",
     body: "Run the naive approach — a keyword search, a single prompt — against the set. That is the baseline anything else has to beat to justify its complexity.",
     output: "A baseline score, and often a cheaper solution than the one that was requested.",
   },
   {
-    title: "Gate the release",
+    title: "Gate the Release",
     body: "No change ships if it regresses the set. The gate runs in CI next to the unit tests, because an evaluation nobody runs is documentation.",
     output: "An automated evaluation gate in the deployment pipeline.",
   },
   {
-    title: "Watch the handoff rate",
+    title: "Watch the Handoff Rate",
     body: "After launch, the most informative number is how often the system stops and asks. A falling handoff rate with a flat quality score is the thing to be suspicious of.",
     output: "A live dashboard with handoff rate, quality score and cost per resolution.",
   },
@@ -240,8 +240,8 @@ export const workFaqs: FaqEntry[] = [
 ];
 
 export const workCta = {
-  title: "Bring us the workflow that",
-  accent: "does not fit any of these.",
+  title: "Bring Us the Workflow That",
+  accent: "Does Not Fit Any of These.",
   body:
     "The interesting conversations start where a snapshot stops matching. Describe what you are actually dealing with and we will tell you which parts of this transfer.",
   primary: { label: "Request a Consultancy Session", href: "/contact" },

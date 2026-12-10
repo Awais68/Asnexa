@@ -907,7 +907,7 @@ function Faq({ service }: { service: ServiceDetail }) {
           <Eyebrow>Frequently asked</Eyebrow>
         </GsapReveal>
         <GsapWords
-          text="Questions people ask before we start"
+          text="Questions People Ask Before We Start"
           highlight="before we start"
           highlightClassName="text-[var(--svc)]"
           className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl"

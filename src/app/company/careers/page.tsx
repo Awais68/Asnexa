@@ -79,7 +79,7 @@ export default function CareersPage() {
                 <SectionHeader
                   id="honest-h"
                   eyebrow="Before you read the roles"
-                  title="Three are open. Two are not."
+                  title="Three Are Open. Two Are Not."
                   align="center"
                 />
                 <GlassCard padding="lg" radius="lg" className="mt-10">
@@ -98,7 +98,7 @@ export default function CareersPage() {
               <SectionHeader
                 id="open-h"
                 eyebrow="Open now"
-                title="Three roles we can interview for this month"
+                title="Three Roles We Can Interview for This Month"
                 intro="Each one owns a workflow end to end. If you want a narrow brief and a long backlog, these will frustrate you."
               />
               <ul data-stagger className="mt-12 space-y-5">
@@ -144,7 +144,7 @@ export default function CareersPage() {
               <SectionHeader
                 id="pipeline-h"
                 eyebrow="Not open yet"
-                title="Two we expect to need"
+                title="Two We Expect to Need"
                 intro="Listed so you can register interest early, not so we can collect applications against a role that does not exist. There is no process behind these today."
               />
               <ul data-stagger className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -171,7 +171,7 @@ export default function CareersPage() {
               <SectionHeader
                 id="offer-h"
                 eyebrow="What we offer"
-                title="Four things that are actually in place"
+                title="Four Things That Are Actually in Place"
                 intro="Not a benefits page. These are the four that are true today; when there are more, there will be more listed."
               />
               <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -193,7 +193,7 @@ export default function CareersPage() {
               <SectionHeader
                 id="hiring-h"
                 eyebrow="How we hire"
-                title="Five steps, two of them paid"
+                title="Five Steps, Two of Them Paid"
                 intro="With the time each one costs you. If we are going to take five hours of your time, you should know that before the first call rather than after the third."
               />
               <div className="mt-12">
@@ -206,7 +206,7 @@ export default function CareersPage() {
               <SectionHeader
                 id="hire-stats-h"
                 eyebrow="Commitments"
-                title="Four numbers you can hold us to"
+                title="Four Numbers You Can Hold Us To"
                 align="center"
               />
               <div className="mt-12">
@@ -221,7 +221,7 @@ export default function CareersPage() {
                   <SectionHeader
                     id="look-h"
                     eyebrow="What we look for"
-                    title="Five habits that matter more than a stack"
+                    title="Five Habits That Matter More Than a Stack"
                     intro="None of them are things you can revise for, which is rather the point."
                   />
                   <ol data-stagger className="mt-10 space-y-3">
@@ -260,7 +260,7 @@ export default function CareersPage() {
                 <SectionHeader
                   id="remote-h"
                   eyebrow="Remote, specifically"
-                  title="What remote means here"
+                  title="What Remote Means Here"
                   intro="Because the word covers four different arrangements and only one of them is ours."
                   align="center"
                 />
@@ -294,7 +294,7 @@ export default function CareersPage() {
               items={careersFaqs}
               id="careers-faq"
               eyebrow="Before you write"
-              title="Questions about working here"
+              title="Questions About Working Here"
               tone="raised"
             />
 

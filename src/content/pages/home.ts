@@ -24,8 +24,8 @@ import { pageHeroes } from "../hero";
 
 export const homeHero: HeroContent = {
   eyebrow: "Applied AI studio",
-  titleLines: ["Software that", "decides, drafts"],
-  accentLine: "and hands back.",
+  titleLines: ["Software That", "Decides, Drafts"],
+  accentLine: "and Hands Back.",
   lead:
     "We build the unglamorous half of applied AI: the retrieval that cites its source, the agent that knows when to stop, the audit trail that survives a review. Then the web and mobile products that put it in front of people.",
   primary: { label: "Request a Consultancy Session", href: "/contact" },
@@ -91,7 +91,7 @@ export const serviceTiles: BentoTile[] = [
     href: "/services/ai-chatbots",
   },
   {
-    title: "Multi-agent orchestration",
+    title: "Multi-Agent Orchestration",
     image: { photoKey: "service-mcp-integrations", alt: "Bundled network cables patched between ports" },
     body: "A planner, a tool list and explicit handoff rules. Fewer agents than the diagram suggests, deliberately.",
     icon: "network",
@@ -135,8 +135,8 @@ export const serviceTiles: BentoTile[] = [
 /** The principle the whole studio is organised around. */
 export const principle = {
   eyebrow: "How we think about it",
-  title: "Machine-read.",
-  accent: "Human-signed.",
+  title: "Machine-Read.",
+  accent: "Human-Signed.",
   body: [
     "A model is very good at reading everything and very bad at being accountable for any of it. So we split the work along that line. The machine reads, retrieves, drafts, ranks and flags — at a volume no team would attempt by hand. A person signs.",
     "In practice that means every system we ship has a named point where a human decision is recorded: an approval, an override, a rejection with a reason. The output is not the end of the process. The signature is.",
@@ -148,17 +148,17 @@ export const principle = {
   },
   pillars: [
     {
-      title: "The machine reads",
+      title: "The Machine Reads",
       body: "Retrieval over your approved sources, extraction from the documents nobody has time to open, a first draft in seconds.",
       icon: "radar" as const,
     },
     {
-      title: "The human signs",
+      title: "The Human Signs",
       body: "An explicit approval step, recorded with who, when and on what version — not a checkbox buried in a log.",
       icon: "shield" as const,
     },
     {
-      title: "Both are legible",
+      title: "Both Are Legible",
       body: "Every answer carries its sources, every action its trace. If you cannot explain an output, you cannot defend it.",
       icon: "activity" as const,
     },
@@ -209,7 +209,7 @@ export const industryRail: ShowcaseItem[] = [
   },
   {
     index: "06",
-    title: "Retail & e-commerce",
+    title: "Retail & E-Commerce",
     body: "Order, returns and stock questions handled end to end, with a hard stop before anything touches a refund.",
     tags: ["Order status", "Returns", "Refund guardrails"],
     image: { photoKey: "industry-retail", alt: "The interior of a department store with clothing displays" },
@@ -220,37 +220,37 @@ export const industryRail: ShowcaseItem[] = [
 /** Delivery process. Durations are ranges because every engagement differs. */
 export const processPhases: Phase[] = [
   {
-    title: "Map the workflow",
+    title: "Map the Workflow",
     body: "We sit with the people doing the work and write down what actually happens, including the steps that are not in any process document.",
     output: "A workflow map with the decision points marked, and an agreed definition of done.",
     duration: "1–2 weeks",
   },
   {
-    title: "Build the evaluation set",
+    title: "Build the Evaluation Set",
     body: "Before any prompt: fifty to two hundred real cases with the right answer attached, including the awkward ones. This is the part most projects skip and later regret.",
     output: "A versioned evaluation set and a baseline score to beat.",
     duration: "1–2 weeks",
   },
   {
-    title: "Narrow prototype",
+    title: "Narrow Prototype",
     body: "One workflow, one channel, real data, no integrations yet. The goal is to find out whether the approach works before anything is wired in.",
     output: "A working prototype scored against the evaluation set, and a go / no-go recommendation.",
     duration: "2–4 weeks",
   },
   {
-    title: "Integrate and guard",
+    title: "Integrate and Guard",
     body: "Connect the systems of record, add the approval steps, the rate limits and the refusal paths. Decide what the system is not allowed to do alone.",
     output: "A staged environment with audit logging and the guardrail list signed off.",
     duration: "3–6 weeks",
   },
   {
-    title: "Staged rollout",
+    title: "Staged Rollout",
     body: "A share of traffic, watched. We compare against the baseline, keep the human in the loop, and widen only when the numbers hold.",
     output: "Production rollout plan, monitoring dashboards and an agreed rollback trigger.",
     duration: "2–4 weeks",
   },
   {
-    title: "Hand over",
+    title: "Hand Over",
     body: "Documentation, runbooks and a working session with your team on how to change prompts, re-run evaluations and read the traces.",
     output: "Runbook, architecture notes and a team that can operate it without us.",
     duration: "1–2 weeks",
@@ -344,8 +344,8 @@ export const homeFaqs: FaqEntry[] = [
 ];
 
 export const homeCta = {
-  title: "Tell us about the workflow,",
-  accent: "not the technology.",
+  title: "Tell Us About the Workflow,",
+  accent: "Not the Technology.",
   body:
     "Describe the job you want done and who is doing it today. We will come back with whether AI is the right tool for it, and what the first narrow slice should be.",
   primary: { label: "Request a Consultancy Session", href: "/contact" },

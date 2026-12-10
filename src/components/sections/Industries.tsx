@@ -9,7 +9,7 @@ export function Industries() {
         <SectionHeading
           id="industries-title"
           eyebrow="Industries"
-          title="One clear use case per industry."
+          title="One Clear Use Case per Industry."
           intro="Starting points we can scope with you. These describe what a system could do, not results from past clients."
           align="center"
         />

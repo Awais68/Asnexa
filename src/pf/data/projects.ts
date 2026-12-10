@@ -41,6 +41,8 @@ export type Project = {
   role?: string;
   /** Three "What it does" cells in the showcase. Factual labels only. */
   highlights?: { value: string; label: string }[];
+  /** Scope figures shown as "By the numbers". Counts of the build itself only, never outcomes we cannot show. */
+  metrics?: { value: string; label: string }[];
 };
 
 export const projectCategories = [
@@ -50,6 +52,7 @@ export const projectCategories = [
   "Ecommerce",
   "Dashboard",
   "DevOps",
+  "Website",
 ];
 
 // EDIT ME: swap these placeholders for your own real work. `href` is the live
@@ -274,12 +277,17 @@ const projectList: Project[] = [
       "Analytics",
     ],
     problem:
-      "Operations teams managing Digital FTEs across multiple clients had no single view of agent activity, approvals, or system health. Performance data lived in separate tools, Oracle for ERP records and Odoo for invoicing, so reviewing and approving agent work meant switching between several dashboards.",
+      "Operations leads running Digital FTEs for several clients had no single place to see what the agents were doing. ERP records sat in Oracle, invoicing in Odoo, and agent logs somewhere else again, so approving one agent action meant opening three tools, cross-checking by hand, and trusting that nothing had changed in between. As the number of agents grew, review became the bottleneck: work waited for a human who could not see enough to sign it off quickly.",
     solution:
-      "Built a real-time analytics dashboard that consolidates FTE performance, agent activity, and operational metrics in one interface. Integrated Oracle and Odoo data sources so ERP and invoicing records flow in automatically, and added an approval workflow that lets managers review and approve agent actions without leaving the platform.",
+      "We built one real-time dashboard over a single data contract. Oracle ERP data and Odoo invoicing records are pulled in through REST integrations and normalised, so an agent's action, the record it touched and its downstream invoice line sit side by side. Five operational views (overview, Oracle, Odoo, logs and approvals) share that model. The approvals view is a queue: each pending agent action arrives with its source records attached, and a manager approves, edits or rejects it in place. Decisions are recorded in the log view alongside the agent's activity.",
     results:
-      "Gave operations leadership a single pane of glass for Digital FTE oversight, removing the need to cross-reference multiple tools for day-to-day approvals and monitoring.",
-    role: "Architected the data layer and dashboard, wiring the Oracle and Odoo integrations and the approval workflow end-to-end.",
+      "Approvals moved from a three-tool cross-check to one queue where the evidence is already on screen. Operations leadership now has a single view of agent activity and system health across clients, and every approved or rejected action is traceable after the fact.",
+    role: "Architected the data layer and dashboard, built the Oracle and Odoo integrations, and designed the approval workflow end to end.",
+    metrics: [
+      { value: "2", label: "Systems of record wired in: Oracle and Odoo" },
+      { value: "5", label: "Operational views on one data model" },
+      { value: "1", label: "Approval queue, replacing a three-tool check" },
+    ],
     images: [
       "/agentic-ai/digital-fte-ai-employee-ad-16x9.jpg",
       "FTE Dashboard.png",
@@ -412,12 +420,17 @@ const projectList: Project[] = [
     client: "Warranty operations team",
     stack: ["Next.js", "TypeScript", "AI", "Tailwind CSS", "REST APIs"],
     problem:
-      "A warranty provider handled claims and verification manually, with no way to monitor agent performance or let customers track their own warranty requests once submitted.",
+      "A warranty provider handled claims and verification by hand. Operations had no live view of agent performance, and once a customer submitted a claim they had no way to follow it, so the team spent its time answering status questions instead of processing claims.",
     solution:
-      "Built a unified Ronin platform combining digital warranty management with a comprehensive operations dashboard. Automated claims processing and verification workflows cut manual review, while real-time monitoring and agent performance tracking gave the operations team oversight, and a customer self-service portal let customers follow their claims.",
+      "We treated the warranty flow as a pipeline: capture, verify, process, notify. Verification steps were automated, and the same pipeline is exposed through three surfaces: an operations dashboard with real-time monitoring, agent performance tracking for team leads, and a customer self-service portal where claimants submit, review and track their warranty.",
     results:
-      "Turned a manual warranty workflow into an automated, monitored platform with self-service for customers and full visibility for operations.",
+      "The warranty workflow became a monitored platform instead of a manual queue. Customers check status themselves, and operations sees every claim's stage and every agent's throughput in one place.",
     role: "Full-stack: platform architecture, claims and verification workflows, and the monitoring dashboards.",
+    metrics: [
+      { value: "3", label: "Surfaces: operations, agents, customers" },
+      { value: "4", label: "Pipeline stages: capture, verify, process, notify" },
+      { value: "Live", label: "Agent performance monitoring" },
+    ],
     images: [
       "Ronin Management Dashoard.png",
       "RoninGeneralInfo.png",
@@ -471,12 +484,17 @@ const projectList: Project[] = [
       "Payment Processing",
     ],
     problem:
-      "An Islamic education provider needed a digital learning platform where students could track progress, teachers could manage classes, and course enrollment could be paid for online.",
+      "An Islamic education provider needed one place where students could follow their progress, teachers could manage their classes, and enrolment could be paid for online. Without it, each of those jobs depended on manual follow-up.",
     solution:
-      "Built an interactive Quran learning platform with AI-powered student progress tracking and personalized learning paths, plus teacher dashboards for class management and integrated payment processing for course enrollment.",
+      "We designed the platform around its three actors and gave each a focused surface: a student dashboard with AI-assisted progress tracking and a personalised learning path, teacher dashboards for class management, and online payments for enrolment with payment slips the provider can verify.",
     results:
-      "Closed the loop from enrollment to learning: students get progress tracking and tailored paths, teachers get dashboards, and the provider gets online payments.",
+      "Enrolment, learning and payment now live in one product that is live at alquraninstituteonline.com. Students see their progress, teachers manage classes in one place, and the provider takes fees online.",
     role: "Full-stack: student and teacher dashboards, learning paths, and payments.",
+    metrics: [
+      { value: "3", label: "Actors served: students, teachers, provider" },
+      { value: "Online", label: "Enrolment payments with verifiable slips" },
+      { value: "Live", label: "In production for the provider" },
+    ],
     images: [
       "al-quranStudent Dashboard.png",
       "al-quran Hero sect.png",
@@ -497,12 +515,17 @@ const projectList: Project[] = [
     year: "2025–2026",
     stack: ["Odoo", "ERP", "Next.js", "REST APIs", "Bi-directional Sync"],
     problem:
-      "An ERP team ran Odoo in isolation. Invoicing, product catalogs, and recipes were managed by hand and didn't sync with the external services the business actually worked in.",
+      "An ERP team ran Odoo in isolation. Invoices, the product catalogue and recipes were maintained by hand and re-typed into the external services the business actually worked in, so the same record existed in several places, slightly differently, and month-end reconciliation was spent finding out which one was right.",
     solution:
-      "Built a custom Odoo integration hub connecting ERP systems to external services. Automated invoicing, product catalog management, and recipe management, with bi-directional data sync so changes in Odoo propagate to connected platforms and vice versa.",
+      "Rather than patch Odoo with one-off scripts, we built a dedicated integration hub with bi-directional sync. Three modules were automated: invoicing (including invoices raised by Digital FTE agents), product catalogue management, and recipe management. Changes written in Odoo propagate to the connected platforms and changes made outside flow back.",
     results:
-      "Replaced manual data entry with automated, two-way sync between Odoo and the external platforms the team used daily.",
-    role: "Designed and built the integration layer and the sync workflows.",
+      "Manual re-entry was replaced by a single source of truth that both sides write to. Invoices created by agents land in Odoo without a person re-keying them, and the catalogue and recipes stay consistent across platforms.",
+    role: "Designed and built the integration layer, the sync workflows and the field mapping.",
+    metrics: [
+      { value: "3", label: "Modules automated: invoicing, catalogue, recipes" },
+      { value: "2-way", label: "Sync between Odoo and external platforms" },
+      { value: "Auto", label: "Agent-raised invoices posted to Odoo" },
+    ],
     images: [
       "odoo invoice.png",
       "INVOICINGlist.png",
@@ -576,12 +599,17 @@ const projectList: Project[] = [
       "An AI chatbot SaaS platform enabling agencies to embed branded assistants on client sites with custom knowledge bases. Features RAG-powered responses, Qdrant vector storage, and comprehensive analytics.",
     stack: ["Next.js", "TypeScript", "RAG", "Qdrant", "Vector DB", "OpenAI"],
     problem:
-      "Agencies wanted to embed branded AI assistants on client sites but lacked a platform to manage per-client knowledge bases and measure how the assistants actually performed.",
+      "Agencies wanted to put branded AI assistants on their clients' websites, but each client had different content, tone and boundaries. Off-the-shelf widgets could not keep each client's knowledge separate, and gave the agency no view of how the assistants were being used or how well they performed.",
     solution:
-      "Built an AI chatbot SaaS platform that lets agencies deploy branded assistants with custom knowledge bases. RAG-powered responses backed by Qdrant vector storage keep answers grounded in each client's content, and comprehensive analytics show usage and performance.",
+      "We built a multi-tenant SaaS where each agency client gets an isolated knowledge base. Client content is embedded and stored in Qdrant per client, and answers are generated with retrieval-augmented generation from that client's material, so each assistant stays grounded in its own business. Each assistant carries the client's branding and is embedded on the client's site, and an analytics layer shows the agency usage and performance per assistant.",
     results:
-      "Gave agencies a managed path to branded assistants: custom knowledge per client, grounded answers, and usage analytics in one product.",
-    role: "Full-stack: the RAG pipeline, vector storage layer, and analytics.",
+      "Agencies got one managed product for launching a branded, grounded assistant per client, instead of stitching a separate tool together for each site. Per-client knowledge keeps answers on-brand and on-topic, and the analytics give the agency something concrete to report back to its clients.",
+    role: "Full-stack: the ingestion and RAG pipeline, the per-tenant Qdrant storage layer, the embeddable widget and the analytics.",
+    metrics: [
+      { value: "1", label: "Knowledge base per client, stored in Qdrant" },
+      { value: "RAG", label: "Answers grounded in that client's content" },
+      { value: "Per client", label: "Branding and usage analytics" },
+    ],
     images: ["chatbot.png", "Qdrantclient vector db.png"],
   },
   {
@@ -605,12 +633,17 @@ const projectList: Project[] = [
     isPrivate: true,
     stack: ["Python", "AI", "Redpanda", "Event Streaming", "OpenAI"],
     problem:
-      "Incoming work items arrived unstructured, requiring manual triage, validation, and routing before anyone could act on them, a bottleneck that grew with volume.",
+      "Work items arrived unstructured from several channels and had to be triaged, validated and routed by hand before anyone could act on them. The step grew with volume and was the main source of delay.",
     solution:
-      "Built an AI task automation engine that processes, validates, and routes incoming work items automatically. Redpanda provides event streaming for the intake pipeline, with smart task lists and auto-generated workflows carrying each item from arrival to assignment.",
+      "We designed intake as an event stream. Items land on Redpanda, an AI step classifies and validates each one, and items flow into smart task lists with a generated workflow attached.",
     results:
-      "Automated the intake-to-routing pipeline, removing the manual triage step between incoming work and an actionable queue.",
-    role: "AI and backend engineering: event pipeline, routing logic, and workflow generation. Private client work.",
+      "Manual triage between arrival and an actionable queue was removed. Items reach the right list already validated and with a next-step workflow.",
+    role: "AI and backend engineering: the event pipeline, routing logic and workflow generation. Private client work.",
+    metrics: [
+      { value: "1", label: "Event stream for all intake (Redpanda)" },
+      { value: "3", label: "AI steps: classify, validate, route" },
+      { value: "Auto", label: "Workflow generated per task" },
+    ],
     images: [
       "TODOList.png",
       "Todocreator auto.png",
@@ -739,7 +772,7 @@ const projectList: Project[] = [
     slug: "ecommerce-marketplace",
     seoDescription:
       "A fashion retail marketplace with product catalogue, cart and a responsive design that works on any screen. An e-commerce build by AsNexa Technologies.",
-    title: "E-commerce Marketplace",
+    title: "E-Commerce Marketplace",
     category: "Ecommerce",
     tags: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
     description:
@@ -771,15 +804,18 @@ const projectList: Project[] = [
     github: "https://github.com/Awais68/physical-AI-Homanoid-Book",
     stack: ["Docusaurus", "React", "Markdown", "GitHub Pages"],
     problem:
-      "AI and robotics learners lacked a structured, accessible documentation platform covering humanoid robotics fundamentals through advanced concepts in a cohesive learning path.",
+      "Learners interested in physical AI and humanoid robotics had to piece the subject together from scattered papers, videos and vendor docs, mostly in English and with no progression from fundamentals to applied work.",
     solution:
-      "Built a comprehensive educational platform using Docusaurus with 8 structured modules covering AI fundamentals, robotics kinematics, sensor integration, control systems, and humanoid robot architecture. Deployed on GitHub Pages for free, universal access.",
+      "We built an open documentation platform on Docusaurus with a structured curriculum: eight modules from AI fundamentals through kinematics, sensors and control to humanoid architecture, plus sections on ethics, pedagogy and an edge-kit implementation guide. The interface is available in 12 languages, including Arabic and Urdu, and the site deploys free on GitHub Pages.",
     results:
-      "Delivered 8 comprehensive learning modules providing a complete educational pathway from AI basics to humanoid robotics implementation.",
-    role: "Designed curriculum structure, built the documentation platform, and authored technical content.",
-    images: [
-      "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80"
+      "A free, structured learning path that a reader can follow in their own language, including Arabic and Urdu. It is open source, so educators can fork it for their own courses.",
+    role: "Designed the curriculum structure, built the documentation platform and its localisation, and authored the technical content.",
+    metrics: [
+      { value: "8", label: "Learning modules" },
+      { value: "12", label: "Interface languages, incl. Arabic and Urdu" },
+      { value: "Free", label: "Hosting on GitHub Pages" },
     ],
+    images: ["/images/projects/physical-ai-book-home.webp"],
     year: "2025",
   },
   {
@@ -808,12 +844,17 @@ const projectList: Project[] = [
       "Tool Calling",
     ],
     problem:
-      "A support team answered the same routine requests by hand, re-reading the help centre and past tickets for every one. Anything that needed an actual change, such as a record updated or a status corrected, meant leaving the ticket and doing it in another system, and escalations reached the next tier as a raw transcript with no context attached.",
+      "A support team answered the same routine requests by hand, re-reading the help centre and past tickets every time. Anything that needed a real change, such as updating a record or correcting a status, meant leaving the ticket for another system. Escalations reached the next tier as a raw transcript, so the second agent started from zero.",
     solution:
-      "Built a support agent with retrieval over the real help centre and ticket history, so every answer is grounded in the client's own material and carries its source. Routine requests are resolved end to end through a scoped, permissioned tool layer that performs the change instead of describing it, with anything outside the written boundary stopped at an escalation gate that hands the human the reasoning, the sources, and the record rather than a transcript.",
+      "We wrote the boundary down before building: which requests an agent may own, and which it must hand back. Retrieval over the real help centre and ticket history grounds every answer in the client's own material and attaches the source. A permissioned tool layer performs routine changes through scoped APIs instead of describing them. Anything outside the written boundary stops at an escalation gate, and the handoff carries the reasoning, the sources consulted and the records touched.",
     results:
-      "Took the repeatable part of the support queue off the team: routine tickets are resolved in place, and the ones that still need a person arrive with context already assembled.",
+      "The repeatable part of the queue is resolved in place, with a cited source on every answer. Tickets that still need a person arrive already explained, so the second tier starts from the context, not the transcript. Because tool access is scoped per action, widening what the agent may do is a reviewed change, not a prompt edit.",
     role: "Designed the retrieval pipeline, the permissioned tool layer, and the escalation boundary. Private client work.",
+    metrics: [
+      { value: "2", label: "Grounding sources: help centre and ticket history" },
+      { value: "3", label: "Outcomes per ticket: answer, act, or escalate" },
+      { value: "Scoped", label: "API permissions, granted per action" },
+    ],
     images: ["/images/projects/showcase/customer-support-agent.jpg"],
   },
   {
@@ -858,6 +899,60 @@ const projectList: Project[] = [
     images: ["/images/skintone.png"],
     year: "2026",
   },
+  {
+    slug: "noor-haramain-travels",
+    seoDescription: "A Hajj and Umrah website concept for a Karachi operator: worship-first packages, a five-stop journey timeline and WhatsApp enquiries to an advisor.",
+    title: "Noor Haramain Travels",
+    subtitle: "Hajj and Umrah journeys from Karachi",
+    highlights: [
+      { value: "3", label: "Featured Umrah and Hajj packages" },
+      { value: "5", label: "Stops on the journey timeline" },
+      { value: "WhatsApp", label: "Enquiries to an advisor" },
+    ],
+    category: "Website",
+    tags: ["Travel", "Hajj & Umrah", "Next.js", "Website"],
+    description: "A concept website for a Karachi Hajj and Umrah operator: packages built around worship, a journey timeline from Karachi to the Holy Cities, and enquiries routed straight to an advisor on WhatsApp.",
+    href: "https://noor-haramain-travels.vercel.app/",
+    year: "2026",
+    stack: ["Next.js", "Static prerendering", "Responsive design", "WhatsApp deep links"],
+    problem: "Pilgrims choosing a Hajj or Umrah operator compare on trust as much as price: how close the hotel is to the Haram, who handles the visa, and whether someone will pick up the phone in Makkah. Most operator sites in Karachi lead with a price list and a phone number, which answers none of that.",
+    solution: "We designed and built a calm, worship-first website as a concept for a Karachi operator. Featured packages (Standard Umrah, 15 nights; Premium Umrah, 14 nights; Premium Hajj, 25 nights) state the nights in each city, hotel grade, room sharing and walking distance to the Haram up front. A five-stop timeline (Karachi, Jeddah or Madinah, Makkah, Madinah, home) explains the journey, a services section lists the six things the operator arranges, and every enquiry button opens WhatsApp with a pre-filled message to an advisor. Arabic headings sit alongside English.",
+    results: "A complete, responsive operator site that answers the questions pilgrims actually ask before the first call. It was built as a concept: prices, contacts and testimonials are marked as sample content, ready to be replaced with the operator's own.",
+    role: "Design and full front-end build: information architecture, package and journey components, and the WhatsApp enquiry flow.",
+    metrics: [
+      { value: "3", label: "Featured packages with nights, hotels and distance" },
+      { value: "5", label: "Stops on the Karachi-to-Haram timeline" },
+      { value: "6", label: "Services the operator arranges" },
+    ],
+    images: ["/images/projects/noor-haramain-hero.webp", "/images/projects/noor-haramain-packages.webp", "/images/projects/noor-haramain-journey.webp"],
+  },
+  {
+    slug: "haque-travel-tours",
+    seoDescription: "A travel agency website for Haque Travel & Tours: ten services, six packages, a trip planner and quote requests that arrive pre-filled from any page.",
+    title: "Haque Travel & Tours",
+    subtitle: "A full-service travel agency site with quote-led booking",
+    highlights: [
+      { value: "10", label: "Service pages under one roof" },
+      { value: "6", label: "Packages with book-to-quote links" },
+      { value: "4", label: "Offices: Karachi, Lahore, Islamabad, Dubai" },
+    ],
+    category: "Website",
+    tags: ["Travel", "Umrah", "Tours", "Vite", "Website"],
+    description: "A multi-service travel agency website for Pakistani travellers: flights, Umrah, northern-area tours, visas and transfers, with a trip-planner widget and quote requests that arrive pre-filled.",
+    href: "https://travelers-site-2uy5.vercel.app/",
+    year: "2026",
+    stack: ["Vite single-page app", "Responsive design", "WebP media", "WhatsApp deep links"],
+    problem: "A travel agency selling everything from Umrah to Hunza tours, visas and car rental had to present ten very different services without burying any of them, and turn browsing into an enquiry the team could quote quickly. Generic enquiry forms left staff calling back just to find out what the customer wanted.",
+    solution: "We built a full agency site organised around how people book. A hero trip-planner with tabs for flights, Umrah, tours, visas and cars collects the route, dates and travellers first. Ten service pages sit under one services hub, six packages and five destinations carry book buttons that open the quote form pre-filled with the package and dates, and a floating action bar keeps Quote, Packages, WhatsApp and Call one tap away on mobile. An interactive route map, a four-step booking explainer, an FAQ and travel guides answer the common questions before the call.",
+    results: "Every booking path ends in a quote request that already says what the traveller wants, so staff reply with options instead of questions. The site covers the agency's full catalogue and four offices in one consistent design, and it is responsive from the trip planner down to the floating action bar.",
+    role: "Design and full front-end build: the trip planner, service and package architecture, quote pre-fill, route map and mobile action bar.",
+    metrics: [
+      { value: "10", label: "Service pages under one services hub" },
+      { value: "6 + 5", label: "Packages and destinations with pre-filled quotes" },
+      { value: "4", label: "Booking steps explained before the call" },
+    ],
+    images: ["/images/projects/haque-travel-hero.webp", "/images/projects/haque-travel-packages.webp", "/images/projects/haque-travel-network.webp"],
+  },
 ];
 
 /**
@@ -872,6 +967,8 @@ const leadOrder = [
   "sn-collections",
   "customer-support-agent",
   "ai-chatbot-builder",
+  "noor-haramain-travels",
+  "haque-travel-tours",
   "task-automation-engine",
   "openai-workflow-automation",
   "gtm100-campaign-manager",

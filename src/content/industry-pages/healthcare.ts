@@ -18,7 +18,7 @@ export const healthcare: IndustryPageContent = {
   },
   impact: {
     title: "What a healthcare assistant is",
-    highlight: "built to deliver",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against before launch, then measure against your own baseline during the pilot.",
     stats: [
       { value: "24/7", label: "Patient intake availability", note: "Booking and admin requests handled at any hour, by design." },

@@ -18,7 +18,7 @@ export const realEstate: IndustryPageContent = {
   },
   impact: {
     title: "What real estate follow-up is",
-    highlight: "built to deliver",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against, then measure against your own lead data in the pilot.",
     stats: [
       { value: "< 60s", label: "First reply to a new lead", note: "Design target at any hour, measured in the pilot." },
@@ -39,7 +39,7 @@ export const realEstate: IndustryPageContent = {
       alt: "A bright modern apartment living room",
     },
     {
-      title: "Lead qualification",
+      title: "Lead Qualification",
       body: "A short, friendly set of questions on budget, timing, financing and must-haves, so agents know which leads to call first.",
       points: [
         { title: "Budget and timing", body: "Captured in the first conversation" },

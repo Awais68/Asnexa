@@ -133,7 +133,7 @@ function LeadForm({ onClose, onCreate, services }: LeadFormProps) {
       >
         <div className="flex items-center justify-between gap-4 border-b border-border px-6 py-4">
           <h2 id="new-lead-title" className="font-display text-lg font-semibold text-text">
-            Add a lead
+            Add a Lead
           </h2>
           <button
             type="button"

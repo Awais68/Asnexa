@@ -16,6 +16,7 @@ import {
   insuranceStack,
 } from "@/content/pages/insurance";
 import { s } from "./shapes";
+import { titleCase } from "@/lib/title-case";
 
 const spring = { type: "spring", stiffness: 320, damping: 30 } as const;
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -200,7 +201,7 @@ export function InsurancePromise({ image }: { image: ReactNode }) {
         </svg>
         <div className="relative mx-auto flex min-h-[32rem] max-w-2xl flex-col items-center justify-center px-8 py-24 text-center">
           <h2 id="in-promise" className="lglass rounded-full px-4 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[#5ef2c2]">
-            {p.eyebrow}
+            {titleCase(p.eyebrow)}
           </h2>
           <ul className="mt-8 space-y-5">
             {p.lines.map((l) => (

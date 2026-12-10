@@ -33,7 +33,7 @@ export function Footer({ base = "" }: { base?: string }) {
     <footer className="on-dark relative isolate overflow-hidden bg-plum text-white" aria-labelledby="footer-title">
       <FooterVisual />
       <h2 id="footer-title" className="sr-only">
-        Site footer
+        Site Footer
       </h2>
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">

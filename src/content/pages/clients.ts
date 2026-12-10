@@ -71,7 +71,7 @@ export const clientReviews: ClientReview[] = [
 
 export const clientsSay = {
   eyebrow: "Client reviews",
-  title: "What clients say",
+  title: "What Clients Say",
   intro:
     "Verified five-star reviews left by clients on Fiverr and Upwork. Real engagements, rated by the people they shipped for.",
 };

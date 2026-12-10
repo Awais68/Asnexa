@@ -24,7 +24,6 @@ import { ScChallenges, ScFlow, ScRange, ScSectors, ScStack } from "@/components/
 import {
   ScBenefits,
   ScConsult,
-  ScCredits,
   ScFinalCta,
   ScIntro,
   ScMidCta,
@@ -106,24 +105,8 @@ export default function SupplyChainPage() {
             <ScRange />
             <ScStack />
             <ScWhy />
-            <Faq id="sc-faq" eyebrow="Supply chain questions" title="Frequently asked questions" items={scFaq} />
+            <Faq id="sc-faq" eyebrow="Supply chain questions" title="Frequently Asked Questions" items={scFaq} />
             <ScFinalCta />
-            <ScCredits
-              media={[
-                scHero.media,
-                scHero.inset,
-                scIntro.media,
-                scRole.blob,
-                ...scChallenges.items.map((i) => i.media),
-                ...scSolutions.items.map((i) => i.media),
-                scCta.mid.media,
-                ...scServices.items.map((i) => i.media),
-                ...scStakeholders.items.map((i) => i.media),
-                ...scSectors.items.map((i) => i.media),
-                scBenefits.band.media,
-                scCta.final.media,
-              ]}
-            />
           </main>
         </MotionProvider>
         <SiteFooter />

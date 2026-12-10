@@ -4,7 +4,7 @@ import type { TechCategory } from "./types";
 export const techCategories: TechCategory[] = [
   {
     id: "ai",
-    name: "AI models & retrieval",
+    name: "AI Models & Retrieval",
     description: "Model APIs, embeddings and retrieval pipelines, with evaluation before anything goes live.",
     items: [
       { name: "Claude", logo: "siClaude" },
@@ -20,7 +20,7 @@ export const techCategories: TechCategory[] = [
   },
   {
     id: "voice",
-    name: "Voice & telephony",
+    name: "Voice & Telephony",
     description: "Phone numbers, speech recognition and natural-sounding speech for call agents.",
     items: [
       { name: "Twilio" },
@@ -32,7 +32,7 @@ export const techCategories: TechCategory[] = [
   },
   {
     id: "integration",
-    name: "Automation & integration",
+    name: "Automation & Integration",
     description: "Connectors and workflows between CRMs, calendars, help desks and internal tools.",
     items: [
       { name: "Model Context Protocol", logo: "siModelcontextprotocol" },
@@ -47,7 +47,7 @@ export const techCategories: TechCategory[] = [
   },
   {
     id: "frontend",
-    name: "Web front end",
+    name: "Web Front End",
     description: "Accessible, server-rendered interfaces that load quickly and stay easy to maintain.",
     items: [
       { name: "React", logo: "siReact" },
@@ -75,7 +75,7 @@ export const techCategories: TechCategory[] = [
   },
   {
     id: "backend",
-    name: "Back end & data",
+    name: "Back End & Data",
     description: "APIs, background jobs and data stores designed around your workflows.",
     items: [
       { name: "Node.js", logo: "siNodedotjs" },
@@ -92,7 +92,7 @@ export const techCategories: TechCategory[] = [
   },
   {
     id: "cloud",
-    name: "Cloud & delivery",
+    name: "Cloud & Delivery",
     description: "Repeatable deployments, monitoring and separate preview, staging and production environments.",
     items: [
       { name: "AWS" },

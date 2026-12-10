@@ -89,25 +89,25 @@ export const archetypes: Record<
   { name: string; summary: string; techniques: number[]; bestFor: string }
 > = {
   A: {
-    name: "Split hero + sticky scroll story",
+    name: "Split Hero + Sticky Scroll Story",
     summary: "Two columns: a sticky statement on one side, story panels scrolling past on the other.",
     techniques: [1],
     bestFor: "Service pages that have to explain a sequence of ideas in order.",
   },
   B: {
-    name: "Bento grid hero",
+    name: "Bento Grid Hero",
     summary: "Short headline over a mixed-span tile grid that mixes copy, a figure and a statistic.",
     techniques: [3],
     bestFor: "Overview and platform pages with many peer-level entry points.",
   },
   C: {
-    name: "Horizontal scroll showcase",
+    name: "Horizontal Scroll Showcase",
     summary: "A pinned section whose rail translates sideways as the page scrolls; a swipe rail on mobile.",
     techniques: [2],
     bestFor: "Case snapshots, capability tours, anything with a natural running order.",
   },
   D: {
-    name: "Full-bleed 3D scene hero",
+    name: "Full-Bleed 3D Scene Hero",
     summary: "Headline over a lazily mounted glass-core WebGL scene, with a CSS orb fallback.",
     // None: the scene is the hero's artwork, so adding a clipped figure on top
     // would be decoration competing with decoration.
@@ -115,13 +115,13 @@ export const archetypes: Record<
     bestFor: "Flagship pages: the homepage and the top-level enterprise AI page.",
   },
   E: {
-    name: "Editorial / magazine hero",
+    name: "Editorial / Magazine Hero",
     summary: "Long-form opening with a drop cap, an organic floated figure and a squeezed pull-quote.",
     techniques: [4, 5],
     bestFor: "Insight articles, points of view, governance and security writing.",
   },
   F: {
-    name: "Pinned timeline / process hero",
+    name: "Pinned Timeline / Process Hero",
     summary: "The intro column pins while the numbered phases scroll past it.",
     techniques: [2],
     bestFor: "Process, methodology and engagement-model pages.",

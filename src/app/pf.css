@@ -16,30 +16,38 @@
 [data-pf],
 [data-pf-widgets] {
   /* ---- Design tokens : Awais Niaz portfolio ---- */
-  --color-bg: #0b0d14;
-  --color-bg-soft: #10131c;
-  --color-surface: #161a25;
-  --color-surface-hover: #1c2130;
-  --color-border: #272c3a;
-  --color-border-soft: #1b1f2b;
+  /* The dark deck is a soft dark navy-slate, not near-black. It ran
+     #0b0d14 / #161a25, which read as black on a normal screen and left the
+     surface steps too close together to separate a card from the page. The
+     ramp below keeps the hue and the order and lifts the whole set, and the
+     foregrounds that the lift would have pulled under WCAG AA (muted, faint
+     and both accents, all of which were already marginal on the old ground)
+     are brightened with it. Checked against every surface here INCLUDING
+     --color-surface-hover: the lowest pair is 4.55:1. */
+  --color-bg: #13161f;
+  --color-bg-soft: #191d27;
+  --color-surface: #1e2230;
+  --color-surface-hover: #252a39;
+  --color-border: #333848;
+  --color-border-soft: #252937;
 
   --color-text: #f3f3f1;
-  --color-text-muted: #9aa0aa;
-  --color-text-faint: #858a92;
+  --color-text-muted: #a4aab4; /* was #9aa0aa */
+  --color-text-faint: #959aa3; /* was #858a92 */
 
   /* Signal violet — primary accent (replaces original's accent) */
-  --color-accent: #7c6cff;
-  --color-accent-soft: #7c6cff1a;
-  --color-accent-hover: #9284ff;
+  --color-accent: #8e80ff; /* was #7c6cff (3.43–4.59:1), now 4.55–5.75:1 */
+  --color-accent-soft: #8e80ff1a;
+  --color-accent-hover: #a79cff;
 
   /* Blue — secondary accent, used sparingly on tags/highlights */
-  --color-accent-2: #4a90ff;
-  --color-accent-2-soft: #4a90ff1a;
+  --color-accent-2: #6ba6ff; /* was #4a90ff */
+  --color-accent-2-soft: #6ba6ff1a;
 
   --color-online: #3ddc97;
 
   /* Status colours for the admin panel (errors, saved ticks) */
-  --color-danger: #ff6b6b;
+  --color-danger: #ff8080; /* was #ff6b6b */
   --color-success: #3ddc97;
 
   /* Amber highlight — used on ratings, gates, headline gradients */
@@ -53,7 +61,7 @@
   --color-accent-fill-hover: #5b48ec;
 
   /* Contrast band: a section that steps away from --color-bg */
-  --color-band: #08090d;
+  --color-band: #0e1118;
 
   /* Hairline used as an inset top highlight on raised tiles */
   --color-hairline: rgba(255, 255, 255, 0.08);

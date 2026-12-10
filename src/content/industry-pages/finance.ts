@@ -23,7 +23,7 @@ export const finance: IndustryPageContent = {
   },
   impact: {
     title: "What a finance AI system is",
-    highlight: "built to deliver",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against, measured against your own process data in the pilot.",
     stats: [
       { value: 100, suffix: "%", label: "Human sign-off on decisions", note: "Credit, payment and onboarding decisions always have a named approver." },

@@ -46,7 +46,7 @@ import { icon } from "@/components/kit/icons";
 import { Frame, Shelf, Slot } from "./_Shelf";
 
 export const metadata: Metadata = {
-  title: "Design system",
+  title: "Design System",
   description:
     "Internal reference for the ASNEXA liquid-glass UI kit: design tokens, components, clip-path techniques, motion hooks and the six layout archetypes.",
   // Internal reference, never a search result.
@@ -98,19 +98,19 @@ const motionHooks = [
 ];
 
 const index = [
-  ["themes", "Light & dark"],
-  ["tokens", "Colour tokens"],
+  ["themes", "Light & Dark"],
+  ["tokens", "Colour Tokens"],
   ["type", "Typography"],
-  ["materials", "Glass materials"],
+  ["materials", "Glass Materials"],
   ["buttons", "Buttons"],
-  ["cards", "Cards & capabilities"],
-  ["stats", "Stats & counters"],
-  ["strips", "Marquee & logo strip"],
+  ["cards", "Cards & Capabilities"],
+  ["stats", "Stats & Counters"],
+  ["strips", "Marquee & Logo Strip"],
   ["accordion", "Accordion"],
   ["timeline", "Timeline"],
-  ["headers", "Section headers"],
-  ["clip", "Clip-path techniques"],
-  ["motion", "Motion hooks"],
+  ["headers", "Section Headers"],
+  ["clip", "Clip-Path Techniques"],
+  ["motion", "Motion Hooks"],
   ["arch-a", "Archetype A"],
   ["arch-b", "Archetype B"],
   ["arch-c", "Archetype C"],
@@ -134,21 +134,21 @@ export default function DesignSystemPage() {
               id="ds-h"
               as="h1"
               eyebrow="Internal reference"
-              title="The ASNEXA design system"
+              title="The ASNEXA Design System"
               intro="Two themes, six layouts, one set of tokens. Every component, clip-path technique and motion hook on this page is the same code the production pages import — so if it looks right here, in both themes, it is right there."
             />
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
                 {
-                  k: "One system, two themes",
+                  k: "One System, Two Themes",
                   v: "Every component is written against semantic tokens — bg, surface, text, muted, accent — so light and dark are the same code with a different token block. No page invents its own palette.",
                 },
                 {
-                  k: "Structure does the variety",
+                  k: "Structure Does the Variety",
                   v: "Six layout archetypes carry the difference between pages, and no two neighbouring pages in the nav share one.",
                 },
                 {
-                  k: "Content is data",
+                  k: "Content Is Data",
                   v: "Pages are typed objects in src/content, handed to a template. Thirty pages, six layouts, no duplicated markup.",
                 },
               ].map((item) => (
@@ -178,7 +178,7 @@ export default function DesignSystemPage() {
           {/* ── Light & dark ───────────────────────────────────────── */}
           <Shelf
             id="themes"
-            title="Light & dark"
+            title="Light & Dark"
             blurb="The same components, the same markup, two token blocks. The control below is the production ThemeToggle, not a preview widget — it writes data-theme on <html> through next-themes, exactly as the one in the nav does, and everything on this page follows it."
             usage="<ThemeToggle /> · next-themes · data-theme"
           >
@@ -193,7 +193,7 @@ export default function DesignSystemPage() {
                 </p>
               </GlassCard>
               <GlassCard>
-                <h3 className="font-display text-xl font-medium text-text">The rules a component follows</h3>
+                <h3 className="font-display text-xl font-medium text-text">The Rules a Component Follows</h3>
                 <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
                   <li className="flex gap-3">
                     <span aria-hidden="true" className="accent-dot mt-2 size-1.5 shrink-0 rounded-full" />
@@ -233,7 +233,7 @@ export default function DesignSystemPage() {
           {/* ── Tokens ─────────────────────────────────────────────── */}
           <Shelf
             id="tokens"
-            title="Colour tokens"
+            title="Colour Tokens"
             blurb="Every colour is a semantic token declared twice — once on :root (light) and once on [data-theme=&quot;dark&quot;] — and exposed to Tailwind through @theme inline, which is what makes bg-surface and text-muted follow the active theme. Components name a role, never a hue. Flip the toggle above: nothing on this page re-renders, the tokens simply resolve differently."
             usage="src/app/globals.css → :root / [data-theme=&quot;dark&quot;] → @theme inline"
           >
@@ -295,7 +295,7 @@ export default function DesignSystemPage() {
           {/* ── Materials ──────────────────────────────────────────── */}
           <Shelf
             id="materials"
-            title="Glass materials"
+            title="Glass Materials"
             blurb="One material, four intensities. Hover a card: the specular highlight follows the pointer, and the feTurbulence + feDisplacementMap refraction fades in. The filter is idle-free — it only paints on hover, and it is dropped entirely under prefers-reduced-motion or where backdrop-filter is unsupported."
             usage="<GlassCard material=… interactive />"
           >
@@ -355,7 +355,7 @@ export default function DesignSystemPage() {
           {/* ── Cards ──────────────────────────────────────────────── */}
           <Shelf
             id="cards"
-            title="Cards & capabilities"
+            title="Cards & Capabilities"
             blurb="The 6–8 card capability grid that every service and industry page uses for its solutions section. Icons are named in the content file and resolved through one registry, so content files never import components."
             usage="<GlassCard interactive lift />"
           >
@@ -390,7 +390,7 @@ export default function DesignSystemPage() {
           {/* ── Stats ──────────────────────────────────────────────── */}
           <Shelf
             id="stats"
-            title="Stats & counters"
+            title="Stats & Counters"
             blurb="Figures live in a content file, never in markup, and every one carries the note that qualifies it. The final value is in the server HTML, so the number is correct before — and without — JavaScript. Anything we cannot show the working for is phrased as intent rather than measurement."
             usage="<StatsStrip stats={…} />"
           >
@@ -403,7 +403,7 @@ export default function DesignSystemPage() {
           {/* ── Strips ─────────────────────────────────────────────── */}
           <Shelf
             id="strips"
-            title="Marquee & logo strip"
+            title="Marquee & Logo Strip"
             blurb="The marquee duplicates its list once and translates -50% for a seamless loop; the copy is hidden from assistive tech, it pauses on hover, and it does not animate at all unless decorative motion is on. Logo marks are inline SVG from simple-icons (CC0), rendered server-side — no image requests, and a brand without a mark falls back to a legible monogram instead of a broken image."
             usage="<Marquee /> · <LogoStrip />"
           >
@@ -438,22 +438,22 @@ export default function DesignSystemPage() {
           {/* ── Headers ────────────────────────────────────────────── */}
           <Shelf
             id="headers"
-            title="Section headers"
+            title="Section Headers"
             blurb="Every section is labelled by its own heading id, which is what makes the page navigable by landmark. Left-aligned by default; centred for FAQ and closing sections only."
             usage="<SectionHeader id=… split />"
           >
             <SectionHeader
               id="demo-header-left"
               eyebrow="What we do"
-              title="Enterprise AI service lines"
+              title="Enterprise AI Service Lines"
               intro="End-to-end delivery around one goal: a system your team can operate after we leave."
             />
             <div className="mt-12">
               <SectionHeader
                 id="demo-header-center"
                 align="center"
-                eyebrow="How we deliver"
-                title="A production-first framework"
+                eyebrow="How We Deliver"
+                title="A Production-First Framework"
                 intro="Each phase has a clear output, a named owner and a checkpoint."
               />
             </div>
@@ -462,7 +462,7 @@ export default function DesignSystemPage() {
           {/* ── Clip paths ─────────────────────────────────────────── */}
           <Shelf
             id="clip"
-            title="Clip-path techniques"
+            title="Clip-Path Techniques"
             blurb="Five techniques, used on hero and decorative figures only — never on a container of body text. Each is wrapped in @supports (shape-outside: circle(50%)) and switched off below 768px, where the figure returns to normal flow. A page uses one or two of them, and a different mix from its neighbours."
             usage="globals.css → .shape-*"
           >
@@ -572,7 +572,7 @@ export default function DesignSystemPage() {
           {/* ── Motion ─────────────────────────────────────────────── */}
           <Shelf
             id="motion"
-            title="Motion hooks"
+            title="Motion Hooks"
             blurb="One MotionProvider per page owns GSAP, ScrollTrigger and Lenis. Sections stay server components and declare motion with data attributes, so the HTML is complete and readable without JavaScript. Nothing animates when the visitor's motion preference is off — which is the default under prefers-reduced-motion or a data-saver connection — and the footer carries a visible pause control."
             usage="<MotionProvider>"
           >
@@ -591,7 +591,7 @@ export default function DesignSystemPage() {
             <SectionHeader
               id="arch-intro-h"
               eyebrow="Layout archetypes"
-              title="Same theme, six different pages"
+              title="Same Theme, Six Different Pages"
               intro="Each page is assigned one archetype, and no two neighbouring pages in the navigation share one. Everything below is the real template, rendered with real copy — only the heading levels are demoted so this page stays one valid document."
             />
           </Section>
@@ -614,7 +614,7 @@ export default function DesignSystemPage() {
             <ArchetypeC
               idPrefix="c-"
               eyebrow={demoHeroes.C.eyebrow}
-              title="Work, in the order it actually happened"
+              title="Work, in the Order It Actually Happened"
               intro={demoHeroes.C.lead}
               items={demoShowcase}
             />
@@ -684,7 +684,7 @@ export default function DesignSystemPage() {
             id="faq"
             items={demoFaqs}
             eyebrow="Reference FAQ"
-            title="The FAQ component"
+            title="The FAQ Component"
             intro="Native <details>, so every answer is in the HTML and open to search engines with JavaScript disabled. Pair it with <FaqJsonLd> on real pages — it is deliberately omitted here, because this page is noindex."
           />
 

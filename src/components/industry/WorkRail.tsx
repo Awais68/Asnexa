@@ -22,7 +22,7 @@ export function WorkRail({ slugs, noun }: { slugs: string[]; noun: string }) {
         <div data-reveal className="max-w-5xl">
           <p className="font-mono text-eyebrow font-medium uppercase text-accent-soft">What have we delivered?</p>
           <h2 id="work-h" className="mt-3 font-display text-d2 font-medium text-balance text-text">
-            Showcasing our <span className="accent-text">AI development projects</span>
+            Showcasing Our <span className="accent-text">AI Development Projects</span>
           </h2>
           <p className="mt-5 text-lg text-muted">Work we have shipped, picked for its relevance to {noun}.</p>
         </div>

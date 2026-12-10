@@ -7,7 +7,7 @@ export function Systems() {
       <SectionHeader
         id="systems-h"
         eyebrow="Integrations"
-        title="The systems your work already lives in"
+        title="The Systems Your Work Already Lives In"
         align="center"
       />
       <div className="mt-10">

@@ -28,7 +28,6 @@ import {
 import {
   TransportBand,
   TransportBenefits,
-  TransportCredits,
   TransportFinalCta,
   TransportIntro,
   TransportMidCta,
@@ -108,22 +107,8 @@ export default function TransportationPage() {
               ))}
             />
             <TransportStack />
-            <Faq id="transport-faq" eyebrow="Transportation questions" title="Frequently asked questions" items={transportFaq} />
+            <Faq id="transport-faq" eyebrow="Transportation questions" title="Frequently Asked Questions" items={transportFaq} />
             <TransportFinalCta />
-            <TransportCredits
-              media={[
-                transportHero.media,
-                transportHero.inset,
-                transportIntro.media,
-                ...transportChallenges.items.map((i) => i.media),
-                ...transportSolutions.items.map((i) => i.media),
-                transportCta.mid.media,
-                ...transportServices.items.map((i) => i.media),
-                transportBand.media,
-                ...transportSectors.items.map((i) => i.media),
-                transportCta.final.media,
-              ]}
-            />
           </main>
         </MotionProvider>
         <SiteFooter />

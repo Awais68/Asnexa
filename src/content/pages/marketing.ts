@@ -20,7 +20,7 @@ export type MarketingMedia = FinanceMedia;
 
 export const marketingHero = {
   eyebrow: "AI for the marketing industry",
-  title: "Custom AI marketing software that turns every signal into growth",
+  title: "Custom AI Marketing Software That Turns Every Signal Into Growth",
   accentWords: 3,
   lead:
     "We design and build AI marketing platforms for brands, agencies and growth teams: automation that runs campaigns end to end, analytics that tie spend to revenue, and personalisation that adapts to each customer in real time. Your strategists stay in charge. The software does the repetitive work.",
@@ -37,8 +37,8 @@ export const marketingHero = {
 
 export const marketingIntro = {
   eyebrow: "Why custom",
-  title: "Transforming brands with custom marketing software",
-  highlight: "custom marketing software",
+  title: "Transforming Brands With Custom Marketing Software",
+  highlight: "Custom Marketing Software",
   paragraphs: [
     "Most marketing teams run on a dozen tools that were never designed to talk to each other. Data sits in silos, reports are rebuilt by hand every Monday and personalisation stops at a first name in an email. We build the connective layer: software shaped around how your team actually plans, launches and measures.",
     "From workflow automation and personalisation engines to real-time analytics and omnichannel orchestration, every system starts with your process and your numbers. We add AI where it removes real effort, and keep people in the loop wherever brand judgement matters.",
@@ -57,8 +57,8 @@ export const marketingManifesto = {
 /** Published research, linked on the page. */
 export const marketingRole = {
   eyebrow: "The state of play",
-  title: "The role of AI in modern marketing operations",
-  highlight: "modern marketing operations",
+  title: "The Role of AI in Modern Marketing Operations",
+  highlight: "Modern Marketing Operations",
   lead:
     "AI is changing how brands plan, run and measure campaigns. The research is clear that the gap between teams who build on it and teams who bolt it on is widening.",
   stats: [
@@ -90,10 +90,10 @@ export const marketingRole = {
 
 export const marketingChallenges = {
   eyebrow: "Overcoming key barriers",
-  title: "Solving the marketing problems that off-the-shelf tools leave behind",
+  title: "Solving the Marketing Problems That Off-The-Shelf Tools Leave Behind",
   items: [
     {
-      title: "Unclear marketing ROI",
+      title: "Unclear Marketing ROI",
       body: "Spend lives in ad platforms, leads in the CRM and revenue in finance. Without one view, nobody can say which campaign actually paid off. We build attribution and analytics that join every channel to revenue, so budget follows results instead of opinions.",
       media: { photo: "mkt-ch-roi", alt: "A laptop showing marketing performance charts" } as MarketingMedia,
     },
@@ -132,58 +132,58 @@ export const marketingChallenges = {
 
 export const marketingSolutions = {
   eyebrow: "What we build",
-  title: "AI-driven marketing software that powers business growth",
-  highlight: "AI-driven marketing software",
+  title: "AI-Driven Marketing Software That Powers Business Growth",
+  highlight: "AI-Driven Marketing Software",
   lead:
     "Each platform is built for your stack, your data and your brand. Start with the workflow that hurts most, prove the result, then extend.",
   items: [
     {
-      title: "Marketing automation platforms",
+      title: "Marketing Automation Platforms",
       body: "Unify campaign workflows that today span five tools into one orchestrated system: triggers, journeys, approvals and launches that run on time without manual hand-offs.",
       media: { photo: "mkt-sol-automation", alt: "A person working on a laptop at a desk" } as MarketingMedia,
     },
     {
-      title: "Marketing analytics and attribution",
+      title: "Marketing Analytics and Attribution",
       body: "Dashboards and multi-touch attribution that join ad spend, web behaviour, CRM stages and revenue, with AI summaries that explain what changed and why.",
       media: { src: `${LOCAL}/campaign-dashboard.webp`, alt: "An analytics dashboard with order totals, a conversion funnel and recent activity" } as MarketingMedia,
     },
     {
-      title: "Programmatic and bid optimisation",
+      title: "Programmatic and Bid Optimisation",
       body: "Bidding and budget engines that rebalance spend across channels in near real time, guided by your margin targets rather than a platform's defaults.",
       media: { photo: "mkt-sol-bidding", alt: "Digital billboards lit up in Times Square at night" } as MarketingMedia,
     },
     {
-      title: "Email and lifecycle marketing",
+      title: "Email and Lifecycle Marketing",
       body: "Behaviour-driven journeys, predictive send times and AI-assisted copy that keep every message relevant from welcome series to win-back.",
       media: { photo: "mkt-sol-email", alt: "A laptop on a dark desk beside a lamp and a coffee cup" } as MarketingMedia,
     },
     {
-      title: "Social media management",
+      title: "Social Media Management",
       body: "Plan, publish and measure across every network from one place, with AI that drafts posts, suggests timing and flags conversations worth joining.",
       media: { photo: "mkt-sol-social", alt: "Instagram and other social apps on a smartphone screen" } as MarketingMedia,
     },
     {
-      title: "Generative content studios",
+      title: "Generative Content Studios",
       body: "On-brand copy, images and video variants produced inside your guidelines, reviewed by your team and pushed straight into your CMS and ad accounts.",
       media: { src: `${LOCAL}/content-cms-editor.webp`, alt: "A CMS entry editor beside a live preview of the published product page" } as MarketingMedia,
     },
     {
-      title: "Marketing CRM and customer data",
+      title: "Marketing CRM and Customer Data",
       body: "A single customer view that merges web, app, email and sales data, with lead scoring and segments your whole team can trust.",
       media: { photo: "mkt-sol-crm", alt: "Customer team members wearing headsets in a bright office" } as MarketingMedia,
     },
     {
-      title: "Conversational and voice assistants",
+      title: "Conversational and Voice Assistants",
       body: "Chat and voice agents that answer product questions, qualify leads and book demos around the clock, then hand off to your team with full context.",
       media: { src: `${LOCAL}/voice-assistant.webp`, alt: "A hand holding a phone running a voice assistant" } as MarketingMedia,
     },
     {
-      title: "Personalisation and loyalty engines",
+      title: "Personalisation and Loyalty Engines",
       body: "Recommendations, dynamic offers and reward logic that respond to each customer's behaviour on site, in app and at checkout.",
       media: { src: `${LOCAL}/personalised-storefront.webp`, alt: "An online storefront showing a personalised product grid with filters" } as MarketingMedia,
     },
     {
-      title: "Agency operations software",
+      title: "Agency Operations Software",
       body: "Client workspaces, approvals, resourcing and billing tied to campaign performance, so agencies see profit per client, not just hours logged.",
       media: { photo: "mkt-sol-agency", alt: "A team planning with sticky notes on a table" } as MarketingMedia,
     },
@@ -193,31 +193,31 @@ export const marketingSolutions = {
 /** How an engagement runs: a pinned scroll story. */
 export const marketingEngagement = {
   eyebrow: "How we deliver",
-  title: "Custom marketing software development services",
+  title: "Custom Marketing Software Development Services",
   lead: "One team from first workshop to scale-up, so nothing gets lost between strategy and code.",
   steps: [
     {
-      title: "Strategy and discovery",
+      title: "Strategy and Discovery",
       body: "We map your funnel, your data sources and the hours your team loses every week, then rank the opportunities by impact and effort.",
       media: { photo: "mkt-eng-strategy", alt: "People writing on yellow sticky notes in a workshop" } as MarketingMedia,
     },
     {
-      title: "Product design and build",
+      title: "Product Design and Build",
       body: "Designers and engineers ship a working first version in weeks, tested with your marketers rather than presented to them.",
       media: { photo: "mkt-eng-build", alt: "Lines of code on a dark screen" } as MarketingMedia,
     },
     {
-      title: "Martech integration",
+      title: "Martech Integration",
       body: "We connect your CRM, CDP, ad platforms, analytics and CMS through clean APIs and webhooks, so data moves once and stays consistent.",
       media: { photo: "mkt-eng-integrate", alt: "Network cables plugged into a patch panel" } as MarketingMedia,
     },
     {
-      title: "Data and model engineering",
+      title: "Data and Model Engineering",
       body: "Pipelines, warehouses and models for scoring, forecasting and generation, with evaluations and guardrails that keep outputs on brand.",
       media: { photo: "mkt-eng-data", alt: "A monitoring dashboard with live metrics" } as MarketingMedia,
     },
     {
-      title: "Launch, measure and scale",
+      title: "Launch, Measure and Scale",
       body: "We release in stages, measure against the metric we agreed up front and keep improving the system as your campaigns grow.",
       media: { photo: "mkt-eng-scale", alt: "A long-exposure rocket launch arcing over water at night" } as MarketingMedia,
     },
@@ -226,20 +226,20 @@ export const marketingEngagement = {
 
 export const marketingStakeholders = {
   eyebrow: "Who we build for",
-  title: "Tailored AI marketing solutions for the people who own growth",
+  title: "Tailored AI Marketing Solutions for the People Who Own Growth",
   items: [
     {
-      title: "Digital and advertising agencies",
+      title: "Digital and Advertising Agencies",
       body: "Run more clients on the same team with automated reporting, creative variants and margin-aware media buying.",
       media: { photo: "mkt-who-agency", alt: "Two people working at monitors in a creative studio" } as MarketingMedia,
     },
     {
-      title: "CRM and lifecycle managers",
+      title: "CRM and Lifecycle Managers",
       body: "Segments, journeys and lead scores that update themselves, so every customer gets the right next message.",
       media: { photo: "mkt-who-crm", alt: "A man in a suit smiling while working on a laptop" } as MarketingMedia,
     },
     {
-      title: "Product marketing managers",
+      title: "Product Marketing Managers",
       body: "Launch faster with market research, positioning drafts and sales enablement content generated from your own sources.",
       media: { photo: "mkt-who-pmm", alt: "A speaker presenting a product on stage at a conference" } as MarketingMedia,
     },
@@ -248,7 +248,7 @@ export const marketingStakeholders = {
 
 export const marketingSectors = {
   eyebrow: "Marketing disciplines",
-  title: "AI-powered software for every marketing discipline",
+  title: "AI-Powered Software for Every Marketing Discipline",
   lead: "Every discipline has its own data, rhythm and definition of a good week. Hover or tap a card to see what we build for it.",
   items: [
     {
@@ -286,31 +286,31 @@ export const marketingSectors = {
 
 export const marketingBenefits = {
   eyebrow: "What you can optimise",
-  title: "Key benefits of partnering with AsNexa for marketing software",
+  title: "Key Benefits of Partnering With AsNexa for Marketing Software",
   items: [
-    { title: "Faster campaign execution", body: "Automated workflows replace manual set-up, so launches take hours instead of days." },
-    { title: "Decisions grounded in data", body: "One trusted view of spend, engagement and revenue, updated as it happens." },
-    { title: "Personal at any scale", body: "Every customer sees offers and messages shaped by their own behaviour." },
-    { title: "More content, same team", body: "Generative workflows multiply output while your editors keep the final say." },
-    { title: "Lower acquisition cost", body: "Budgets move towards what converts, and wasted spend gets flagged early." },
-    { title: "Privacy by design", body: "Consent, data residency and access controls are built in, not bolted on." },
+    { title: "Faster Campaign Execution", body: "Automated workflows replace manual set-up, so launches take hours instead of days." },
+    { title: "Decisions Grounded in Data", body: "One trusted view of spend, engagement and revenue, updated as it happens." },
+    { title: "Personal at Any Scale", body: "Every customer sees offers and messages shaped by their own behaviour." },
+    { title: "More Content, Same Team", body: "Generative workflows multiply output while your editors keep the final say." },
+    { title: "Lower Acquisition Cost", body: "Budgets move towards what converts, and wasted spend gets flagged early." },
+    { title: "Privacy by Design", body: "Consent, data residency and access controls are built in, not bolted on." },
   ],
 };
 
 export const marketingSegments = {
   eyebrow: "Who we work with",
-  title: "Explore the range of marketing businesses we support",
+  title: "Explore the Range of Marketing Businesses We Support",
   items: [
     { title: "Startups", body: "Get a first marketing platform live fast: a focused MVP that proves the loop and the analytics to show it working before the next raise." },
-    { title: "Scale-ups", body: "Growth exposes every manual process. We automate campaign operations and unify reporting before tool sprawl slows you down." },
-    { title: "Small and mid-sized businesses", body: "Enterprise-grade automation sized for a lean team, without an enterprise budget or a year-long roll-out." },
+    { title: "Scale-Ups", body: "Growth exposes every manual process. We automate campaign operations and unify reporting before tool sprawl slows you down." },
+    { title: "Small and Mid-Sized Businesses", body: "Enterprise-grade automation sized for a lean team, without an enterprise budget or a year-long roll-out." },
     { title: "Enterprises", body: "Governed data layers, multi-brand orchestration and AI that clears security, privacy and procurement review." },
   ],
 };
 
 export const marketingStack = {
   eyebrow: "Technology",
-  title: "Expertise in advanced development technologies",
+  title: "Expertise in Advanced Development Technologies",
   tabs: [
     { label: "AI and ML", items: ["Claude", "GPT", "Gemini", "Llama", "Mistral", "Whisper", "Stable Diffusion", "LangGraph", "OpenAI Agents SDK", "scikit-learn", "PyTorch"] },
     { label: "Martech", items: ["HubSpot", "Salesforce Marketing Cloud", "Klaviyo", "Braze", "Segment", "GA4", "Mixpanel", "Meta Marketing API", "Google Ads API", "LinkedIn Marketing API"] },
@@ -324,12 +324,12 @@ export const marketingStack = {
 export const marketingCta = {
   mid: {
     eyebrow: "Let's build it together",
-    title: "Build your marketing software with a team that speaks campaign",
+    title: "Build Your Marketing Software With a Team That Speaks Campaign",
     body: "Tell us the workflow that eats your team's week. We'll map it, show where AI helps and where it shouldn't, and scope a first phase you can measure.",
     media: { photo: "mkt-cta-mid", alt: "" } as MarketingMedia,
   },
   final: {
-    title: "Show us the campaign problem you want solved",
+    title: "Show Us the Campaign Problem You Want Solved",
     body: "Ready to automate workflows, personalise campaigns and prove marketing ROI? Talk to the engineers who will build it.",
     media: { photo: "mkt-cta-final", alt: "" } as MarketingMedia,
   },

@@ -2,6 +2,7 @@ import { GlassCard } from "@/components/kit/GlassCard";
 import { StatCounter } from "@/components/kit/StatCounter";
 import type { ArchetypeAProps } from "./types";
 import { HeroSection } from "./HeroShell";
+import { titleCase } from "@/lib/title-case";
 
 /**
  * Archetype A — shared carousel hero + sticky scroll story.
@@ -37,7 +38,7 @@ export function ArchetypeA({
                 </div>
               )}
               <h2 id={`${idPrefix}story-h`} className="font-display text-d2 font-medium text-balance text-text">
-                {hero.eyebrow}
+                {titleCase(hero.eyebrow)}
               </h2>
               <p className="mt-4 leading-relaxed text-muted">{badge?.note ?? hero.lead}</p>
             </div>

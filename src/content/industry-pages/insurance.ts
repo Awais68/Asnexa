@@ -18,7 +18,7 @@ export const insurance: IndustryPageContent = {
   },
   impact: {
     title: "What an insurance assistant is",
-    highlight: "built to deliver",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against, measured against your own claims data in the pilot.",
     stats: [
       { value: "24/7", label: "First notice of loss", note: "Claims reported at any hour, with photos and documents, by design." },

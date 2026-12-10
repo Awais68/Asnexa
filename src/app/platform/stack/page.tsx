@@ -105,7 +105,7 @@ export default function StackPage() {
                 as="h1"
                 id="stack-h"
                 eyebrow="Platform · Technology stack"
-                title="What we build with, and why each piece is there."
+                title="What We Build With, and Why Each Piece Is There."
                 intro="Every tool below is in the stack because a project needed it to hold up in production. We choose per engagement, against your team and your systems, and we say so when something simpler would do."
               />
               <dl className="mt-10 grid gap-4 sm:grid-cols-3">

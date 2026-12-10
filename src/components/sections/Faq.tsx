@@ -10,7 +10,7 @@ export function Faq() {
           <div>
             <p className="font-mono text-xs font-medium uppercase tracking-[0.24em] text-accent-soft">FAQ</p>
             <h2 id="faq-title" className="mt-3 font-display text-[2.1rem] font-medium tracking-[-0.02em] text-text sm:text-5xl">
-              Quick answers
+              Quick Answers
             </h2>
           </div>
           <a href="#start" className="font-semibold text-accent-soft hover:text-accent">

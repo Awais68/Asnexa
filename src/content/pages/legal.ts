@@ -18,12 +18,12 @@ export type LegalMedia = { src: string; alt: string } | { photo: string; alt: st
 
 export const legalHero = {
   eyebrow: "AI for the legal industry",
-  title: "Custom legal software that reads the paper, so your lawyers can think",
+  title: "Custom Legal Software That Reads the Paper, So Your Lawyers Can Think",
   accentWords: 4, // "your lawyers can think"
   lead:
     "Legal work is document work, and most of it repeats. We build contract, matter and client systems that read the paper, track the deadline and hold the privilege line, so your lawyers spend their hours on the judgement calls only they can make.",
   note: "Built around your DMS, your matters and your professional duties, not a template.",
-  media: { photo: "lg-hero", alt: "" } as LegalMedia,
+  media: { src: `${LOCAL}/hero-justice.jpg`, alt: "" } as LegalMedia,
   inset: { photo: "lg-hero-inset", alt: "" } as LegalMedia,
   chips: [
     "MSA v7 · 3 clauses off playbook",
@@ -34,8 +34,8 @@ export const legalHero = {
 
 export const legalIntro = {
   eyebrow: "What you get",
-  title: "Building the future of legal workflows, one matter at a time",
-  highlight: "legal workflows",
+  title: "Building the Future of Legal Workflows, One Matter at a Time",
+  highlight: "Legal Workflows",
   paragraphs: [
     "We turn document-heavy legal operations into governed, searchable systems. Law firms, in-house legal teams, alternative legal service providers and compliance functions use what we build to review faster without putting client confidentiality at risk.",
     "We start from the way your practice already runs. We connect to the document management, billing and practice systems you trust, then add automation and AI only where they remove real effort. Every system leaves an evidence trail: who saw what, which clause a model flagged and why, so a partner, a regulator or opposing counsel can follow it.",
@@ -46,12 +46,12 @@ export const legalIntro = {
 /** The principle, as a matter's life: process, not market statistics. */
 export const legalPrinciple = {
   eyebrow: "The principle we build on",
-  title: "Automate the reading. Never the judgement.",
+  title: "Automate the Reading. Never the Judgement.",
   lead:
     "Every legal system we ship follows one rule: software does the first pass, a qualified person makes the call, and the record shows both.",
   stages: [
     { k: "01", title: "Intake", body: "New matters, contracts and productions arrive by email, portal or DMS and are logged with their source." },
-    { k: "02", title: "First pass", body: "Models classify documents, extract clauses, dates and parties, and compare terms to your playbook." },
+    { k: "02", title: "First Pass", body: "Models classify documents, extract clauses, dates and parties, and compare terms to your playbook." },
     { k: "03", title: "Privilege", body: "Potentially privileged or confidential material is held back and routed to a lawyer before anything leaves." },
     { k: "04", title: "Review", body: "A lawyer sees the flagged items with the evidence beside them and accepts, edits or rejects each one." },
     { k: "05", title: "Record", body: "Inputs, model version, reviewer and decision are logged, so the matter file can be audited later." },
@@ -65,10 +65,10 @@ export const legalPrinciple = {
 
 export const legalChallenges = {
   eyebrow: "Overcoming the barriers",
-  title: "Challenges slowing down digital transformation in legal",
+  title: "Challenges Slowing Down Digital Transformation in Legal",
   items: [
     {
-      title: "Fragmented data and documents",
+      title: "Fragmented Data and Documents",
       body: "Case files live across a document management system, shared drives, email and a partner's inbox. We bring them behind one governed index with full-text and semantic search, version history and per-matter permissions, so the document you need is one query away.",
       signal: "4 sources · 1 index",
     },
@@ -107,57 +107,57 @@ export const legalChallenges = {
 
 export const legalSolutions = {
   eyebrow: "What we build",
-  title: "Transforming legal operations with AI-powered software",
+  title: "Transforming Legal Operations With AI-Powered Software",
   lead:
     "Each system is built for your practice and your data. Start with the workflow that costs your team the most hours, prove it, then extend.",
   items: [
     {
-      title: "Document management and automation",
+      title: "Document Management and Automation",
       body: "Search, version control and template-driven drafting that pulls matter data into documents without retyping.",
       media: { photo: "lg-sol-docs", alt: "A stack of thick document binders" } as LegalMedia,
     },
     {
-      title: "Legal practice management",
+      title: "Legal Practice Management",
       body: "Matters, tasks, calendars and deadlines in one place, with court and limitation dates calculated and tracked.",
       media: { photo: "lg-sol-practice", alt: "An open monthly planner on a wooden desk" } as LegalMedia,
     },
     {
-      title: "Case management software",
+      title: "Case Management Software",
       body: "Litigation timelines, chronologies, exhibits and court filings organised around each case and its people.",
       media: { photo: "lg-sol-case", alt: "An open filing cabinet drawer packed with case files" } as LegalMedia,
     },
     {
-      title: "Client CRM and intake",
+      title: "Client CRM and Intake",
       body: "Inquiry capture, conflict checks and engagement letters that move a prospect to a matter in one flow.",
       media: { photo: "lg-sol-crm", alt: "Two people shaking hands over a laptop" } as LegalMedia,
     },
     {
-      title: "Billing and time capture",
+      title: "Billing and Time Capture",
       body: "Time suggested from calendars, emails and documents, checked against billing guidelines before the invoice goes out.",
       media: { photo: "lg-sol-billing", alt: "A calculator and a pen resting on printed figures" } as LegalMedia,
     },
     {
-      title: "Legal hold and eDiscovery",
+      title: "Legal Hold and eDiscovery",
       body: "Hold notices, custodian tracking, collection and AI-assisted review with defensible logs at every step.",
       media: { photo: "lg-sol-ediscovery", alt: "A corridor lined with blue storage racks" } as LegalMedia,
     },
     {
-      title: "Contract lifecycle management",
+      title: "Contract Lifecycle Management",
       body: "Request, draft, negotiate, sign and renew, with clause extraction and obligation tracking after signature.",
       media: { photo: "lg-sol-clm", alt: "A person signing paperwork at a table" } as LegalMedia,
     },
     {
-      title: "Legal accounting software",
+      title: "Legal Accounting Software",
       body: "Trust and client account ledgers, disbursements and reconciliations kept in line with your accounting rules.",
       media: { photo: "lg-sol-accounting", alt: "A laptop showing an accounts dashboard" } as LegalMedia,
     },
     {
-      title: "Legal compliance software",
+      title: "Legal Compliance Software",
       body: "Regulatory obligations, policy attestations and retention schedules monitored, with exceptions routed to an owner.",
       media: { photo: "lg-sol-compliance", alt: "A hand holding a pen while reviewing a checklist" } as LegalMedia,
     },
     {
-      title: "Legal analytics",
+      title: "Legal Analytics",
       body: "Matter profitability, workload, cycle times and outcome trends on dashboards built from your own data.",
       media: { photo: "lg-sol-analytics", alt: "A laptop showing an analytics dashboard with bar charts" } as LegalMedia,
     },
@@ -166,28 +166,28 @@ export const legalSolutions = {
 
 export const legalServices = {
   eyebrow: "How we deliver",
-  title: "Legal software development services tailored for modern law firms",
+  title: "Legal Software Development Services Tailored for Modern Law Firms",
   items: [
     {
-      title: "Legal software consulting",
+      title: "Legal Software Consulting",
       body: "We map your current workflows, find where automation genuinely saves hours, and recommend AI that fits the systems you already run. We will also tell you which processes are not worth automating.",
       points: ["Workflow and data audit", "Build, buy or integrate advice", "A first phase you can measure"],
       media: { photo: "lg-svc-consulting", alt: "A boardroom with a long table and white chairs" } as LegalMedia,
     },
     {
-      title: "Legal app development",
+      title: "Legal App Development",
       body: "Secure web and mobile apps for client communication, matter tracking and document sharing, with access controls that stay accountable to the matter.",
       points: ["Client portals and intake apps", "Role and matter-level permissions", "Built for iOS, Android and the web"],
       media: { photo: "lg-svc-app", alt: "A tablet showing a secure app with a lock icon" } as LegalMedia,
     },
     {
-      title: "AI and legal software integration",
+      title: "AI and Legal Software Integration",
       body: "We connect AI to your DMS, billing and practice systems, such as iManage, NetDocuments, Clio and Elite, so documents, time and matter data flow through one governed pipeline.",
       points: ["Private model endpoints", "Logged, retried integrations", "Retrieval over your own precedents"],
       media: { src: `${LOCAL}/ai-brain-laptop.webp`, alt: "A laptop with an AI model and connected app panels floating above it" } as LegalMedia,
     },
     {
-      title: "Legal software modernisation",
+      title: "Legal Software Modernisation",
       body: "We move ageing on-premise systems to secure, scalable platforms in stages. Old and new run side by side until the new one has proved itself on real matters.",
       points: ["No big-bang cutover", "Data migrated and reconciled", "Security and audit kept intact"],
       media: { photo: "lg-svc-modern", alt: "A modern office workstation with a monitor" } as LegalMedia,
@@ -197,33 +197,33 @@ export const legalServices = {
 
 export const legalBand = {
   eyebrow: "Firms, departments, courts and providers",
-  title: "Every legal stakeholder we partner with",
+  title: "Every Legal Stakeholder We Partner With",
   body: "Lawyers and partners, in-house legal teams, legal operations, compliance officers and the IT teams who keep it all secure. Different seats, the same need: less reading, clearer records, faster answers.",
   media: { photo: "lg-band", alt: "" } as LegalMedia,
 };
 
 export const legalBenefits = {
   eyebrow: "What you can optimise",
-  title: "Transform legal operations with intelligent, automated solutions",
+  title: "Transform Legal Operations With Intelligent, Automated Solutions",
   items: [
-    { title: "Accelerated legal workflows", body: "Manual review and document handling shrink, so the firm takes on more matters without adding headcount." },
-    { title: "Improved compliance confidence", body: "Rules run every time and exceptions reach an owner, cutting the risk of an oversight or missed deadline." },
-    { title: "Smarter decision intelligence", body: "Partners see profitability, workload and risk on live data instead of last quarter's spreadsheet." },
-    { title: "Faster contract turnaround", body: "Review starts at the clauses that are off playbook, not at page one." },
-    { title: "Cleaner, fuller billing", body: "Time captured from real work and checked against guidelines before the client sees it." },
-    { title: "A record you can defend", body: "Every flag, suggestion and approval is logged with the evidence behind it." },
+    { title: "Accelerated Legal Workflows", body: "Manual review and document handling shrink, so the firm takes on more matters without adding headcount." },
+    { title: "Improved Compliance Confidence", body: "Rules run every time and exceptions reach an owner, cutting the risk of an oversight or missed deadline." },
+    { title: "Smarter Decision Intelligence", body: "Partners see profitability, workload and risk on live data instead of last quarter's spreadsheet." },
+    { title: "Faster Contract Turnaround", body: "Review starts at the clauses that are off playbook, not at page one." },
+    { title: "Cleaner, Fuller Billing", body: "Time captured from real work and checked against guidelines before the client sees it." },
+    { title: "A Record You Can Defend", body: "Every flag, suggestion and approval is logged with the evidence behind it." },
   ],
 };
 
 export const legalCta = {
   mid: {
     eyebrow: "Ready to rebuild?",
-    title: "Bring us the legal workflow you want fixed",
+    title: "Bring Us the Legal Workflow You Want Fixed",
     body: "We help law firms and legal departments modernise their operations through custom AI software designed for accuracy, compliance and scale. Tell us the workflow that costs your team the most time.",
     media: { photo: "lg-mid", alt: "" } as LegalMedia,
   },
   final: {
-    title: "Get your free AI legal software consultation",
+    title: "Get Your Free AI Legal Software Consultation",
     body: "Talk to the engineers who will build it about cutting document turnaround, strengthening compliance and giving your fee earners their week back. No sales script, just a clear plan and a first phase you can measure.",
     media: { photo: "lg-final", alt: "" } as LegalMedia,
   },
@@ -231,7 +231,7 @@ export const legalCta = {
 
 export const legalSectors = {
   eyebrow: "Legal sectors we serve",
-  title: "AI-powered legal solutions for every legal sector",
+  title: "AI-Powered Legal Solutions for Every Legal Sector",
   items: [
     {
       title: "Law firms and chambers",
@@ -263,21 +263,21 @@ export const legalSectors = {
 
 export const legalSizes = {
   eyebrow: "Who we build with",
-  title: "Explore the range of legal businesses we support",
+  title: "Explore the Range of Legal Businesses We Support",
   items: [
     {
       k: "01",
-      title: "Start-ups",
+      title: "Start-Ups",
       body: "We help legal tech founders get to a defensible product: multi-tenant architecture, an evaluation harness for the model, and the security posture enterprise legal buyers will interrogate before they pilot anything.",
     },
     {
       k: "02",
-      title: "Scale-ups",
+      title: "Scale-Ups",
       body: "Growth exposes every manual corner. We automate intake, conflicts and document workflows, and harden the platform so the next hundred clients do not need the next ten hires.",
     },
     {
       k: "03",
-      title: "Small and medium-sized businesses",
+      title: "Small and Medium-Sized Businesses",
       body: "Boutique firms and small legal departments carry the same obligations as the largest practices with a fraction of the headcount. We automate the busywork without an enterprise budget or a year-long rollout.",
     },
     {
@@ -290,7 +290,7 @@ export const legalSizes = {
 
 export const legalStack = {
   eyebrow: "Technology",
-  title: "Expertise in advanced development technologies",
+  title: "Expertise in Advanced Development Technologies",
   tabs: [
     { label: "Artificial intelligence", items: ["Claude", "GPT", "Gemini", "Llama", "Mistral", "LangGraph", "LlamaIndex", "spaCy", "Hugging Face Transformers", "RAG pipelines"] },
     { label: "Legal data and integrations", items: ["iManage", "NetDocuments", "Clio", "Elite 3E", "Relativity", "DocuSign", "Microsoft 365", "LEDES"] },

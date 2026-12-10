@@ -29,7 +29,6 @@ import {
 } from "@/components/education/EduInteractive";
 import {
   EduBenefits,
-  EduCredits,
   EduFinalCta,
   EduIntro,
   EduMidCta,
@@ -108,22 +107,8 @@ export default function EducationPage() {
             <EduMidCta />
             <EduOrgs />
             <EduStack />
-            <Faq id="edu-faq" eyebrow="Education questions" title="Frequently asked questions" items={eduFaq} />
+            <Faq id="edu-faq" eyebrow="Education questions" title="Frequently Asked Questions" items={eduFaq} />
             <EduFinalCta />
-            <EduCredits
-              media={[
-                eduHero.media,
-                eduHero.inset,
-                eduIntro.media,
-                ...eduChallenges.items.map((i) => i.media),
-                ...eduServices.items.map((i) => i.media),
-                ...eduProducts.items.map((i) => i.media),
-                ...eduStakeholders.items.map((i) => i.media),
-                eduCta.mid.media,
-                eduCta.final.media,
-                eduCta.final.inset,
-              ]}
-            />
           </main>
         </MotionProvider>
         <SiteFooter />

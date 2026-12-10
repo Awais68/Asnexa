@@ -31,7 +31,7 @@ import {
 } from "@/content/pages/work";
 
 /** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
-const pageTitle = "Case snapshots";
+const pageTitle = "Case Snapshots";
 const title = `${pageTitle} | ${company.name}`;
 const description =
   "Six applied AI workflows worked through end to end: the constraint, our approach, what we'd measure, and what the system may not decide. Illustrative.";
@@ -66,10 +66,10 @@ function Snapshot({ item, flip }: { item: CaseSnapshot; flip: boolean }) {
           {item.title}
         </h3>
 
-        <h4 className="mt-7 font-mono text-eyebrow uppercase text-accent-soft">The constraint</h4>
+        <h4 className="mt-7 font-mono text-eyebrow uppercase text-accent-soft">The Constraint</h4>
         <p className="mt-2 leading-relaxed text-muted">{item.challenge}</p>
 
-        <h4 className="mt-6 font-mono text-eyebrow uppercase text-accent-soft">How we would approach it</h4>
+        <h4 className="mt-6 font-mono text-eyebrow uppercase text-accent-soft">How We Would Approach It</h4>
         <p className="mt-2 leading-relaxed text-muted">{item.approach}</p>
 
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Components involved">
@@ -139,7 +139,7 @@ export default function WorkPage() {
                 <SectionHeader
                   id="basis-h"
                   eyebrow="Read this first"
-                  title="None of these are client results"
+                  title="None of These Are Client Results"
                   intro="Placed above the snapshots rather than in a footnote under them, because a disclosure that arrives after the evidence is not a disclosure."
                   align="center"
                 />
@@ -161,7 +161,7 @@ export default function WorkPage() {
 
             {/* 3 — jump index, so six long articles stay navigable */}
             <Section labelledBy="index-h" tight>
-              <SectionHeader id="index-h" eyebrow="By sector" title="Jump to a workflow" />
+              <SectionHeader id="index-h" eyebrow="By sector" title="Jump to a Workflow" />
               <ul data-stagger className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {snapshots.map((s) => (
                   <li key={s.index} data-stagger-item>
@@ -185,7 +185,7 @@ export default function WorkPage() {
               <SectionHeader
                 id="snaps-h"
                 eyebrow="Six workflows"
-                title="What a scoped engagement looks like"
+                title="What a Scoped Engagement Looks Like"
                 intro="Each one names the constraint, the approach, three measures and the decision the system is not allowed to make on its own."
               />
               <div data-stagger className="mt-12 space-y-8">
@@ -200,7 +200,7 @@ export default function WorkPage() {
               <SectionHeader
                 id="measures-h"
                 eyebrow="Measurement"
-                title="How a number earns its place"
+                title="How a Number Earns Its Place"
                 intro="The five steps between 'it feels better' and a figure anyone should act on. This is the part of an engagement clients are most surprised to be charged for, and the part that saves the most money."
               />
               <div className="mt-12">
@@ -213,7 +213,7 @@ export default function WorkPage() {
               <SectionHeader
                 id="judge-h"
                 eyebrow="If you hire us"
-                title="Four numbers worth holding us to"
+                title="Four Numbers Worth Holding Us To"
                 intro="Deliberately not the ones that look best on a slide. Each of these is hard to game without actually doing the work."
                 align="center"
               />
@@ -228,7 +228,7 @@ export default function WorkPage() {
                 <SectionHeader
                   id="real-h"
                   eyebrow="When these become real"
-                  title="What a published case study will contain"
+                  title="What a Published Case Study Will Contain"
                   intro="Written down now, while there is nothing to lose by committing to it."
                 />
                 <ol data-stagger className="space-y-4">
@@ -253,25 +253,25 @@ export default function WorkPage() {
               <SectionHeader
                 id="thread-h"
                 eyebrow="The common thread"
-                title="Four things every one of these shares"
+                title="Four Things Every One of These Shares"
                 intro="Six different sectors, and the same four structural decisions. That is the argument for scoping by workflow rather than by industry."
               />
               <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   {
-                    t: "A narrow, high-volume job",
+                    t: "A Narrow, High-Volume Job",
                     b: "Each one automates a job that runs hundreds of times a month with a known shape. Breadth comes later, if at all.",
                   },
                   {
-                    t: "An explicit refusal",
+                    t: "An Explicit Refusal",
                     b: "Every system has a decision it is forbidden to make alone — the clinical judgement, the refund, the redline, the coverage call.",
                   },
                   {
-                    t: "Sources attached to answers",
+                    t: "Sources Attached to Answers",
                     b: "Where the system asserts a fact, it carries the passage or the record it came from. Unsourced assertions are suppressed, not shown.",
                   },
                   {
-                    t: "A measure that can fail",
+                    t: "A Measure That Can Fail",
                     b: "Each names a number that could come back bad. A target that cannot embarrass anyone is not a measure.",
                   },
                 ].map((x) => (
@@ -288,7 +288,7 @@ export default function WorkPage() {
               items={workFaqs}
               id="work-faq"
               eyebrow="About these snapshots"
-              title="The questions this page should raise"
+              title="The Questions This Page Should Raise"
               tone="base"
             />
 

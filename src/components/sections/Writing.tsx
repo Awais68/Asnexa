@@ -37,7 +37,7 @@ export function Writing() {
         <SectionHeader
           id="writing-h"
           eyebrow="Writing"
-          title="Notes from production"
+          title="Notes From Production"
           intro="What we learn building agents and automations, written up on Medium. The row pauses when you hover it."
         />
       </div>

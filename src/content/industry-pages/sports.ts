@@ -7,9 +7,13 @@ export const sports: IndustryPageContent = {
   heroLead:
     "Event-day assistants that answer fan questions on gates, parking and bag policy straight from your published guides, so stewards can get on with the crowd.",
   heroAlt: "A stadium crowd at night",
+  localPhotos: {
+    hero: "/industries/sports/hero-crowd-network.jpg",
+    who: [null, "/industries/sports/who-analytics.jpg", null],
+  },
   intro: {
-    title: "Sports software that answers every fan and",
-    highlight: "keeps match day moving",
+    title: "Sports Software That Answers Every Fan and",
+    highlight: "Keeps Match Day Moving",
     paragraphs: [
       "On match day the same questions arrive thousands of times: which gate, where to park, what bag is allowed, how to get a refund. We build assistants that answer them instantly from your published venue guides and ticketing data, on your app, website and messaging channels.",
       "Answers come only from sources your team approves, and every reply links to its source. Anything about safety, accessibility needs or a ticket dispute goes straight to a person on your operations team.",
@@ -17,8 +21,8 @@ export const sports: IndustryPageContent = {
     alt: "Fans in the seats of a sports stadium",
   },
   impact: {
-    title: "What a fan assistant is",
-    highlight: "built to deliver",
+    title: "What a Fan Assistant Is",
+    highlight: "Built to Deliver",
     intro: "Targets we design and load-test against before match day, then measure live.",
     stats: [
       { value: "< 3s", label: "Answer time at peak", note: "Design target during gate opening, load-tested before launch." },
@@ -28,7 +32,7 @@ export const sports: IndustryPageContent = {
   },
   solutions: [
     {
-      title: "Event-day fan support",
+      title: "Event-Day Fan Support",
       body: "Gates, seats, parking, bag policy, food and transport, answered in seconds from your venue guides, on every channel fans already use.",
       points: [
         { title: "Gate and seat lookup", body: "From the ticket or section number" },
@@ -39,7 +43,7 @@ export const sports: IndustryPageContent = {
       alt: "A crowd queuing at a stadium entrance gate",
     },
     {
-      title: "Ticketing and membership help",
+      title: "Ticketing and Membership Help",
       body: "Transfers, refunds, membership renewals and seat upgrades handled from your ticketing system, with disputes passed to the box office.",
       points: [
         { title: "Ticket transfers", body: "Guided step by step" },
@@ -50,7 +54,7 @@ export const sports: IndustryPageContent = {
       alt: "A fan using a smartphone in a stadium",
     },
     {
-      title: "Venue operations",
+      title: "Venue Operations",
       body: "Steward reports, incident logs and facilities requests collected by voice or chat and routed to the right control-room team.",
       points: [
         { title: "Incident capture", body: "Reported by voice in seconds" },
@@ -61,7 +65,7 @@ export const sports: IndustryPageContent = {
       alt: "Cars parked at a sports venue",
     },
     {
-      title: "Fan engagement and commerce",
+      title: "Fan Engagement and Commerce",
       body: "Personalised offers for merchandise, food and future fixtures, based on what each fan actually buys and attends.",
       points: [
         { title: "Personalised offers", body: "Based on attendance and purchases" },
@@ -73,7 +77,7 @@ export const sports: IndustryPageContent = {
     },
   ],
   builds: [
-    { label: "Ops dashboard", title: "Match day at a glance", body: "Question volumes, top topics, escalations and incidents on one live screen for the operations room.", bullets: ["Live question volume", "Escalations by type", "Post-event summary"], screen: "dashboard" },
+    { label: "Ops dashboard", title: "Match Day at a Glance", body: "Question volumes, top topics, escalations and incidents on one live screen for the operations room.", bullets: ["Live question volume", "Escalations by type", "Post-event summary"], screen: "dashboard" },
     { label: "Integrations", title: "Connected to ticketing and venue systems", body: "Ticketing, membership and CRM systems connected through their APIs, with every call logged and retried on failure.", bullets: ["Ticketing lookups", "Webhook delivery log", "Failure alerts"], screen: "api" },
     { label: "Venue guide", title: "One editable source of truth", body: "Gate maps, policies and FAQs kept in an editor your operations team controls. The assistant answers from the new version at once.", bullets: ["Edit without a developer", "Approval before publishing", "Version history"], screen: "cms" },
     { label: "Merch store", title: "Merchandise that sells on match day", body: "A storefront with stock, sizing and delivery questions answered by the assistant, and click-and-collect at the venue.", bullets: ["Size guidance", "Click-and-collect", "Stock alerts"], screen: "storefront" },
@@ -87,9 +91,9 @@ export const sports: IndustryPageContent = {
     { title: "Staff freed for the crowd", body: "Stewards focus on safety, not repeated questions." },
   ],
   who: [
-    { title: "Venue operations teams", body: "Fewer repeated questions and a live picture of what fans need.", alt: "Stadium operations staff at work" },
-    { title: "Clubs and franchises", body: "Better fan experience and membership retention.", alt: "Football club staff in an office" },
-    { title: "Commercial leaders", body: "Attendance, engagement and spend data in one place.", alt: "Sports executives in a meeting" },
+    { title: "Venue Operations Teams", body: "Fewer repeated questions and a live picture of what fans need.", alt: "Stadium operations staff at work" },
+    { title: "Clubs and Franchises", body: "Better fan experience and membership retention.", alt: "Football club staff in an office" },
+    { title: "Commercial Leaders", body: "Attendance, engagement and spend data in one place.", alt: "Sports executives in a meeting" },
   ],
   faqs: [
     { q: "Can it handle match-day traffic?", a: "We load-test against your expected peak before launch and size the infrastructure for it. Answers come from a pre-indexed guide, so they stay fast under load." },
@@ -99,5 +103,5 @@ export const sports: IndustryPageContent = {
     { q: "How long does a first release take?", a: "An event-day assistant on one channel typically takes four to six weeks, timed to launch before a fixture with lower attendance." },
   ],
   projects: ["movie-ticket-booking", "ksor-knowledge-system-of-record", "customer-support-agent", "e-commerce-storefront"],
-  cta: { title: "Answer every fan before they reach the gate", body: "Send us your venue guide and your busiest questions. We'll come back with a spec and a launch plan for your next fixture." },
+  cta: { title: "Answer Every Fan Before They Reach the Gate", body: "Send us your venue guide and your busiest questions. We'll come back with a spec and a launch plan for your next fixture." },
 };

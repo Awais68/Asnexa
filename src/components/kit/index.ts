@@ -19,6 +19,7 @@ export { KitImage } from "./KitImage";
 export { LogoStrip } from "./LogoStrip";
 export { Marquee } from "./Marquee";
 export { MotionProvider } from "./MotionProvider";
+export { ScrollToTop } from "./ScrollToTop";
 export { Section } from "./Section";
 export { SectionHeader } from "./SectionHeader";
 export { SiteFooter } from "./SiteFooter";

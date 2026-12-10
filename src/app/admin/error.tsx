@@ -22,7 +22,7 @@ export default function AdminError({
           Admin error
         </p>
         <h1 className="mt-3 text-2xl font-bold text-white">
-          This section failed to load
+          This Section Failed to Load
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-zinc-400">
           An unexpected error occurred while rendering this admin section. Try

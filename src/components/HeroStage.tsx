@@ -151,8 +151,8 @@ export function HeroStage({
         ))}
         {/* Phones: the copy covers the whole frame, so the scrim is even.
             Wider screens: dark behind the copy, clear over the subject. */}
-        <div className="absolute inset-0 bg-[#120a22]/72 md:bg-transparent md:bg-gradient-to-r md:from-[#120a22]/92 md:via-[#120a22]/65 md:to-[#120a22]/15" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#120a22]/70 to-transparent" />
+        <div className="absolute inset-0 bg-[#120a22]/72 md:bg-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#120a22]/85 via-[#120a22]/40 to-transparent" />
       </div>
 
       {/*
@@ -162,54 +162,24 @@ export function HeroStage({
       */}
       <h1
         id="hero-title"
-        className="mt-6 max-w-4xl font-display text-[2.9rem] font-medium leading-[1.02] tracking-[-0.025em] text-balance sm:text-7xl xl:text-[5.6rem]"
+        className="mt-6 mx-auto font-display text-[2.9rem] font-medium leading-[1.02] tracking-[-0.025em] text-balance text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] sm:text-7xl xl:text-[5.6rem] lg:whitespace-nowrap"
       >
-        <span key={`l1-${active}`} className="hero-copy block">
+        <span key={`l1-${active}`} className="hero-copy inline">
           {slide.lineOne}
         </span>
-        {/* Both lines are block-level, so this space never shows; it keeps
-            the heading's text "own the" rather than "ownthe" for crawlers. */}
         {" "}
-        <span key={`l2-${active}`} className="hero-copy hero-copy--late block italic text-lilac-2">
+        <span key={`l2-${active}`} className="hero-copy hero-copy--late inline italic text-lilac-2">
           {slide.lineTwo}
         </span>
       </h1>
       <p
         key={`sub-${active}`}
-        className="hero-copy hero-copy--late mt-6 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl"
+        className="hero-copy hero-copy--late mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-white/85 drop-shadow-[0_1px_12px_rgba(0,0,0,0.5)] sm:text-xl"
       >
         {slide.subhead}
       </p>
 
       {children}
-
-      <div className="mt-10 flex flex-wrap items-end justify-between gap-4 sm:mt-14">
-        <div className="flex items-center gap-2" role="group" aria-label="Hero slide">
-          {slides.map((s, i) => (
-            <button
-              key={s.image}
-              type="button"
-              aria-label={`Show slide ${i + 1}: ${s.caption}`}
-              aria-pressed={i === active}
-              onClick={() => {
-                show(i);
-              }}
-              className="group inline-flex h-8 items-center"
-            >
-              <span className="relative block h-[3px] w-10 overflow-hidden rounded-full bg-white/25">
-                <span
-                  key={i === active ? `bar-${active}-${running ? "run" : "hold"}` : "idle"}
-                  className={`absolute inset-y-0 left-0 rounded-full bg-white ${i === active ? (running ? "hero-bar" : "w-full") : "w-0 group-hover:w-1/3"} transition-[width]`}
-                  style={i === active && running ? { animationDuration: `${SLIDE_MS}ms` } : undefined}
-                />
-              </span>
-            </button>
-          ))}
-          <span className="ml-3 hidden font-mono text-[0.7rem] uppercase tracking-[0.18em] text-white/70 sm:inline">
-            {slide.caption}
-          </span>
-        </div>
-      </div>
     </>
   );
 }

@@ -11,8 +11,9 @@
  *
  * Images: each slot is used exactly once on the page. `photoKey` slots resolve
  * through src/content/photos.json (Unsplash, via scripts/unsplash-sync.mjs);
- * `src` slots are local files in public/services/rag-chatbots, converted from
- * the two public/agentic-ai/new renders no other page uses.
+ * `src` slots are local files in public/services/rag-chatbots: two renders from
+ * public/agentic-ai/new, and the rest picked from public/set and checked by
+ * perceptual hash against every other image under public/ (none reused).
  */
 import type { FaqEntry, Phase, Stat } from "@/content/ds/kit-types";
 
@@ -25,8 +26,8 @@ const LOCAL = "/services/rag-chatbots";
 
 export const ragHero = {
   eyebrow: "Applied AI · Retrieval-augmented chatbots",
-  titleLines: ["Chatbots that answer", "from your documents"],
-  accentLine: "and show where it came from.",
+  titleLines: ["Chatbots That Answer", "From Your Documents"],
+  accentLine: "and Show Where It Came From.",
   lead:
     "We build RAG chatbots that read your policies, manuals, help centre and contracts, answer in plain language, link the exact passage they used, and say so when the answer isn't there. For customers and for your own team, on your website, in Slack or Teams, or inside your product.",
   primary: { label: "Scope a RAG chatbot", href: "/contact" },
@@ -89,7 +90,7 @@ export const ragServices: RagService[] = [
     body:
       "A complete assistant built around your approved content. It covers retrieval, the answer prompt, citations, refusal rules, escalation to a person and the chat interface. We start with one audience and one body of documents, such as support articles for customers or HR policy for staff, and get that to a measured quality bar before adding a second.",
     tags: ["Customer-facing", "Internal knowledge", "Citations", "Human handoff"],
-    media: { photoKey: "rag-design", alt: "A designer sketching chat interface wireframes in a notebook" },
+    media: { src: `${LOCAL}/design-chat-sketch.webp`, alt: "A person taking notes beside a phone showing a chat assistant screen" },
     side: "left",
     stat: { value: "24/7", label: "Answers outside office hours" },
   },
@@ -98,7 +99,7 @@ export const ragServices: RagService[] = [
     body:
       "Most bad RAG answers come from bad source data, not from the model. We audit what you have: duplicates, outdated versions, scanned PDFs and tables that lose their meaning when flattened. Then we build the pipeline that cleans, chunks and tags each source with owner, version and audience, and re-syncs it whenever the source changes.",
     tags: ["PDF and OCR", "SharePoint, Drive, Confluence", "Versioning", "Scheduled re-sync"],
-    media: { photoKey: "rag-corpus", alt: "Rows of labelled document folders in an office filing cabinet" },
+    media: { src: `${LOCAL}/corpus-document-review.webp`, alt: "A man reviewing a long document on a large office monitor" },
     side: "right",
   },
   {
@@ -106,7 +107,7 @@ export const ragServices: RagService[] = [
     body:
       "Your documents can stay in one language while your users ask in theirs. Cross-lingual retrieval finds the right English passage for an Arabic, Urdu or Spanish question, and the answer comes back in the user's language with the original citation intact. Every language you launch is tested against its own question set.",
     tags: ["English", "Arabic", "Urdu", "Spanish", "French", "German"],
-    media: { photoKey: "rag-multilingual", alt: "Street signs pointing the way in several different languages" },
+    media: { src: `${LOCAL}/multilingual-chat.webp`, alt: "A woman reaching towards floating chat bubbles around an AI assistant" },
     side: "left",
   },
   {
@@ -125,7 +126,7 @@ export const ragServices: RagService[] = [
     body:
       "Embedding search alone misses product codes, clause numbers and acronyms. We combine it with keyword search, rerank the results, rewrite vague follow-up questions so they stand on their own, and tune chunk sizes against your real queries. This is the layer where an assistant that is \"mostly right\" becomes one your team actually trusts.",
     tags: ["Hybrid search", "Reranking", "Query rewriting", "Metadata filters"],
-    media: { photoKey: "rag-nlp", alt: "A person typing a question into a laptop late in the evening" },
+    media: { src: `${LOCAL}/nlp-typing-question.webp`, alt: "Hands typing a question into an AI search bar on a laptop" },
     side: "left",
   },
   {
@@ -133,7 +134,7 @@ export const ragServices: RagService[] = [
     body:
       "After launch we track answer accuracy, citation quality, refusals and unanswered questions every week. Unanswered questions show you where your documentation has gaps, so you know exactly what to write next. Model upgrades are run against your evaluation set before they reach users, never after.",
     tags: ["Evaluation suite", "Drift alerts", "Gap reports", "Model upgrades"],
-    media: { photoKey: "rag-maintenance", alt: "A team reviewing analytics dashboards on several monitors" },
+    media: { src: `${LOCAL}/maintenance-team-review.webp`, alt: "A team gathered around a monitor reviewing results together" },
     side: "right",
   },
 ];
@@ -275,19 +276,19 @@ export const ragIndustries: RagIndustry[] = [
     name: "Healthcare",
     body: "Patient-facing answers from approved leaflets and clinic policies, and staff answers from clinical protocols. No diagnosis, and clear escalation rules.",
     examples: ["Appointment and prep questions", "Protocol lookup for staff", "Insurance and billing FAQs"],
-    media: { photoKey: "rag-ind-health", alt: "A doctor reading a tablet in a hospital corridor" },
+    media: { src: `${LOCAL}/industry-healthcare.webp`, alt: "A doctor using a phone with medical assistant icons floating above it" },
   },
   {
     name: "Legal",
     body: "Search across precedents, clause libraries and internal memos, with every answer pinned to a paragraph a lawyer can check in one click.",
     examples: ["Clause and precedent search", "Contract Q&A", "Knowledge for junior associates"],
-    media: { photoKey: "rag-ind-legal", alt: "A lawyer reading through a contract at a desk" },
+    media: { src: `${LOCAL}/industry-legal.webp`, alt: "A magnifying glass resting on a printed policy document" },
   },
   {
     name: "Finance",
     body: "Product terms, fee schedules and compliance manuals answered precisely, with the version date shown so nobody quotes last year's rate.",
     examples: ["Product and fee questions", "Compliance manual lookup", "Analyst research assistant"],
-    media: { photoKey: "rag-ind-finance", alt: "A financial advisor reviewing charts on a laptop" },
+    media: { src: `${LOCAL}/industry-finance.webp`, alt: "Market price charts rising over a glowing circuit board" },
   },
   {
     name: "Retail and e-commerce",
@@ -299,19 +300,19 @@ export const ragIndustries: RagIndustry[] = [
     name: "Education",
     body: "Students and staff get answers from handbooks, course pages and admissions rules, in their own language and at any hour.",
     examples: ["Admissions and fees", "Course and timetable questions", "Staff policy assistant"],
-    media: { photoKey: "rag-ind-edu", alt: "A student studying with a laptop in a university library" },
+    media: { src: `${LOCAL}/industry-education.webp`, alt: "A student asking a chat assistant on a phone while doing homework" },
   },
   {
     name: "SaaS and support",
     body: "Deflect repetitive tickets with answers from your docs and changelog, and give agents a copilot that drafts replies with sources attached.",
     examples: ["Docs-grounded support bot", "Agent reply copilot", "Release-note Q&A"],
-    media: { photoKey: "rag-ind-support", alt: "A customer support team working at laptops in an open office" },
+    media: { src: `${LOCAL}/industry-support.webp`, alt: "A support agent with a headset beside a holographic chat assistant" },
   },
   {
     name: "HR and people teams",
     body: "Leave, benefits, expenses and onboarding answered from the current handbook, with sensitive policies visible only to the roles allowed to see them.",
     examples: ["Benefits and leave", "Onboarding assistant", "Policy lookup by role"],
-    media: { photoKey: "rag-ind-hr", alt: "A new employee being welcomed with a handshake in an office" },
+    media: { src: `${LOCAL}/industry-hr.webp`, alt: "Colleagues working together at a shared table in a bright office" },
   },
 ];
 
@@ -454,8 +455,14 @@ export const ragOutcomes: { title: string; body: string; icon: "chart" | "gauge"
 /* ──────────────────────────── 10 · every stage ──────────────────────────── */
 
 export const ragStageMedia: RagMedia = {
-  photoKey: "rag-stage",
-  alt: "A woman smiling as she reads an answer on her smartphone",
+  src: `${LOCAL}/stage-team-meeting.webp`,
+  alt: "A team around a conference table with laptops, listening to a presenter",
+};
+
+/** The hero's decorative photo, behind the live chat widget. */
+export const ragHeroMedia: RagMedia = {
+  src: `${LOCAL}/hero-chat-assistant.webp`,
+  alt: "A person at a laptop using a chatbot shown as floating glass message panels",
 };
 
 export const ragStages = [
@@ -464,7 +471,7 @@ export const ragStages = [
     body: "A focused assistant on your docs or help centre, live in weeks, on a managed stack that keeps running costs predictable while you find out what users actually ask.",
   },
   {
-    title: "Scale-ups",
+    title: "Scale-Ups",
     body: "Multiple sources and channels, help-desk handoff, analytics and multilingual support, built so a second and third assistant reuse the same pipeline.",
   },
   {
@@ -560,8 +567,8 @@ export const ragFaqs: FaqEntry[] = [
 /* ──────────────────────────────── 13 · CTA ──────────────────────────────── */
 
 export const ragCta = {
-  title: "Bring us your documents",
-  accent: "and the questions people keep asking.",
+  title: "Bring Us Your Documents",
+  accent: "and the Questions People Keep Asking.",
   body:
     "Send us a sample of your sources and a week of real questions. We'll tell you how well a RAG chatbot could answer them, where the gaps in your content are, and what a first eight weeks would look like.",
   primary: { label: "Scope a RAG chatbot", href: "/contact" },

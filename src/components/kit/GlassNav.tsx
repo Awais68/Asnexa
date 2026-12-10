@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -124,7 +125,11 @@ export function GlassNav() {
      white; raised over the theme surface, they take the theme foreground
      (near-black in light, near-white in dark). Hover / open tints light blue. */
   const raised = scrolled || !!open;
-  const labelColor = raised ? "text-text" : "text-white";
+  /* Over the hero the bar has no fill, so the label takes the theme's own
+     off-surface colour (`--nav-label`: deep navy on the light deck, near-white
+     on the dark one) rather than a hue hard-coded for one theme. Once raised
+     the bar has its own solid surface and the labels take `--text`. */
+  const labelColor = raised ? "text-text" : "text-[var(--nav-label)]";
 
   return (
     <header
@@ -167,8 +172,8 @@ export function GlassNav() {
                     }}
                     onFocus={() => cancelHoverClose()}
                     onClick={() => setOpen(on ? null : m.id)}
-                    className={`nav-trigger inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-[0.98rem] font-semibold tracking-[-0.01em] transition-[background-color,color] duration-300 ${
-                      on ? "bg-raise-2 text-[#86b7ff]" : `${labelColor} hover:bg-raise hover:text-[#86b7ff]`
+                    className={`nav-trigger inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-[0.98rem] font-semibold tracking-[-0.01em] transition-[background-color,color,transform] duration-300 ${
+                      on ? "bg-raise-2 text-[var(--nav-label-hover)]" : `${labelColor} hover:scale-110 hover:bg-raise hover:text-[var(--nav-label-hover)]`
                     }`}
                   >
                     {m.label}
@@ -184,7 +189,7 @@ export function GlassNav() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className={`nav-trigger inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-[0.98rem] font-semibold tracking-[-0.01em] transition-[background-color,color] duration-300 ${labelColor} hover:bg-raise hover:text-[#86b7ff]`}
+                  className={`nav-trigger inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-[0.98rem] font-semibold tracking-[-0.01em] transition-[background-color,color,transform] duration-300 ${labelColor} hover:scale-110 hover:bg-raise hover:text-[var(--nav-label-hover)]`}
                 >
                   {l.label}
                 </Link>
@@ -254,6 +259,17 @@ export function GlassNav() {
                   onClick={() => close(false)}
                   className="lglass-thin glass-distort group relative isolate flex w-full max-w-xs flex-col justify-end rounded-2xl bg-raise p-6 lg:w-72"
                 >
+                  {active.featured.image && (
+                    <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-xl bg-panel">
+                      <Image
+                        src={active.featured.image.src}
+                        alt={active.featured.image.alt}
+                        fill
+                        sizes="288px"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
                   <p className="font-mono text-eyebrow uppercase text-accent">{active.featured.eyebrow}</p>
                   <p className="mt-2 font-display text-2xl font-medium leading-tight text-text">
                     {active.featured.title}

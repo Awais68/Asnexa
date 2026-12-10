@@ -1,0 +1,219 @@
+/* /projects — page-local styles, imported once by the page. */
+
+/* ---------- "All" hero: SVG shape-outside + matching SVG clipPath ----------
+   The float's shape comes from an external SVG file (an alpha shape: a stepped
+   silhouette). The photograph inside is clipped by an inline <clipPath> drawn
+   with the same path in objectBoundingBox units, so the headline and lead step
+   down exactly the edge the eye sees. Wide screens only: below 1024px the
+   photo becomes a plain rounded panel under the copy. */
+.pf2-stepped {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-top: 2rem;
+  overflow: hidden;
+  border-radius: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .pf2-stepped {
+    float: right;
+    width: 52%;
+    height: 28rem;
+    aspect-ratio: auto;
+    margin: 0 0 0 1.5rem;
+    border-radius: 0;
+    shape-outside: url("/images/redesign/projects/stepped-shape.svg");
+    shape-image-threshold: 0.5;
+    shape-margin: 1.25rem;
+    clip-path: url(#pf2-stepped-clip);
+  }
+}
+
+/* ---------- "Case studies" hero: polygon shape-outside + clip-path, solid fill ----------
+   A violet panel, no photograph: the same slanted polygon is both its
+   shape-outside and its clip-path, so the lead wraps the slant. */
+.pf2-slant {
+  display: none;
+}
+@media (min-width: 768px) {
+  .pf2-slant {
+    display: flex;
+    float: right;
+    width: 15rem;
+    height: 19rem;
+    margin-left: 1.25rem;
+    clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+    shape-outside: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+    shape-margin: 1.25rem;
+    background: #7354f5;
+  }
+}
+@media (min-width: 1280px) {
+  .pf2-slant {
+    width: 18rem;
+    height: 21rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE INDEX — the middle section of /projects
+   One idea runs through it: every build is a glass PLATE with a step struck
+   out of one corner, and the category label is seated in the step. The cut
+   is there because the label lives in it, not as ornament. The three.js
+   field behind the list is the same lattice of plates, out of focus.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.pf2-plate {
+  /* The step: --notch-x wide, --notch-y tall. Lengths, not percentages, so
+     the label's seat is the same size in a 4-column grid as in a 1-column
+     one and the cut never skews with the card. */
+  --notch-x: 6.1rem;
+  --notch-y: 1.9rem;
+  position: relative;
+  isolation: isolate;
+}
+@media (min-width: 640px) {
+  .pf2-plate {
+    --notch-x: 6.6rem;
+    --notch-y: 2.1rem;
+  }
+}
+.pf2-plate-lead {
+  --notch-x: 7.4rem;
+  --notch-y: 2.5rem;
+}
+
+/* The step, cut out of the top-right corner, and its mirror. */
+.pf2-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch-x)) 0,
+    calc(100% - var(--notch-x)) var(--notch-y),
+    100% var(--notch-y),
+    100% 100%,
+    0 100%
+  );
+}
+.pf2-cut-flip {
+  clip-path: polygon(
+    var(--notch-x) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--notch-y),
+    var(--notch-x) var(--notch-y)
+  );
+}
+
+/* The shelf: the same polygon on a box outset by 2px, filled with the accent.
+   All that shows of it is a 2px keyline around the plate and down into the
+   step, so the cut reads as a drawn edge, not a ragged alpha boundary. */
+.pf2-shelf {
+  position: absolute;
+  inset: -2px;
+  z-index: 0;
+  background: var(--accent-2);
+  opacity: 0.7;
+  transition: opacity 0.4s var(--ease-out-soft);
+}
+.group:hover .pf2-shelf,
+.group:focus-within .pf2-shelf {
+  opacity: 1;
+}
+
+/* The photograph, clipped to the same polygon as the shelf behind it. */
+.pf2-frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* The label, seated in the step: exactly the size of the hole, sitting on
+   the card's own glass rather than on the photograph. */
+.pf2-seat {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  width: var(--notch-x);
+  height: var(--notch-y);
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.5rem;
+}
+.pf2-plate-flip > .pf2-seat {
+  right: auto;
+  left: 0;
+}
+
+/* The three.js lattice. It sits behind the list and is masked away at the
+   edges so nothing competes with the type; the opacity is set per theme
+   because the same field has to survive a pale ground and a deep one. */
+.pf2-field {
+  opacity: 0.14;
+  /* Weighted low and right, so the lattice reads as texture behind the first
+     row of plates and leaves the heading clear. */
+  -webkit-mask-image: radial-gradient(76% 70% at 68% 68%, #000 6%, transparent 86%);
+  mask-image: radial-gradient(76% 70% at 68% 68%, #000 6%, transparent 86%);
+}
+[data-theme="dark"] .pf2-field {
+  opacity: 0.38;
+}
+
+/* Header float: a notched photo plate the heading wraps around on wide
+   screens. The same polygon is its shape-outside and its clip-path. */
+.pf2-header-plate {
+  --notch-x: 7rem;
+  --notch-y: 2.4rem;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 2rem;
+}
+@media (min-width: 1024px) {
+  .pf2-header-plate {
+    float: right;
+    width: 19rem;
+    aspect-ratio: 4 / 3;
+    margin: 0.25rem 0 1rem 2rem;
+    shape-outside: polygon(
+      0 0,
+      calc(100% - 7rem) 0,
+      calc(100% - 7rem) 2.4rem,
+      100% 2.4rem,
+      100% 100%,
+      0 100%
+    );
+    shape-margin: 1.1rem;
+  }
+}
+@media (min-width: 1280px) {
+  .pf2-header-plate {
+    width: 23rem;
+  }
+}
+
+/* The header plate's photograph fills the float; the shelf and the label
+   sit over it. */
+.pf2-header-plate > .pf2-frame {
+  position: absolute;
+  inset: 0;
+}
+
+/* The card itself tilts under the pointer, so it needs depth to tilt into. */
+.pf2-stage {
+  perspective: 1100px;
+}
+.pf2-card {
+  transform-style: preserve-3d;
+  transition:
+    box-shadow 0.45s var(--ease-out-soft),
+    border-color 0.45s var(--ease-out-soft);
+}
+.group:hover .pf2-card,
+.group:focus-within .pf2-card {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+}

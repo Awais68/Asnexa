@@ -9,7 +9,7 @@ export function Demo() {
           <SectionHeading
             id="demo-title"
             eyebrow="Interactive demo"
-            title={<>Watch the work happen, <em className="text-accent-soft">step by step.</em></>}
+            title={<>Watch the Work Happen, <em className="text-accent-soft">Step by Step.</em></>}
           />
           <p className="text-lg leading-relaxed text-muted">
             Three sample flows: a voice agent that knows when to hand off, a lead routed to a CRM with a human check, and an

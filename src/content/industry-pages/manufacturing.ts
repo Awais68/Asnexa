@@ -7,9 +7,13 @@ export const manufacturing: IndustryPageContent = {
   heroLead:
     "AI that turns floor reports into structured maintenance tickets, looks up part numbers from your catalogue and keeps production data moving.",
   heroAlt: "Machinery on a factory floor",
+  localPhotos: {
+    hero: "/industries/manufacturing/hero-automation.jpg",
+    who: [null, "/industries/manufacturing/who-automation.jpg", "/industries/manufacturing/who-predictive.jpg"],
+  },
   intro: {
-    title: "Manufacturing software that keeps lines running and",
-    highlight: "data flowing from the floor",
+    title: "Manufacturing Software That Keeps Lines Running and",
+    highlight: "Data Flowing From the Floor",
     paragraphs: [
       "On most factory floors the useful information lives in people's heads, paper logs and a radio. We build tools that capture it: maintenance requests by voice, part lookups from the catalogue, shift reports written automatically and production data your planners can trust.",
       "Engineers and supervisors approve what matters. The system structures and routes requests, suggests parts and summarises shifts, and every action is logged against the asset and the person.",
@@ -17,8 +21,8 @@ export const manufacturing: IndustryPageContent = {
     alt: "Workers and machinery on a factory floor",
   },
   impact: {
-    title: "What a manufacturing AI system is",
-    highlight: "built to deliver",
+    title: "What a Manufacturing AI System Is",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against, measured against your own maintenance and production data in the pilot.",
     stats: [
       { value: "< 1 min", label: "Floor report to ticket", note: "Design target for a voice report becoming a structured ticket." },
@@ -28,7 +32,7 @@ export const manufacturing: IndustryPageContent = {
   },
   solutions: [
     {
-      title: "Maintenance request intake",
+      title: "Maintenance Request Intake",
       body: "Operators report a fault by voice or tablet; the system turns it into a structured ticket with the asset, symptom and priority filled in.",
       points: [
         { title: "Voice reporting", body: "Hands-free on the floor" },
@@ -39,7 +43,7 @@ export const manufacturing: IndustryPageContent = {
       alt: "A technician repairing a machine",
     },
     {
-      title: "Parts and catalogue lookup",
+      title: "Parts and Catalogue Lookup",
       body: "Part numbers, stock levels and bin locations found from a description or photo, with substitutes suggested when a part is out.",
       points: [
         { title: "Lookup by description", body: "No part number needed" },
@@ -50,7 +54,7 @@ export const manufacturing: IndustryPageContent = {
       alt: "Shelves of industrial spare parts",
     },
     {
-      title: "Production reporting",
+      title: "Production Reporting",
       body: "Shift reports, downtime reasons and output figures collected and summarised automatically for supervisors and planners.",
       points: [
         { title: "Shift summaries", body: "Written at the end of each shift" },
@@ -61,7 +65,7 @@ export const manufacturing: IndustryPageContent = {
       alt: "A worker with a tablet on a production line",
     },
     {
-      title: "Quality and compliance",
+      title: "Quality and Compliance",
       body: "Inspection results, non-conformances and work instructions managed in one place, with deviations routed to quality engineers.",
       points: [
         { title: "Digital inspections", body: "Checklists on a tablet" },
@@ -73,7 +77,7 @@ export const manufacturing: IndustryPageContent = {
     },
   ],
   builds: [
-    { label: "Plant dashboard", title: "The plant at a glance", body: "Open tickets, downtime, output against plan and parts on order in one dashboard for plant managers.", bullets: ["Downtime by line", "Open maintenance tickets", "Daily summary"], screen: "dashboard" },
+    { label: "Plant dashboard", title: "The Plant at a Glance", body: "Open tickets, downtime, output against plan and parts on order in one dashboard for plant managers.", bullets: ["Downtime by line", "Open maintenance tickets", "Daily summary"], screen: "dashboard" },
     { label: "Inventory", title: "Spares stock you can trust", body: "Spare-parts inventory synced between stores, the ERP and the floor, with low-stock alerts on critical items.", bullets: ["Critical spares tracking", "Low-stock alerts", "Change history"], screen: "inventory" },
     { label: "Integrations", title: "Connected to ERP and CMMS", body: "ERP, CMMS and MES connected through logged APIs and webhooks, retried on failure.", bullets: ["ERP and CMMS sync", "Delivery log", "Failure alerts"], screen: "api" },
     { label: "Purchasing", title: "Purchase orders matched before payment", body: "Supplier invoices matched against purchase orders and goods receipts, with exceptions queued for approval.", bullets: ["Three-way matching", "Exceptions to review", "Approval logged"], screen: "matching" },
@@ -87,9 +91,9 @@ export const manufacturing: IndustryPageContent = {
     { title: "Knowledge kept", body: "Fixes and know-how are recorded, not lost when people leave." },
   ],
   who: [
-    { title: "Plant managers", body: "Downtime, output and maintenance visible every morning.", alt: "A plant manager on a factory floor" },
-    { title: "Maintenance engineers", body: "Structured tickets and part lookups instead of radio calls.", alt: "A maintenance engineer in a helmet" },
-    { title: "Operations leaders", body: "Performance across every line and site.", alt: "A manufacturing operations meeting" },
+    { title: "Plant Managers", body: "Downtime, output and maintenance visible every morning.", alt: "A plant manager on a factory floor" },
+    { title: "Maintenance Engineers", body: "Structured tickets and part lookups instead of radio calls.", alt: "A maintenance engineer in a helmet" },
+    { title: "Operations Leaders", body: "Performance across every line and site.", alt: "A manufacturing operations meeting" },
   ],
   faqs: [
     { q: "Does it work in a noisy plant?", a: "Voice reporting is tested in your environment during the pilot. Tablets and quick-select forms are available wherever voice isn't practical." },
@@ -99,5 +103,5 @@ export const manufacturing: IndustryPageContent = {
     { q: "How long does a first release take?", a: "A maintenance intake system for one line typically takes six to eight weeks from the approved spec." },
   ],
   projects: ["leather-erp", "odoo-integration-hub", "digital-fte-dashboard", "grafana-monitoring-stack"],
-  cta: { title: "Get the floor's knowledge into your systems", body: "Tell us how maintenance requests reach your engineers today. We'll come back with a spec and a first release for one line." },
+  cta: { title: "Get the Floor's Knowledge Into Your Systems", body: "Tell us how maintenance requests reach your engineers today. We'll come back with a spec and a first release for one line." },
 };

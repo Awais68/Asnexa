@@ -71,7 +71,7 @@ export const viewport: Viewport = {
   // being pinned to the light surface.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FAF8FF" },
-    { media: "(prefers-color-scheme: dark)", color: "#060B1A" },
+    { media: "(prefers-color-scheme: dark)", color: "#151A28" },
   ],
   width: "device-width",
   initialScale: 1,

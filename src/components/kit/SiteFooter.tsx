@@ -7,6 +7,7 @@ import { footerColumns, primaryCta } from "@/content/ds/navigation";
 import { FooterVisual } from "@/components/three/FooterVisual";
 import { Button } from "./Button";
 import { FooterColumn } from "./FooterColumn";
+import { ScrollToTop } from "./ScrollToTop";
 
 /**
  * Global footer. Carries the sitemap (five links a column, the rest behind
@@ -14,13 +15,20 @@ import { FooterColumn } from "./FooterColumn";
  * link. Background is a lazy-loaded three.js dot field (a rolling wave of
  * points plus the dotted globe), with a static fallback when motion is off or
  * 3D is unavailable.
+ *
+ * It also mounts the floating "back to top" control. That control is a SIBLING
+ * of <footer>, not a child: the footer is `overflow-hidden` and carries a
+ * three.js canvas, and anything that later puts a transform on it would turn
+ * it into the containing block for a `position: fixed` descendant, which would
+ * pin the button to the footer instead of the viewport.
  */
 export function SiteFooter() {
   return (
+    <>
     <footer className="on-dark relative isolate overflow-hidden bg-plum text-white">
       <FooterVisual />
       <div className="relative">
-        <div className="shell grid gap-8 py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,2.5fr)] lg:gap-10 lg:py-10">
+        <div className="shell grid gap-8 py-8 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-12 lg:py-10">
           <div>
             {/* Logo on top, centred over the call to action right under it. */}
             <div className="inline-flex flex-col items-center gap-4">
@@ -31,8 +39,10 @@ export function SiteFooter() {
                 {primaryCta.label}
               </Button>
             </div>
-            <p className="mt-4 max-w-none text-[0.95rem] leading-relaxed text-white/75">{company.description}</p>
-            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Social profiles">
+            <p className="mt-4 max-w-[18.625rem] text-justify text-[0.95rem] leading-relaxed text-pretty text-white/75">
+              {company.description}
+            </p>
+            <ul className="mt-4 flex max-w-[18.625rem] flex-wrap gap-1.5" aria-label="Social profiles">
               {socials.map((s) => (
                 <li key={s.id}>
                   <a
@@ -77,6 +87,8 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
+    <ScrollToTop />
+    </>
   );
 }
 

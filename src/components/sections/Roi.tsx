@@ -8,7 +8,7 @@ export function Roi() {
         <SectionHeading
           id="roi-title"
           eyebrow="ROI calculator"
-          title="Is it worth automating? Run your own numbers."
+          title="Is It Worth Automating? Run Your Own Numbers."
           intro="Move the sliders to match your team. The estimate updates as you go, and nothing leaves your browser."
         />
         <div className="mt-12">

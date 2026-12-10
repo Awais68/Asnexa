@@ -116,6 +116,7 @@ export function Orbit({
   }, [prefs.motion]);
 
   const banner = photo("hero-city");
+  const backdrop = photo("hero-code");
   const title = (
     <h2 id={`${id}-h`} className="font-display text-d2 font-medium text-balance text-white">
       Services{" "}
@@ -236,7 +237,21 @@ export function Orbit({
         ) : (
           <>
             <div className="mt-8 md:mt-10">
-              <div className="mx-auto w-full max-w-[17rem] px-2 sm:max-w-[24rem] lg:max-w-[32rem]">
+              <div className="relative isolate mx-auto w-full max-w-[17rem] px-2 sm:max-w-[24rem] lg:max-w-[32rem]">
+                {backdrop && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full"
+                    style={{
+                      WebkitMaskImage: "radial-gradient(circle, #000 55%, transparent 72%)",
+                      maskImage: "radial-gradient(circle, #000 55%, transparent 72%)",
+                    }}
+                  >
+                    <Photo photo={backdrop} sizes="48rem" alt="" />
+                    <div className="absolute inset-0 bg-[#120a22]/70" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(124,92,255,0.22),transparent_65%)]" />
+                  </div>
+                )}
                 <div className="orbit">
                   {/* Decorative ring guides. */}
                   <svg

@@ -409,7 +409,7 @@ export function InsuranceFinalCta() {
 /** Unsplash credits for every synced photo the page shows. */
 export function InsuranceCredits({ media }: { media: InsuranceMedia[] }) {
   const credits = media
-    .map((m) => photo(m.photo))
+    .map((m) => ("photo" in m ? photo(m.photo) : undefined))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .filter((p, i, all) => all.findIndex((q) => q.author === p.author) === i);
   if (!credits.length) return null;

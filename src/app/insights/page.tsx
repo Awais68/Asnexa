@@ -140,7 +140,7 @@ export default function InsightsPage() {
               <div className="shell-narrow mx-auto">
                 <GlassCard padding="lg" radius="lg">
                   <h2 id="status-h" className="font-display text-d3 font-medium text-text">
-                    Nothing here is published yet
+                    Nothing Here Is Published Yet
                   </h2>
                   <p className="mt-4 leading-relaxed text-muted">
                     Six pieces are written and in review. None of them has an article page, so none of the cards below
@@ -158,7 +158,7 @@ export default function InsightsPage() {
               <SectionHeader
                 id="featured-h"
                 eyebrow="In review"
-                title="The one we argued about most"
+                title="The One We Argued About Most"
                 intro="Two engineers disagreed about the conclusion for a fortnight. It is better for it, and a week late because of it."
               />
               <div data-stagger className="mt-12">
@@ -171,7 +171,7 @@ export default function InsightsPage() {
               <SectionHeader
                 id="grid-h"
                 eyebrow="The shelf"
-                title="Five more in the queue"
+                title="Five More in the Queue"
                 intro="Ordered by how close they are to finished, which is not the same as how useful they are."
               />
               <div data-stagger className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -186,7 +186,7 @@ export default function InsightsPage() {
               <SectionHeader
                 id="topics-h"
                 eyebrow="Topics"
-                title="Six subjects we keep returning to"
+                title="Six Subjects We Keep Returning To"
                 intro="The count beside each one is what exists today, drafts included. We would rather show a one than round it up to a category."
               />
               <ul data-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -207,7 +207,7 @@ export default function InsightsPage() {
               <SectionHeader
                 id="standards-h"
                 eyebrow="Editorial standards"
-                title="Four commitments, written before the first post"
+                title="Four Commitments, Written Before the First Post"
                 intro="Easier to commit to now than after a piece has started doing well."
               />
               <ul data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -229,7 +229,7 @@ export default function InsightsPage() {
               <SectionHeader
                 id="pub-stats-h"
                 eyebrow="The shelf, counted"
-                title="Where this actually stands"
+                title="Where This Actually Stands"
                 align="center"
               />
               <div className="mt-12">
@@ -243,7 +243,7 @@ export default function InsightsPage() {
                 <SectionHeader
                   id="never-h"
                   eyebrow="What will never appear here"
-                  title="Five things we are not going to write"
+                  title="Five Things We Are Not Going to Write"
                   intro="Most of them would get more traffic than the things we are writing. That is rather the point."
                 />
                 <ol data-stagger className="space-y-3">
@@ -268,7 +268,7 @@ export default function InsightsPage() {
               items={insightsFaqs}
               id="insights-faq"
               eyebrow="About this page"
-              title="Reasonable questions about an empty shelf"
+              title="Reasonable Questions About an Empty Shelf"
               tone="base"
             />
 

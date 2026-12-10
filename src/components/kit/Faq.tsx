@@ -11,7 +11,7 @@ export function Faq({
   id = "faq",
   items,
   eyebrow = "Questions, answered",
-  title = "Frequently asked questions",
+  title = "Frequently Asked Questions",
   intro,
   tone = "raised",
 }: {

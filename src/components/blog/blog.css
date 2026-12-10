@@ -1,0 +1,40 @@
+/* /blog — page-local styles, imported once by the page. */
+
+/* ---------- Hero: shape-outside circle() ----------
+   A round photograph floats right inside the copy column. shape-outside is
+   circle(50%) with a shape-margin, and the clip-path is the same circle, so
+   the lead wraps the curve with an even gap. Below 640px the float would
+   squeeze the measure, so it becomes a centred block above the text. */
+.blog-orb {
+  position: relative;
+  width: 11rem;
+  height: 11rem;
+  margin: 0 auto 1.75rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  clip-path: circle(50%);
+}
+@media (min-width: 640px) {
+  .blog-orb {
+    float: right;
+    width: 15rem;
+    height: 15rem;
+    margin: 0 0 0 1.5rem;
+    shape-outside: circle(50%);
+    shape-margin: 1.25rem;
+  }
+}
+@media (min-width: 1280px) {
+  .blog-orb {
+    width: 17rem;
+    height: 17rem;
+  }
+}
+
+/* The hairline ring that sits just outside the orb, on the same circle. */
+.blog-orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px rgb(63 224 255 / 0.55);
+}

@@ -10,16 +10,16 @@
  * here describes how we build, not a claim about the industry.
  */
 
-export type InsuranceMedia = { photo: string; alt: string };
+export type InsuranceMedia = { photo: string; alt: string } | { src: string; alt: string };
 
 export const insuranceHero = {
   eyebrow: "AI for insurance",
-  title: "Custom AI insurance software for carriers that decide faster",
+  title: "Custom AI Insurance Software for Carriers That Decide Faster",
   accentWords: 3, // "that decide faster"
   lead:
     "We build the systems behind faster underwriting, cleaner claims and fewer surprises: intake that reads every document, triage that routes each claim to the right adjuster, fraud signals investigators can act on, and policy platforms that ship new products without a core rewrite. Every automated decision arrives with its reason attached.",
   note: "Built around your policy admin system, your appetite and your regulator.",
-  media: { photo: "in-hero", alt: "" } as InsuranceMedia,
+  media: { src: "/industries/insurance/hero-risk.jpg", alt: "" } as InsuranceMedia,
   inset: { photo: "in-hero-inset", alt: "" } as InsuranceMedia,
   chips: [
     "Claim CL-20931 · severity low · fast-track",
@@ -30,8 +30,8 @@ export const insuranceHero = {
 
 export const insuranceIntro = {
   eyebrow: "What you get",
-  title: "Cover that settles at the speed of custom AI insurance software",
-  highlight: "custom AI insurance software",
+  title: "Cover That Settles at the Speed of Custom AI Insurance Software",
+  highlight: "Custom AI Insurance Software",
   paragraphs: [
     "Insurance margin is decided in a handful of places: how a risk is priced, how a claim is triaged and how much of either still needs a person. We design and build the software for exactly those moments, on top of the policy administration and claims systems you already run.",
     "Document intelligence, fraud scoring and portfolio analytics come with the governance a supervisor will ask about: feature lineage, bias testing, challenger models and a written reason for every automated outcome. Your adjusters clear a queue that is sorted by what matters, and your underwriters price with confidence.",
@@ -42,7 +42,7 @@ export const insuranceIntro = {
 /** How a claim moves through what we build: process, not market statistics. */
 export const insuranceFlow = {
   eyebrow: "One claim, end to end",
-  title: "From first notice to settlement, every step explained",
+  title: "From First Notice to Settlement, Every Step Explained",
   lead:
     "Insurance has always been a data business. The difference now is that photos, reports and policy wording can be read the moment they arrive, so each claim is understood before a person opens it.",
   stops: [
@@ -73,10 +73,10 @@ export const insurancePromise = {
 
 export const insuranceChallenges = {
   eyebrow: "The problems we solve",
-  title: "Operational challenges we solve with simple, secure AI",
+  title: "Operational Challenges We Solve With Simple, Secure AI",
   items: [
     {
-      title: "Claims cycle times measured in weeks",
+      title: "Claims Cycle Times Measured in Weeks",
       body: "First notice of loss arrives as a call, a form and a folder of photos, then waits for an adjuster with capacity. We build intake that reads the documents and images on arrival, scores severity and complexity, fast-tracks the simple claims and routes the rest to the adjuster whose caseload and licence fit. The queue is sorted by what matters, not by when it arrived.",
       media: { photo: "in-ch-cycle", alt: "A stack of paper claim files waiting on a desk" } as InsuranceMedia,
     },
@@ -115,54 +115,54 @@ export const insuranceChallenges = {
 
 export const insuranceSolutions = {
   eyebrow: "What we build",
-  title: "Custom AI insurance solutions across the value chain",
+  title: "Custom AI Insurance Solutions Across the Value Chain",
   lead:
     "We build across the whole policy lifecycle rather than dropping one model into one step. Each system connects to your core, is governed from day one and is measured on the number it was built to move.",
   items: [
     {
-      title: "Quote, bind and digital distribution",
+      title: "Quote, Bind and Digital Distribution",
       body: "Direct and embedded quote journeys that price in real time, pre-fill from trusted data sources and bind without a callback. Broker and partner channels run on the same rating service.",
       tag: "Quote to bind in one session",
       media: { photo: "in-sol-quote", alt: "A person comparing insurance quotes on a laptop at home" } as InsuranceMedia,
     },
     {
-      title: "AI-assisted underwriting and risk selection",
+      title: "AI-Assisted Underwriting and Risk Selection",
       body: "Submission ingestion that reads broker packs, schedules and loss runs, enriches them with exposure data and applies appetite rules, so underwriters open a ranked risk, not an email.",
       tag: "Straight-through on clean risks",
       media: { photo: "in-sol-underwriting", alt: "An underwriter reviewing a risk report on a tablet" } as InsuranceMedia,
     },
     {
-      title: "Policy administration and servicing",
+      title: "Policy Administration and Servicing",
       body: "Configuration-driven products, endorsements and renewals over your system of record, with an event layer that keeps billing, documents and reporting in step without a nightly batch.",
       tag: "New product, no core release",
       media: { photo: "in-sol-policy", alt: "A team planning product changes on a glass wall" } as InsuranceMedia,
     },
     {
-      title: "FNOL intake and claims triage",
+      title: "FNOL Intake and Claims Triage",
       body: "Loss notification through any channel, with documents and images read on arrival. Severity, complexity and coverage are scored before a person opens the file.",
       tag: "Worst first, not first in, first out",
       media: { photo: "in-sol-fnol", alt: "A driver photographing a dented car bumper with a phone" } as InsuranceMedia,
     },
     {
-      title: "Damage assessment and estimating",
+      title: "Damage Assessment and Estimating",
       body: "Computer vision on claim photos that produces a first estimate and a repair-or-total-loss call, benchmarked against your own past settlements.",
       tag: "Consistent estimates across adjusters",
       media: { photo: "in-sol-damage", alt: "A loss adjuster inspecting storm damage to a roof" } as InsuranceMedia,
     },
     {
-      title: "Fraud, SIU and claims integrity",
+      title: "Fraud, SIU and Claims Integrity",
       body: "Network analytics across claimants, repairers, providers and devices, with behavioural scoring at intake and at payment. Investigators get ranked referrals with the evidence attached.",
       tag: "Better hit rate, shorter SIU queue",
       media: { photo: "in-sol-fraud", alt: "Lines of code and network data on a dark monitor" } as InsuranceMedia,
     },
     {
-      title: "Recovery, subrogation and litigation",
+      title: "Recovery, Subrogation and Litigation",
       body: "Recovery potential is spotted at first notice, not at close. Litigation propensity is scored early, so reserves and settlement authority reflect the real exposure.",
       tag: "Recovery spotted at FNOL",
       media: { photo: "in-sol-recovery", alt: "Two people signing a settlement agreement at a table" } as InsuranceMedia,
     },
     {
-      title: "Policyholder service and retention",
+      title: "Policyholder Service and Retention",
       body: "Assistants grounded in the policy wording and live claim status, plus renewal models that tell your team which customers are worth a call this week.",
       tag: "Fewer status calls, better renewals",
       media: { photo: "in-sol-service", alt: "A smiling support agent talking to a customer on a headset" } as InsuranceMedia,
@@ -173,14 +173,14 @@ export const insuranceSolutions = {
 export const insuranceCta = {
   mid: {
     eyebrow: "Ready to move?",
-    title: "Settle faster, price sharper, explain everything",
+    title: "Settle Faster, Price Sharper, Explain Everything",
     body: "Bring us the workflow that costs your team the most time. We will show you where AI pays back and where it should stay out.",
     media: { photo: "in-mid-bg", alt: "" } as InsuranceMedia,
     inset: { photo: "in-mid-inset", alt: "" } as InsuranceMedia,
   },
   roadmap: {
     eyebrow: "Where to start",
-    title: "Plan your insurance AI roadmap",
+    title: "Plan Your Insurance AI Roadmap",
     // Short, decorative statement: the only copy that wraps between the two
     // shaped floats. Body paragraphs below it stay in an ordinary column.
     statement: "One session, your process map and an honest read on what automation moves and what it does not.",
@@ -191,7 +191,7 @@ export const insuranceCta = {
     media: { photo: "in-roadmap", alt: "A consultant presenting a plan on a whiteboard to a small team" } as InsuranceMedia,
   },
   final: {
-    title: "Start your insurance AI project",
+    title: "Start Your Insurance AI Project",
     body: "Talk to the engineers who will build it about claims automation, underwriting intelligence or the governance layer underneath both. No sales desk in the middle.",
     media: { photo: "in-final", alt: "" } as InsuranceMedia,
     inset: { photo: "in-final-inset", alt: "" } as InsuranceMedia,
@@ -200,29 +200,29 @@ export const insuranceCta = {
 
 export const insuranceServices = {
   eyebrow: "How we deliver",
-  title: "Our custom insurance software development services",
+  title: "Our Custom Insurance Software Development Services",
   lead: "End-to-end delivery, from the first workshop to the model monitoring dashboard your risk function signs off on. We work alongside your underwriting, claims, actuarial and compliance teams.",
   items: [
     {
-      title: "Custom insurance platform development",
+      title: "Custom Insurance Platform Development",
       body: "Quote-and-bind journeys, broker portals, claims workbenches and policyholder apps, designed with the people who will use them every day and built to run around the clock.",
       points: ["Discovery with underwriters and adjusters", "Web, mobile and back-office apps", "Monitoring and alerting from day one"],
       media: { photo: "in-svc-platform", alt: "A product team mapping a customer journey with sticky notes" } as InsuranceMedia,
     },
     {
-      title: "Underwriting and pricing analytics",
+      title: "Underwriting and Pricing Analytics",
       body: "Risk scoring, appetite engines and portfolio dashboards that show drift by segment while it is still small, with explainability your actuaries can test.",
       points: ["Explainable scoring (SHAP, reason codes)", "Challenger models in shadow mode", "Segment drift alerts"],
       media: { photo: "in-svc-analytics", alt: "Analytics charts on a laptop screen on a desk" } as InsuranceMedia,
     },
     {
-      title: "Core system integration and APIs",
+      title: "Core System Integration and APIs",
       body: "Guidewire, Duck Creek, Sapiens or a legacy core nobody wants to touch: we integrate through an event layer that isolates the system of record, so new products ship without a core release.",
       points: ["Event-driven integration", "Logged, retried, monitored APIs", "Old and new run side by side"],
       media: { photo: "in-svc-integration", alt: "A developer writing code across several monitors" } as InsuranceMedia,
     },
     {
-      title: "Intelligent document and workflow automation",
+      title: "Intelligent Document and Workflow Automation",
       body: "Document understanding across submissions, medical records, loss runs and claim evidence, wired into workflows with human checkpoints where the stakes justify one. Every automated step writes its own audit trail.",
       points: ["Human-in-the-loop checkpoints", "Field-level confidence scores", "Full audit trail per document"],
       media: { photo: "in-svc-documents", alt: "A robotic arm working in a modern automated facility" } as InsuranceMedia,
@@ -232,7 +232,7 @@ export const insuranceServices = {
 
 export const insuranceBand = {
   eyebrow: "Motor, property, life, health and commercial",
-  title: "One governed platform for every line you write",
+  title: "One Governed Platform for Every Line You Write",
   body: "Each line has its own regulator, its own data and its own idea of an acceptable loss. The architecture underneath stays the same: read the evidence, explain the decision, keep a person in charge.",
   media: { photo: "in-circle", alt: "" } as InsuranceMedia,
 };
@@ -240,20 +240,20 @@ export const insuranceBand = {
 /** Who we build for: roles, shown as arch-topped portrait cards. */
 export const insuranceRoles = {
   eyebrow: "Who we build for",
-  title: "Software for insurance leaders driving claims, underwriting and risk change",
+  title: "Software for Insurance Leaders Driving Claims, Underwriting and Risk Change",
   items: [
     { title: "Brokers and MGAs", media: { photo: "in-role-broker", alt: "A broker in glasses in a modern office" } as InsuranceMedia },
-    { title: "Underwriting leaders", media: { photo: "in-role-underwriting", alt: "A businesswoman seated at a meeting table" } as InsuranceMedia },
-    { title: "Claims directors", media: { photo: "in-role-claims", alt: "An inspector in a hard hat checking a building" } as InsuranceMedia },
-    { title: "Actuarial and pricing teams", media: { photo: "in-role-actuarial", alt: "Bar charts printed on a report beside a keyboard" } as InsuranceMedia },
-    { title: "Insurtech founders", media: { photo: "in-role-founder", alt: "A founder presenting ideas to a team at a whiteboard" } as InsuranceMedia },
-    { title: "Carrier executives", media: { photo: "in-role-exec", alt: "An executive in a boardroom with a city view" } as InsuranceMedia },
+    { title: "Underwriting Leaders", media: { photo: "in-role-underwriting", alt: "A businesswoman seated at a meeting table" } as InsuranceMedia },
+    { title: "Claims Directors", media: { photo: "in-role-claims", alt: "An inspector in a hard hat checking a building" } as InsuranceMedia },
+    { title: "Actuarial and Pricing Teams", media: { photo: "in-role-actuarial", alt: "Bar charts printed on a report beside a keyboard" } as InsuranceMedia },
+    { title: "Insurtech Founders", media: { photo: "in-role-founder", alt: "A founder presenting ideas to a team at a whiteboard" } as InsuranceMedia },
+    { title: "Carrier Executives", media: { photo: "in-role-exec", alt: "An executive in a boardroom with a city view" } as InsuranceMedia },
   ],
 };
 
 export const insuranceLines = {
   eyebrow: "Lines of business",
-  title: "AI insurance solutions across every line of business",
+  title: "AI Insurance Solutions Across Every Line of Business",
   lead: "Hover or focus a line to see what we build for it.",
   items: [
     {
@@ -291,35 +291,35 @@ export const insuranceLines = {
 
 export const insuranceBenefits = {
   eyebrow: "What changes once it is live",
-  title: "Business outcomes from custom AI insurance software",
+  title: "Business Outcomes From Custom AI Insurance Software",
   items: [
-    { title: "Shorter claims cycles", body: "Triage at intake and fast-track settlement on clean claims take the waiting out of most files, so adjuster time goes to the claims that need judgement." },
-    { title: "Less leakage and fraud", body: "Behavioural and network scoring catches what rule sets never described, and referrals arrive ready to investigate instead of ready to triage again." },
-    { title: "Sharper risk selection", body: "Enriched submissions and continuously monitored experience let underwriters see segment drift early instead of in next year's loss ratio." },
-    { title: "Faster product launches", body: "Configuration over code and an integration layer that isolates the core turn a new cover into a product decision, not a vendor release slot." },
-    { title: "Defensible automation", body: "Decision reasons, lineage, bias testing and challenger comparisons are built in, so automated outcomes can be explained to anyone who asks." },
-    { title: "Service that stops chasing", body: "Assistants grounded in policy wording and live claim records answer status questions at once and escalate cleanly when advice is needed." },
+    { title: "Shorter Claims Cycles", body: "Triage at intake and fast-track settlement on clean claims take the waiting out of most files, so adjuster time goes to the claims that need judgement." },
+    { title: "Less Leakage and Fraud", body: "Behavioural and network scoring catches what rule sets never described, and referrals arrive ready to investigate instead of ready to triage again." },
+    { title: "Sharper Risk Selection", body: "Enriched submissions and continuously monitored experience let underwriters see segment drift early instead of in next year's loss ratio." },
+    { title: "Faster Product Launches", body: "Configuration over code and an integration layer that isolates the core turn a new cover into a product decision, not a vendor release slot." },
+    { title: "Defensible Automation", body: "Decision reasons, lineage, bias testing and challenger comparisons are built in, so automated outcomes can be explained to anyone who asks." },
+    { title: "Service That Stops Chasing", body: "Assistants grounded in policy wording and live claim records answer status questions at once and escalate cleanly when advice is needed." },
   ],
 };
 
 export const insuranceSegments = {
   eyebrow: "Who we work with",
-  title: "Explore the range of insurance businesses we support",
+  title: "Explore the Range of Insurance Businesses We Support",
   items: [
     {
-      title: "Insurtech start-ups",
+      title: "Insurtech Start-Ups",
       body: "Get a licensed product live: a rating service, a ledger built to your regulator's rules, a claims flow that scales past the first surge, and the reporting a capacity partner will ask for in due diligence.",
     },
     {
-      title: "MGAs and brokers",
+      title: "MGAs and Brokers",
       body: "Delegated authority runs on evidence. We automate bordereaux, binder compliance and submission handling, so the carrier relationship is governed by data rather than a monthly spreadsheet exchange.",
     },
     {
-      title: "Regional and mutual carriers",
+      title: "Regional and Mutual Carriers",
       body: "Modern claims and underwriting tools around the core you already trust, delivered in phases a smaller IT team can run and maintain after we leave.",
     },
     {
-      title: "Global insurers and reinsurers",
+      title: "Global Insurers and Reinsurers",
       body: "Governed data layers, core integration and AI systems that pass security, model risk and procurement review before production, and keep passing them afterwards.",
     },
   ],
@@ -327,7 +327,7 @@ export const insuranceSegments = {
 
 export const insuranceStack = {
   eyebrow: "Technologies we work with",
-  title: "Expertise in advanced insurance development technologies",
+  title: "Expertise in Advanced Insurance Development Technologies",
   tabs: [
     { label: "Artificial intelligence", items: ["Claude", "GPT", "Gemini", "Llama", "Mistral", "LangGraph", "XGBoost", "LightGBM", "scikit-learn", "PyTorch"] },
     { label: "Document and vision", items: ["LayoutLM", "Donut", "Tesseract", "Azure Document Intelligence", "AWS Textract", "YOLO", "OpenCV", "Segment Anything"] },
@@ -339,18 +339,18 @@ export const insuranceStack = {
 
 export const insurancePillars = {
   eyebrow: "Why work with us",
-  title: "Why partner with us for intelligent insurance software",
+  title: "Why Partner With Us for Intelligent Insurance Software",
   items: [
     {
-      title: "We solve problems, not ship features",
+      title: "We Solve Problems, Not Ship Features",
       body: "Every system is scoped against a number it has to move: cycle time, leakage, loss ratio or straight-through rate. If a piece of work cannot name its number, we will say so rather than build it.",
     },
     {
-      title: "Built around your core, not against it",
+      title: "Built Around Your Core, Not Against It",
       body: "We integrate through an event layer that isolates your system of record, so new products and workflows ship without a risky core replacement.",
     },
     {
-      title: "Governance is part of the build",
+      title: "Governance Is Part of the Build",
       body: "Decision reasons, feature lineage, bias testing and challenger models arrive with the model, not retrofitted when a supervisor asks. Support and team training continue after go-live.",
     },
   ],

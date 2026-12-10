@@ -175,7 +175,7 @@ function CtaRow() {
             Next step
           </p>
           <h2 className="mt-3 max-w-xl font-display text-2xl font-semibold leading-tight sm:text-3xl">
-            Have a workflow that should be running itself?
+            Have a Workflow That Should Be Running Itself?
           </h2>
         </div>
         <Magnetic strength={0.28}>

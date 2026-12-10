@@ -18,13 +18,13 @@ export type EstateMedia = { src: string; alt: string } | { photo: string; alt: s
 
 export const estateHero = {
   eyebrow: "AI for the real estate industry",
-  title: "Custom real estate software that closes the gap between enquiry and keys",
+  title: "Custom Real Estate Software That Closes the Gap Between Enquiry and Keys",
   accentWords: 4, // "between enquiry and keys"
   lead:
     "We build AI-powered platforms for agencies, developers and property managers: valuations drafted from live comparables, every lead answered and scored in seconds, transactions tracked from offer to completion and portfolios run from one system instead of six.",
   note: "Built around your listings, your CRM and your market, not a template.",
   stages: ["List", "Value", "Transact", "Manage"],
-  media: { photo: "re-hero", alt: "" } as EstateMedia,
+  media: { src: `${LOCAL}/hero-dubai-skyline.jpg`, alt: "" } as EstateMedia,
   inset: { photo: "re-hero-inset", alt: "" } as EstateMedia,
   chips: [
     "Valuation drafted · 6 live comparables",
@@ -35,8 +35,8 @@ export const estateHero = {
 
 export const estateIntro = {
   eyebrow: "What you get",
-  title: "Real estate software built for faster, fairer deals",
-  highlight: "faster, fairer deals",
+  title: "Real Estate Software Built for Faster, Fairer Deals",
+  highlight: "Faster, Fairer Deals",
   paragraphs: [
     "A property deal stalls in familiar places: a valuation argued down from a stale comparable, a lead left waiting overnight, a contract re-keyed into a third system, a maintenance request nobody owns. We build software that removes those stalls and leaves your agents and managers with the work that needs a person.",
     "Your portfolio ends up in one place: pipeline by agent, market movement, maintenance due, compliance dates and cash position. Every model is chosen for its job and tested against your own historical deals before anyone relies on it.",
@@ -47,7 +47,7 @@ export const estateIntro = {
 /** The life of a property, as we design for it: process, not market statistics. */
 export const estateFlow = {
   eyebrow: "One property, end to end",
-  title: "From first listing to the tenth lease renewal",
+  title: "From First Listing to the Tenth Lease Renewal",
   lead:
     "We design real estate systems around the life of a property, so every step has an owner and every number can be traced back to the data behind it.",
   stops: [
@@ -66,10 +66,10 @@ export const estateFlow = {
 
 export const estateChallenges = {
   eyebrow: "The problems we solve",
-  title: "Solving the problems property teams actually have",
+  title: "Solving the Problems Property Teams Actually Have",
   items: [
     {
-      title: "Leads that go cold overnight",
+      title: "Leads That Go Cold Overnight",
       body: "Most enquiries arrive in the evening and at weekends, when agents are out on viewings. We build assistants that reply in seconds, answer from the listing, ask your qualifying questions and offer viewing slots from the agent's calendar.",
       media: { photo: "re-ch-leads", alt: "A man in glasses taking a call on his smartphone" } as EstateMedia,
     },
@@ -104,11 +104,11 @@ export const estateChallenges = {
 /** Seven build areas: each pairs a problem a property team can name with what we ship. */
 export const estateAreas = {
   eyebrow: "What we build",
-  title: "End-to-end AI-powered real estate software development",
+  title: "End-To-End AI-Powered Real Estate Software Development",
   lead: "Seven build areas cover the whole operating surface of a property business. Each one starts from a problem your team can name and ends in software they use every day.",
   items: [
     {
-      title: "Analytics and portfolio intelligence",
+      title: "Analytics and Portfolio Intelligence",
       body: "Leadership sees the whole portfolio in one place, and forecasts arrive with the reasons behind them.",
       rows: [
         ["Manual data tracking", "Property management systems"],
@@ -119,7 +119,7 @@ export const estateAreas = {
       media: { photo: "re-area-analytics", alt: "A person working on a laptop showing charts and dashboards" } as EstateMedia,
     },
     {
-      title: "Client and sales management",
+      title: "Client and Sales Management",
       body: "A lead that waits four hours usually becomes someone else's sale. CRM and lead tooling score enquiries on intent, route them instantly and keep follow-up running.",
       rows: [
         ["Inefficient lead tracking", "Lead management software"],
@@ -130,7 +130,7 @@ export const estateAreas = {
       media: { photo: "re-area-crm", alt: "Two men in shirts talking and smiling in a meeting" } as EstateMedia,
     },
     {
-      title: "Transactions and finance",
+      title: "Transactions and Finance",
       body: "Every deal on one timeline, with the money side reconciled and the risk visible before it bites.",
       rows: [
         ["Lengthy, error-prone transactions", "Transaction management software"],
@@ -141,7 +141,7 @@ export const estateAreas = {
       media: { photo: "re-area-transact", alt: "A hand holding house keys over miniature houses" } as EstateMedia,
     },
     {
-      title: "Communication and collaboration",
+      title: "Communication and Collaboration",
       body: "Agents, site teams, contractors and legal all touch the same deal. One thread per property, with documents, photos and approvals attached, on the phone they carry to a viewing.",
       rows: [
         ["Poor team communication", "Unified communication platforms"],
@@ -151,7 +151,7 @@ export const estateAreas = {
       media: { photo: "re-area-collab", alt: "Workers in hard hats on a construction site" } as EstateMedia,
     },
     {
-      title: "Listings and property search",
+      title: "Listings and Property Search",
       body: "Search that understands what buyers and renters actually mean, not just bedrooms and a postcode.",
       rows: [
         ["Time-consuming property search", "Property listing platforms"],
@@ -161,7 +161,7 @@ export const estateAreas = {
       media: { photo: "re-area-listings", alt: "A sold sign outside a house" } as EstateMedia,
     },
     {
-      title: "Regulation and compliance",
+      title: "Regulation and Compliance",
       body: "Rules change faster than a checklist survives. We track the obligations for each property and jurisdiction, watch the dates and prepare the filing for the person responsible.",
       rows: [
         ["Changing regulations and cost", "AI regulatory compliance tools"],
@@ -170,7 +170,7 @@ export const estateAreas = {
       media: { photo: "re-area-compliance", alt: "An architect reviewing a floor plan on a desk" } as EstateMedia,
     },
     {
-      title: "Tenancy and building operations",
+      title: "Tenancy and Building Operations",
       body: "Fewer surprises for landlords and tenants: better screening up front, and maintenance caught before it becomes an emergency.",
       rows: [
         ["Non-payment and evictions", "Tenant screening and risk scoring"],
@@ -184,12 +184,12 @@ export const estateAreas = {
 export const estateCta = {
   mid: {
     eyebrow: "Looking for something else?",
-    title: "Craft your ideal real estate software",
+    title: "Craft Your Ideal Real Estate Software",
     body: "Bring us the part of the portfolio that costs you the most time, whether that is valuation, lead follow-up, transactions or maintenance. We will map the fastest route to a working system, the integrations it needs and what it should return.",
     media: { photo: "re-mid", alt: "" } as EstateMedia,
   },
   final: {
-    title: "Tell us what your portfolio needs to run better",
+    title: "Tell Us What Your Portfolio Needs to Run Better",
     body: "Talk to the engineers who will build it. No sales script, just a clear plan and a first phase you can measure.",
     media: { photo: "re-final", alt: "" } as EstateMedia,
   },
@@ -198,12 +198,12 @@ export const estateCta = {
 /** Product shapes most property businesses ask for. */
 export const estateProducts = {
   eyebrow: "What real estate apps we specialise in",
-  title: "Custom AI-powered real estate software on proven technology",
+  title: "Custom AI-Powered Real Estate Software on Proven Technology",
   lead: "Five product shapes cover most of what property businesses ask us to build. Each is delivered as your own codebase, integrated with the portals, accounting and identity systems you already run.",
   media: { src: `${LOCAL}/digital-twin-room.webp`, alt: "" } as EstateMedia,
   items: [
     {
-      title: "Real estate CRM",
+      title: "Real Estate CRM",
       body: "Contacts, enquiries, viewings and offers in one pipeline, with AI that scores intent and drafts the follow-up for an agent to send.",
       points: ["Portal and website lead capture", "Intent scoring and routing", "Viewing scheduling from calendars"],
     },
@@ -232,27 +232,27 @@ export const estateProducts = {
 
 export const estateVoice = {
   eyebrow: "Every enquiry answered",
-  title: "An assistant that answers at 2 a.m. and hands the lead to your agent at 9",
+  title: "An Assistant That Answers at 2 a.m. And Hands the Lead to Your Agent at 9",
   body: "Voice and chat assistants that answer from your listings, ask the qualifying questions you choose and offer real viewing slots. They never quote beyond the listing and never confirm anything an agent has not approved.",
   media: { src: `${LOCAL}/voice-enquiry.webp`, alt: "" } as EstateMedia,
 };
 
 export const estateBenefits = {
   eyebrow: "Benefits of custom real estate software",
-  title: "Discover how AI can simplify your real estate operations",
+  title: "Discover How AI Can Simplify Your Real Estate Operations",
   items: [
-    { title: "Valuations that hold up", body: "Live comparables, condition and location read together, with the evidence shown beside the number." },
-    { title: "A better buyer experience", body: "Search that understands intent, instant answers out of hours and viewing slots buyers can book themselves." },
-    { title: "Faster transactions", body: "Documents read once, deadlines watched and every party working from the same timeline." },
-    { title: "Lower operating costs", body: "Routine admin, chasing and re-keying handled by software, so teams spend time on clients." },
-    { title: "Fewer maintenance surprises", body: "Requests triaged on arrival and recurring issues spotted before they become emergencies." },
-    { title: "Decisions you can trace", body: "Every score, suggestion and approval is logged with the data behind it." },
+    { title: "Valuations That Hold Up", body: "Live comparables, condition and location read together, with the evidence shown beside the number." },
+    { title: "A Better Buyer Experience", body: "Search that understands intent, instant answers out of hours and viewing slots buyers can book themselves." },
+    { title: "Faster Transactions", body: "Documents read once, deadlines watched and every party working from the same timeline." },
+    { title: "Lower Operating Costs", body: "Routine admin, chasing and re-keying handled by software, so teams spend time on clients." },
+    { title: "Fewer Maintenance Surprises", body: "Requests triaged on arrival and recurring issues spotted before they become emergencies." },
+    { title: "Decisions You Can Trace", body: "Every score, suggestion and approval is logged with the data behind it." },
   ],
 };
 
 export const estateSectors = {
   eyebrow: "Who we support",
-  title: "Explore the range of real estate businesses we work with",
+  title: "Explore the Range of Real Estate Businesses We Work With",
   items: [
     {
       title: "Agencies and brokerages",
@@ -284,7 +284,7 @@ export const estateSectors = {
 
 export const estateStack = {
   eyebrow: "Our tech stack",
-  title: "Expertise in advanced development technologies",
+  title: "Expertise in Advanced Development Technologies",
   lead: "The same production-grade toolchain sits under every real estate platform we ship. Pick a layer to see what it is made of.",
   media: { src: `${LOCAL}/ai-brain-hub.webp`, alt: "A holographic AI brain above a laptop, surrounded by app icons" } as EstateMedia,
   tabs: [

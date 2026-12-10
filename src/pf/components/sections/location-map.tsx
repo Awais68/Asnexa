@@ -22,7 +22,7 @@ export function LocationMap() {
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-start">
           <Reveal delay={0.05}>
             <h2 className="font-display text-3xl font-semibold">
-              Working worldwide, remote first
+              Working Worldwide, Remote First
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--color-text-muted)]">
               We work remotely with founders and operations teams wherever they are,

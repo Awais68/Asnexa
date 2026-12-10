@@ -7,7 +7,7 @@ export function Delivery() {
       <SectionHeader
         id="delivery-h"
         eyebrow="How we work"
-        title="Six phases, and an evaluation set before the first prompt"
+        title="Six Phases, and an Evaluation Set Before the First Prompt"
         intro="The same six phases on every engagement. What changes is how long each takes, not whether it happens."
       />
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_0.45fr] lg:items-start">

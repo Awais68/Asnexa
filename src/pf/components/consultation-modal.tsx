@@ -196,7 +196,7 @@ export function ConsultationModal() {
                     id="consultation-title"
                     className="mt-5 font-display text-2xl font-semibold leading-tight sm:text-3xl"
                   >
-                    Book a free <span className="gradient-text">consultation</span>
+                    Book a Free <span className="gradient-text">Consultation</span>
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
                     30 minutes, no pitch deck. We scope the workflow you want
@@ -207,7 +207,7 @@ export function ConsultationModal() {
                     {[
                       "A written scope you own, before any code",
                       "Honest build vs. buy recommendation",
-                      "Reply within 1 business day",
+                      "Reply Within 1 Business Day",
                     ].map((line) => (
                       <li
                         key={line}
@@ -235,7 +235,7 @@ export function ConsultationModal() {
                   >
                     <CheckCircle2 className="h-12 w-12 text-[var(--color-online)]" />
                     <h3 className="mt-5 font-display text-xl font-semibold">
-                      Request received
+                      Request Received
                     </h3>
                     <p className="mt-2 max-w-xs text-sm text-[var(--color-text-muted)]">
                       We&apos;ll reply to your email within 1 business day with

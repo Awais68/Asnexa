@@ -94,8 +94,8 @@ export function BlogMarquee() {
         <SectionHeading
           align="center"
           eyebrow="Writing"
-          title="From the blog"
-          gradientWord="blog"
+          title="From the Blog"
+          gradientWord="Blog"
           description="Field notes on agents, automation, and what actually holds up in production. Published on Medium."
         />
       </div>

@@ -29,7 +29,7 @@ export const demoFlows: DemoFlow[] = [
   {
     id: "voice",
     tab: "Voice agent",
-    title: "Booking call with human handoff",
+    title: "Booking Call With Human Handoff",
     service: "ai-voice-agents",
     intro: "A caller to the fictional Harbor Physio clinic asks to book, then asks something only staff should answer.",
     steps: [

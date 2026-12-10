@@ -96,7 +96,7 @@ export function HealthHero({ background, inset }: { background: ReactNode; inset
             {words.map((w, i) => (
               <Fragment key={i}>
                 <span className="inline-block overflow-hidden pb-1 align-bottom">
-                  <span data-hh="word" className={`inline-block ${i >= accentFrom ? "bg-gradient-to-r from-[#4fe3c1] to-accent bg-clip-text text-transparent" : ""}`}>
+                  <span data-hh="word" className={`inline-block ${i >= accentFrom ? "text-[#4fe3c1]" : ""}`}>
                     {w}
                   </span>
                 </span>

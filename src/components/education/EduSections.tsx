@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, CircleCheck } from "lucide-react";
 import { SectionHeader } from "@/components/kit";
-import { photo } from "@/lib/photos";
 import { eduBenefits, eduCta, eduIntro, eduServices, type EduMedia } from "@/content/pages/education";
 import { EduImage } from "./EduImage";
 import { BLOB_PATH, s } from "./shapes";
@@ -231,24 +230,3 @@ export function EduFinalCta() {
   );
 }
 
-/** Unsplash credits for every synced photo the page shows (local files need none). */
-export function EduCredits({ media }: { media: EduMedia[] }) {
-  const credits = media
-    .flatMap((m) => ("photo" in m ? [photo(m.photo)] : []))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    .filter((p, i, all) => all.findIndex((q) => q.author === p.author) === i);
-  if (!credits.length) return null;
-  return (
-    <p className="theme-dark bg-[#070818] px-5 pb-10 text-center text-xs text-faint sm:px-10">
-      Photos on Unsplash by{" "}
-      {credits.map((p, i) => (
-        <span key={p.id}>
-          <a href={p.photoUrl} className="underline underline-offset-2 hover:text-text" rel="noopener" target="_blank">
-            {p.author}
-          </a>
-          {i < credits.length - 1 ? ", " : "."}
-        </span>
-      ))}
-    </p>
-  );
-}

@@ -28,7 +28,7 @@ export function Testimonials() {
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              What clients say
+              What Clients Say
             </h2>
           </Reveal>
           <Reveal delay={0.1}>

@@ -13,7 +13,7 @@ export function SkillsGrid() {
         <SectionHeading
           align="center"
           eyebrow="Expertise"
-          title="Skills & technologies"
+          title="Skills & Technologies"
           description="The toolkit behind the projects on this site: frontend, backend, and AI agent infrastructure."
         />
 

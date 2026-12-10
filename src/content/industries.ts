@@ -323,7 +323,7 @@ export const industries: Industry[] = [
     icon: "factory",
     status: "proposed",
     useCase: {
-      title: "Maintenance request intake",
+      title: "Maintenance Request Intake",
       description: "Turns floor reports into structured maintenance tickets and looks up part numbers from the catalog.",
     },
     sampleChip: "Ticket · Line 3 conveyor · Part lookup",
@@ -359,7 +359,7 @@ export const industries: Industry[] = [
     icon: "hardhat",
     status: "proposed",
     useCase: {
-      title: "Daily site reports",
+      title: "Daily Site Reports",
       description: "Collects site updates from crews by form or voice note and compiles a daily report for the project lead.",
     },
     sampleChip: "Site report · 3 updates compiled",

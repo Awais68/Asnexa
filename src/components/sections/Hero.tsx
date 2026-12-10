@@ -1,6 +1,5 @@
 import { hero } from "@/content/site";
 import { HeroStage } from "@/components/HeroStage";
-import { MotionToggle } from "@/components/MotionToggle";
 import { CtaButton } from "@/components/ui/CtaButton";
 
 /**
@@ -16,8 +15,8 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative -mt-20 pb-6">
       <div className="on-dark relative isolate overflow-hidden text-white">
-        <div className="mx-auto flex min-h-[46rem] max-w-[1500px] flex-col justify-start px-6 pb-10 pt-28 sm:min-h-[50rem] sm:px-12 sm:pt-32 lg:min-h-[54rem] lg:justify-center lg:px-16 lg:pb-12 lg:pt-40">
-          <p className="hero-eyebrow inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1.5 self-start rounded-full py-1.5 pl-2 pr-2 text-white sm:pr-4 backdrop-blur-md">
+        <div className="mx-auto flex min-h-[46rem] max-w-[1500px] flex-col items-center justify-end px-6 pb-16 pt-28 text-center sm:min-h-[50rem] sm:px-12 sm:pt-32 sm:pb-20 lg:min-h-[54rem] lg:justify-end lg:px-16 lg:pb-24 lg:pt-40">
+          <p className="hero-eyebrow inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1.5 self-center rounded-full py-1.5 pl-2 pr-2 text-white sm:pr-4 backdrop-blur-md">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em]">
               <span className="relative flex size-2" aria-hidden="true">
                 <span className="hero-eyebrow-ping absolute inset-0 rounded-full bg-lilac-2" />
@@ -36,7 +35,7 @@ export function Hero() {
             ))}
           </p>
           <HeroStage slides={hero.slides}>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
               <CtaButton tone="light" href={hero.primaryCta.href}>
                 {hero.primaryCta.label}
               </CtaButton>
@@ -46,7 +45,6 @@ export function Hero() {
               >
                 {hero.secondaryCta.label}
               </a>
-              <MotionToggle tone="dark" />
             </div>
           </HeroStage>
         </div>

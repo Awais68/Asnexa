@@ -1164,7 +1164,7 @@
     "query": "wooden pallets stacked"
   },
   "sc-sol-oms": {
-    "query": "parcels packing table shipping"
+    "query": "cardboard parcels packing station ecommerce"
   },
   "sc-sol-wms": {
     "query": "distribution center shelving aisles"
@@ -1200,7 +1200,7 @@
     "query": "warehouse manager computer office"
   },
   "sc-who-3pl": {
-    "query": "worker high visibility vest scanner"
+    "query": "warehouse worker scanning package barcode"
   },
   "sc-who-distributors": {
     "query": "delivery van unloading crates"
@@ -1221,10 +1221,10 @@
     "query": "container ship port cranes"
   },
   "sc-sec-cold": {
-    "query": "cold storage refrigerated warehouse"
+    "query": "cold storage freezer warehouse frost"
   },
   "sc-circle": {
-    "query": "barcode scanner package"
+    "query": "warehouse boxes shelves close"
   },
   "sc-band": {
     "query": "cargo ship ocean aerial"

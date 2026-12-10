@@ -20,7 +20,7 @@ export default function NotFound() {
         404
       </p>
       <h1 className="mt-4 font-display text-3xl font-bold sm:text-4xl">
-        This page doesn&apos;t exist.
+        This Page Doesn&apos;t Exist.
       </h1>
       <p className="mt-4 text-[var(--color-text-muted)]">
         The link may be old or mistyped.

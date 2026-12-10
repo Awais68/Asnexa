@@ -1,42 +1,33 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import { usePrefs } from "@/lib/prefs";
-import type { WaveApi } from "@/components/three/IndustryWave";
-
-const IndustryWave = dynamic(() => import("@/components/three/IndustryWave"), { ssr: false });
 
 /**
  * Motion layer for the industry hero. The hero's markup is a server component
  * passed in as children, so the copy is in the HTML and readable with no
  * JavaScript; this adds:
  *
- *  - the Three.js wave field behind it (lazy, WebGL + motion only)
  *  - a GSAP entrance: heading words rise out of their line boxes, the rest
- *    of the copy and the organic panel follow, and the wave swells in
- *  - a scrubbed ScrollTrigger: photo drifts and zooms, wave fades and the
- *    copy lifts away as the hero leaves the viewport
+ *    of the copy and the organic panel follow
+ *  - a scrubbed ScrollTrigger: the photo drifts and zooms and the copy lifts
+ *    away as the hero leaves the viewport
  *
- * Heading words animate transform only (never opacity), so the largest text
- * on the page paints immediately and LCP is not held back by the entrance.
+ * The backdrop is the vertical's own photograph (see IndustryHero), not a
+ * generated particle field — the hero should read as a crafted photo, not a
+ * synthetic effect. Heading words animate transform only (never opacity), so
+ * the largest text on the page paints immediately and LCP is not held back by
+ * the entrance.
  */
 export function HeroMotion({
   children,
-  accent,
   className = "",
-  wave: waveEnabled = true,
 }: {
   children: React.ReactNode;
-  accent: string;
   className?: string;
-  /** Render the Three.js wave field behind the hero. Off = a clean static
-   *  photo backdrop with only the subtle GSAP entrance. */
-  wave?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const wave = useRef<WaveApi | null>(null);
-  const { ready, motion, webgl } = usePrefs();
+  const { ready, motion } = usePrefs();
   const live = ready && motion;
 
   useEffect(() => {
@@ -63,19 +54,6 @@ export function HeroMotion({
             "-=0.9",
           );
 
-        // The wave mounts asynchronously; poll briefly for its uniforms
-        // rather than coupling the two components' lifecycles.
-        const swell = () => {
-          if (!wave.current) return void gsap.delayedCall(0.1, swell);
-          gsap.fromTo(wave.current.uniforms.uAmp, { value: 0 }, { value: 1, duration: 2.6, ease: "power2.out" });
-          gsap.to(wave.current.uniforms.uFade, {
-            value: 0.15,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
-          });
-        };
-        if (waveEnabled) swell();
-
         // Slow idle breathing on the organic panel, decorative only.
         gsap.to("[data-organic-inner]", { y: -10, rotate: 1.2, duration: 5, yoyo: true, repeat: -1, ease: "sine.inOut" });
 
@@ -90,11 +68,10 @@ export function HeroMotion({
       cancelled = true;
       revert?.();
     };
-  }, [live, waveEnabled]);
+  }, [live]);
 
   return (
     <div ref={root} className={`relative isolate ${className}`}>
-      {waveEnabled && live && webgl && <IndustryWave color={accent} apiRef={wave} />}
       {children}
     </div>
   );

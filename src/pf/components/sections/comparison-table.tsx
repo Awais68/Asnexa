@@ -5,9 +5,9 @@ export const comparisonLabels = {
 
 export const whatIDo = {
   eyebrow: "WHAT WE DO",
-  headlinePrefix: "We build ",
-  headlineHighlight: "AI employees", // EDIT
-  headlineSuffix: " that never clock out.",
+  headlinePrefix: "We Build ",
+  headlineHighlight: "AI Employees", // EDIT
+  headlineSuffix: " That Never Clock Out.",
   paragraph1:
     "Digital FTEs, agent systems, and automations that own real work, built and operated by our own team, not outsourced.",
   paragraph2:

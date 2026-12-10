@@ -18,7 +18,7 @@ export const education: IndustryPageContent = {
   },
   impact: {
     title: "What an education assistant is",
-    highlight: "built to deliver",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against, measured against your own inquiry data in the pilot.",
     stats: [
       { value: "24/7", label: "Applicant answers", note: "From approved course documents, by design." },

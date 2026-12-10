@@ -11,6 +11,7 @@ export function Section({
   tight = false,
   className = "",
   bleed = false,
+  ...rest
 }: {
   id?: string;
   /** id of the heading inside. Pass `label` instead when there is no heading. */
@@ -23,7 +24,8 @@ export function Section({
   className?: string;
   /** Skip the inner shell when the section manages its own full-bleed layout. */
   bleed?: boolean;
-}) {
+  /** Pass-through for data attributes a page's own motion reads (data-line-node). */
+} & React.HTMLAttributes<HTMLElement>) {
   const tones = {
     base: "",
     raised: "bg-surface",
@@ -35,6 +37,7 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       className={`${tight ? "section-tight" : "section"} ${tones[tone]} ${className}`}
+      {...rest}
     >
       {bleed ? children : <div className="shell">{children}</div>}
     </section>

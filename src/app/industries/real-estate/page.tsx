@@ -29,7 +29,6 @@ import {
 import {
   EstateAreas,
   EstateBenefits,
-  EstateCredits,
   EstateFinalCta,
   EstateIntro,
   EstateMidCta,
@@ -108,20 +107,8 @@ export default function RealEstatePage() {
               ))}
             />
             <EstateStack image={<EstateImage media={estateStack.media} sizes="(min-width:1024px) 30vw, 0px" />} />
-            <Faq id="estate-faq" eyebrow="Real estate questions" title="Frequently asked questions" items={estateFaq} />
+            <Faq id="estate-faq" eyebrow="Real estate questions" title="Frequently Asked Questions" items={estateFaq} />
             <EstateFinalCta />
-            <EstateCredits
-              media={[
-                estateHero.media,
-                estateHero.inset,
-                estateIntro.media,
-                ...estateChallenges.items.map((i) => i.media),
-                ...estateAreas.items.map((i) => i.media),
-                estateCta.mid.media,
-                ...estateSectors.items.map((i) => i.media),
-                estateCta.final.media,
-              ]}
-            />
           </main>
         </MotionProvider>
         <SiteFooter />

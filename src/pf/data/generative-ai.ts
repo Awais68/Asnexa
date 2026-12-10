@@ -9,7 +9,7 @@ import { projectCount } from "./projects.ts";
 
 export const genaiHero = {
   eyebrow: "Generative AI Development",
-  title: "Generative AI systems built for production, not for the demo",
+  title: "Generative AI Systems Built for Production, Not for the Demo",
   description:
     "Custom LLM applications, RAG pipelines, copilots, and multi-agent workflows, designed against a written spec, evaluated on your own data, and shipped with the monitoring needed to keep them honest.",
   image: "/agentic-ai/hero-content-generation.jpg",
@@ -34,7 +34,7 @@ export const genaiModels = [
 
 export const genaiChallenges = {
   eyebrow: "Why most GenAI pilots stall",
-  title: "The demo works. Production is a different problem.",
+  title: "The Demo Works. Production Is a Different Problem.",
   description:
     "Almost every stalled generative AI project we have looked at failed for the same handful of reasons, and none of them are about model quality.",
   image: "/agentic-ai/genai-human-robot-desk.png",
@@ -42,19 +42,19 @@ export const genaiChallenges = {
     "Team reviewing generative AI output next to a humanoid assistant at a desk",
   items: [
     {
-      title: "No evaluation, so no way to tell if it got worse",
+      title: "No Evaluation, So No Way to Tell If It Got Worse",
       copy: "Without a scored test set, every prompt change is a guess and every regression ships silently.",
     },
     {
-      title: "Answers that cannot be traced to a source",
+      title: "Answers That Cannot Be Traced to a Source",
       copy: "If the system cannot cite where a fact came from, nobody in a regulated workflow can act on it.",
     },
     {
-      title: "Token cost nobody modelled",
+      title: "Token Cost Nobody Modelled",
       copy: "A pilot that costs cents per run turns into a line item once it touches real volume.",
     },
     {
-      title: "Nothing wired into the systems of record",
+      title: "Nothing Wired Into the Systems of Record",
       copy: "Output that lands in a chat window still leaves a human copying it into the CRM.",
     },
   ],
@@ -63,7 +63,7 @@ export const genaiChallenges = {
 /** Alternating numbered blocks: the core of the page. */
 export const genaiServices = [
   {
-    title: "GenAI strategy & use-case selection",
+    title: "GenAI Strategy & Use-Case Selection",
     copy: "We start by finding the one workflow where generative AI actually pays for itself, then write down what success looks like before anything is built. You get a scoped spec, a cost model, and an honest read on what the technology will not solve.",
     bullets: [
       "Workflow audit and use-case shortlist",
@@ -214,7 +214,7 @@ export const genaiApproach = [
     copy: "A written document covering scope, model choice, guardrails, and what the system will refuse to do.",
   },
   {
-    title: "Evaluation set",
+    title: "Evaluation Set",
     copy: "A scored question set built from your real cases, before any prompt tuning starts.",
   },
   {
@@ -241,7 +241,7 @@ export const genaiDifferentiators = [
     copy: "Quality is measured against a scored set, so a prompt change is a number moving rather than an opinion.",
   },
   {
-    title: "Cost modelled up front",
+    title: "Cost Modelled Up Front",
     copy: "Token cost per run is estimated during the spec and tracked in production, not discovered on the invoice.",
   },
   {

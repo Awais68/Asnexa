@@ -11,8 +11,8 @@ import { pageHeroes } from "../hero";
 
 export const careersHero: HeroContent = {
   eyebrow: "Careers",
-  titleLines: ["Small team,"],
-  accentLine: "unusually wide scope.",
+  titleLines: ["Small Team,"],
+  accentLine: "Unusually Wide Scope.",
   lead:
     "We are not hiring at volume and we are not going to pretend otherwise. What we do keep open is a conversation with engineers and designers who are good at the unglamorous parts — evaluation, retrieval, integration, handover — and who would rather own a workflow end to end than a ticket.",
   primary: { label: "Introduce yourself", href: "#roles" },
@@ -23,13 +23,13 @@ export const careersHero: HeroContent = {
 
 export const careersTiles: BentoTile[] = [
   {
-    title: "You will talk to clients in week one",
+    title: "You Will Talk to Clients in Week One",
     body: "There is no account layer between an engineer and the person whose workflow they are changing. If that sounds like a cost rather than a benefit, this is not the right studio.",
     icon: "mic",
     span: "2x1",
   },
   {
-    title: "Pair programming",
+    title: "Pair Programming",
     image: { photoKey: "careers-studio", alt: "Two developers working together at a desk with two monitors" },
     span: "1x2",
   },
@@ -45,12 +45,12 @@ export const careersTiles: BentoTile[] = [
     },
   },
   {
-    title: "We write things down",
+    title: "We Write Things Down",
     body: "Decisions, trade-offs and the reasons we rejected the other option. Being able to write clearly is a hiring criterion here, not a nice-to-have.",
     icon: "compass",
   },
   {
-    title: "Craft over velocity",
+    title: "Craft Over Velocity",
     image: { photoKey: "careers-craft", alt: "A woodworker's hands shaping a piece of timber with hand tools" },
     span: "2x1",
   },
@@ -58,7 +58,7 @@ export const careersTiles: BentoTile[] = [
 
 export const roles: Role[] = [
   {
-    title: "Applied AI engineer",
+    title: "Applied AI Engineer",
     team: "Engineering",
     location: "Remote · Europe, North America or Gulf hours",
     commitment: "Full-time",
@@ -67,7 +67,7 @@ export const roles: Role[] = [
     status: "open",
   },
   {
-    title: "Product engineer (web)",
+    title: "Product Engineer (Web)",
     team: "Engineering",
     location: "Remote · Europe or Gulf hours",
     commitment: "Full-time",
@@ -76,7 +76,7 @@ export const roles: Role[] = [
     status: "open",
   },
   {
-    title: "Product designer",
+    title: "Product Designer",
     team: "Design",
     location: "Remote · Europe or Gulf hours",
     commitment: "Contract, with a view to permanent",
@@ -85,7 +85,7 @@ export const roles: Role[] = [
     status: "open",
   },
   {
-    title: "Evaluation specialist",
+    title: "Evaluation Specialist",
     team: "Engineering",
     location: "Remote",
     commitment: "Part-time or contract",
@@ -94,7 +94,7 @@ export const roles: Role[] = [
     status: "pipeline",
   },
   {
-    title: "Delivery lead",
+    title: "Delivery Lead",
     team: "Operations",
     location: "Remote · Europe hours",
     commitment: "Full-time",
@@ -107,31 +107,31 @@ export const roles: Role[] = [
 /** Hiring process, stated as commitments with real time costs. */
 export const hiringProcess: Phase[] = [
   {
-    title: "You write to us",
+    title: "You Write to Us",
     body: "A few paragraphs about something you built and what was hard about it. No cover letter formula, and a CV only if you have one handy — a repository or a write-up works just as well.",
     output: "A reply within five working days, either way.",
     duration: "30 minutes of your time",
   },
   {
-    title: "A conversation, not a screen",
+    title: "A Conversation, Not a Screen",
     body: "Forty-five minutes with someone who does the job, about work you have done. No algorithm questions and no puzzles.",
     output: "A clear yes or no, with the reasoning.",
     duration: "45 minutes",
   },
   {
-    title: "A scoped exercise",
+    title: "A Scoped Exercise",
     body: "A realistic problem, capped at four hours, that we pay for. You keep the work and the rights to it, and we will not use it for anything.",
     output: "Something concrete to talk about, and a paid invoice.",
     duration: "4 hours, paid",
   },
   {
-    title: "Review together",
+    title: "Review Together",
     body: "You walk us through your decisions and we argue about the trade-offs. We are interested in what you chose not to do.",
     output: "A technical discussion that is also a preview of how we work.",
     duration: "60 minutes",
   },
   {
-    title: "A paid trial week",
+    title: "A Paid Trial Week",
     body: "Before any offer, a week on a real engagement at your day rate. It is as much your evaluation of us as ours of you, and either side can stop at the end of it with no hard feelings.",
     output: "An offer, or an honest conversation about why not.",
     duration: "1 week, paid",
@@ -141,22 +141,22 @@ export const hiringProcess: Phase[] = [
 /** What the studio offers. Only things that are actually in place. */
 export const whatWeOffer = [
   {
-    title: "Remote, with real overlap",
+    title: "Remote, With Real Overlap",
     body: "No office to commute to. We agree a four-hour overlap window per engagement rather than pretending time zones do not exist.",
     icon: "network" as const,
   },
   {
-    title: "Paid at every stage",
+    title: "Paid at Every Stage",
     body: "The exercise is paid. The trial week is paid at your day rate. We do not ask for unpaid work at any point in the process.",
     icon: "shield" as const,
   },
   {
-    title: "One workflow, owned",
+    title: "One Workflow, Owned",
     body: "You take something from the first client conversation through to the handover session. Breadth over depth of ticket.",
     icon: "workflow" as const,
   },
   {
-    title: "Time to write",
+    title: "Time to Write",
     body: "Insights pieces are written during working hours by the people who did the work. It is part of the job, not an evening hobby.",
     icon: "sparkles" as const,
   },
@@ -215,8 +215,8 @@ export const careersFaqs: FaqEntry[] = [
 ];
 
 export const careersCta = {
-  title: "No open role fits,",
-  accent: "but you think we should talk?",
+  title: "No Open Role Fits,",
+  accent: "but You Think We Should Talk?",
   body:
     "Write anyway. Tell us what you build, what you are good at that nobody asks for, and what you would want to own here. We read everything and reply within five working days.",
   primary: { label: "Introduce yourself", href: "/contact" },

@@ -7,7 +7,7 @@ export function Proof() {
       <SectionHeader
         id="numbers-h"
         eyebrow="Numbers we hold ourselves to"
-        title="Targets, not track record"
+        title="Targets, Not Track Record"
         intro="Design targets and engagement intents, stated plainly because we have no delivered engagements to measure against yet."
       />
       <div className="mt-10">

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, CircleCheck, Clock3, Network, ShieldCheck, Tag, TrendingUp, Users, type LucideIcon } from "lucide-react";
 import { SectionHeader } from "@/components/kit";
-import { photo } from "@/lib/photos";
 import {
   retailBand,
   retailCta,
@@ -337,25 +336,3 @@ export function RetailFinalCta() {
   );
 }
 
-/** Unsplash credits for every synced photo the page shows. */
-export function RetailCredits({ media }: { media: RetailMedia[] }) {
-  const credits = media
-    .map((m) => photo(m.photo))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    // One credit per photographer, even when two of their photos appear.
-    .filter((p, i, all) => all.findIndex((q) => q.author === p.author) === i);
-  if (!credits.length) return null;
-  return (
-    <p className="theme-dark bg-[#0b0716] px-5 pb-10 text-center text-xs text-faint sm:px-10">
-      Photos on Unsplash by{" "}
-      {credits.map((p, i) => (
-        <span key={p.id}>
-          <a href={p.photoUrl} className="underline underline-offset-2 hover:text-text" rel="noopener" target="_blank">
-            {p.author}
-          </a>
-          {i < credits.length - 1 ? ", " : "."}
-        </span>
-      ))}
-    </p>
-  );
-}

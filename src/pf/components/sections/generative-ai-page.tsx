@@ -185,7 +185,7 @@ function MidCta() {
             <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-xl">
                 <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                  Not sure which use case is worth building first?
+                  Not Sure Which Use Case Is Worth Building First?
                 </h2>
                 <p className="mt-3 text-[var(--color-text-muted)]">
                   Bring one workflow to a 30-minute call. You leave with a
@@ -608,7 +608,7 @@ function FaqAndCta() {
         <GsapReveal y={24} delay={0.1}>
           <div className="mt-16 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center sm:p-12">
             <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-              Bring the workflow. I&apos;ll tell you if it&apos;s worth building.
+              Bring the Workflow. I&apos;ll Tell You If It&apos;s Worth Building.
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-[var(--color-text-muted)]">
               A short call, a written scope, and a straight answer on cost:

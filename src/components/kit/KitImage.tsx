@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Photo } from "@/components/Photo";
 import { photo } from "@/lib/photos";
 import type { ImageSlot } from "@/content/ds/kit-types";
@@ -42,11 +43,21 @@ export function KitImage({
   fill?: boolean;
   className?: string;
 }) {
-  const record = photo(slot.photoKey);
+  const record = slot.src ? null : photo(slot.photoKey);
 
   return (
     <div className={`${fill ? "absolute inset-0" : "relative"} isolate overflow-hidden ${className}`}>
-      {record ? (
+      {slot.src ? (
+        // Curated local image from /public, served through Next's optimizer.
+        <Image
+          src={slot.src}
+          alt={slot.alt}
+          fill
+          sizes={sizes}
+          preload={priority}
+          className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)]"
+        />
+      ) : record ? (
         <Photo
           photo={record}
           alt={slot.alt}

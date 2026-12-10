@@ -7,9 +7,10 @@ export const fashion: IndustryPageContent = {
   heroLead:
     "We build AI software for fashion brands, retailers and manufacturers: size guidance that cuts returns, demand forecasts your buyers can check, and storefronts that answer shoppers at any hour.",
   heroAlt: "Garments hanging on a rail in a fashion boutique",
+  localPhotos: { hero: "/industries/fashion/hero-shopping.jpg" },
   intro: {
-    title: "Fashion software that turns catalogue, sales and supplier data into",
-    highlight: "decisions your team can trust",
+    title: "Fashion Software That Turns Catalogue, Sales and Supplier Data Into",
+    highlight: "Decisions Your Team Can Trust",
     paragraphs: [
       "We design and build AI systems for the parts of fashion that repeat every season: reading sell-through, forecasting demand by size and colour, guiding shoppers to the right fit and keeping suppliers on schedule. Merchandisers, designers and operations teams get one view of product, customer and stock instead of five exports.",
       "Each system is built on your own data, with the model's reasoning visible and a person approving anything that moves money or stock. You own the code, the evaluation set and the runbooks when we hand over, so your team can keep improving it after launch.",
@@ -17,8 +18,8 @@ export const fashion: IndustryPageContent = {
     alt: "A rail of knitwear and coats in a softly lit boutique",
   },
   impact: {
-    title: "What a fashion AI system is",
-    highlight: "built to deliver",
+    title: "What a Fashion AI System Is",
+    highlight: "Built to Deliver",
     intro:
       "These are the targets we design and test against before launch. Your own baseline is measured in the first two weeks, so the pilot reports against your numbers, not an industry average.",
     stats: [
@@ -29,7 +30,7 @@ export const fashion: IndustryPageContent = {
   },
   solutions: [
     {
-      title: "Fashion analytics and trend insight",
+      title: "Fashion Analytics and Trend Insight",
       body: "Sell-through, returns and search data combined into one view, so buyers and merchandisers can see which styles, sizes and colours are moving and why, before the season is half gone.",
       points: [
         { title: "Sell-through dashboards", body: "Style, size and colour performance in one place" },
@@ -40,7 +41,7 @@ export const fashion: IndustryPageContent = {
       alt: "A designer checking a tablet beside a rail of shirts",
     },
     {
-      title: "Size guidance and virtual try-on",
+      title: "Size Guidance and Virtual Try-On",
       body: "Fit is the biggest reason fashion gets sent back. We build size recommendation and try-on experiences that learn from your own garment measurements and return history, so shoppers buy the right size the first time.",
       points: [
         { title: "Size recommendation", body: "Advice based on garment specs and past returns" },
@@ -51,7 +52,7 @@ export const fashion: IndustryPageContent = {
       alt: "A woman in sunglasses carrying shopping bags on a city street",
     },
     {
-      title: "Supply chain and inventory planning",
+      title: "Supply Chain and Inventory Planning",
       body: "Demand forecasts by size and colour, reorder suggestions with the reasoning shown, and supplier updates chased automatically, so the right stock reaches the right store without excess.",
       points: [
         { title: "Demand forecasting", body: "Forecasts per SKU, size and location" },
@@ -62,7 +63,7 @@ export const fashion: IndustryPageContent = {
       alt: "Workers sewing and folding garments on a factory floor",
     },
     {
-      title: "Fashion e-commerce and customer experience",
+      title: "Fashion E-Commerce and Customer Experience",
       body: "Storefronts with personalised product feeds, an assistant that answers order and fit questions from live data, and checkout flows that keep the brand consistent from the feed to the fitting room.",
       points: [
         { title: "Personalised feeds", body: "Product order tuned to each shopper's taste" },
@@ -76,7 +77,7 @@ export const fashion: IndustryPageContent = {
   builds: [
     {
       label: "Online stores",
-      title: "Storefronts that sell on every screen",
+      title: "Storefronts That Sell on Every Screen",
       body: "Responsive storefronts with AI product discovery, size guidance and one-tap checkout, built so the brand looks and behaves the same on every device.",
       bullets: ["Personalised category feeds", "Size and fit guidance at add-to-cart", "Wishlists and restock alerts"],
       screen: "storefront",
@@ -112,9 +113,9 @@ export const fashion: IndustryPageContent = {
     { title: "Consistent brand, every channel", body: "One product record feeds the site, the marketplaces and the stores, in the same voice." },
   ],
   who: [
-    { title: "Designers and manufacturers", body: "Faster sampling decisions and production data that reaches the studio before the line is cut.", alt: "A fashion designer sketching in a studio" },
-    { title: "Brands and retailers", body: "Personalised storefronts, accurate forecasts and stock that lands where it will actually sell.", alt: "The front window of a clothing store" },
-    { title: "Executives and decision-makers", body: "One view of product, customer and supply data, with the measures that matter reported every week.", alt: "A team planning on a wall of sticky notes" },
+    { title: "Designers and Manufacturers", body: "Faster sampling decisions and production data that reaches the studio before the line is cut.", alt: "A fashion designer sketching in a studio" },
+    { title: "Brands and Retailers", body: "Personalised storefronts, accurate forecasts and stock that lands where it will actually sell.", alt: "The front window of a clothing store" },
+    { title: "Executives and Decision-Makers", body: "One view of product, customer and supply data, with the measures that matter reported every week.", alt: "A team planning on a wall of sticky notes" },
   ],
   faqs: [
     { q: "What is AI fashion software?", a: "Software where AI does the repetitive reading and matching: size recommendations, demand forecasts, product copy, order and fit questions. We build the application, the models behind it and the data pipelines that keep it accurate as your catalogue changes." },
@@ -125,7 +126,7 @@ export const fashion: IndustryPageContent = {
   ],
   projects: ["sn-collections", "jewelry-vara-e-commerce", "e-commerce-storefront", "leather-erp", "customer-support-agent"],
   cta: {
-    title: "Build the fashion software your team keeps asking for",
+    title: "Build the Fashion Software Your Team Keeps Asking For",
     body: "Tell us the workflow that costs you the most each season. We'll come back with a written spec, a timeline and a fixed first release.",
   },
 };

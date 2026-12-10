@@ -26,12 +26,15 @@ import { RetrievalLoop } from "@/components/rag/RetrievalLoop";
 import { IndustryPanels } from "@/components/rag/IndustryPanels";
 import { StackTabs } from "@/components/rag/StackTabs";
 import { RagMediaImage } from "@/components/rag/RagMediaImage";
+import { RagScrollFx } from "@/components/rag/RagScrollFx";
+import { glassBlur } from "@/components/rag/glass";
 import {
   ragChallenges,
   ragCta,
   ragDemo,
   ragFaqs,
   ragHero,
+  ragHeroMedia,
   ragIndustries,
   ragOutcomes,
   ragPhases,
@@ -105,6 +108,54 @@ function JsonLd() {
   );
 }
 
+/* ── decorative pieces ────────────────────────────────────────────────────── */
+
+/**
+ * The hero photo: a circle clip-path (opened by RagScrollFx) with an
+ * inverted-cutout ring around it, an evenodd annulus, so the ring is a true hole
+ * and the hero's grid shows through it. It sits behind the chat window's
+ * liquid glass, so the part under the window reads as a blur of the photo and
+ * only the part outside it is sharp. Purely decorative: aria-hidden, and its
+ * alt text lives in the content file for the day it becomes content.
+ */
+function HeroPhoto() {
+  return (
+    <div
+      aria-hidden="true"
+      data-rag-hero-photo
+      className="pointer-events-none absolute -right-2 -top-16 z-0 size-28 sm:-right-6 sm:-top-20 sm:size-36 md:-right-5 md:-top-28 md:size-56 lg:size-60"
+    >
+      <svg
+        data-rag-hero-ring
+        viewBox="0 0 100 100"
+        className="absolute -inset-[14%] size-[128%] text-accent-2"
+      >
+        <path
+          fillRule="evenodd"
+          className="fill-current opacity-25"
+          d="M50 0a50 50 0 1 1 0 100A50 50 0 1 1 50 0ZM50 7a43 43 0 1 0 0 86A43 43 0 1 0 50 7Z"
+        />
+        <circle cx="50" cy="3.5" r="2.4" className="fill-accent" />
+        <circle cx="96.5" cy="50" r="1.6" className="fill-mint" />
+      </svg>
+      <div data-rag-hero-clip className="absolute inset-0 [clip-path:circle(50%_at_50%_50%)]">
+        <RagMediaImage media={ragHeroMedia} sizes="(min-width: 1024px) 16rem, 9rem" fill treatment="none" priority />
+      </div>
+    </div>
+  );
+}
+
+/** Flat, blurred colour fields for the liquid-glass rows to refract. No ramps. */
+function GlassBackdrop() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div data-parallax="-18" className="absolute -left-40 top-[18%] size-[30rem] rounded-full bg-accent-2/25 blur-3xl" />
+      <div data-parallax="14" className="absolute -right-32 top-[52%] size-[26rem] rounded-full bg-accent/20 blur-3xl" />
+      <div data-parallax="-10" className="absolute left-1/3 bottom-[4%] size-[22rem] rounded-full bg-mint/15 blur-3xl" />
+    </div>
+  );
+}
+
 /* ── the page ─────────────────────────────────────────────────────────────── */
 
 /**
@@ -117,7 +168,11 @@ function JsonLd() {
  * the scroll-driven loop and the kit's data-* reveals, Framer Motion for the
  * chat choreography, the industry panels and the stack tabs.
  *
- * Clip-path techniques, two as the system allows:
+ * The hero photo is a circle clip-path inside an evenodd (inverted cutout)
+ * ring, opened and drifted by RagScrollFx, which also runs the curtain-wipe
+ * section transition on every `wipe` image. GSAP loads on demand there.
+ *
+ * Clip-path techniques on the body sections, two as the system allows:
  *   2 — `.shape-poly` / `.shape-poly-right`: each service's angled figure,
  *       with matching clip-path and shape-outside, mirrored row by row so the
  *       copy wraps its exact outline
@@ -128,7 +183,7 @@ function JsonLd() {
  */
 export default function RagChatbotsPage() {
   const industryImages = ragIndustries.map((ind) => (
-    <RagMediaImage key={ind.name} media={ind.media} sizes="(min-width: 1024px) 50vw, 100vw" fill />
+    <RagMediaImage key={ind.name} media={ind.media} sizes="(min-width: 1024px) 50vw, 100vw" fill treatment="none" />
   ));
 
   return (
@@ -161,8 +216,11 @@ export default function RagChatbotsPage() {
                   headingId="rag-hero-h"
                   titleClassName="text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1.02] tracking-[-0.03em]"
                 />
-                <div data-hero-in className="mx-auto w-full max-w-md lg:max-w-none">
-                  <RagChatDemo turns={ragDemo} />
+                <div data-hero-in className="relative mx-auto w-full max-w-md lg:max-w-none">
+                  <HeroPhoto />
+                  <div className="relative z-[1]">
+                    <RagChatDemo turns={ragDemo} />
+                  </div>
                 </div>
               </div>
             </section>
@@ -206,7 +264,8 @@ export default function RagChatbotsPage() {
             </nav>
 
             {/* 3 — what we build: angled figures the copy wraps (technique 2) */}
-            <Section id="services" labelledBy="services-h">
+            <Section id="services" labelledBy="services-h" className="relative isolate overflow-clip">
+              <GlassBackdrop />
               <SectionHeader
                 id="services-h"
                 eyebrow="What we build"
@@ -219,11 +278,13 @@ export default function RagChatbotsPage() {
                   <article
                     key={s.title}
                     data-reveal
-                    className="flow-root rounded-glass-lg border border-line bg-raise/40 p-4 sm:p-6"
+                    className="lglass flow-root rounded-glass-lg p-4 sm:p-6"
+                    style={glassBlur}
                   >
                     <RagMediaImage
                       media={s.media}
                       sizes="(min-width: 768px) 40vw, 100vw"
+                      wipe
                       className={`shape-poly shape-poly-compact ${s.side === "right" ? "shape-poly-right" : ""}`}
                     />
                     <div className="pt-2 sm:px-2 md:pt-6">
@@ -389,7 +450,7 @@ export default function RagChatbotsPage() {
               <div className="mt-12 flow-root">
                 <figure className="shape-organic shape-organic-left">
                   <div className="shape-organic__clip">
-                    <RagMediaImage media={ragStageMedia} sizes="(min-width: 768px) 44vw, 100vw" fill treatment="soft" />
+                    <RagMediaImage media={ragStageMedia} sizes="(min-width: 768px) 44vw, 100vw" fill treatment="soft" wipe />
                   </div>
                 </figure>
                 <ol data-stagger className="space-y-4">
@@ -446,7 +507,7 @@ export default function RagChatbotsPage() {
               items={ragFaqs}
               id="rag-faq"
               eyebrow="RAG chatbots, answered"
-              title="Frequently asked questions"
+              title="Frequently Asked Questions"
               intro="Accuracy, data, permissions, cost and timelines. If one of these is a blocker for you, it's better to find out now than in week six."
               tone="base"
             />
@@ -464,6 +525,7 @@ export default function RagChatbotsPage() {
           </main>
         </MotionProvider>
         <SiteFooter />
+        <RagScrollFx />
       </div>
     </>
   );

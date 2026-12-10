@@ -134,8 +134,8 @@ export function CapabilityStack() {
         <SectionHeading
           align="center"
           eyebrow="What we do"
-          title="Agents first, everything else in service of them"
-          gradientWord="Agents first"
+          title="Agents First, Everything Else in Service of Them"
+          gradientWord="Agents First"
           description="AsNexa is an agent company. We embed engineers who ship autonomous systems, and we build the web and mobile products those systems run inside — in that order, deliberately."
         />
 

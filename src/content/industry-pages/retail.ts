@@ -18,7 +18,7 @@ export const retail: IndustryPageContent = {
   },
   impact: {
     title: "What a retail assistant is",
-    highlight: "built to deliver",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against, measured against your own ticket data in the pilot.",
     stats: [
       { value: "24/7", label: "Order and product answers", note: "From live order and catalogue data, by design." },

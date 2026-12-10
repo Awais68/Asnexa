@@ -18,7 +18,7 @@ export const transportation: IndustryPageContent = {
   },
   impact: {
     title: "What a logistics assistant is",
-    highlight: "built to deliver",
+    highlight: "Built to Deliver",
     intro: "Targets we design and test against, measured against your own call and ticket data in the pilot.",
     stats: [
       { value: "24/7", label: "Shipment status answers", note: "From live TMS and carrier data, by design." },
@@ -79,9 +79,9 @@ export const transportation: IndustryPageContent = {
     { label: "Inventory sync", title: "Stock and shipments in step", body: "Warehouse stock and in-transit inventory synced across systems, with mismatches flagged before they cause a short shipment.", bullets: ["In-transit visibility", "Mismatch alerts", "Change history"], screen: "inventory" },
   ],
   benefits: [
-    { title: "Fewer status calls", body: "Customers get updates before they think to ask." },
-    { title: "Faster exception handling", body: "Dispatch hears about delays in seconds, not at the next check call." },
-    { title: "Cleaner billing", body: "Invoice discrepancies are caught before payment." },
+    { title: "Fewer Status Calls", body: "Customers get updates before they think to ask." },
+    { title: "Faster Exception Handling", body: "Dispatch hears about delays in seconds, not at the next check call." },
+    { title: "Cleaner Billing", body: "Invoice discrepancies are caught before payment." },
     { title: "Better customer retention", body: "Shippers stay with carriers who keep them informed." },
     { title: "Dispatcher time protected", body: "Less typing and chasing, more planning." },
     { title: "Clear performance data", body: "On-time and utilisation reported by lane and customer." },

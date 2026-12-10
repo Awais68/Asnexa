@@ -26,8 +26,8 @@ import { pageHeroes } from "../hero";
 
 export const voiceHero: HeroContent = {
   eyebrow: "Applied AI · Voice",
-  titleLines: ["Phone agents that", "finish the call,"],
-  accentLine: "not just answer it.",
+  titleLines: ["Phone Agents That", "Finish the Call,"],
+  accentLine: "Not Just Answer It.",
   lead:
     "We build voice agents that pick up on the first ring, understand a caller in their own words, do the thing they rang about — book, reschedule, check, capture — and hand the rest to a person with the context already attached. Every call is transcribed, every action is logged, and the boundary the agent will not cross is written down before it goes live.",
   primary: { label: "Scope a voice agent", href: "/contact" },
@@ -43,22 +43,22 @@ export const voiceHero: HeroContent = {
 /** The sticky-story panels: the anatomy of one handled call. */
 export const callAnatomy = [
   {
-    title: "It answers before anybody is queued",
+    title: "It Answers Before Anybody Is Queued",
     body:
       "The agent takes the call on the first ring, at 9am and at 2am, on the Monday after a bank holiday when sixty people ring at once. Nobody waits on hold to find out their appointment is on Thursday.",
   },
   {
-    title: "It works from how people actually speak",
+    title: "It Works From How People Actually Speak",
     body:
       "Callers do not read from a menu. They say \"I need to move the thing on the 14th, it's under my wife's name.\" The agent handles interruptions, accents, background noise and someone changing their mind halfway through a sentence.",
   },
   {
-    title: "It does the task, not a summary of the task",
+    title: "It Does the Task, Not a Summary of the Task",
     body:
       "Looking up the booking is not the job; moving it is. The agent calls your scheduling, CRM or ticketing API through a scoped, typed interface and completes the change while the caller is still on the line.",
   },
   {
-    title: "It hands over properly, or not at all",
+    title: "It Hands Over Properly, or Not at All",
     body:
       "When a call falls outside its boundary — a complaint, a clinical question, an angry caller, a payment dispute — it stops, says so, and transfers to a named queue with the transcript and the caller's record already on the screen.",
   },
@@ -128,28 +128,28 @@ export const voicePlatforms = [
 
 export const phoneProblems: Challenge[] = [
   {
-    title: "The queue is the product experience",
+    title: "The Queue Is the Product Experience",
     body:
       "Hold time is the first thing a caller learns about you. At peak it is not a staffing problem you can hire your way out of — the volume arrives in ninety-minute spikes, and the people you would hire for those spikes have nothing to do at 3pm on a Wednesday.",
     answer:
       "An agent absorbs the spike at the same quality as the trough, and the people you have stop spending their morning on calls that never needed them.",
   },
   {
-    title: "IVR menus make callers lie",
+    title: "IVR Menus Make Callers Lie",
     body:
       "\"Press 1 for bookings\" trains people to press whatever gets them to a human fastest. The routing data is then wrong, the call lands in the wrong queue, and someone transfers it while the caller explains themselves for the second time.",
     answer:
       "The agent asks an open question and routes on what the caller actually said, so the routing reflects the real reason for the call.",
   },
   {
-    title: "Deflection is not resolution",
+    title: "Deflection Is Not Resolution",
     body:
       "A bot that reads out your opening hours and hangs up looks excellent in the dashboard and changes nothing on the floor. The call volume that matters is the volume that ends in a change to a record somewhere.",
     answer:
       "We scope agents around completed actions — booked, moved, cancelled, captured, verified — and report on those, not on calls contained.",
   },
   {
-    title: "Nobody will put a model on the main line unaudited",
+    title: "Nobody Will Put a Model on the Main Line Unaudited",
     body:
       "The blocker on most voice projects is not accuracy. It is that operations, legal and clinical governance cannot approve something that speaks to customers without a transcript, a recording-consent position and a hard list of things it will never say.",
     answer:
@@ -161,49 +161,49 @@ export const phoneProblems: Challenge[] = [
 
 export const voiceLayers: AccordionItem[] = [
   {
-    title: "Inbound call handling",
+    title: "Inbound Call Handling",
     body:
       "The agent answers your main line, an overflow number or an after-hours route. It identifies the caller against your records where it can, establishes what they rang about in their own words, and either completes the task or routes the call with a written summary attached.",
     answer: "Best first deployment: one high-volume, low-risk call type on an overflow number.",
   },
   {
-    title: "Appointment booking and rescheduling",
+    title: "Appointment Booking and Rescheduling",
     body:
       "Live availability from your scheduling system, held while the caller decides, then written back with the confirmation read out loud and sent by SMS or email. Reschedules and cancellations run through the same flow, including the policy checks about notice periods.",
     answer: "Writes to the calendar system of record — no parallel booking spreadsheet.",
   },
   {
-    title: "Outbound reminders and follow-ups",
+    title: "Outbound Reminders and Follow-Ups",
     body:
       "Confirmation, reminder and follow-up calls that handle an actual reply rather than reading a script into voicemail. The caller can confirm, move or cancel on the call, and the agent respects quiet hours, retry limits and do-not-call flags held in your CRM.",
     answer: "Consent, quiet hours and retry policy are configured per campaign, not hard-coded.",
   },
   {
-    title: "Qualification and intake",
+    title: "Qualification and Intake",
     body:
       "Structured intake over the phone: the fields you actually need, asked conversationally, validated as they are captured, and written into the CRM as a typed record rather than a blob of notes. Spelling of names, postcodes and reference numbers is confirmed back.",
     answer: "Output is a typed record, with a confidence flag on anything it had to infer.",
   },
   {
-    title: "Warm transfer and handoff",
+    title: "Warm Transfer and Handoff",
     body:
       "When the agent reaches its boundary it transfers to the right queue with a whisper to the receiving person — who is calling, what they want, what has already been done — and pushes the transcript into the ticket so nobody asks the caller to start again.",
     answer: "The handoff carries the context. That is the difference between transfer and abandonment.",
   },
   {
-    title: "Telephony and channel integration",
+    title: "Telephony and Channel Integration",
     body:
       "SIP trunking, Twilio, or your existing PBX. We work with the numbers you already own, keep your call recording and compliance routing in place, and can run the agent as an overflow branch so nothing about your main route changes on day one.",
     answer: "No number porting required to run a pilot.",
   },
   {
-    title: "Transcription, QA and evaluation",
+    title: "Transcription, QA and Evaluation",
     body:
       "Every call is transcribed and scored against a fixed test set before any change reaches production. Regressions in task completion, latency, interruption handling or escalation accuracy show up as a failed check, not as a complaint three weeks later.",
     answer: "A change that drops the evaluation score does not ship.",
   },
   {
-    title: "Governance, consent and redaction",
+    title: "Governance, Consent and Redaction",
     body:
       "Recording-consent wording agreed with your legal team, PII redaction in transcripts and logs, role-scoped access to recordings, retention periods written into the engagement, and an explicit refusal list the agent reads as a hard boundary.",
     answer: "Agreed in writing during design, confirmed before go-live.",
@@ -228,7 +228,7 @@ export const callStages: CallStage[] = [
     key: "listen",
     step: "Stage 01",
     title: "Listen",
-    lead: "Stream the audio, not the silence",
+    lead: "Stream the Audio, Not the Silence",
     body:
       "Speech recognition runs on a live stream, so the agent is transcribing while the caller is still talking. Endpointing decides when a sentence has genuinely finished rather than cutting in on a pause for breath, and barge-in lets the caller interrupt the agent mid-sentence the way they would interrupt a person.",
     points: [
@@ -247,7 +247,7 @@ export const callStages: CallStage[] = [
     key: "understand",
     step: "Stage 02",
     title: "Understand",
-    lead: "Decide the next move, in writing",
+    lead: "Decide the Next Move, in Writing",
     body:
       "The model works out what the caller wants, which record it belongs to and whether it is allowed to act. Everything it is unsure about becomes a clarifying question rather than an assumption — and anything on the refusal list stops the loop here and routes to a person.",
     points: [
@@ -266,7 +266,7 @@ export const callStages: CallStage[] = [
     key: "act",
     step: "Stage 03",
     title: "Act",
-    lead: "Call the real system",
+    lead: "Call the Real System",
     body:
       "This is the part a deflection bot skips. The agent calls your scheduling, CRM or ticketing API through a typed, scoped interface — it can read and write exactly the fields it was granted and nothing else — and the change lands in your system of record while the caller is still on the line.",
     points: [
@@ -284,8 +284,8 @@ export const callStages: CallStage[] = [
   {
     key: "confirm",
     step: "Stage 04",
-    title: "Confirm & close",
-    lead: "Say what happened, then write it down",
+    title: "Confirm & Close",
+    lead: "Say What Happened, Then Write It Down",
     body:
       "The agent reads the change back, sends the written confirmation, and closes the call with a record of what it did. Where it could not finish, it transfers with the transcript attached rather than ending the call on an apology. Either way the transcript, the tool calls and the outcome go into the log the same night.",
     points: [
@@ -314,7 +314,7 @@ export interface CallPattern {
 
 export const callPatterns: CallPattern[] = [
   {
-    title: "Deflect and inform",
+    title: "Deflect and Inform",
     summary: "Answer the question, end the call.",
     body:
       "The simplest useful agent: it answers from an approved source — opening hours, order status, a policy — and ends the call. No writes, no tools beyond a read. It is the fastest thing to get live and the right pattern only where answering genuinely is the whole job.",
@@ -322,7 +322,7 @@ export const callPatterns: CallPattern[] = [
     tags: ["Read-only", "Sub-minute", "Lowest risk"],
   },
   {
-    title: "Task completion",
+    title: "Task Completion",
     summary: "Do the thing the caller rang about.",
     body:
       "The agent is granted scoped write access to one system and completes a bounded task end to end: book, move, cancel, update an address, raise a ticket. This is where the measurable change on the floor comes from, and where the permission design actually matters.",
@@ -330,7 +330,7 @@ export const callPatterns: CallPattern[] = [
     tags: ["Scoped writes", "System of record", "Confirmed back"],
   },
   {
-    title: "Structured intake",
+    title: "Structured Intake",
     summary: "Capture a clean record over the phone.",
     body:
       "A conversational version of a form. The agent asks for the fields you need in an order that makes sense out loud, validates as it goes, confirms spellings and reference numbers, and produces a typed record with a confidence flag on anything inferred.",
@@ -338,7 +338,7 @@ export const callPatterns: CallPattern[] = [
     tags: ["Typed output", "Validated", "Confidence flagged"],
   },
   {
-    title: "Triage and route",
+    title: "Triage and Route",
     summary: "Work out who should take this.",
     body:
       "The agent establishes the real reason for the call, applies your urgency rules, and routes to the right queue with a summary attached. It replaces the IVR menu rather than sitting behind it, which is what stops the routing data being fiction.",
@@ -346,7 +346,7 @@ export const callPatterns: CallPattern[] = [
     tags: ["Replaces IVR", "Context attached", "Urgency rules"],
   },
   {
-    title: "Outbound campaign",
+    title: "Outbound Campaign",
     summary: "Ring out, and handle the answer.",
     body:
       "Reminder, confirmation and follow-up calls that can take a reply. Quiet hours, retry limits, do-not-call flags and consent state come from your CRM, and a caller who says \"take me off this list\" is taken off it on the call, not in a weekly batch.",
@@ -354,7 +354,7 @@ export const callPatterns: CallPattern[] = [
     tags: ["Consent-aware", "Quiet hours", "Opt-out on call"],
   },
   {
-    title: "Agent assist",
+    title: "Agent Assist",
     summary: "Keep the human, remove the typing.",
     body:
       "The agent never speaks. It listens alongside your advisor, surfaces the record and the relevant policy, and drafts the wrap-up note for them to approve. The right pattern where the call must stay human for regulatory or trust reasons but the admin around it does not.",
@@ -373,37 +373,37 @@ export interface VoiceUseCase {
 
 export const voiceUseCases: VoiceUseCase[] = [
   {
-    title: "Appointment management",
+    title: "Appointment Management",
     body:
       "Booking, rescheduling, cancellation and reminder calls against live availability, with the policy checks — notice periods, double-booking rules, who may be booked with whom — applied on the call rather than corrected afterwards.",
     outcomes: ["Changes written to the calendar of record", "Notice-period rules enforced on the call", "Confirmation sent in writing"],
   },
   {
-    title: "Order and delivery status",
+    title: "Order and Delivery Status",
     body:
       "The highest-volume, lowest-value call in most operations. The agent identifies the order, reads the real status from your system, and offers the one or two actions a caller usually wants next instead of ending at the answer.",
     outcomes: ["Answered from the live record", "Reschedule or redirect offered", "Exceptions routed, not read out"],
   },
   {
-    title: "After-hours and overflow cover",
+    title: "After-Hours and Overflow Cover",
     body:
       "Run the agent as an overflow branch or an out-of-hours route first. Nothing about your main path changes, the risk is bounded to calls that are currently going to voicemail, and you get real traffic to evaluate against.",
     outcomes: ["Voicemail replaced with a completed action", "No change to the main route", "Real traffic for evaluation"],
   },
   {
-    title: "Lead qualification",
+    title: "Lead Qualification",
     body:
       "Inbound enquiries answered immediately, qualified against your criteria, and either booked straight into a calendar or written into the CRM as a typed record with the reason it did not qualify attached.",
     outcomes: ["Answered on the first ring", "Criteria applied consistently", "Reason recorded either way"],
   },
   {
-    title: "Renewals and payment reminders",
+    title: "Renewals and Payment Reminders",
     body:
       "Outbound calls that can take an answer. Consent state and do-not-call flags are read from your CRM before the call is placed, and anything touching card details is handed to a compliant payment flow rather than spoken to the agent.",
     outcomes: ["Consent checked before dialling", "Opt-out honoured on the call", "Card details never reach the agent"],
   },
   {
-    title: "Internal service desk",
+    title: "Internal Service Desk",
     body:
       "The same technology pointed inward: password resets routed to the right process, room and equipment bookings, shift queries and holiday balances, answered without a person interrupting their own work to take the call.",
     outcomes: ["Routine internal calls absorbed", "Tickets raised with full context", "Escalation to a named owner"],
@@ -420,18 +420,18 @@ export interface VoiceSector {
 
 export const voiceSectors: VoiceSector[] = [
   {
-    name: "Healthcare & clinics",
+    name: "Healthcare & Clinics",
     body:
       "Administrative calls only, with a hard boundary at anything clinical. The agent books, moves and reminds; it does not triage symptoms, give advice or discuss results.",
     items: [
-      "Appointment booking and rescheduling",
+      "Appointment Booking and Rescheduling",
       "Reminders with confirmation handling",
       "Prescription-request intake, routed for review",
       "Out-of-hours routing to the on-call process",
     ],
   },
   {
-    name: "Financial services & insurance",
+    name: "Financial Services & Insurance",
     body:
       "Identity, consent and record-keeping first. Anything resembling advice, a complaint or a payment is routed to a person, and the transcript follows it.",
     items: [
@@ -442,7 +442,7 @@ export const voiceSectors: VoiceSector[] = [
     ],
   },
   {
-    name: "Logistics & transport",
+    name: "Logistics & Transport",
     body:
       "Status, exception and dispatch calls, where the caller usually wants an action rather than an answer and the volume is spiky by the hour.",
     items: [
@@ -453,7 +453,7 @@ export const voiceSectors: VoiceSector[] = [
     ],
   },
   {
-    name: "Property & field services",
+    name: "Property & Field Services",
     body:
       "Jobs, visits and access. The agent coordinates the diary and the caller, and flags anything that reads as an emergency straight to a person.",
     items: [
@@ -464,7 +464,7 @@ export const voiceSectors: VoiceSector[] = [
     ],
   },
   {
-    name: "Retail & e-commerce",
+    name: "Retail & E-Commerce",
     body:
       "The post-purchase call loop, where most of the volume is a small number of questions asked very often.",
     items: [
@@ -475,7 +475,7 @@ export const voiceSectors: VoiceSector[] = [
     ],
   },
   {
-    name: "Hospitality & travel",
+    name: "Hospitality & Travel",
     body:
       "Reservations and changes, in several languages, at the hours when the desk is least able to pick up.",
     items: [
@@ -497,37 +497,37 @@ export interface VoiceControl {
 
 export const voiceControls: VoiceControl[] = [
   {
-    title: "It says it is an AI",
+    title: "It Says It Is an AI",
     body:
       "The agent discloses what it is at the start of the call, in wording your team signs off. We will not ship an agent whose design depends on the caller believing it is a person, and we will not impersonate a named member of your staff.",
     icon: "shield",
   },
   {
-    title: "Recording and consent",
+    title: "Recording and Consent",
     body:
       "The consent script, when it is read, what is recorded, how long it is kept and who may play it back are agreed with your legal team during design and written into the engagement — not decided by whoever configures the trunk.",
     icon: "lock",
   },
   {
-    title: "A written refusal list",
+    title: "A Written Refusal List",
     body:
       "An explicit list of what the agent will never do: give clinical or financial advice, take card details, confirm anything it could not verify, argue with a caller, or discuss another person's record. Hitting the list ends the loop and routes to a person.",
     icon: "radar",
   },
   {
-    title: "Escalation that actually fires",
+    title: "Escalation That Actually Fires",
     body:
       "Distress, repetition, a request for a human, a detected complaint, low confidence twice in a row, or any topic on the refusal list transfers the call. The triggers are tested as part of the evaluation suite, not assumed.",
     icon: "activity",
   },
   {
-    title: "Redaction and scoped access",
+    title: "Redaction and Scoped Access",
     body:
       "PII is redacted from transcripts and logs to the standard your policy sets, recordings sit behind role-based access, and the agent's tool permissions grant exactly the fields its task needs and nothing adjacent.",
     icon: "network",
   },
   {
-    title: "Cost and volume ceilings",
+    title: "Cost and Volume Ceilings",
     body:
       "Per-call and per-day ceilings, concurrency limits and a documented rollback to your existing route. If something behaves unexpectedly at 2am, the call path reverts without waiting for anyone to wake up.",
     icon: "gauge",
@@ -538,19 +538,19 @@ export const voiceControls: VoiceControl[] = [
 
 export const voiceStack: { heading: string; items: string[] }[] = [
   {
-    heading: "Telephony & transport",
+    heading: "Telephony & Transport",
     items: ["SIP trunking", "Twilio Voice", "Asterisk", "FreeSWITCH", "WebRTC", "Existing PBX"],
   },
   {
-    heading: "Speech in & out",
+    heading: "Speech in & Out",
     items: ["Deepgram", "Whisper", "AssemblyAI", "ElevenLabs", "Cartesia", "Azure Speech"],
   },
   {
-    heading: "Reasoning & orchestration",
+    heading: "Reasoning & Orchestration",
     items: ["Claude", "GPT Realtime", "LiveKit Agents", "Pipecat", "Model Context Protocol", "Temporal"],
   },
   {
-    heading: "Systems it writes to",
+    heading: "Systems It Writes To",
     items: ["Scheduling systems", "CRM", "Ticketing", "ERP", "Webhooks", "Internal APIs"],
   },
   {
@@ -575,56 +575,56 @@ export const voiceStack: { heading: string; items: string[] }[] = [
 
 export const voicePhases: Phase[] = [
   {
-    title: "Listen to real calls",
+    title: "Listen to Real Calls",
     body:
       "We sit with recordings and transcripts of the calls you actually get, not a description of them, and pick the one call type with the volume, the clear boundary and the low blast radius to go first.",
     output: "A scored shortlist of call types, with one recommended and the reasons the others were not",
     duration: "Week 1",
   },
   {
-    title: "Write the boundary",
+    title: "Write the Boundary",
     body:
       "Before any build: the disclosure wording, the consent position, the refusal list and the escalation triggers. These are the artefacts your legal, clinical or compliance reviewers need, and producing them first means approval runs alongside engineering instead of after it.",
     output: "Disclosure and consent scripts, refusal list and escalation matrix, signed off by a named owner",
     duration: "Week 1–2",
   },
   {
-    title: "Design the conversation",
+    title: "Design the Conversation",
     body:
       "What the agent says, what it must confirm back, how it handles an interruption, a silence, a wrong number and someone changing their mind. Written as a spec your team reads out loud and argues with before a line of code exists.",
     output: "A conversation spec with the confirmation and recovery paths written out",
     duration: "Week 2",
   },
   {
-    title: "Wire the tools",
+    title: "Wire the Tools",
     body:
       "Typed, scoped interfaces over the systems the agent needs — scheduling, CRM, ticketing — with permissions granted field by field, and a sandbox that mirrors your data shape closely enough for the tests to mean something.",
     output: "Tool interfaces, permission scopes and a working sandbox",
     duration: "Week 2–4",
   },
   {
-    title: "Build the evaluation set",
+    title: "Build the Evaluation Set",
     body:
       "A fixed set of real call scenarios, including the awkward ones: heavy accents, hands-free audio, two people talking, a caller who wants to complain. The agent is scored against it before anything reaches a live number.",
     output: "A versioned evaluation suite with a pass threshold agreed in advance",
     duration: "Week 3–5",
   },
   {
-    title: "Shadow, then a test number",
+    title: "Shadow, Then a Test Number",
     body:
       "The agent runs against recorded traffic first, so you can read what it would have said without a caller hearing it. Then it takes live calls on a test or overflow number while your existing route carries on untouched.",
     output: "A shadow report and a live pilot on a bounded number",
     duration: "Week 5–8",
   },
   {
-    title: "Staged cutover",
+    title: "Staged Cutover",
     body:
       "Volume moves in steps you control, with monitoring, cost ceilings, alerting and a documented rollback at each one. The agent takes more traffic only when the pilot numbers justify it.",
     output: "A production call path with ceilings, alerting and a tested rollback",
     duration: "Week 8–10",
   },
   {
-    title: "Tune and hand over",
+    title: "Tune and Hand Over",
     body:
       "After go-live we stay on: reading transcripts, fixing what the evaluation set missed, training the people who supervise the agent, and handing over a system your team can change without us.",
     output: "A runbook, a trained supervisor group and an agreed support period",
@@ -638,7 +638,7 @@ export const voiceCases: CaseSnapshot[] = [
   {
     index: "01",
     sector: "Multi-site clinic group",
-    title: "Reschedules taken off the front desk",
+    title: "Reschedules Taken Off the Front Desk",
     challenge:
       "Reception spent the first two hours of every day on booking changes while the people in front of them waited. Evening calls went to voicemail and were returned the next morning, by which point the slot had gone.",
     approach:
@@ -658,7 +658,7 @@ export const voiceCases: CaseSnapshot[] = [
   {
     index: "02",
     sector: "Regional logistics operator",
-    title: "Status calls that end in an action",
+    title: "Status Calls That End in an Action",
     challenge:
       "Delivery status was the single biggest call driver, and the answer alone rarely helped: callers who heard \"out for delivery\" rang back an hour later to change the window, which nobody could do on the first call.",
     approach:
@@ -770,8 +770,8 @@ export const voiceFaqs: FaqEntry[] = [
 /* ───────────────────────────────── 16 · CTA ─────────────────────────────── */
 
 export const voiceCta = {
-  title: "Bring us one call type",
-  accent: "and the recordings to go with it.",
+  title: "Bring Us One Call Type",
+  accent: "and the Recordings to Go With It.",
   body:
     "Not a roadmap — a single call your team takes too often. We will tell you whether a voice agent can finish it, where we would stop it short, and what the first eight weeks would look like. If the answer is a better routing rule, you will get that answer too.",
   primary: { label: "Scope a voice agent", href: "/contact" },

@@ -30,7 +30,7 @@ export function Voices({ reviews }: { reviews: Review[] }) {
         <div data-reveal className="max-w-5xl">
           <p className="font-mono text-eyebrow font-medium uppercase text-accent-soft">What do our clients say?</p>
           <h2 id="voices-h" className="mt-3 font-display text-d2 font-medium text-balance text-text">
-            What clients say about <span className="accent-text">working with us</span>
+            What Clients Say About <span className="accent-text">Working With Us</span>
           </h2>
         </div>
 

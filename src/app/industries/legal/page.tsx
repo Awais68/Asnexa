@@ -22,7 +22,6 @@ import { LegalChallenges, LegalPrinciple, LegalSectors, LegalSizes, LegalStack }
 import {
   LegalBand,
   LegalBenefits,
-  LegalCredits,
   LegalFinalCta,
   LegalIntro,
   LegalMidCta,
@@ -99,21 +98,8 @@ export default function LegalPage() {
             <LegalBenefits />
             <LegalSizes />
             <LegalStack />
-            <Faq id="legal-faq" eyebrow="Legal software questions" title="Frequently asked questions" items={legalFaq} />
+            <Faq id="legal-faq" eyebrow="Legal software questions" title="Frequently Asked Questions" items={legalFaq} />
             <LegalFinalCta />
-            <LegalCredits
-              media={[
-                legalHero.media,
-                legalHero.inset,
-                legalIntro.media,
-                ...legalSolutions.items.map((i) => i.media),
-                legalCta.mid.media,
-                ...legalServices.items.map((i) => i.media),
-                legalBand.media,
-                ...legalSectors.items.map((i) => i.media),
-                legalCta.final.media,
-              ]}
-            />
           </main>
         </MotionProvider>
         <SiteFooter />

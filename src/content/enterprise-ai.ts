@@ -14,8 +14,8 @@ export interface CountStat {
 
 export const enterpriseHero = {
   eyebrow: "Enterprise AI development",
-  titleLead: "Enterprise AI that",
-  titleAccent: "survives production.",
+  titleLead: "Enterprise AI That",
+  titleAccent: "Survives Production.",
   lead:
     "We design, build and run AI systems for organisations with real data, real users and real auditors. Each one is scoped around a business outcome, wired into the tools you already run, and measured from the first week it goes live.",
   primaryCta: { label: "Book a discovery call", href: "/#start" },
@@ -26,6 +26,13 @@ export const enterpriseHero = {
     { value: 7, label: "delivery phases with named owners" },
   ] satisfies CountStat[],
 };
+
+/** Hero chips around the governed core. Illustrative events, labelled as such for screen readers. */
+export const heroActivity = [
+  { text: "Refund draft held for review", meta: "The agent proposed it. The finance lead signs." },
+  { text: "Model v3.2 promoted", meta: "Passed the eval suite, approved by two people" },
+  { text: "ERP write-back logged", meta: "Who, which model version, and when" },
+];
 
 export const platforms = [
   "SAP",
@@ -64,8 +71,8 @@ export const commitments: CountStat[] = [
 
 export const principle = {
   eyebrow: "Our operating principle",
-  title: "Machine-read.",
-  titleAccent: "Human-signed.",
+  title: "Machine-Read.",
+  titleAccent: "Human-Signed.",
   statement:
     "AI is very good at reading, sorting and drafting at a scale no team can match. It should not be the last word on a refund, a diagnosis, a contract or a credit line. So we build systems where the model does the reading and a person does the signing.",
   steps: [
@@ -77,37 +84,37 @@ export const principle = {
 
 export const challenges = [
   {
-    title: "Pilots that never reach production",
+    title: "Pilots That Never Reach Production",
     body: "A proof of concept that works in a sandbox meets real data, real permissions and real workflows, and stalls.",
     answer: "We define the production path, owners and acceptance criteria before the pilot starts.",
   },
   {
-    title: "Siloed, inconsistent data",
+    title: "Siloed, Inconsistent Data",
     body: "Records are spread across systems, formats and teams. Even a strong model gives unreliable answers on an unreliable foundation.",
     answer: "A data readiness review and a thin, governed access layer come first.",
   },
   {
-    title: "No governance or oversight",
+    title: "No Governance or Oversight",
     body: "Nobody owns the model's decisions, there is no audit trail, and compliance finds out last.",
     answer: "Approval gates, role-based access and full logging are part of the first architecture.",
   },
   {
-    title: "Integration with legacy systems",
+    title: "Integration With Legacy Systems",
     body: "The model is ready but cannot reach the ERP, the CRM or the decade-old database where the work actually happens.",
     answer: "We build connectors and MCP servers so outputs land inside the tools teams already use.",
   },
   {
-    title: "Unclear return on investment",
+    title: "Unclear Return on Investment",
     body: "Spend is approved on enthusiasm, then nobody can say what changed in cost, speed or revenue.",
     answer: "Every engagement starts with a baseline metric and a target that finance agrees with.",
   },
   {
-    title: "Security and privacy risk",
+    title: "Security and Privacy Risk",
     body: "Sensitive data leaks into prompts, vendors and logs, and the security team blocks the rollout.",
     answer: "PII redaction, private deployment options and least-privilege tool access by default.",
   },
   {
-    title: "Systems that degrade after launch",
+    title: "Systems That Degrade After Launch",
     body: "Without monitoring, quality drifts as data changes, costs creep up and trust quietly erodes.",
     answer: "Evaluation suites, drift alerts and scheduled retraining are handed over with the system.",
   },
@@ -166,7 +173,7 @@ export const solutions = [
 
 export const processSteps = [
   {
-    title: "Discovery & business case",
+    title: "Discovery & Business Case",
     body: "Workshops with leadership and process owners agree the problem, the outcome and the metric that proves it. Nothing is built without a business case.",
     output: "Signed business case and success metric",
   },

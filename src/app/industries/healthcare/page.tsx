@@ -29,7 +29,6 @@ import { HealthChallenges, HealthOrgs, HealthRecord, HealthSettings, HealthStack
 import {
   HealthBand,
   HealthBenefits,
-  HealthCredits,
   HealthFinalCta,
   HealthIntro,
   HealthMidCta,
@@ -125,22 +124,8 @@ export default function HealthcarePage() {
             <Voices reviews={testimonials} />
             {projects.length > 0 && <WorkRail slugs={projects} noun="healthcare" />}
             <HealthWhy />
-            <Faq id="health-faq" eyebrow="Healthcare questions" title="Frequently asked questions" items={healthcareFaq} />
+            <Faq id="health-faq" eyebrow="Healthcare questions" title="Frequently Asked Questions" items={healthcareFaq} />
             <HealthFinalCta />
-            <HealthCredits
-              media={[
-                healthcareHero.inset,
-                healthcareIntro.media,
-                ...healthcareChallenges.items.map((i) => i.media),
-                ...healthcareSolutions.items.map((i) => i.media),
-                healthcareCta.mid.media,
-                ...healthcareServices.items.map((i) => i.media),
-                ...healthcareOrgs.items.map((i) => i.media),
-                ...healthcareSettings.items.map((i) => i.media),
-                healthcareBand.media,
-                healthcareCta.final.media,
-              ]}
-            />
           </main>
         </MotionProvider>
         <SiteFooter />
