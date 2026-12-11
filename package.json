@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-   "build": "node scripts/check-env-files.mjs && next build",
+    "build": "node scripts/check-env-files.mjs && next build",
     "dev": "next dev",
     "start": "next start",
     "lint": "eslint",
@@ -62,6 +62,6 @@
     "patch-package": "^8.0.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.173.1"
   }
 }

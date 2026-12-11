@@ -60,3 +60,4 @@ next-env.d.ts
 # globals.css restricts Tailwind source detection to src/. Tracking it
 # would duplicate every file and its 137MB of public assets.
 /portfolio
+export/
