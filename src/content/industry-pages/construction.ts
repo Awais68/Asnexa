@@ -7,7 +7,22 @@ export const construction: IndustryPageContent = {
   heroLead:
     "AI that collects site updates from crews by form or voice note and compiles a daily report for the project lead, before the evening call.",
   heroAlt: "A construction site",
-  localPhotos: { hero: "/industries/construction/hero-site-skyline.jpg" },
+  localPhotos: {
+    hero: "/industries/construction/hero-site-skyline.jpg",
+    organic: "/industries/construction/organic-crane.jpg",
+    intro: "/industries/construction/intro-crew.jpg",
+    solutions: [
+      "/industries/construction/sol-reports.jpg",
+      "/industries/construction/sol-tracking.jpg",
+      "/industries/construction/sol-materials.jpg",
+      "/industries/construction/sol-safety.jpg",
+    ],
+    who: [
+      "/industries/construction/who-foreman.jpg",
+      "/industries/construction/who-manager.jpg",
+      "/industries/construction/who-leader.jpg",
+    ],
+  },
   intro: {
     title: "Construction Software That Captures What Happened on Site and",
     highlight: "Gets It to the People Who Need It",

@@ -1242,7 +1242,7 @@
     "query": "young woman studying notebook library"
   },
   "ed-ch-divide": {
-    "query": "child using laptop rural home"
+    "query": "boy doing homework laptop at kitchen table"
   },
   "ed-ch-training": {
     "query": "teachers professional development workshop"
@@ -1251,7 +1251,7 @@
     "query": "bored student classroom desk"
   },
   "ed-ch-personal": {
-    "query": "child learning on tablet at home"
+    "query": "kid using tablet studying at desk"
   },
   "ed-ch-integration": {
     "query": "school IT office computers"
@@ -1269,16 +1269,16 @@
     "query": "exam answer sheet pencil"
   },
   "ed-svc-interactive": {
-    "query": "students virtual reality headset classroom"
+    "query": "person wearing VR headset learning"
   },
   "ed-prod-school": {
-    "query": "school administration office staff"
+    "query": "reception desk school office computer"
   },
   "ed-prod-tutor": {
     "query": "online tutor headset teaching"
   },
   "ed-prod-elearning": {
-    "query": "woman taking online course laptop notes"
+    "query": "student watching lesson on laptop headphones"
   },
   "ed-prod-lms": {
     "query": "university lecture hall students laptops"
@@ -1305,7 +1305,7 @@
     "query": "university campus historic building"
   },
   "ed-final": {
-    "query": "graduation caps thrown in air"
+    "query": "graduation cap mortarboard portrait close up"
   },
   "ed-final-bg": {
     "query": "graduates ceremony gowns"

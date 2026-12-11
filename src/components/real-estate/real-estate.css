@@ -23,7 +23,8 @@
     shape-image-threshold: 0.5;
     shape-margin: 1.1rem;
     clip-path: url("#re-blob-clip");
-    background: #ff9e7a;
+    background: #c9b8ff;
+    color: #0a0616;
   }
   /* The photo sits inside the copper fill, clipped by the same path, so the
      fill reads as a rim that follows the outline the text wraps. */

@@ -87,7 +87,7 @@ export default function HealthcarePage() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="theme-root min-h-dvh">
+      <div className="theme-root vertical-healthcare min-h-dvh">
         <SvgDefs />
         <GlassNav />
         <MotionProvider>

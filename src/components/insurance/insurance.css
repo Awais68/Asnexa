@@ -138,11 +138,12 @@
     position: absolute;
     inset: 0;
     clip-path: url("#in-cover-inverted");
-    background: radial-gradient(circle at 50% 45%, rgb(94 242 194 / 0.35), rgb(154 168 255 / 0.18) 55%, transparent 72%);
+    background: rgb(201 184 255 / 0.35);
   }
   /* The blob's own rim, so it reads as a shape even while its photo loads. */
   .in-cover-inner {
-    background: linear-gradient(160deg, #9aa8ff, #5ef2c2);
+    background: #c9b8ff;
+    color: #0a0616;
   }
   .in-cover-inner {
     position: absolute;

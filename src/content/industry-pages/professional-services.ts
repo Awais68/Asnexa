@@ -9,6 +9,7 @@ export const professionalServices: IndustryPageContent = {
   heroAlt: "Consultants in a meeting",
   localPhotos: {
     hero: "/industries/professional-services/hero-team.jpg",
+    organic: "/industries/professional-services/organic-team.jpg",
     intro: "/industries/professional-services/intro-brainstorm.jpg",
     solutions: [
       "/industries/professional-services/sol-kickoff.jpg",

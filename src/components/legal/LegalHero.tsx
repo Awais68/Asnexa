@@ -119,7 +119,7 @@ export function LegalHero({ background, inset }: { background: ReactNode; inset:
             <Link
               data-lh="cta"
               href="/#start"
-              className="group inline-flex min-h-13 items-center gap-2 rounded-full bg-accent px-7 font-semibold text-[#03202a] shadow-[0_18px_40px_-18px_rgb(63_224_255/0.7)] transition-transform hover:-translate-y-0.5"
+              className="group inline-flex min-h-13 items-center gap-2 rounded-full bg-[#c9b8ff] px-7 font-semibold text-[#0a0616] shadow-[0_18px_40px_-18px_rgb(149_126_240/0.7)] transition-transform hover:-translate-y-0.5"
             >
               Request a free consultation
               <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />

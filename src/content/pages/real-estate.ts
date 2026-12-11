@@ -24,8 +24,8 @@ export const estateHero = {
     "We build AI-powered platforms for agencies, developers and property managers: valuations drafted from live comparables, every lead answered and scored in seconds, transactions tracked from offer to completion and portfolios run from one system instead of six.",
   note: "Built around your listings, your CRM and your market, not a template.",
   stages: ["List", "Value", "Transact", "Manage"],
-  media: { src: `${LOCAL}/hero-dubai-skyline.jpg`, alt: "" } as EstateMedia,
-  inset: { photo: "re-hero-inset", alt: "" } as EstateMedia,
+  media: { src: `${LOCAL}/hero-dubai-skyline.jpg`, alt: "A sweeping skyline of Dubai towers at twilight" } as EstateMedia,
+  inset: { photo: "re-hero-inset", alt: "A modern house with a walkway leading to the front door" } as EstateMedia,
   chips: [
     "Valuation drafted · 6 live comparables",
     "Lead scored · viewing offered Sat 11:00",
@@ -86,7 +86,7 @@ export const estateChallenges = {
     {
       title: "Maintenance nobody owns",
       body: "Tenants report a leak by email, text and phone. We build one intake that triages the request, books a contractor for approval and keeps the tenant updated until the job closes.",
-      media: { photo: "re-ch-maint", alt: "A technician repairing fittings in an apartment" } as EstateMedia,
+      media: { src: `${LOCAL}/ch-maint.jpg`, alt: "A residential apartment building with balconies on every floor" } as EstateMedia,
     },
     {
       title: "Six systems, no single view",
@@ -158,7 +158,7 @@ export const estateAreas = {
         ["Hard-to-filter inventory", "Natural-language search and filters"],
         ["Weak property presentation", "3D tours and rich media galleries"],
       ],
-      media: { photo: "re-area-listings", alt: "A sold sign outside a house" } as EstateMedia,
+      media: { src: `${LOCAL}/area-listings.jpg`, alt: "A tall residential tower rising above palm trees on a bright day" } as EstateMedia,
     },
     {
       title: "Regulation and Compliance",
@@ -167,7 +167,7 @@ export const estateAreas = {
         ["Changing regulations and cost", "AI regulatory compliance tools"],
         ["Manual permit tracking", "Automated permit management"],
       ],
-      media: { photo: "re-area-compliance", alt: "An architect reviewing a floor plan on a desk" } as EstateMedia,
+      media: { src: `${LOCAL}/area-compliance.jpg`, alt: "Looking up at the facade of a modern commercial building" } as EstateMedia,
     },
     {
       title: "Tenancy and Building Operations",
@@ -176,7 +176,7 @@ export const estateAreas = {
         ["Non-payment and evictions", "Tenant screening and risk scoring"],
         ["Maintenance emergencies", "Predictive maintenance and alerts"],
       ],
-      media: { photo: "re-area-tenancy", alt: "Rows of windows on a residential building" } as EstateMedia,
+      media: { src: `${LOCAL}/area-tenancy.jpg`, alt: "A modern building interior with a curved roof and an escalator" } as EstateMedia,
     },
   ],
 };
@@ -186,12 +186,12 @@ export const estateCta = {
     eyebrow: "Looking for something else?",
     title: "Craft Your Ideal Real Estate Software",
     body: "Bring us the part of the portfolio that costs you the most time, whether that is valuation, lead follow-up, transactions or maintenance. We will map the fastest route to a working system, the integrations it needs and what it should return.",
-    media: { photo: "re-mid", alt: "" } as EstateMedia,
+    media: { src: `${LOCAL}/mid-cityscape.jpg`, alt: "An aerial view of a modern city skyline at dusk" } as EstateMedia,
   },
   final: {
     title: "Tell Us What Your Portfolio Needs to Run Better",
     body: "Talk to the engineers who will build it. No sales script, just a clear plan and a first phase you can measure.",
-    media: { photo: "re-final", alt: "" } as EstateMedia,
+    media: { src: `${LOCAL}/final-skyline.jpg`, alt: "A city skyline lit up at night" } as EstateMedia,
   },
 };
 
@@ -257,27 +257,27 @@ export const estateSectors = {
     {
       title: "Agencies and brokerages",
       body: "CRM, lead follow-up, valuation and listing tools that help agents win instructions and close faster.",
-      media: { photo: "re-sec-agency", alt: "An agent showing buyers around a home" } as EstateMedia,
+      media: { src: `${LOCAL}/sec-agency.jpg`, alt: "Two people sitting on a bench in front of a building" } as EstateMedia,
     },
     {
       title: "Property managers",
       body: "Rent, maintenance, renewals and compliance on one platform, with tenants kept informed automatically.",
-      media: { photo: "re-sec-pm", alt: "A property management team meeting in an office" } as EstateMedia,
+      media: { src: `${LOCAL}/sec-pm.jpg`, alt: "A contemporary open-plan workspace with three computer workstations" } as EstateMedia,
     },
     {
       title: "Developers and builders",
       body: "Appraisal, budgets, site progress and buyer portals from land purchase to handover.",
-      media: { photo: "re-sec-dev", alt: "A building under construction beside a crane" } as EstateMedia,
+      media: { src: `${LOCAL}/sec-dev.jpg`, alt: "A modern white convention centre with a curving roof" } as EstateMedia,
     },
     {
       title: "Landlords, funds and REITs",
       body: "Portfolio analytics, investment modelling and governed data across entities and regions.",
-      media: { photo: "re-sec-landlord", alt: "Apartment keys being handed over" } as EstateMedia,
+      media: { src: `${LOCAL}/sec-landlord.jpg`, alt: "A large building with a curved roof beside a tall tower" } as EstateMedia,
     },
     {
       title: "PropTech startups",
       body: "A first product live fast, the MLS and payment integrations that win a pilot and the metrics that prove the model.",
-      media: { photo: "re-sec-proptech", alt: "A startup team working on laptops in an office" } as EstateMedia,
+      media: { src: `${LOCAL}/sec-proptech.jpg`, alt: "A group of people collaborating on laptops in a modern office workspace" } as EstateMedia,
     },
   ],
 };
@@ -286,7 +286,7 @@ export const estateStack = {
   eyebrow: "Our tech stack",
   title: "Expertise in Advanced Development Technologies",
   lead: "The same production-grade toolchain sits under every real estate platform we ship. Pick a layer to see what it is made of.",
-  media: { src: `${LOCAL}/ai-brain-hub.webp`, alt: "A holographic AI brain above a laptop, surrounded by app icons" } as EstateMedia,
+  media: { src: `${LOCAL}/stack-glass-building.jpg`, alt: "A modern blue-glass commercial building rising against the sky" } as EstateMedia,
   tabs: [
     { label: "AI and ML", items: ["Claude", "GPT", "Gemini", "Llama", "LangGraph", "PyTorch", "XGBoost", "LightGBM", "Prophet", "SHAP", "YOLO", "Document AI"] },
     { label: "PropTech and integrations", items: ["RESO Web API", "MLS feeds", "Zillow / portal feeds", "DocuSign", "Stripe", "Plaid", "Google Maps Platform", "Mapbox", "Matterport"] },

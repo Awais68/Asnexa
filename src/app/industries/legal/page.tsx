@@ -69,7 +69,7 @@ export default function LegalPage() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="theme-root min-h-dvh">
+      <div className="theme-root vertical-legal min-h-dvh">
         <SvgDefs />
         <GlassNav />
         <MotionProvider>

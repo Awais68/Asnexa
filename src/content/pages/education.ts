@@ -23,8 +23,8 @@ export const eduHero = {
   lead:
     "We design and build learning platforms, school systems and AI tutors for schools, universities, training providers and EdTech companies. They personalise the path for each student, take admin off teachers' desks and show leaders what is working. Educators stay in charge of every decision about a learner.",
   note: "Built around your curriculum, your students and your safeguarding policy, not a template.",
-  media: { src: `${LOCAL}/hero-ai-learning.jpg`, alt: "" } as EduMedia,
-  inset: { photo: "ed-hero-inset", alt: "" } as EduMedia,
+  media: { src: `${LOCAL}/hero-ai-learning.jpg`, alt: "A circuit-board brain motif above a laptop, representing AI-powered learning" } as EduMedia,
+  inset: { photo: "ed-hero-inset", alt: "A student with a laptop on a bench" } as EduMedia,
   chips: [
     "Year 9 · Algebra · mastery 72% → 81%",
     "3 students flagged for a check-in",
@@ -40,7 +40,7 @@ export const eduIntro = {
     "Classrooms are more varied than ever: different starting points, languages, devices and needs, all with one teacher at the front. We build secure, interoperable platforms that adapt to each learner, work on low-bandwidth connections and older devices, and keep working offline until the signal comes back.",
     "We connect your LMS, SIS, content and assessment data so teachers stop re-typing and leaders see one picture. Adaptive paths, timely feedback and early-warning signals sit on top, designed with the people who will use them and checked for privacy and accessibility at every release.",
   ],
-  media: { photo: "ed-intro", alt: "A student reading and taking notes at a library table" } as EduMedia,
+  media: { photo: "ed-intro", alt: "A learner writing notes in an open book" } as EduMedia,
 };
 
 /** Published figures only, each with its source and year. */
@@ -83,12 +83,12 @@ export const eduChallenges = {
     {
       title: "Digital Divide and Access Barriers",
       body: "Not every student has a fast connection or a new device. We build platforms that run on low-end phones and slow networks, sync when the signal returns and work on mobile first, so no learner is left out of the lesson.",
-      media: { photo: "ed-ch-divide", alt: "A child working on a laptop at a kitchen table" } as EduMedia,
+      media: { photo: "ed-ch-divide", alt: "A learner on a phone and laptop at a kitchen table" } as EduMedia,
     },
     {
       title: "Teachers without time to train",
       body: "New tools fail when staff have no time to learn them. We design interfaces that need almost no training, add in-app guidance and short micro-courses, and roll out in stages with the teachers who will use them.",
-      media: { photo: "ed-ch-training", alt: "Teachers working together in a professional development session" } as EduMedia,
+      media: { photo: "ed-ch-training", alt: "A group of educators in a room with a projector screen" } as EduMedia,
     },
     {
       title: "Student data privacy and safeguarding",
@@ -98,22 +98,22 @@ export const eduChallenges = {
     {
       title: "Keeping students engaged",
       body: "Passive content loses attention fast. We add interactive practice, instant feedback, streaks and goals that reward progress rather than clicks, and give teachers a view of who is drifting before it shows up in grades.",
-      media: { photo: "ed-ch-engagement", alt: "A student resting their head on a desk in a classroom" } as EduMedia,
+      media: { photo: "ed-ch-engagement", alt: "A student writing at a desk in a classroom" } as EduMedia,
     },
     {
       title: "One pace for thirty different learners",
       body: "Adaptive engines read each learner's answers and adjust difficulty, pace and format, then recommend the next best activity. Teachers see the reasoning and can override any recommendation.",
-      media: { photo: "ed-ch-personal", alt: "A child learning on a tablet at home" } as EduMedia,
+      media: { photo: "ed-ch-personal", alt: "A young student writing on paper with a pen" } as EduMedia,
     },
     {
       title: "Systems that do not talk to each other",
       body: "LMS, SIS, assessment and content tools each hold part of the picture. We connect them through LTI 1.3, OneRoster, xAPI and clean APIs, so rosters, grades and activity flow without copy-and-paste.",
-      media: { photo: "ed-ch-integration", alt: "Computers in a school office" } as EduMedia,
+      media: { photo: "ed-ch-integration", alt: "People working at computers in a bright university workspace" } as EduMedia,
     },
     {
       title: "Administrative overload",
       body: "Attendance, timetables, reports and parent messages eat the hours teachers need for teaching. Automation handles the routine, drafts the rest for review and leaves every decision about a student with a person.",
-      media: { photo: "ed-ch-admin", alt: "A teacher marking a pile of papers" } as EduMedia,
+      media: { photo: "ed-ch-admin", alt: "A tall stack of papers on a desk" } as EduMedia,
     },
   ],
 };
@@ -128,19 +128,19 @@ export const eduServices = {
       title: "Educational Operations and Analytics",
       body: "Simplify administration and run the institution on one accurate picture. Back-office systems for enrolment, timetabling and reporting, with dashboards that show leaders where attention is needed.",
       points: ["Learning management systems (LMS)", "Student information systems (SIS)", "Performance and attendance analytics"],
-      media: { photo: "ed-svc-ops", alt: "A laptop showing an analytics dashboard on a desk" } as EduMedia,
+      media: { photo: "ed-svc-ops", alt: "A laptop on a wooden desk between potted plants" } as EduMedia,
     },
     {
       title: "Collaboration and Communication Platforms",
       body: "Connect students, teachers and families wherever they are. Virtual classrooms, group spaces and messaging that keep remote and hybrid learning as personal as the classroom.",
       points: ["Online collaboration spaces", "Discussion forums", "Video conferencing and virtual classrooms"],
-      media: { photo: "ed-svc-collab", alt: "Students and a teacher on a video call during an online class" } as EduMedia,
+      media: { photo: "ed-svc-collab", alt: "A student in a plaid shirt working on a laptop" } as EduMedia,
     },
     {
       title: "Assessment and Feedback Systems",
       body: "Quizzes, assignments and exams with AI-assisted marking against your rubric, so feedback reaches students in hours instead of weeks. Teachers review and release every grade.",
       points: ["Online assessment tools", "AI-assisted grading against rubrics", "Question banks with item analytics"],
-      media: { photo: "ed-svc-assess", alt: "A completed answer sheet with a pencil resting on it" } as EduMedia,
+      media: { photo: "ed-svc-assess", alt: "A hand writing on a sheet of white paper" } as EduMedia,
     },
     {
       title: "Content Creation and Accessibility Tools",
@@ -152,7 +152,7 @@ export const eduServices = {
       title: "Interactive Learning and Engagement",
       body: "Adaptive practice, simulations, gamified challenges and immersive VR and AR lessons that turn hard concepts into something students can explore.",
       points: ["Adaptive learning platforms", "Gamified learning and simulations", "VR and AR learning experiences"],
-      media: { photo: "ed-svc-interactive", alt: "Students wearing virtual reality headsets in a classroom" } as EduMedia,
+      media: { photo: "ed-svc-interactive", alt: "An instructor presenting to a group in a modern room" } as EduMedia,
     },
   ],
 };
@@ -165,25 +165,25 @@ export const eduProducts = {
       label: "School management software",
       body: "Admissions, timetabling, attendance, fees and reporting in one system instead of ten spreadsheets. Role-based access keeps staff, parents and leadership on the same record without exposing anything they should not see.",
       features: ["Admissions and enrolment", "Timetables and attendance", "Fees and parent portal"],
-      media: { photo: "ed-prod-school", alt: "Staff working together in a school office" } as EduMedia,
+      media: { photo: "ed-prod-school", alt: "A smiling administrator in a blue blazer" } as EduMedia,
     },
     {
       label: "Tutoring apps",
       body: "Booking, live sessions, shared whiteboards and progress notes for tutoring businesses, plus AI tutors that explain step by step and hand off to a human tutor when a student is stuck.",
       features: ["Scheduling and payments", "Live whiteboard sessions", "AI tutor with human hand-off"],
-      media: { photo: "ed-prod-tutor", alt: "A tutor wearing a headset teaching an online lesson" } as EduMedia,
+      media: { photo: "ed-prod-tutor", alt: "A tutor wearing headphones during an online lesson" } as EduMedia,
     },
     {
       label: "E-learning apps",
       body: "Mobile and web course apps with offline downloads, bite-sized lessons, quizzes and certificates, designed for learners who study on the bus as often as at a desk.",
       features: ["Offline-first lessons", "Quizzes and certificates", "Push reminders and streaks"],
-      media: { photo: "ed-prod-elearning", alt: "A woman taking an online course on a laptop with a notebook" } as EduMedia,
+      media: { photo: "ed-prod-elearning", alt: "A learner writing in a notebook at a desk" } as EduMedia,
     },
     {
       label: "LMS software",
       body: "A learning management system shaped to your pedagogy: course builder, gradebook, SCORM and xAPI content, LTI tools and analytics, without paying for the ninety features you never use.",
       features: ["Course builder and gradebook", "SCORM, xAPI and LTI 1.3", "Learning analytics"],
-      media: { photo: "ed-prod-lms", alt: "University students with laptops in a lecture hall" } as EduMedia,
+      media: { photo: "ed-prod-lms", alt: "Students sitting together in front of computers" } as EduMedia,
     },
   ],
 };
@@ -229,12 +229,12 @@ export const eduStakeholders = {
   eyebrow: "Who we build for",
   title: "Built for Every Stakeholder in Education",
   items: [
-    { title: "School Administrators", body: "One view of enrolment, attendance and finance.", media: { photo: "ed-who-admins", alt: "School leaders discussing papers around a table" } as EduMedia },
-    { title: "Teachers and Instructors", body: "Less admin, faster feedback, clearer insight.", media: { photo: "ed-who-teachers", alt: "A teacher at a whiteboard with young students" } as EduMedia },
-    { title: "Students", body: "A learning path that fits how they learn.", media: { photo: "ed-who-students", alt: "University students studying together" } as EduMedia },
-    { title: "Parents", body: "Progress, attendance and messages in one app.", media: { photo: "ed-who-parents", alt: "A parent helping a child with homework" } as EduMedia },
-    { title: "K-12 Institutions", body: "Safeguarding-first systems for schools and trusts.", media: { photo: "ed-who-k12", alt: "Primary school children with backpacks" } as EduMedia },
-    { title: "Higher Education", body: "Platforms that scale across faculties and campuses.", media: { photo: "ed-who-higher", alt: "A historic university campus building" } as EduMedia },
+    { title: "School Administrators", body: "One view of enrolment, attendance and finance.", media: { photo: "ed-who-admins", alt: "Students in school uniform discussing around a round table" } as EduMedia },
+    { title: "Teachers and Instructors", body: "Less admin, faster feedback, clearer insight.", media: { photo: "ed-who-teachers", alt: "A teacher standing in front of a class of young students" } as EduMedia },
+    { title: "Students", body: "A learning path that fits how they learn.", media: { photo: "ed-who-students", alt: "A group of students laughing together over a laptop" } as EduMedia },
+    { title: "Parents", body: "Progress, attendance and messages in one app.", media: { photo: "ed-who-parents", alt: "A parent and a young child together in a kitchen" } as EduMedia },
+    { title: "K-12 Institutions", body: "Safeguarding-first systems for schools and trusts.", media: { photo: "ed-who-k12", alt: "A group of students carrying backpacks walking together" } as EduMedia },
+    { title: "Higher Education", body: "Platforms that scale across faculties and campuses.", media: { photo: "ed-who-higher", alt: "A university campus building" } as EduMedia },
   ],
 };
 

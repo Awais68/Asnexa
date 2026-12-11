@@ -28,7 +28,7 @@ export const healthcareHero = {
     "We build clinical-grade software for hospitals, clinics, telehealth providers, labs and health-tech companies: ambient documentation, imaging and decision support, patient engagement and revenue-cycle automation. It plugs into the EHR you already run, keeps protected health information locked down, and leaves every clinical decision with a clinician.",
   note: "HIPAA- and GDPR-ready from the first sprint, not retrofitted before launch.",
   media: { src: `${LOCAL}/hologram-body.webp`, alt: "" } as HealthMedia,
-  inset: { src: "/industries/healthcare/hc-hero.jpg", alt: "" } as HealthMedia,
+  inset: { src: "/industries/healthcare/organic-consult.jpg", alt: "A healthcare professional with a stethoscope reviewing patient information on a tablet" } as HealthMedia,
   chips: [
     { label: "Visit note drafted · awaiting sign-off", tone: "accent" },
     { label: "Sepsis risk ↑ · routed to charge nurse", tone: "rose" },

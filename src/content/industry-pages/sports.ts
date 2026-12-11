@@ -9,6 +9,7 @@ export const sports: IndustryPageContent = {
   heroAlt: "A stadium crowd at night",
   localPhotos: {
     hero: "/industries/sports/hero-crowd-network.jpg",
+    organic: "/industries/sports/organic-team.jpg",
     who: [null, "/industries/sports/who-analytics.jpg", null],
   },
   intro: {

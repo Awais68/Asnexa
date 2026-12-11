@@ -7,7 +7,10 @@ export const fashion: IndustryPageContent = {
   heroLead:
     "We build AI software for fashion brands, retailers and manufacturers: size guidance that cuts returns, demand forecasts your buyers can check, and storefronts that answer shoppers at any hour.",
   heroAlt: "Garments hanging on a rail in a fashion boutique",
-  localPhotos: { hero: "/industries/fashion/hero-shopping.jpg" },
+  localPhotos: {
+    hero: "/industries/fashion/hero-shopping.jpg",
+    organic: "/industries/fashion/organic-model.jpg",
+  },
   intro: {
     title: "Fashion Software That Turns Catalogue, Sales and Supplier Data Into",
     highlight: "Decisions Your Team Can Trust",

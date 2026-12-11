@@ -13,6 +13,127 @@
    translucent fill, a hairline and shadow.
    ══════════════════════════════════════════════════════════════════════════ */
 
+/* ---------- Industry pages: light-purple fills ----------
+   These verticals repaint every accent fill (CTAs, hero blob, badges,
+   squeeze floats) as a single light purple with black type. Scoped to
+   each page wrapper, and targeted at utility classes so that
+   `text-accent` section numbers keep their original legible shade on
+   the light ground. */
+.vertical-construction .bg-accent,
+.vertical-construction .bg-accent-2,
+.vertical-construction .ind-organic__fill,
+.vertical-construction .ind-cut__frame,
+.vertical-construction .ind-squeeze__l,
+.vertical-construction .ind-squeeze__r,
+.vertical-fashion .bg-accent,
+.vertical-fashion .bg-accent-2,
+.vertical-fashion .ind-organic__fill,
+.vertical-fashion .ind-cut__frame,
+.vertical-fashion .ind-squeeze__l,
+.vertical-fashion .ind-squeeze__r,
+.vertical-hospitality .bg-accent,
+.vertical-hospitality .bg-accent-2,
+.vertical-hospitality .ind-organic__fill,
+.vertical-hospitality .ind-cut__frame,
+.vertical-hospitality .ind-squeeze__l,
+.vertical-hospitality .ind-squeeze__r,
+.vertical-manufacturing .bg-accent,
+.vertical-manufacturing .bg-accent-2,
+.vertical-manufacturing .ind-organic__fill,
+.vertical-manufacturing .ind-cut__frame,
+.vertical-manufacturing .ind-squeeze__l,
+.vertical-manufacturing .ind-squeeze__r,
+.vertical-sports .bg-accent,
+.vertical-sports .bg-accent-2,
+.vertical-sports .ind-organic__fill,
+.vertical-sports .ind-cut__frame,
+.vertical-sports .ind-squeeze__l,
+.vertical-sports .ind-squeeze__r,
+.vertical-travel-tourism .bg-accent,
+.vertical-travel-tourism .bg-accent-2,
+.vertical-travel-tourism .ind-organic__fill,
+.vertical-travel-tourism .ind-cut__frame,
+.vertical-travel-tourism .ind-squeeze__l,
+.vertical-travel-tourism .ind-squeeze__r,
+.vertical-professional-services .bg-accent,
+.vertical-professional-services .bg-accent-2,
+.vertical-professional-services .ind-organic__fill,
+.vertical-professional-services .ind-cut__frame,
+.vertical-professional-services .ind-squeeze__l,
+.vertical-professional-services .ind-squeeze__r {
+  background-color: #c9b8ff;
+}
+.vertical-construction .ind-organic--photo .ind-organic__fill,
+.vertical-fashion .ind-organic--photo .ind-organic__fill,
+.vertical-hospitality .ind-organic--photo .ind-organic__fill,
+.vertical-manufacturing .ind-organic--photo .ind-organic__fill,
+.vertical-sports .ind-organic--photo .ind-organic__fill,
+.vertical-travel-tourism .ind-organic--photo .ind-organic__fill,
+.vertical-professional-services .ind-organic--photo .ind-organic__fill {
+  background-color: color-mix(in srgb, #c9b8ff 72%, transparent);
+}
+.vertical-construction .ind-organic__body,
+.vertical-construction .text-on-accent,
+.vertical-construction .group-hover\:text-on-accent,
+.vertical-fashion .ind-organic__body,
+.vertical-fashion .text-on-accent,
+.vertical-fashion .group-hover\:text-on-accent,
+.vertical-hospitality .ind-organic__body,
+.vertical-hospitality .text-on-accent,
+.vertical-hospitality .group-hover\:text-on-accent,
+.vertical-manufacturing .ind-organic__body,
+.vertical-manufacturing .text-on-accent,
+.vertical-manufacturing .group-hover\:text-on-accent,
+.vertical-sports .ind-organic__body,
+.vertical-sports .text-on-accent,
+.vertical-sports .group-hover\:text-on-accent,
+.vertical-travel-tourism .ind-organic__body,
+.vertical-travel-tourism .text-on-accent,
+.vertical-travel-tourism .group-hover\:text-on-accent,
+.vertical-professional-services .ind-organic__body,
+.vertical-professional-services .text-on-accent,
+.vertical-professional-services .group-hover\:text-on-accent {
+  color: #0a0616;
+}
+.vertical-construction .group:hover .group-hover\:text-on-accent,
+.vertical-fashion .group:hover .group-hover\:text-on-accent,
+.vertical-hospitality .group:hover .group-hover\:text-on-accent,
+.vertical-manufacturing .group:hover .group-hover\:text-on-accent,
+.vertical-sports .group:hover .group-hover\:text-on-accent,
+.vertical-travel-tourism .group:hover .group-hover\:text-on-accent,
+.vertical-professional-services .group:hover .group-hover\:text-on-accent {
+  color: #0a0616;
+}
+.vertical-construction .group:hover .group-hover\:bg-accent-2,
+.vertical-fashion .group:hover .group-hover\:bg-accent-2,
+.vertical-hospitality .group:hover .group-hover\:bg-accent-2,
+.vertical-manufacturing .group:hover .group-hover\:bg-accent-2,
+.vertical-sports .group:hover .group-hover\:bg-accent-2,
+.vertical-travel-tourism .group:hover .group-hover\:bg-accent-2,
+.vertical-professional-services .group:hover .group-hover\:bg-accent-2 {
+  background-color: #c9b8ff;
+}
+.vertical-construction,
+.vertical-fashion,
+.vertical-hospitality,
+.vertical-manufacturing,
+.vertical-sports,
+.vertical-travel-tourism,
+.vertical-professional-services {
+  --shadow-accent: 0 18px 40px -18px rgb(149 126 240 / 0.45);
+}
+/* The hero "use case" pill sits inside the organic shape; it uses bg-bg/20 and
+   bg-on-accent for its dot — flip the dot to black so it reads on the pill. */
+.vertical-construction .ind-organic__body .bg-on-accent,
+.vertical-fashion .ind-organic__body .bg-on-accent,
+.vertical-hospitality .ind-organic__body .bg-on-accent,
+.vertical-manufacturing .ind-organic__body .bg-on-accent,
+.vertical-sports .ind-organic__body .bg-on-accent,
+.vertical-travel-tourism .ind-organic__body .bg-on-accent,
+.vertical-professional-services .ind-organic__body .bg-on-accent {
+  background-color: #0a0616;
+}
+
 /* ---------- Hero ---------- */
 .ind-hero {
   min-height: min(56rem, 100svh);
@@ -41,6 +162,20 @@
   inset: 0;
   background-color: var(--accent-2);
 }
+.ind-organic__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.ind-organic__photo img {
+  object-fit: cover;
+}
+/* With a backdrop photo, the accent fill becomes a translucent wash so the
+   image reads through while body copy still clears AA against it. */
+.ind-organic--photo .ind-organic__fill {
+  background-color: color-mix(in srgb, var(--accent-2) 72%, transparent);
+}
 @media (min-width: 1024px) {
   .ind-organic {
     float: right;
@@ -56,6 +191,7 @@
     shape-margin: 22px;
   }
   .ind-organic__fill,
+  .ind-organic__photo,
   .ind-organic__body {
     clip-path: url(#ds-organic);
   }

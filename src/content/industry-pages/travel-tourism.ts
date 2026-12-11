@@ -9,6 +9,7 @@ export const travelTourism: IndustryPageContent = {
   heroAlt: "Travellers in an airport terminal",
   localPhotos: {
     hero: "/industries/travel-tourism/hero-singapore.jpg",
+    organic: "/industries/travel-tourism/organic-flight.jpg",
     intro: "/industries/travel-tourism/intro-map.jpg",
   },
   intro: {

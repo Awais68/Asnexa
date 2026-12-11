@@ -74,7 +74,7 @@ export default function SupplyChainPage() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="theme-root sc-page min-h-dvh">
+      <div className="theme-root sc-page vertical-supply-chain min-h-dvh">
         <SvgDefs />
         <GlassNav />
         <MotionProvider>

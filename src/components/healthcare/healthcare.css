@@ -30,7 +30,8 @@
     shape-image-threshold: 0.5;
     shape-margin: 1.1rem;
     clip-path: url("#hc-cell-clip");
-    background: linear-gradient(140deg, #4fe3c1, #3fe0ff 55%, #7354f5);
+    background: #c9b8ff;
+    color: #0a0616;
   }
   /* The photo is clipped by the same path, inset, so the gradient reads as a
      membrane that follows the outline the text wraps. */

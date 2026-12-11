@@ -67,6 +67,8 @@ export interface IndustryPageContent {
    */
   localPhotos?: {
     hero?: string;
+    /** Backdrop image rendered inside the hero organic shape (behind the scrim). */
+    organic?: string;
     intro?: string;
     solutions?: (string | null | undefined)[];
     who?: (string | null | undefined)[];

@@ -75,7 +75,7 @@ export default function EducationPage() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="theme-root ed-page min-h-dvh">
+      <div className="theme-root ed-page vertical-education min-h-dvh">
         <SvgDefs />
         <GlassNav />
         <MotionProvider>

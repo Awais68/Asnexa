@@ -28,7 +28,8 @@
     shape-outside: var(--hex);
     shape-margin: 1.1rem;
     clip-path: var(--hex);
-    background: var(--sc);
+    background: #c9b8ff;
+    color: #0a0616;
   }
   .sc-crate-inner {
     position: absolute;

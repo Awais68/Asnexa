@@ -6,8 +6,23 @@ export const hospitality: IndustryPageContent = {
   heroEyebrow: "AI for hotels and restaurants",
   heroLead:
     "Assistants that handle reservation questions and route in-stay requests to the right team, so guests are looked after at any hour.",
-  heroAlt: "A hotel lobby",
-  localPhotos: { hero: "/industries/hospitality/hero-hotel.jpg" },
+  heroAlt: "A luxury hotel lobby and reception",
+  localPhotos: {
+    hero: "/industries/hospitality/hero-lobby.jpg",
+    organic: "/industries/hospitality/organic-resort.jpg",
+    intro: "/industries/hospitality/intro-dining.jpg",
+    solutions: [
+      "/industries/hospitality/sol-reservations.jpg",
+      "/industries/hospitality/sol-room-service.jpg",
+      "/industries/hospitality/sol-concierge.jpg",
+      "/industries/hospitality/sol-housekeeping.jpg",
+    ],
+    who: [
+      "/industries/hospitality/who-manager.jpg",
+      "/industries/hospitality/who-owner.jpg",
+      "/industries/hospitality/who-team.jpg",
+    ],
+  },
   intro: {
     title: "Hospitality Software That Answers Every Guest and",
     highlight: "Gets Each Request to the Right Team",
@@ -15,7 +30,7 @@ export const hospitality: IndustryPageContent = {
       "Guests call and message about bookings, check-in times, towels and table changes at every hour of the day. We build assistants that answer reservation questions from your systems, take in-stay requests and route each one to housekeeping, maintenance, the restaurant or the front desk.",
       "Your team still looks after the guest. The assistant handles the routine, tracks every request until it's done and passes complaints and special requests to a manager straight away.",
     ],
-    alt: "Guests at a hotel reception",
+    alt: "An elegant hotel dining room set for guests",
   },
   impact: {
     title: "What a Hospitality Assistant Is",
@@ -37,7 +52,7 @@ export const hospitality: IndustryPageContent = {
         { title: "Deposits and policies", body: "Explained clearly" },
         { title: "Waitlist", body: "Cancellations offered on" },
       ],
-      alt: "A restaurant host taking a reservation by phone",
+      alt: "A cozy modern restaurant interior with tables set and ready for guests",
     },
     {
       title: "In-Stay Guest Requests",
@@ -48,7 +63,7 @@ export const hospitality: IndustryPageContent = {
         { title: "Status updates", body: "Guests told when it's done" },
         { title: "Manager alerts", body: "Complaints escalated at once" },
       ],
-      alt: "Room service being delivered in a hotel",
+      alt: "A chef preparing a hotel breakfast buffet for in-stay guests",
     },
     {
       title: "Digital Concierge",
@@ -59,7 +74,7 @@ export const hospitality: IndustryPageContent = {
         { title: "Multilingual", body: "Guests answered in their language" },
         { title: "Upsells", body: "Spa, dining and experiences offered" },
       ],
-      alt: "A concierge desk in a hotel",
+      alt: "A luxurious hotel bar and lounge, part of the concierge experience",
     },
     {
       title: "Operations and Housekeeping",
@@ -70,7 +85,7 @@ export const hospitality: IndustryPageContent = {
         { title: "Maintenance tickets", body: "Logged and tracked" },
         { title: "Daily summary", body: "Written for managers" },
       ],
-      alt: "Housekeeping preparing a hotel room",
+      alt: "A bright pool villa living room prepared for arriving guests",
     },
   ],
   builds: [
@@ -88,9 +103,9 @@ export const hospitality: IndustryPageContent = {
     { title: "Staff focused on guests", body: "Less time on the phone, more time in person." },
   ],
   who: [
-    { title: "Hotel Managers", body: "Every request visible and tracked across the property.", alt: "A hotel manager in a lobby" },
-    { title: "Restaurant Owners", body: "Bookings and questions handled while the kitchen is busy.", alt: "A restaurant owner" },
-    { title: "Hospitality Groups", body: "Service and booking data across every property.", alt: "A hospitality team briefing" },
+    { title: "Hotel Managers", body: "Every request visible and tracked across the property.", alt: "A hotel manager standing at a counter" },
+    { title: "Restaurant Owners", body: "Bookings and questions handled while the kitchen is busy.", alt: "A waiter serving a guest at a restaurant" },
+    { title: "Hospitality Groups", body: "Service and booking data across every property.", alt: "Two chefs working as a team in a hotel kitchen" },
   ],
   faqs: [
     { q: "Which property management systems do you support?", a: "Any PMS with a usable API or integration partner. We confirm the path during scoping." },

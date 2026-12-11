@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button, KitImage } from "@/components/kit";
@@ -55,8 +56,23 @@ export function IndustryHero({ industry, page }: { industry: Industry; page: Ind
           </nav>
 
           <div data-hero-copy className="flow-root">
-            <aside data-organic aria-label={`${industry.name} use case`} className="ind-organic">
+            <aside
+              data-organic
+              aria-label={`${industry.name} use case`}
+              className={`ind-organic${page.localPhotos?.organic ? " ind-organic--photo" : ""}`}
+            >
               <div data-organic-inner className="h-full">
+                {page.localPhotos?.organic && (
+                  <div aria-hidden="true" className="ind-organic__photo">
+                    <Image
+                      src={page.localPhotos.organic}
+                      alt=""
+                      fill
+                      sizes="(min-width:1024px) 40vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
                 <div aria-hidden="true" className="ind-organic__fill" />
                 <div className="ind-organic__body">
                   <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-bg/15">

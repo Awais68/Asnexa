@@ -9,6 +9,7 @@ export const manufacturing: IndustryPageContent = {
   heroAlt: "Machinery on a factory floor",
   localPhotos: {
     hero: "/industries/manufacturing/hero-automation.jpg",
+    organic: "/industries/manufacturing/organic-automation.jpg",
     who: [null, "/industries/manufacturing/who-automation.jpg", "/industries/manufacturing/who-predictive.jpg"],
   },
   intro: {

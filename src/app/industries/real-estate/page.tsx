@@ -75,7 +75,7 @@ export default function RealEstatePage() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="theme-root min-h-dvh">
+      <div className="theme-root vertical-real-estate min-h-dvh">
         <SvgDefs />
         <GlassNav />
         <MotionProvider>
