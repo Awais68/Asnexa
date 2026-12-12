@@ -1,0 +1,44 @@
+{
+  "$comment": "Primary keyword targets. Blog keywords are assigned; service and industry page keywords are TODO until copy is reviewed.",
+  "blog": [
+    { "slug": "dental-front-desk-phone-line", "keyword": "AI receptionist for dental office", "linkedPages": ["/services/ai-voice-agents", "/industries/healthcare"] },
+    { "slug": "after-hours-clinic-calls", "keyword": "after hours answering service medical office", "linkedPages": ["/services/ai-voice-agents"] },
+    { "slug": "how-we-built-zara", "keyword": "AI appointment booking phone agent", "linkedPages": ["/services/ai-voice-agents"] },
+    { "slug": "ai-phone-consent-recording-handoff", "keyword": "AI phone answering consent rules", "linkedPages": ["/services/ai-voice-agents"] },
+    { "slug": "restaurant-phone-orders-reservations", "keyword": "AI phone answering for restaurants", "linkedPages": ["/services/ai-voice-agents", "/industries/hospitality"] },
+    { "slug": "chatbot-vs-rag-chatbot", "keyword": "RAG chatbot vs chatbot", "linkedPages": ["/services/rag-chatbots", "/services/ai-chatbots"] },
+    { "slug": "why-your-support-bot-makes-things-up", "keyword": "AI chatbot hallucination customer support", "linkedPages": ["/services/rag-chatbots", "/projects/customer-support-agent"] },
+    { "slug": "rag-chatbot-cost", "keyword": "RAG chatbot development cost", "linkedPages": ["/services/rag-chatbots"] },
+    { "slug": "n8n-lead-follow-up", "keyword": "n8n lead follow up automation", "linkedPages": ["/services/ai-automation"] },
+    { "slug": "n8n-vs-make-vs-custom-code", "keyword": "n8n vs Make for small business", "linkedPages": ["/services/custom-agents-automation"] },
+    { "slug": "five-back-office-tasks-to-automate", "keyword": "document data extraction automation", "linkedPages": ["/services/ai-automation"] },
+    { "slug": "what-is-a-digital-fte", "keyword": "AI employee for small business", "linkedPages": ["/services/ai-agent-development"] },
+    { "slug": "mcp-for-business-owners", "keyword": "MCP server for business", "linkedPages": ["/services/mcp-integrations"] },
+    { "slug": "real-estate-leads-at-11pm", "keyword": "AI lead follow up real estate", "linkedPages": ["/industries/real-estate", "/services/ai-chatbots"] },
+    { "slug": "where-does-ai-fit-two-week-discovery", "keyword": "AI consulting for small business", "linkedPages": ["/services/ai-consulting"] }
+  ],
+  "services": [
+    { "path": "/services/ai-voice-agents", "keyword": "TODO" },
+    { "path": "/services/rag-chatbots", "keyword": "TODO" },
+    { "path": "/services/ai-chatbots", "keyword": "TODO" },
+    { "path": "/services/ai-automation", "keyword": "TODO" },
+    { "path": "/services/custom-agents-automation", "keyword": "TODO" },
+    { "path": "/services/ai-agent-development", "keyword": "TODO" },
+    { "path": "/services/mcp-integrations", "keyword": "TODO" },
+    { "path": "/services/ai-consulting", "keyword": "TODO" },
+    { "path": "/services/enterprise-ai", "keyword": "TODO" },
+    { "path": "/services/generative-ai-development", "keyword": "TODO" },
+    { "path": "/services/web-development", "keyword": "TODO" }
+  ],
+  "industries": [
+    { "path": "/industries/healthcare", "keyword": "TODO" },
+    { "path": "/industries/real-estate", "keyword": "TODO" },
+    { "path": "/industries/hospitality", "keyword": "TODO" },
+    { "path": "/industries/finance", "keyword": "TODO" },
+    { "path": "/industries/education", "keyword": "TODO" },
+    { "path": "/industries/insurance", "keyword": "TODO" },
+    { "path": "/industries/legal", "keyword": "TODO" },
+    { "path": "/industries/supply-chain", "keyword": "TODO" },
+    { "path": "/industries/marketing", "keyword": "TODO" }
+  ]
+}
