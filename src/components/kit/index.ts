@@ -9,6 +9,7 @@
  * Live reference: /design-system
  */
 export { Accordion, type AccordionItem } from "./Accordion";
+export { AnswerFirst } from "./AnswerFirst";
 export { Button, type ButtonProps } from "./Button";
 export { CTABand } from "./CTABand";
 export { Faq, FaqJsonLd } from "./Faq";

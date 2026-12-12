@@ -62,6 +62,7 @@ export const articles: Article[] = [
     topic: "Voice",
     minutes: 10,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   {
     slug: "after-hours-clinic-calls",
@@ -70,6 +71,7 @@ export const articles: Article[] = [
     topic: "Voice",
     minutes: 12,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   {
     slug: "how-we-built-zara",
@@ -78,6 +80,7 @@ export const articles: Article[] = [
     topic: "Voice",
     minutes: 14,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   {
     slug: "ai-phone-consent-recording-handoff",
@@ -86,6 +89,7 @@ export const articles: Article[] = [
     topic: "Voice",
     minutes: 9,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   {
     slug: "restaurant-phone-orders-reservations",
@@ -94,6 +98,7 @@ export const articles: Article[] = [
     topic: "Voice",
     minutes: 11,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   // ── RAG / chatbots ────────────────────────────────────────
   {
@@ -103,6 +108,7 @@ export const articles: Article[] = [
     topic: "Retrieval",
     minutes: 10,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   {
     slug: "why-your-support-bot-makes-things-up",
@@ -111,6 +117,7 @@ export const articles: Article[] = [
     topic: "Retrieval",
     minutes: 11,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   {
     slug: "rag-chatbot-cost",
@@ -119,6 +126,7 @@ export const articles: Article[] = [
     topic: "Economics",
     minutes: 12,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   // ── Automation ─────────────────────────────────────────────
   {
@@ -128,6 +136,7 @@ export const articles: Article[] = [
     topic: "Automation",
     minutes: 10,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   {
     slug: "n8n-vs-make-vs-custom-code",
@@ -136,6 +145,7 @@ export const articles: Article[] = [
     topic: "Automation",
     minutes: 13,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   {
     slug: "five-back-office-tasks-to-automate",
@@ -144,6 +154,7 @@ export const articles: Article[] = [
     topic: "Automation",
     minutes: 9,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   // ── Agents / AI employees ─────────────────────────────────
   {
@@ -153,6 +164,7 @@ export const articles: Article[] = [
     topic: "Architecture",
     minutes: 11,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   {
     slug: "mcp-for-business-owners",
@@ -161,6 +173,7 @@ export const articles: Article[] = [
     topic: "Architecture",
     minutes: 12,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   // ── Industry-specific ─────────────────────────────────────
   {
@@ -170,6 +183,7 @@ export const articles: Article[] = [
     topic: "Voice",
     minutes: 10,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
   // ── Consulting / discovery ────────────────────────────────
   {
@@ -179,6 +193,7 @@ export const articles: Article[] = [
     topic: "Consulting",
     minutes: 11,
     status: "drafting",
+    answerFirst: { question: "TODO", answer: "TODO" },
   },
 ];
 

@@ -181,6 +181,8 @@ export interface Article {
   minutes: number;
   status: "published" | "drafting";
   image?: ImageSlot;
+  /** Direct answer surfaced at the top of the article via <AnswerFirst>. */
+  answerFirst?: { question: string; answer: string };
 }
 
 /** An open role. `status` behaves like Article's: no link until it is live. */
