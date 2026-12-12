@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+export {};
 /**
  * Smoke-test for /api/contact.
  *
