@@ -8,22 +8,24 @@
 //   Service.provider → the Organization, everywhere.
 import { SITE_URL, PERSON_ID, absoluteUrl } from "./site-url.ts";
 import { profile } from "../data/site.ts";
+import { company } from "@/content/site";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
-export const ORG_NAME = "AsNexa Technologies";
+export const ORG_NAME = company.name;
 export const ORG_EMAIL = "asnexatechnologies@gmail.com";
 export const ORG_LOGO = `${SITE_URL}/brand/asnexa-mark-256.png`;
-export const ORG_DESCRIPTION =
-  "AsNexa Technologies is an applied AI studio founded by Awais Niaz. We build voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that run them.";
-/** Verified company profiles only. Founder profiles belong on the Person. */
-export const ORG_SAME_AS = [profile.social.medium];
+export const ORG_DESCRIPTION = company.description;
+/** Verified company profiles. Pulled from the single source in content/site. */
+export const ORG_SAME_AS = company.sameAs;
 
 const FOUNDER_SAME_AS = [
   profile.social.linkedin,
   profile.social.github,
   profile.social.twitter,
+  profile.social.instagram,
+  profile.social.facebook,
   profile.social.upwork,
   profile.social.fiverr,
 ];

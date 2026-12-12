@@ -30,8 +30,17 @@ export const company = {
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
   /** Approved privacy policy URL. Null means the link is shown as planned. */
   privacyPolicyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL ?? null,
-  /** Verified public profiles only (LinkedIn etc.). */
-  sameAs: ["https://medium.com/@asnexatechnologies"] as string[],
+  /** Verified company profiles only. Add real URLs as they are confirmed. */
+  sameAs: [
+    "https://medium.com/@asnexatechnologies",
+    // TODO: LinkedIn company page — https://www.linkedin.com/company/asnexa (confirm ownership)
+    // TODO: GitHub org — https://github.com/asnexa (confirm ownership)
+    // TODO: Clutch profile — https://clutch.co/profile/asnexa (create/claim)
+    // TODO: GoodFirms profile — https://www.goodfirms.co/company/asnexa (create/claim)
+    // TODO: X company — https://x.com/asnexa (confirm ownership)
+    // TODO: YouTube channel — (create/claim)
+    // TODO: Crunchbase — https://www.crunchbase.com/organization/asnexa (create/claim)
+  ] as string[],
   /** No verified contact endpoint, address or phone in phase one. */
   contactEndpoint: null as string | null,
   /**
