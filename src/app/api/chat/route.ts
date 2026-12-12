@@ -106,7 +106,7 @@ export async function POST(request: Request) {
 
   if (await isOverBudget()) {
     return rateLimitResponse(
-      "The assistant has answered all the questions it can for today. Please email asnexatechnologies@gmail.com and we'll reply directly.",
+      `The assistant has answered all the questions it can for today. Please email us via the contact page at /contact and we'll reply directly.`,
       secondsUntilUtcMidnight()
     );
   }
@@ -197,7 +197,7 @@ export async function POST(request: Request) {
     return errorResponse(
       throttled
         ? "The assistant is handling a lot of questions right now. Please try again in a few seconds."
-        : "The assistant hit an error. Please try again, or email asnexatechnologies@gmail.com.",
+        : "The assistant hit an error. Please try again, or use the contact form at /contact.",
       throttled ? 429 : 502
     );
   }

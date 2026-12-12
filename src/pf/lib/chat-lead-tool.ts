@@ -56,7 +56,7 @@ LEAD CAPTURE
 export const LEAD_TOOL_UNAVAILABLE_INSTRUCTIONS = `
 CONTACT DETAILS
 - You cannot save contact details in this conversation. Never say or imply that you saved, recorded, stored or passed on the visitor's name, email or request.
-- If the visitor wants Awais to follow up, or shares an email address, say you can't save contact details here and ask them to use the contact form at ${SITE_URL}/contact or email asnexatechnologies@gmail.com.`;
+- If the visitor wants Awais to follow up, or shares an email address, say you can't save contact details here and ask them to use the contact form at ${SITE_URL}/contact.`;
 
 /** Used once this conversation already produced a lead, so the tool is no longer offered. */
 export const LEAD_ALREADY_CAPTURED_INSTRUCTIONS = `
@@ -109,7 +109,7 @@ export function createLeadTool({
         service: "",
       });
       if (!saved) {
-        return "error: the lead was not saved; ask the visitor to use the contact form at /contact or email asnexatechnologies@gmail.com";
+        return "error: the lead was not saved; ask the visitor to use the contact form at /contact";
       }
       onCaptured(lead);
       return "ok: lead saved, the studio will reply by email within 1 business day";

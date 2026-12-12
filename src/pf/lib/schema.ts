@@ -14,7 +14,7 @@ export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const ORG_NAME = company.name;
-export const ORG_EMAIL = "asnexatechnologies@gmail.com";
+export const ORG_EMAIL = company.contactEmail ?? profile.email;
 export const ORG_LOGO = `${SITE_URL}/brand/asnexa-mark-256.png`;
 export const ORG_DESCRIPTION = company.description;
 /** Verified company profiles. Pulled from the single source in content/site. */

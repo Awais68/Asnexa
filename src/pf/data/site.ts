@@ -1880,7 +1880,7 @@ export const faqs = [
   },
   {
     q: "How Do We Start a Project With You?",
-    a: "The fastest way is to send us a message through the contact page; we reply within 1 business day. From there we book a short discovery call, we write a spec, and you approve it before any code is written. You can also email us at asnexatechnologies@gmail.com.",
+    a: `The fastest way is to send us a message through the contact page; we reply within 1 business day. From there we book a short discovery call, we write a spec, and you approve it before any code is written. You can also email us at ${profile.email}.`,
   },
 ];
 

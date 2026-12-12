@@ -6,6 +6,7 @@ import { m, AnimatePresence } from "framer-motion";
 import { AlertCircle, ArrowRight, CalendarCheck, CheckCircle2, Clock3, FileText, Loader2, Mail, MessageSquare, Phone, ShieldCheck } from "lucide-react";
 import { Github, Linkedin } from "@/pf/lib/brand-icons";
 import { profile, services } from "@/pf/data/site";
+import { company } from "@/content/site";
 import { LocalTime } from "@/pf/components/local-time";
 import { sendMessage } from "@/pf/lib/contact";
 import { trackEvent } from "@/pf/lib/track";
@@ -103,6 +104,18 @@ function IntroPanel() {
         costs, and whether AI is even the right answer for it. No slides, no
         obligation. You leave with a plan whether or not you hire us.
       </p>
+
+      {company.bookingUrl && (
+        <a
+          href={company.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-[var(--color-accent-fill)] px-7 font-mono text-xs uppercase tracking-wider text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-fill-hover)]"
+        >
+          <CalendarCheck className="h-4 w-4" />
+          Book a Call Directly
+        </a>
+      )}
 
       <LocalTime />
 

@@ -49,6 +49,7 @@ export const company = {
    * inventing one, and starts showing a real mailto: the moment this is set.
    */
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? null,
 };
 
 export type SocialProfile = {
