@@ -1,29 +1,35 @@
 // ─────────────────────────────────────────────────────────────
-// Admin session cookie.
+// Admin session: signed JWT in an httpOnly cookie.
 //
-// The Express backend signs the JWT; this app only stores it in an httpOnly
-// cookie on its own domain and verifies it locally with the same JWT_SECRET
-// (set identically on Vercel and Render). The token never reaches client JS.
+// Tokens are created and verified locally using SESSION_SECRET —
+// no external backend needed. jose uses Web Crypto under the hood,
+// so this runs on Cloudflare Workers and Node alike.
 // ─────────────────────────────────────────────────────────────
 
-import { jwtVerify } from "jose";
+import { SignJWT, jwtVerify } from "jose";
 import { env } from "./env";
 
 export const ADMIN_COOKIE = "admin_session";
 
+const SESSION_HOURS = 8;
+
 export type AdminSession = { name: string; exp: number };
 
-/** The verified session, or null for a missing, forged or expired token. */
+function getSecret() {
+  const secret = env.SESSION_SECRET ?? env.JWT_SECRET;
+  if (!secret) return null;
+  return new TextEncoder().encode(secret);
+}
+
 export async function verifyAdminToken(
   token: string | undefined
 ): Promise<AdminSession | null> {
-  if (!token || !env.JWT_SECRET) return null;
+  const secret = getSecret();
+  if (!token || !secret) return null;
   try {
-    const { payload } = await jwtVerify(
-      token,
-      new TextEncoder().encode(env.JWT_SECRET),
-      { algorithms: ["HS256"] }
-    );
+    const { payload } = await jwtVerify(token, secret, {
+      algorithms: ["HS256"],
+    });
     if (typeof payload.name !== "string" || typeof payload.exp !== "number") {
       return null;
     }
@@ -33,7 +39,23 @@ export async function verifyAdminToken(
   }
 }
 
-/** Cookie attributes; maxAge follows the token's own expiry. */
+export async function createAdminToken(name: string): Promise<{
+  token: string;
+  exp: number;
+} | null> {
+  const secret = getSecret();
+  if (!secret) return null;
+
+  const exp = Math.floor(Date.now() / 1000) + SESSION_HOURS * 3600;
+  const token = await new SignJWT({ name })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime(exp)
+    .sign(secret);
+
+  return { token, exp };
+}
+
 export function sessionCookie(token: string, exp: number) {
   return {
     name: ADMIN_COOKIE,

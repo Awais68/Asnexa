@@ -49,6 +49,14 @@ const schema = z
     ADMIN_API_KEY: optional,
     CHAT_MIN_MATCH_SCORE: optional,
 
+    // Self-contained admin auth. See scripts/create-admin.mjs.
+    ADMIN_USERNAME: optional,
+    ADMIN_PASSWORD_HASH: optional,
+    SESSION_SECRET: optional.refine(
+      (v) => v === undefined || v.length >= 32,
+      "must be at least 32 characters"
+    ),
+
     // Contact form email via Resend. RESEND_API_KEY is a worker secret;
     // SENDER_EMAIL is a plain var in wrangler.jsonc on a domain verified in
     // the same Resend account, e.g. "AsNexa Website <noreply@mail.asnexatech.com>".
@@ -87,11 +95,11 @@ const schema = z
         message: "is required when VERCEL_ENV is production",
       });
     }
-    if (value.VERCEL_ENV === "production" && !value.JWT_SECRET) {
+    if (value.VERCEL_ENV === "production" && !value.SESSION_SECRET && !value.JWT_SECRET) {
       ctx.addIssue({
         code: "custom",
-        path: ["JWT_SECRET"],
-        message: "is required when VERCEL_ENV is production",
+        path: ["SESSION_SECRET"],
+        message: "SESSION_SECRET or JWT_SECRET is required when VERCEL_ENV is production",
       });
     }
     if (value.VERCEL_ENV === "production" && !value.LOG_SALT) {
@@ -132,11 +140,11 @@ const globalForEnv = globalThis as unknown as {
   _redisWarned?: boolean;
 };
 
-if (!env.JWT_SECRET && !globalForEnv._jwtSecretWarned) {
+if (!env.SESSION_SECRET && !env.JWT_SECRET && !globalForEnv._jwtSecretWarned) {
   globalForEnv._jwtSecretWarned = true;
   console.warn(
-    "[env] JWT_SECRET is not set: /admin is locked and admin login returns 503. " +
-      "Set it to the backend's JWT_SECRET (required in production)."
+    "[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. " +
+      "Run `node scripts/create-admin.mjs` to generate one (required in production)."
   );
 }
 
