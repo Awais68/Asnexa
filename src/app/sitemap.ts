@@ -3,7 +3,7 @@ import { company } from "@/content/site";
 import { industries } from "@/content/industries";
 import { projects } from "@/pf/data/projects";
 import { publishedBlogPosts } from "@/pf/data/site";
-import { articles } from "@/content/pages/insights";
+import { articles, INSIGHTS_ENABLED } from "@/content/pages/insights";
 import { pfServiceSlugs } from "./services/[slug]/PfServiceDetail";
 import { asnexaServiceSlugs } from "./services/[slug]/AsnexaServiceDetail";
 
@@ -39,7 +39,7 @@ const entries: Entry[] = [
     sources: ["src/app/projects/[slug]", "src/pf/data/projects.ts"],
   })),
   { path: "/platform/stack", sources: ["src/app/platform/stack", "src/content/technology.ts"] },
-  { path: "/insights", sources: ["src/app/insights", "src/content/pages/insights.ts"] },
+  ...(INSIGHTS_ENABLED ? [{ path: "/insights", sources: ["src/app/insights", "src/content/pages/insights.ts"] }] : []),
   { path: "/blog", sources: ["src/app/blog/page.tsx", "src/pf/data/blog-external.ts"] },
   ...publishedBlogPosts.map((p) => ({ path: p.href, sources: ["src/app/blog/[slug]", "src/pf/data/site.ts"] })),
   { path: "/services", sources: ["src/app/services/(pf)/page.tsx", "src/pf/data/site.ts"] },
@@ -48,6 +48,14 @@ const entries: Entry[] = [
   {
     path: "/services/ai-voice-agents",
     sources: ["src/app/services/ai-voice-agents", "src/content/pages/voice-agents.ts"],
+  },
+  {
+    path: "/services/rag-chatbots",
+    sources: ["src/app/services/rag-chatbots", "src/content/pages/rag-chatbots.ts"],
+  },
+  {
+    path: "/services/custom-agents-automation",
+    sources: ["src/app/services/custom-agents-automation", "src/content/service-pages.ts"],
   },
   {
     path: "/services/ai-agent-development",
