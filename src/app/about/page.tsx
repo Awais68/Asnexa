@@ -9,6 +9,7 @@ import { Testimonials } from "@/pf/components/sections/testimonials";
 import { SkillsGrid } from "@/pf/components/sections/skills-grid";
 import { WhereWeWork } from "@/pf/components/sections/where-we-work";
 import { JsonLd } from "@/pf/components/JsonLd";
+import { FounderBlock } from "@/components/sections/FounderBlock";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Our Applied AI Studio",
@@ -33,6 +34,9 @@ export default function AboutPage() {
         description="An agent company. We embed engineers who ship autonomous systems, and build the products those systems run inside."
       />
       <AboutBio />
+      <div className="mx-auto max-w-4xl px-6 pb-12 sm:px-8">
+        <FounderBlock />
+      </div>
       <CapabilityStack />
       <ComparisonTable />
       <Testimonials />
