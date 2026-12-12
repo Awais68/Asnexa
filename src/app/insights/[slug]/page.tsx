@@ -10,9 +10,8 @@ import {
   ORG_ID,
   ORG_NAME,
   ORG_LOGO,
-  PERSON_ID,
 } from "@/pf/lib/schema";
-import { absoluteUrl } from "@/pf/lib/site-url";
+import { absoluteUrl, PERSON_ID } from "@/pf/lib/site-url";
 import { company } from "@/content/site";
 import { articles } from "@/content/pages/insights";
 import {
