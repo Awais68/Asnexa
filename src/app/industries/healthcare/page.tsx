@@ -84,9 +84,6 @@ export default function HealthcarePage() {
     <>
       <LdScript data={jsonLd} />
       <FaqJsonLd items={healthcareFaq} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root vertical-healthcare min-h-dvh">
         <SvgDefs />
         <GlassNav />

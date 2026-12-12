@@ -108,7 +108,7 @@ export function MarketingHero() {
           <div className="clear-both mt-9 flex flex-wrap gap-3">
             <Link
               data-mh="cta"
-              href="/#start"
+              href="/contact"
               data-magnetic
               className="group inline-flex min-h-13 items-center gap-2 rounded-full bg-[#ff5fa2] px-7 font-semibold text-[#2a0716] shadow-[0_18px_40px_-18px_rgb(255_95_162/0.8)] transition-transform hover:-translate-y-0.5"
             >

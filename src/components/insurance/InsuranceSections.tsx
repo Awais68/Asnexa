@@ -45,7 +45,7 @@ export function InsuranceIntro() {
           <Link
             data-reveal
             data-reveal-delay="0.2"
-            href="/#start"
+            href="/contact"
             className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-2 px-6 font-semibold text-on-accent shadow-[var(--shadow-accent)] transition-transform hover:-translate-y-0.5"
           >
             Book a free tech consultation <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -126,7 +126,7 @@ export function InsuranceMidCta() {
             </h2>
             <p className="mt-5 max-w-lg leading-relaxed text-muted">{c.body}</p>
             <Link
-              href="/#start"
+              href="/contact"
               data-magnetic
               className="mt-8 inline-flex min-h-13 items-center gap-2 rounded-full bg-[#9aa8ff] px-7 font-semibold text-[#0b1033] transition-transform hover:-translate-y-0.5"
             >
@@ -302,7 +302,7 @@ export function InsuranceRoadmap() {
             ))}
           </div>
           <Link
-            href="/#start"
+            href="/contact"
             className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-2 px-6 font-semibold text-on-accent shadow-[var(--shadow-accent)] transition-transform hover:-translate-y-0.5"
           >
             Hire insurance software developers <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -391,7 +391,7 @@ export function InsuranceFinalCta() {
         </div>
         <div data-reveal data-reveal-delay="0.15" className="clear-both mt-10 flex flex-wrap gap-3">
           <Link
-            href="/#start"
+            href="/contact"
             data-magnetic
             className="inline-flex min-h-13 items-center gap-2 rounded-full bg-white px-7 font-semibold text-[#070b1c] transition-transform hover:-translate-y-0.5"
           >

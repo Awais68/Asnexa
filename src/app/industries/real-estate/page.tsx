@@ -72,9 +72,6 @@ export default function RealEstatePage() {
     <>
       <LdScript data={jsonLd} />
       <FaqJsonLd items={estateFaq} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root vertical-real-estate min-h-dvh">
         <SvgDefs />
         <GlassNav />

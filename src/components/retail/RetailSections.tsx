@@ -287,7 +287,7 @@ export function RetailMidCta() {
           </div>
           <div data-reveal data-reveal-delay="0.15" className="md:justify-self-end">
             <Link
-              href="/#start"
+              href="/contact"
               data-magnetic
               className="inline-flex min-h-13 items-center gap-2 rounded-full px-7 font-semibold text-[#2a0716] transition-transform hover:-translate-y-0.5"
               style={{ background: ROSE }}
@@ -321,7 +321,7 @@ export function RetailFinalCta() {
         </div>
         <div data-reveal data-reveal-delay="0.15" className="clear-both mt-10 flex flex-wrap gap-3">
           <Link
-            href="/#start"
+            href="/contact"
             data-magnetic
             className="inline-flex min-h-13 items-center gap-2 rounded-full bg-white px-7 font-semibold text-[#0b0716] transition-transform hover:-translate-y-0.5"
           >

@@ -111,7 +111,7 @@ export function AgentsHero({ hero }: { hero: ServicePageContent["hero"] }) {
 
         <div className="clear-both flex flex-col items-center justify-center gap-3 pt-10 sm:flex-row">
           <span data-ah="cta">
-            <CtaButton href="/#start" tone="light">
+            <CtaButton href="/contact" tone="light">
               Book a free workflow review
             </CtaButton>
           </span>

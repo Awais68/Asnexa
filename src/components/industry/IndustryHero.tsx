@@ -114,7 +114,7 @@ export function IndustryHero({ industry, page }: { industry: Industry; page: Ind
               {page.heroLead}
             </p>
             <div data-hm className="mt-10 flex flex-wrap items-center gap-3">
-              <Button href="/#start" size="lg" magnetic>
+              <Button href="/contact" size="lg" magnetic>
                 Request a free consultation
               </Button>
               <Button href="#solutions" variant="secondary" size="lg" arrow={false}>

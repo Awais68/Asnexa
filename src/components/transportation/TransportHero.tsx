@@ -118,7 +118,7 @@ export function TransportHero({ background, inset }: { background: ReactNode; in
           <div className="clear-both mt-9 flex flex-wrap gap-3">
             <Link
               data-th="cta"
-              href="/#start"
+              href="/contact"
               className="group inline-flex min-h-13 items-center gap-2 rounded-full bg-accent px-7 font-semibold text-[#03202a] shadow-[0_18px_40px_-18px_rgb(63_224_255/0.7)] transition-transform hover:-translate-y-0.5"
             >
               Book a free consultation

@@ -43,7 +43,7 @@ export function IndustryIntro({ industry, page }: Props) {
             ))}
           </div>
           <div data-reveal className="mt-9">
-            <Button href="/#start">Request a demo</Button>
+            <Button href="/contact">Request a demo</Button>
           </div>
         </div>
         <div data-reveal className="relative">
@@ -231,7 +231,7 @@ export function IndustryMidCta({ page, screen }: Props & { screen: ScreenKey }) 
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted">{page.cta.body}</p>
             <div className="mt-8">
-              <Button href="/#start" magnetic>
+              <Button href="/contact" magnetic>
                 Contact us today
               </Button>
             </div>
@@ -298,7 +298,7 @@ export function IndustrySizes({ industry, page }: Props) {
         {SIZES.map((s, i) => (
           <li key={s.title} data-stagger-item>
             <Link
-              href="/#start"
+              href="/contact"
               className="group grid items-start gap-4 border-b border-line py-7 transition-colors hover:bg-raise sm:grid-cols-[4rem_minmax(0,16rem)_1fr_auto] sm:gap-8 sm:px-3"
             >
               <span className="font-mono text-sm text-accent">{pad(i + 1)}</span>
@@ -391,7 +391,7 @@ export function IndustryFinalCta({ industry }: Props) {
               A written spec, a fixed first release and the code in your hands at the end.
             </p>
             <div className="mt-8 flex justify-center">
-              <Button href="/#start" size="lg" magnetic>
+              <Button href="/contact" size="lg" magnetic>
                 Get your project done
               </Button>
             </div>

@@ -123,9 +123,6 @@ export default function InsightsPage() {
   return (
     <>
       <FaqJsonLd items={insightsFaqs} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root min-h-dvh">
         <SvgDefs />
         <GlassNav />

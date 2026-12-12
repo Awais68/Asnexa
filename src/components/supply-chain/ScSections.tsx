@@ -44,7 +44,7 @@ export function ScIntro() {
           <Link
             data-reveal
             data-reveal-delay="0.2"
-            href="/#start"
+            href="/contact"
             className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-2 px-6 font-semibold text-on-accent shadow-[var(--shadow-accent)] transition-transform hover:-translate-y-0.5"
           >
             Book a free tech consultation <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -150,7 +150,7 @@ export function ScSolutions() {
                 <div className="flex flex-1 flex-col p-7">
                   <h3 className="font-display text-xl font-medium text-text sm:text-2xl">{it.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted">{it.body}</p>
-                  <Link href="/#start" className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-accent-2 hover:underline">
+                  <Link href="/contact" className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-accent-2 hover:underline">
                     Contact us <ArrowUpRight aria-hidden="true" className="size-4" />
                     <span className="sr-only"> about {it.title}</span>
                   </Link>
@@ -191,7 +191,7 @@ export function ScMidCta() {
           </div>
           <div data-reveal data-reveal-delay="0.15" className="md:justify-self-end">
             <Link
-              href="/#start"
+              href="/contact"
               data-magnetic
               className="inline-flex min-h-13 items-center gap-2 rounded-full bg-[var(--sc)] px-7 font-semibold text-[var(--sc-ink)] transition-transform hover:-translate-y-0.5"
             >
@@ -327,7 +327,7 @@ export function ScConsult({ media }: { media: ScMedia }) {
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{c.body}</p>
           <Link
-            href="/#start"
+            href="/contact"
             data-magnetic
             className="mt-8 inline-flex min-h-13 items-center gap-2 rounded-full bg-[var(--sc)] px-7 font-semibold text-[var(--sc-ink)] transition-transform hover:-translate-y-0.5"
           >
@@ -399,7 +399,7 @@ export function ScFinalCta() {
         </div>
         <div data-reveal data-reveal-delay="0.15" className="clear-both mt-10 flex flex-wrap justify-center gap-3">
           <Link
-            href="/#start"
+            href="/contact"
             data-magnetic
             className="inline-flex min-h-13 items-center gap-2 rounded-full bg-white px-7 font-semibold text-[var(--sc-night)] transition-transform hover:-translate-y-0.5"
           >

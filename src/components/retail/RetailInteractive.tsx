@@ -322,7 +322,7 @@ export function RetailFormats() {
           {retailFormats.items.map((it, i) => (
             <li key={it.title} data-stagger-item className="border-b border-border">
               <Link
-                href="/#start"
+                href="/contact"
                 className="group relative grid items-center gap-3 overflow-hidden px-2 py-7 sm:grid-cols-[4rem_minmax(0,0.9fr)_minmax(0,1.6fr)_3rem] sm:gap-6"
               >
                 <span

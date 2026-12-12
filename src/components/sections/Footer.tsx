@@ -2,7 +2,7 @@ import Image from "next/image";
 import { topServices } from "@/content/services";
 import { industries } from "@/content/industries";
 import { techCategories } from "@/content/technology";
-import { company, copyrightYear, socials } from "@/content/site";
+import { company, copyrightYear, showPersonalSocials, socials } from "@/content/site";
 import { FooterVisual } from "@/components/three/FooterVisual";
 import { MotionToggle } from "@/components/MotionToggle";
 import { CtaButton } from "@/components/ui/CtaButton";
@@ -47,9 +47,9 @@ export function Footer({ base = "" }: { base?: string }) {
             />
             <p className="mt-6 max-w-sm text-white/75">{company.description}</p>
             <div className="mt-7">
-              <CtaButton tone="light" href={`${base}#start`} />
+              <CtaButton tone="light" href="/contact" />
             </div>
-            <ul className="mt-8 flex max-w-sm flex-wrap gap-2" aria-label="AsNexa on social media">
+            {showPersonalSocials && <ul className="mt-8 flex max-w-sm flex-wrap gap-2" aria-label="AsNexa on social media">
               {socials.map((s) => (
                 <li key={s.id}>
                   <a
@@ -65,7 +65,7 @@ export function Footer({ base = "" }: { base?: string }) {
                   </a>
                 </li>
               ))}
-            </ul>
+            </ul>}
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {cols.map((c) => (

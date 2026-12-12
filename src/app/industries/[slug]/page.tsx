@@ -89,9 +89,6 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
     <>
       <LdScript data={jsonLd} />
       <FaqJsonLd items={page.faqs} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className={`theme-root vertical-${ind.slug} min-h-dvh`}>
         <SvgDefs />
         <GlassNav />

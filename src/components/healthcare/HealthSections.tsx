@@ -46,7 +46,7 @@ export function HealthIntro() {
           <Link
             data-reveal
             data-reveal-delay="0.2"
-            href="/#start"
+            href="/contact"
             className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-2 px-6 font-semibold text-on-accent shadow-[var(--shadow-accent)] transition-transform hover:-translate-y-0.5"
           >
             Book a free tech consultation <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -197,7 +197,7 @@ export function HealthMidCta() {
             </h2>
             <p className="mt-5 leading-relaxed text-muted">{c.body}</p>
             <Link
-              href="/#start"
+              href="/contact"
               data-magnetic
               className="mt-8 inline-flex min-h-13 items-center gap-2 rounded-full bg-[#4fe3c1] px-7 font-semibold text-[#032b24] transition-transform hover:-translate-y-0.5"
             >
@@ -274,7 +274,7 @@ export function HealthBand() {
             {b.title}
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{b.body}</p>
-          <Link href="/#start" className="lglass mt-8 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold text-text">
+          <Link href="/contact" className="lglass mt-8 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold text-text">
             Hire healthcare software developers <ArrowUpRight aria-hidden="true" className="size-4 text-[#4fe3c1]" />
           </Link>
         </div>
@@ -391,7 +391,7 @@ export function HealthFinalCta() {
         </div>
         <div data-reveal data-reveal-delay="0.15" className="clear-both mt-10 flex flex-wrap gap-3">
           <Link
-            href="/#start"
+            href="/contact"
             data-magnetic
             className="inline-flex min-h-13 items-center gap-2 rounded-full bg-white px-7 font-semibold text-[#050b18] transition-transform hover:-translate-y-0.5"
           >

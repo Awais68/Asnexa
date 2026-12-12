@@ -48,9 +48,6 @@ export default function EnterpriseAiPage() {
     <>
       <LdScript data={serviceJsonLd} />
       <FaqJsonLd items={enterpriseFaqs} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root min-h-dvh">
         <SvgDefs />
         <GlassNav />
@@ -67,7 +64,7 @@ export default function EnterpriseAiPage() {
             <CTABand
               title="Ready to build AI that works in production?"
               body="Tell us the workflow and the outcome you need. We will map where AI returns the most and what it takes to run it safely."
-              primary={{ label: "Book an enterprise AI assessment", href: "/#start" }}
+              primary={{ label: "Book an enterprise AI assessment", href: "/contact" }}
               secondary={{ label: "See the service lines", href: "#solutions" }}
               footnote="One call, no pitch deck, and a clear picture of what is possible."
             />
