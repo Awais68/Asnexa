@@ -54,70 +54,142 @@ export const editorialProcess: Phase[] = [
 ];
 
 export const articles: Article[] = [
+  // ── Voice agents ──────────────────────────────────────────
   {
-    slug: "evaluation-sets-before-prompts",
-    title: "Write the Evaluation Set Before You Write the Prompt",
-    dek: "Labelling a hundred real cases is slow, political, and the only thing that separates a measurable improvement from a demo that happened to go well. A practical guide to building one, including what to do when your experts disagree with each other.",
-    topic: "Evaluation",
-    minutes: 14,
+    slug: "dental-front-desk-phone-line",
+    title: "Your Dental Front Desk Isn't Losing Patients. Your Phone Line Is.",
+    dek: "TODO: article body",
+    topic: "Voice",
+    minutes: 10,
     status: "drafting",
-    image: { photoKey: "insights-evals", alt: "Laboratory measurement instruments with dials and gauges" },
   },
   {
-    slug: "retrieval-returns-wrong-passage",
-    title: "Your Retrieval Is Fine. Your Chunking Is the Problem.",
-    dek: "Most 'the model hallucinated' reports we investigate turn out to be retrieval returning a technically relevant passage that answers a different question. How to tell the two apart, and why chunk boundaries matter more than embedding choice.",
-    topic: "Retrieval",
-    minutes: 11,
-    status: "drafting",
-    image: { photoKey: "insights-retrieval", alt: "A wooden library card catalogue with labelled drawers" },
-  },
-  {
-    slug: "designing-the-refusal",
-    title: "Designing the Refusal: What Your Agent Must Not Decide",
-    dek: "The decision that determines whether a system is safe to deploy is usually made last, informally, by whoever is writing the prompt that week. A method for naming the refusal conditions during scoping and enforcing them in the schema rather than the instructions.",
-    topic: "Governance",
-    minutes: 9,
-    status: "drafting",
-    image: { photoKey: "insights-governance", alt: "The columned façade of a courthouse" },
-  },
-  {
-    slug: "voice-agents-handoff",
-    title: "The Handoff Is the Product: Voice Agents That Know When to Stop",
-    dek: "Deflection rate is the metric everyone asks for and the easiest one to game. What to measure instead, how to detect distress and ambiguity cheaply, and why a rising handoff rate is often good news.",
+    slug: "after-hours-clinic-calls",
+    title: "After-Hours Calls at a Clinic: Voicemail vs Answering Service vs AI Voice Agent",
+    dek: "TODO: article body",
     topic: "Voice",
     minutes: 12,
     status: "drafting",
-    image: { photoKey: "insights-voice", alt: "A studio condenser microphone photographed close up" },
   },
   {
-    slug: "cost-per-resolution",
-    title: "Cost per Resolution, Not Cost per Token",
-    dek: "Token pricing is the least useful number in an AI budget. A model for working out what a resolved case actually costs, including the retrieval, the retries, the human review time and the cases the system got wrong.",
-    topic: "Economics",
+    slug: "how-we-built-zara",
+    title: "How We Built Zara: An AI Receptionist That Books Into Google Calendar",
+    dek: "TODO: article body",
+    topic: "Voice",
+    minutes: 14,
+    status: "drafting",
+  },
+  {
+    slug: "ai-phone-consent-recording-handoff",
+    title: "Should Your Phone Agent Say It's an AI? Consent, Recording and Handoff Rules",
+    dek: "TODO: article body",
+    topic: "Voice",
+    minutes: 9,
+    status: "drafting",
+  },
+  {
+    slug: "restaurant-phone-orders-reservations",
+    title: "Restaurant Phone Orders and Reservations: What to Automate and What to Keep Human",
+    dek: "TODO: article body",
+    topic: "Voice",
+    minutes: 11,
+    status: "drafting",
+  },
+  // ── RAG / chatbots ────────────────────────────────────────
+  {
+    slug: "chatbot-vs-rag-chatbot",
+    title: "Chatbot or RAG Chatbot? How to Pick the Right One for Your Support Desk",
+    dek: "TODO: article body",
+    topic: "Retrieval",
     minutes: 10,
     status: "drafting",
-    image: { photoKey: "insights-cost", alt: "A desk with a calculator and printed financial charts" },
   },
   {
-    slug: "fewer-agents-than-the-diagram",
-    title: "You Need Fewer Agents Than the Architecture Diagram Suggests",
-    dek: "Multi-agent systems are easy to draw and hard to debug. When orchestration genuinely earns its complexity, when a single well-scoped call with three tools beats it, and how to tell which you have before you build it.",
-    topic: "Architecture",
+    slug: "why-your-support-bot-makes-things-up",
+    title: "Why Your Support Bot Makes Things Up, and How Cited Answers Fix It",
+    dek: "TODO: article body",
+    topic: "Retrieval",
+    minutes: 11,
+    status: "drafting",
+  },
+  {
+    slug: "rag-chatbot-cost",
+    title: "What Drives the Cost of a RAG Chatbot and How to Keep It Down",
+    dek: "TODO: article body",
+    topic: "Economics",
+    minutes: 12,
+    status: "drafting",
+  },
+  // ── Automation ─────────────────────────────────────────────
+  {
+    slug: "n8n-lead-follow-up",
+    title: "Reply to Every New Lead in Minutes With n8n, Without Spamming Anyone",
+    dek: "TODO: article body",
+    topic: "Automation",
+    minutes: 10,
+    status: "drafting",
+  },
+  {
+    slug: "n8n-vs-make-vs-custom-code",
+    title: "n8n vs Make.com vs Custom Code: Which One Fits a Small Business?",
+    dek: "TODO: article body",
+    topic: "Automation",
     minutes: 13,
     status: "drafting",
-    image: { photoKey: "insights-featured", alt: "Fibre optic cabling running through a server room" },
+  },
+  {
+    slug: "five-back-office-tasks-to-automate",
+    title: "Five Back-Office Tasks a Clinic or Agency Can Automate This Month",
+    dek: "TODO: article body",
+    topic: "Automation",
+    minutes: 9,
+    status: "drafting",
+  },
+  // ── Agents / AI employees ─────────────────────────────────
+  {
+    slug: "what-is-a-digital-fte",
+    title: "What Is a Digital FTE? The Roles an AI Employee Can Actually Hold",
+    dek: "TODO: article body",
+    topic: "Architecture",
+    minutes: 11,
+    status: "drafting",
+  },
+  {
+    slug: "mcp-for-business-owners",
+    title: "MCP for Business Owners: Letting AI Use Your Tools Without Handing Over the Keys",
+    dek: "TODO: article body",
+    topic: "Architecture",
+    minutes: 12,
+    status: "drafting",
+  },
+  // ── Industry-specific ─────────────────────────────────────
+  {
+    slug: "real-estate-leads-at-11pm",
+    title: "Real Estate Leads at 11 PM: Answer, Qualify and Book Viewings Automatically",
+    dek: "TODO: article body",
+    topic: "Voice",
+    minutes: 10,
+    status: "drafting",
+  },
+  // ── Consulting / discovery ────────────────────────────────
+  {
+    slug: "where-does-ai-fit-two-week-discovery",
+    title: "Where Does AI Fit in Your Business? What a Two-Week Discovery Looks Like",
+    dek: "TODO: article body",
+    topic: "Consulting",
+    minutes: 11,
+    status: "drafting",
   },
 ];
 
 /** Topics, with an honest count of what exists so far. */
 export const topics = [
-  { name: "Evaluation", body: "Building sets, scoring runs, and gating releases on them.", count: 1 },
-  { name: "Retrieval", body: "Chunking, indexing, and why the right passage is the hard part.", count: 1 },
-  { name: "Governance", body: "Refusals, approvals, audit trails and the review conversation.", count: 1 },
-  { name: "Voice", body: "Handoff design, latency budgets and what to measure on a call.", count: 1 },
-  { name: "Economics", body: "What a resolved case costs once everything is counted.", count: 1 },
-  { name: "Architecture", body: "Orchestration, tools, and resisting the urge to add an agent.", count: 1 },
+  { name: "Voice", body: "Phone agents, handoff design, consent, and what to measure on a call.", count: 6 },
+  { name: "Retrieval", body: "RAG vs plain chatbot, hallucination, and cost drivers.", count: 3 },
+  { name: "Automation", body: "n8n, Make.com, back-office tasks worth automating.", count: 3 },
+  { name: "Architecture", body: "Digital FTEs, MCP, and when AI fits a workflow.", count: 2 },
+  { name: "Economics", body: "What a RAG chatbot actually costs and how to keep it down.", count: 1 },
+  { name: "Consulting", body: "What a two-week AI discovery looks like.", count: 1 },
 ];
 
 /** Editorial standards, stated as commitments. */
@@ -146,9 +218,9 @@ export const standards = [
 
 export const insightsStats: Stat[] = [
   {
-    value: 6,
+    value: 15,
     label: "Pieces in draft",
-    note: "Written and in review. None published yet, which is why every card on this page is marked as drafting.",
+    note: "Planned and in various stages of drafting. None published yet, which is why every card on this page is marked as drafting.",
   },
   {
     value: 0,
