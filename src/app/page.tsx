@@ -15,6 +15,7 @@ import { Principle } from "@/components/sections/Principle";
 import { Delivery } from "@/components/sections/Delivery";
 import { Proof } from "@/components/sections/Proof";
 import { ClientsSay } from "@/components/sections/ClientsSay";
+import { FounderBlock } from "@/components/sections/FounderBlock";
 import { Writing } from "@/components/sections/Writing";
 import { orbitServices, orbitIndustries } from "@/content/orbit";
 import { HashOpener } from "@/components/HashOpener";
@@ -51,20 +52,18 @@ export default function Home() {
             <Orbit services={orbitServices} industries={orbitIndustries} />
             <Systems />
             <Approach />
+            <ClientsSay />
+            <Proof />
+            <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+              <FounderBlock />
+            </section>
             <Principle />
             <Delivery />
             <Services />
             <Industries />
             <Demo />
             <Roi />
-            {/*
-              The stack grid now lives at /platform/stack and the markets grid
-              on /about. Both are reference material rather than argument, and
-              the home page reads better without them.
-            */}
-            <ClientsSay />
             <Writing />
-            <Proof />
             <Faq />
             <StartProject />
             <CTABand

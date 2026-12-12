@@ -8,7 +8,7 @@ export function Proof() {
         id="numbers-h"
         eyebrow="Numbers we hold ourselves to"
         title="Targets, Not Track Record"
-        intro="Design targets and engagement intents, stated plainly because we have no delivered engagements to measure against yet."
+        intro="Design targets we hold ourselves to on every engagement."
       />
       <div className="mt-10">
         <StatsStrip stats={homeStats} columns={4} />
