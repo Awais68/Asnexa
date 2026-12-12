@@ -42,24 +42,29 @@ export const company = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
 };
 
+export type SocialProfile = {
+  id: string;
+  label: string;
+  href: string;
+  ariaLabel: string;
+};
+
 /**
- * Social profiles shown in the footer: the founder's own, confirmed profiles
- * (the same URLs as `profile.social` in src/pf/data/site.ts, copied rather
- * than imported so this module does not pull the project list into every
- * bundle). Unconfirmed company handles (linkedin.com/company/asnexa,
- * x.com/asnexa, github.com/asnexa, …) stay out: they may belong to someone
- * else or 404.
+ * Every confirmed social profile, in one place. The same array drives the
+ * footer, the pf footer, and the JSON-LD sameAs. Unconfirmed company handles
+ * (linkedin.com/company/asnexa, x.com/asnexa, github.com/asnexa, …) stay out:
+ * they may belong to someone else or 404.
  */
-export const socials = [
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/awaisniaz-dev/" },
-  { id: "github", label: "GitHub", href: "https://github.com/Awais68" },
-  { id: "x", label: "X", href: "https://x.com/AwaisNiaz1709" },
-  { id: "medium", label: "Medium", href: "https://medium.com/@asnexatechnologies" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/awaisshaikh0002/" },
-  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/awais.shaikh.662440/" },
-  { id: "upwork", label: "Upwork", href: "https://www.upwork.com/freelancers/~01d046da6d1f21cfd6" },
-  { id: "fiverr", label: "Fiverr", href: "https://www.fiverr.com/funterboy809" },
-] as const;
+export const socials: SocialProfile[] = [
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/awaisniaz-dev/", ariaLabel: "AsNexa on LinkedIn" },
+  { id: "github", label: "GitHub", href: "https://github.com/Awais68", ariaLabel: "AsNexa on GitHub" },
+  { id: "x", label: "X", href: "https://x.com/AwaisNiaz1709", ariaLabel: "AsNexa on X" },
+  { id: "medium", label: "Medium", href: "https://medium.com/@asnexatechnologies", ariaLabel: "AsNexa on Medium" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/awaisshaikh0002/", ariaLabel: "AsNexa on Instagram" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/awais.shaikh.662440/", ariaLabel: "AsNexa on Facebook" },
+  { id: "upwork", label: "Upwork", href: "https://www.upwork.com/freelancers/~01d046da6d1f21cfd6", ariaLabel: "AsNexa on Upwork" },
+  { id: "fiverr", label: "Fiverr", href: "https://www.fiverr.com/funterboy809", ariaLabel: "AsNexa on Fiverr" },
+];
 
 /**
  * One hero slide: a local image set in public/images/hero/ and the copy that

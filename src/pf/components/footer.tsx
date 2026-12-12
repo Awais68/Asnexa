@@ -88,7 +88,7 @@ export function Footer() {
                     key={href}
                     href={href}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer me"
                     aria-label={`${label} (${handle}), opens in a new tab`}
                     className="group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--brand)]"
                     style={{ "--brand": color } as CSSProperties}

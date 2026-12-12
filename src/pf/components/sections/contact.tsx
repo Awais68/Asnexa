@@ -158,12 +158,12 @@ export function Contact() {
                         key={href}
                         href={href}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener noreferrer me"
                         title={label}
-                        aria-label={`${label} (${handle}), opens in a new tab`}
+                        aria-label={`AsNexa on ${label}`}
                         className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-muted)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                       >
-                        <Icon className="h-4 w-4" />
+                        <Icon aria-hidden="true" className="h-4 w-4" />
                       </a>
                     );
                   })}

@@ -49,7 +49,7 @@ export function SiteFooter() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer me"
-                    aria-label={`${s.label} (opens in a new tab)`}
+                    aria-label={s.ariaLabel}
                     title={s.label}
                     className="social inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80"
                     style={{ "--brand": `#${socialIcons[s.id].hex}` } as React.CSSProperties}

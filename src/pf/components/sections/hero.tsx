@@ -153,11 +153,11 @@ export function Hero() {
                     key={href}
                     href={href}
                     target={external ? "_blank" : undefined}
-                    rel={external ? "noreferrer" : undefined}
-                    aria-label={`${label}, ${external ? "opens in a new tab" : "compose an email"}`}
+                    rel={external ? "noopener noreferrer me" : undefined}
+                    aria-label={`AsNexa on ${label}${external ? "" : " (compose an email)"}`}
                     className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                   >
-                    <Icon className="h-[18px] w-[18px]" />
+                    <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
                   </a>
                 ))}
               </div>

@@ -184,11 +184,12 @@ function ChannelCard({
     <a
       href={href}
       target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
+      rel={external ? "noopener noreferrer me" : undefined}
+      aria-label={`AsNexa on ${label}`}
       className="group flex min-h-11 items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 transition-colors hover:border-[var(--color-accent)]"
     >
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-accent)] transition-colors group-hover:border-[var(--color-accent)]">
-        <Icon className="h-4 w-4" />
+        <Icon aria-hidden="true" className="h-4 w-4" />
       </span>
       <span className="min-w-0">
         <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--color-text-faint)]">
