@@ -37,6 +37,7 @@ const mono = JetBrains_Mono({
 const fontVariables = [display.variable, body.variable, mono.variable].join(" ");
 
 const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation";
+const ogDescription = company.ogDescription;
 
 export const metadata: Metadata = {
   // Every relative canonical / og:url / og:image resolves against this.
@@ -52,15 +53,18 @@ export const metadata: Metadata = {
     url: "/",
     siteName: company.name,
     title,
-    description: company.metaDescription,
+    description: ogDescription,
     locale: "en_US",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: company.metaDescription,
+    description: ogDescription,
     images: [DEFAULT_OG_IMAGE.url],
+  },
+  verification: {
+    other: { "msvalidate.01": "6EE6999F54C6DCF0775C127CBC3527E3" },
   },
   // Private previews stay out of search indexes until release is approved.
   robots: company.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },

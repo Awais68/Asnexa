@@ -95,11 +95,11 @@ const schema = z
         message: "is required when VERCEL_ENV is production",
       });
     }
-    if (value.VERCEL_ENV === "production" && !value.SESSION_SECRET && !value.JWT_SECRET) {
+    if (value.VERCEL_ENV === "production" && !value.SESSION_SECRET) {
       ctx.addIssue({
         code: "custom",
         path: ["SESSION_SECRET"],
-        message: "SESSION_SECRET or JWT_SECRET is required when VERCEL_ENV is production",
+        message: "SESSION_SECRET is required when VERCEL_ENV is production",
       });
     }
     if (value.VERCEL_ENV === "production" && !value.LOG_SALT) {
@@ -140,7 +140,7 @@ const globalForEnv = globalThis as unknown as {
   _redisWarned?: boolean;
 };
 
-if (!env.SESSION_SECRET && !env.JWT_SECRET && !globalForEnv._jwtSecretWarned) {
+if (!env.SESSION_SECRET && !globalForEnv._jwtSecretWarned) {
   globalForEnv._jwtSecretWarned = true;
   console.warn(
     "[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. " +

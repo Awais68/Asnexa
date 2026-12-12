@@ -24,6 +24,9 @@ export const company = {
    */
   metaDescription:
     "AsNexa is an applied AI studio building voice agents, chatbots, RAG assistants and automations, plus the web and mobile products they run in. Let\u2019s talk.",
+  /** Site-wide og:description / twitter:description default. */
+  ogDescription:
+    "AsNexa is an applied AI studio. We build voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that put them to work.",
   /** Canonical origin (https://asnexatech.com). One source: pf/lib/site-url. */
   siteUrl: SITE_URL,
   /** Indexing stays off unless explicitly enabled for production. */
@@ -31,7 +34,7 @@ export const company = {
   /** Approved privacy policy URL. Null means the link is shown as planned. */
   privacyPolicyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL ?? null,
   /** Verified public profiles only (LinkedIn etc.). */
-  sameAs: ["https://medium.com/@asnexatechnologies"] as string[],
+  sameAs: ["https://www.linkedin.com/company/asnexa-technologies"] as string[],
   /** No verified contact endpoint, address or phone in phase one. */
   contactEndpoint: null as string | null,
   /**

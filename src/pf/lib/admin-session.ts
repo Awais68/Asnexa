@@ -16,7 +16,7 @@ const SESSION_HOURS = 8;
 export type AdminSession = { name: string; exp: number };
 
 function getSecret() {
-  const secret = env.SESSION_SECRET ?? env.JWT_SECRET;
+  const secret = env.SESSION_SECRET;
   if (!secret) return null;
   return new TextEncoder().encode(secret);
 }

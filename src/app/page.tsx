@@ -24,6 +24,7 @@ import { JsonLd } from "@/pf/components/JsonLd";
 
 const title = "AsNexa Technologies | Applied AI, Voice Agents & Automation";
 const description = company.metaDescription;
+const ogDescription = company.ogDescription;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -31,8 +32,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   // A page's openGraph / twitter replace the layout's objects wholesale, so
   // the shared fields are restated rather than silently dropped.
-  openGraph: { type: "website", url: "/", siteName: company.name, locale: "en_US", title, description },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { type: "website", url: "/", siteName: company.name, locale: "en_US", title, description: ogDescription },
+  twitter: { card: "summary_large_image", title, description: ogDescription },
 };
 
 export default function Home() {

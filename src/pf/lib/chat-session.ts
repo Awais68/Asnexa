@@ -36,7 +36,7 @@ const EMPTY: Conversation = { turns: [], leadCaptured: false };
 const processKey = randomBytes(32).toString("hex");
 
 function signingKey() {
-  const secret = env.CHAT_SESSION_SECRET ?? env.JWT_SECRET ?? env.LOG_SALT ?? processKey;
+  const secret = env.CHAT_SESSION_SECRET ?? env.LOG_SALT ?? processKey;
   // Domain-separated so the cookie MAC can never double as an admin JWT
   // signature or an IP hash, even when the secret is shared.
   return createHmac("sha256", secret).update("chat-session-v1").digest();
