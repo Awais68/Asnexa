@@ -22,14 +22,16 @@ import { externalPosts, MEDIUM_URL, padRow } from "@/pf/data/blog-external";
  * The list is duplicated once and translated -50% for a seamless loop; the
  * copy is `aria-hidden` and non-focusable so each article is announced once.
  */
-const MIN_CARDS = 4;
+const MIN_MARQUEE_CARDS = 4;
 
 export function Writing() {
-  // padRow does the repeating, and gives the filler cards their own artwork
-  // so a short list is not the same picture four times — see blog-external.ts.
-  const posts = padRow(externalPosts, MIN_CARDS);
-  if (posts.length === 0) return null;
-  const items = [...posts, ...posts];
+  if (externalPosts.length === 0) return null;
+
+  // When there are fewer unique posts than the marquee needs, skip the
+  // infinite-scroll loop and show each article once — no visual duplicates.
+  const useMarquee = externalPosts.length >= MIN_MARQUEE_CARDS;
+  const posts = useMarquee ? padRow(externalPosts, MIN_MARQUEE_CARDS) : externalPosts;
+  const items = useMarquee ? [...posts, ...posts] : posts;
 
   return (
     <Section id="writing" labelledBy="writing-h" bleed>
@@ -42,14 +44,10 @@ export function Writing() {
         />
       </div>
 
-      <div className="marquee mt-12 [mask-image:linear-gradient(to_right,transparent,#000_5rem,#000_calc(100%-5rem),transparent)]">
-        <ul className="marquee__track gap-6 pr-6" aria-label="Articles on Medium">
+      <div className={useMarquee ? "marquee mt-12 [mask-image:linear-gradient(to_right,transparent,#000_5rem,#000_calc(100%-5rem),transparent)]" : "mt-12 overflow-x-auto"}>
+        <ul className={useMarquee ? "marquee__track gap-6 pr-6" : "flex justify-center gap-6 px-6"} aria-label="Articles on Medium">
           {items.map((post, i) => {
-            // Only the real articles count: padded fillers (padRow) and the
-            // loop copy repeat one of them, so they are hidden from assistive
-            // tech, kept out of the tab order, and carry no heading — search
-            // engines and screen readers see each article exactly once.
-            const duplicate = i >= externalPosts.length;
+            const duplicate = useMarquee && i >= externalPosts.length;
             const Title = duplicate ? "p" : "h3";
             return (
               <li key={`${post.href}-${i}`} aria-hidden={duplicate || undefined}>

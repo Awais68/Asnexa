@@ -22,6 +22,7 @@ import type { Article } from "@/content/ds/kit-types";
 import {
   articles,
   editorialProcess,
+  INSIGHTS_ENABLED,
   insightsCta,
   insightsFaqs,
   insightsHero,
@@ -41,6 +42,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/insights" },
   ...socialMetadata("/insights", title, description),
+  ...(!INSIGHTS_ENABLED && { robots: { index: false, follow: false } }),
 };
 
 /**

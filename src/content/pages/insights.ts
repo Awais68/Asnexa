@@ -53,6 +53,9 @@ export const editorialProcess: Phase[] = [
   },
 ];
 
+/** True when at least one article has been published. Gates nav, sitemap and indexing. */
+export const INSIGHTS_ENABLED = false;
+
 export const articles: Article[] = [
   {
     slug: "evaluation-sets-before-prompts",

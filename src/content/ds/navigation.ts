@@ -174,7 +174,8 @@ export const menus: SiteMenu[] = [
           { label: "Portfolio", href: "/projects", hint: "Shipped work, with the problem stated", ready: true },
           { label: "Case Studies", href: "/projects?filter=case-studies", hint: "Longer form, one system each", ready: true },
           { label: "Tech Stack", href: "/platform/stack", hint: "What we build with, grouped by job", ready: true },
-          { label: "Insights", href: "/insights", hint: "Six pieces, all in draft", ready: true },
+          // Gated behind INSIGHTS_ENABLED — uncomment when at least one article is published.
+          // { label: "Insights", href: "/insights", hint: "Deep dives from client work", ready: true },
           { label: "Case Snapshots", href: "/work", hint: "Illustrative scenarios, labelled", ready: true },
           { label: "Design System", href: "/design-system", hint: "Internal component reference", ready: true },
         ],
@@ -240,7 +241,7 @@ export const footerColumns: SiteGroup[] = [
       { label: "About", href: "/about", ready: true },
       { label: "How We Work", href: "/company/process" },
       { label: "Careers", href: "/company/careers", ready: true },
-      { label: "Insights", href: "/insights", ready: true },
+      // Insights gated until a post is published (INSIGHTS_ENABLED)
       { label: "Case snapshots", href: "/work", ready: true },
       { label: "Contact", href: "/contact", ready: true },
     ],
