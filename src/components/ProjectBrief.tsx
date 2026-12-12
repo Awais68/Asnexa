@@ -2,11 +2,12 @@
 
 import { useCallback, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Check, Copy, Info, PencilLine } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Copy, Info, Loader2, PencilLine } from "lucide-react";
 import { services, serviceBySlug } from "@/content/services";
 import { industries } from "@/content/industries";
 import { regions } from "@/content/regions";
 import { useSelectedService } from "@/lib/brief-store";
+import { sendMessage } from "@/pf/lib/contact";
 
 const stages = [
   { id: "idea", label: "An idea or problem" },
@@ -22,22 +23,24 @@ interface Brief {
   stage: string;
   goal: string;
   timeline: string;
+  name: string;
+  email: string;
 }
-const empty: Brief = { service: "", industry: "", market: "", stage: "idea", goal: "", timeline: timelines[0] };
+const empty: Brief = { service: "", industry: "", market: "", stage: "idea", goal: "", timeline: timelines[0], name: "", email: "" };
 
 /**
- * Honest, frontend-only project brief. It assembles a summary the visitor can
- * copy. No contact endpoint is connected, so nothing is sent or stored, and
- * the UI says so plainly.
+ * Project brief form that submits to /api/contact and stores
+ * the lead in D1 / sends the notification email.
  */
 export function ProjectBrief() {
   const id = useId();
   const reduce = useReducedMotion();
   const selected = useSelectedService();
   const [brief, setBrief] = useState<Brief>(empty);
-  const [view, setView] = useState<"form" | "summary">("form");
+  const [view, setView] = useState<"form" | "summary" | "sent">("form");
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "sending" | "error">("idle");
   const summaryRef = useRef<HTMLDivElement>(null);
 
   // A service CTA elsewhere on the page preselects the service here
@@ -60,11 +63,15 @@ export function ProjectBrief() {
   const set = <K extends keyof Brief>(k: K) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setBrief((b) => ({ ...b, [k]: e.target.value }));
 
+  const serviceName = serviceBySlug(brief.service)?.name ?? "Not sure yet";
+  const industryName = industries.find((i) => i.slug === brief.industry)?.name ?? (brief.industry === "other" ? "Other" : "Not specified");
+  const marketName = regions.find((r) => r.code === brief.market)?.name ?? (brief.market === "other" ? "Other" : "Not specified");
+
   const summary = [
     `Project brief for AsNexa Technologies`,
-    `Service: ${serviceBySlug(brief.service)?.name ?? "Not sure yet"}`,
-    `Industry: ${industries.find((i) => i.slug === brief.industry)?.name ?? (brief.industry === "other" ? "Other" : "Not specified")}`,
-    `Market: ${regions.find((r) => r.code === brief.market)?.name ?? (brief.market === "other" ? "Other" : "Not specified")}`,
+    `Service: ${serviceName}`,
+    `Industry: ${industryName}`,
+    `Market: ${marketName}`,
     `Starting from: ${stages.find((s) => s.id === brief.stage)?.label}`,
     `Timeline: ${brief.timeline}`,
     ``,
@@ -74,6 +81,14 @@ export function ProjectBrief() {
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!brief.name.trim()) {
+      setError("Please enter your name so we know who to reply to.");
+      return;
+    }
+    if (!brief.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brief.email)) {
+      setError("Please enter a valid email address so we can reply.");
+      return;
+    }
     if (brief.goal.trim().length < 20) {
       setError("Add a sentence or two (at least 20 characters) about what you want to achieve.");
       document.getElementById(`${id}-goal`)?.focus();
@@ -81,6 +96,23 @@ export function ProjectBrief() {
     }
     setError("");
     setView("summary");
+  };
+
+  const submitBrief = async () => {
+    setSubmitStatus("sending");
+    try {
+      await sendMessage({
+        name: brief.name,
+        email: brief.email,
+        subject: `Project brief: ${serviceName}`,
+        message: summary,
+        service: serviceName,
+      });
+      setSubmitStatus("idle");
+      setView("sent");
+    } catch {
+      setSubmitStatus("error");
+    }
   };
 
   const copy = async () => {
@@ -110,6 +142,32 @@ export function ProjectBrief() {
             className="grid gap-5 sm:grid-cols-2"
             aria-describedby={`${id}-note`}
           >
+            <div className="grid grid-cols-1 gap-5 sm:col-span-2 sm:grid-cols-2">
+              <label className="block">
+                <span className="text-sm font-semibold text-text">Your name</span>
+                <input
+                  type="text"
+                  required
+                  autoComplete="name"
+                  value={brief.name}
+                  onChange={set("name")}
+                  placeholder="Jane Smith"
+                  className={field}
+                />
+              </label>
+              <label className="block">
+                <span className="text-sm font-semibold text-text">Email address</span>
+                <input
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={brief.email}
+                  onChange={set("email")}
+                  placeholder="you@company.com"
+                  className={field}
+                />
+              </label>
+            </div>
             <label className="block sm:col-span-2">
               <span className="text-sm font-semibold text-text">Service</span>
               <select value={brief.service} onChange={set("service")} className={field}>
@@ -221,24 +279,41 @@ export function ProjectBrief() {
             aria-labelledby={`${id}-summary-title`}
           >
             <h3 id={`${id}-summary-title`} className="font-display text-2xl font-semibold text-text">
-              Your Brief Is Ready to Copy
+              Your Brief Is Ready
             </h3>
-            <p className="mt-1 text-muted">It has not been sent anywhere. Copy it and keep it handy for your first conversation with us.</p>
+            <p className="mt-1 text-muted">Review it below, then send it to us or copy it for later.</p>
             <pre className="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-2xl border border-line bg-panel p-5 font-mono text-sm leading-relaxed text-muted">
               {summary}
             </pre>
+            {submitStatus === "error" && (
+              <p role="alert" className="mt-3 rounded-xl border border-danger/30 bg-danger/10 p-3 text-sm text-danger">
+                Could not send right now. Please try again or copy the brief and email it to us.
+              </p>
+            )}
             <div className="mt-4 flex flex-wrap gap-2">
               <button
                 type="button"
+                onClick={submitBrief}
+                disabled={submitStatus === "sending"}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-2 px-5 font-semibold text-on-accent shadow-[var(--shadow-accent)] transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-60"
+              >
+                {submitStatus === "sending" ? (
+                  <><Loader2 aria-hidden="true" className="size-4 animate-spin" /> Sending</>
+                ) : (
+                  <><ArrowRight aria-hidden="true" className="size-4" /> Send brief</>
+                )}
+              </button>
+              <button
+                type="button"
                 onClick={copy}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-2 px-5 font-semibold text-on-accent shadow-[var(--shadow-accent)] transition-transform duration-300 hover:-translate-y-0.5"
+                className="lglass-thin inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-semibold text-text transition-colors duration-300 hover:bg-raise-2"
               >
                 {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
                 {copied ? "Copied" : "Copy brief"}
               </button>
               <button
                 type="button"
-                onClick={() => setView("form")}
+                onClick={() => { setView("form"); setSubmitStatus("idle"); }}
                 className="lglass-thin inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-semibold text-text transition-colors duration-300 hover:bg-raise-2"
               >
                 <PencilLine aria-hidden="true" className="size-4" /> Edit
@@ -248,11 +323,35 @@ export function ProjectBrief() {
               {copied ? "Brief copied to clipboard." : ""}
             </p>
           </motion.div>
+        ) : view === "sent" ? (
+          <motion.div
+            key="sent"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="flex flex-col items-center py-12 text-center"
+          >
+            <span className="flex size-16 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/10">
+              <CheckCircle2 className="size-8 text-emerald-400" />
+            </span>
+            <h3 className="mt-6 font-display text-2xl font-semibold text-text">Brief Sent</h3>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+              We&apos;ll reply to your email within 1 business day with a first read on your project.
+            </p>
+            <button
+              type="button"
+              onClick={() => { setBrief(empty); setView("form"); setSubmitStatus("idle"); }}
+              className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-6 font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:border-accent hover:text-accent"
+            >
+              Start a new brief
+            </button>
+          </motion.div>
         )}
       </AnimatePresence>
       <p id={`${id}-note`} className="mt-6 flex items-start gap-2 rounded-xl border border-line bg-raise p-3 text-sm text-muted">
         <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
-        Preview mode: online submission isn&apos;t connected yet, so nothing you enter here is sent or stored.
+        Your brief is sent securely to our team. We reply within 1 business day.
       </p>
     </div>
   );
