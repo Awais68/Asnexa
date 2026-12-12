@@ -72,9 +72,6 @@ export default function EducationPage() {
     <>
       <LdScript data={jsonLd} />
       <FaqJsonLd items={eduFaq} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root ed-page vertical-education min-h-dvh">
         <SvgDefs />
         <GlassNav />

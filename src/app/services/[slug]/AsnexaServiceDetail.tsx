@@ -72,9 +72,6 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
       <BreadcrumbJsonLd name={service.name} slug={slug} />
       <ServiceJsonLd service={service} page={page} />
       <FaqJsonLd faqs={page.faqs} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root min-h-dvh">
       <SvgDefs />
       <GlassNav />

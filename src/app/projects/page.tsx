@@ -75,9 +75,6 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   return (
     <>
       <LdScript data={jsonLd} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root min-h-dvh">
         <SvgDefs />
         <GlassNav />

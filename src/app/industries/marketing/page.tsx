@@ -73,9 +73,6 @@ export default function MarketingPage() {
     <>
       <LdScript data={jsonLd} />
       <FaqJsonLd items={marketingFaq} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root min-h-dvh">
         <SvgDefs />
         <GlassNav />

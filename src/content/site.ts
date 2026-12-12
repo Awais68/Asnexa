@@ -60,10 +60,19 @@ export type SocialProfile = {
 };
 
 /**
- * Every confirmed social profile, in one place. The same array drives the
- * footer, the pf footer, and the JSON-LD sameAs. Unconfirmed company handles
- * (linkedin.com/company/asnexa, x.com/asnexa, github.com/asnexa, …) stay out:
- * they may belong to someone else or 404.
+ * When true, the footer shows the founder's personal social profiles below.
+ * Set to false once company-branded profiles (linkedin.com/company/asnexa, etc.)
+ * are verified, then replace the URLs in `socials`.
+ */
+export const showPersonalSocials = true;
+
+/**
+ * Social profiles shown in the footer: the founder's own, confirmed profiles
+ * (the same URLs as `profile.social` in src/pf/data/site.ts, copied rather
+ * than imported so this module does not pull the project list into every
+ * bundle). Unconfirmed company handles (linkedin.com/company/asnexa,
+ * x.com/asnexa, github.com/asnexa, …) stay out: they may belong to someone
+ * else or 404.
  */
 export const socials: SocialProfile[] = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/awaisniaz-dev/", ariaLabel: "AsNexa on LinkedIn" },
@@ -113,7 +122,7 @@ export const hero = {
   eyebrow: "Agentic AI Studio",
   /** Short proof points shown beside the eyebrow. */
   eyebrowTags: ["Autonomous agents", "Voice & chat", "Web & mobile"],
-  primaryCta: { label: "Request a Consultancy Session", href: "#start" },
+  primaryCta: { label: "Request a Consultancy Session", href: "/contact" },
   secondaryCta: { label: "See it working", href: "#demo" },
   slides: [
     {

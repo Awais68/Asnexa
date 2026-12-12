@@ -71,9 +71,6 @@ export default function SupplyChainPage() {
     <>
       <LdScript data={jsonLd} />
       <FaqJsonLd items={scFaq} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root sc-page vertical-supply-chain min-h-dvh">
         <SvgDefs />
         <GlassNav />

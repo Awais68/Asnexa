@@ -58,9 +58,6 @@ export default function CustomAgentsPage() {
     <>
       <LdScript data={jsonLd} />
       {service.faqs.length > 0 && <FaqJsonLd items={service.faqs} />}
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root min-h-dvh">
         <SvgDefs />
         <GlassNav />

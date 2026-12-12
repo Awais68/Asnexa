@@ -79,9 +79,6 @@ export default function InsurancePage() {
     <>
       <LdScript data={jsonLd} />
       <FaqJsonLd items={insuranceFaq} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root vertical-insurance min-h-dvh">
         <SvgDefs />
         <GlassNav />

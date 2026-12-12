@@ -66,9 +66,6 @@ export default function LegalPage() {
     <>
       <LdScript data={jsonLd} />
       <FaqJsonLd items={legalFaq} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root vertical-legal min-h-dvh">
         <SvgDefs />
         <GlassNav />

@@ -190,9 +190,6 @@ export default function RagChatbotsPage() {
     <>
       <JsonLd />
       <FaqJsonLd items={ragFaqs} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
 
       <div className="theme-root min-h-dvh">
         <SvgDefs />

@@ -48,9 +48,6 @@ export default function EnterpriseAiPage() {
     <>
       <LdScript data={serviceJsonLd} />
       <FaqJsonLd items={enterpriseFaqs} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div className="theme-root min-h-dvh">
         <SvgDefs />
         <GlassNav />

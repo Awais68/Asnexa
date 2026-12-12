@@ -40,9 +40,6 @@ export default function Home() {
     <>
       <JsonLd page="home" />
       <FaqJsonLd items={homeFaqs} />
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <div id="top" className="theme-root min-h-dvh">
         <SvgDefs />
         <GlassNav />
