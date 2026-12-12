@@ -89,8 +89,9 @@ export const services: Service[] = [
     name: "KSOR",
     group: "integrate-advise",
     icon: "sparkle",
-    summary: "Ask us about KSOR. A full description is on its way.",
-    includes: ["Details shared on request"],
+    summary:
+      "A Knowledge System of Record that keeps company knowledge as governed markdown and serves it to AI agents over MCP, with citations.",
+    includes: ["Governed Knowledge Base", "MCP Agent Gateway", "Citation-backed Answers"],
     pendingApproval: true,
     futureRoute: "/services/ksor",
   },

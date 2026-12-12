@@ -74,7 +74,7 @@ export const products: Product[] = [
     ],
     image: "/agentic-ai/agent-tool-calling.jpg",
     imageAlt: "Agent calling typed tenancy tools over the Model Context Protocol",
-    href: "/services/custom-agents-automation",
+    href: "/services/custom-agents-automation#tenancy-mcp",
     status: "In private beta",
   },
   {
@@ -106,7 +106,7 @@ export const products: Product[] = [
     ],
     image: "/agentic-ai/process-automation-services.jpg",
     imageAlt: "Queue of drafted LinkedIn messages awaiting human approval",
-    href: "/services/custom-agents-automation",
+    href: "/services/custom-agents-automation#linkedin-automation",
     status: "In development",
   },
 ];

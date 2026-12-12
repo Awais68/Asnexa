@@ -153,9 +153,9 @@ export const menus: SiteMenu[] = [
         links: [
           { label: "Digital FTE", href: "/services/ai-agent-development", hint: "AI employee that owns a role", ready: true },
           { label: "Customer Support Agent", href: "/projects/customer-support-agent", hint: "Cited first-line support", ready: true },
-          { label: "Tenancy MCP", href: "/services/custom-agents-automation", hint: "MCP server for tenancy data", ready: true },
+          { label: "Tenancy MCP", href: "/services/custom-agents-automation#tenancy-mcp", hint: "MCP server for tenancy data", ready: true },
           { label: "Lead Generation GTM", href: "/projects/task-automation-engine", hint: "Source, enrich, first reply", ready: true },
-          { label: "LinkedIn Automation", href: "/services/custom-agents-automation", hint: "Drafted, you approve the send", ready: true },
+          { label: "LinkedIn Automation", href: "/services/custom-agents-automation#linkedin-automation", hint: "Drafted, you approve the send", ready: true },
         ],
       },
       {
@@ -214,9 +214,9 @@ export const footerColumns: SiteGroup[] = [
     links: [
       { label: "Digital FTE", href: "/services/ai-agent-development", ready: true },
       { label: "Customer Support Agent", href: "/projects/customer-support-agent", ready: true },
-      { label: "Tenancy MCP", href: "/services/custom-agents-automation", ready: true },
+      { label: "Tenancy MCP", href: "/services/custom-agents-automation#tenancy-mcp", ready: true },
       { label: "Lead Generation GTM", href: "/projects/task-automation-engine", ready: true },
-      { label: "LinkedIn Automation", href: "/services/custom-agents-automation", ready: true },
+      { label: "LinkedIn Automation", href: "/services/custom-agents-automation#linkedin-automation", ready: true },
     ],
   },
   {
