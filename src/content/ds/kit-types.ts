@@ -181,6 +181,15 @@ export interface Article {
   minutes: number;
   status: "published" | "drafting";
   image?: ImageSlot;
+  /** Full article metadata — present once the article has content. */
+  author?: string;
+  datePublished?: string;
+  dateModified?: string;
+  relatedService?: { label: string; href: string };
+  /** Outline sections for table of contents. */
+  sections?: string[];
+  /** Body paragraphs — TODO placeholder until real content is written. */
+  body?: string;
 }
 
 /** An open role. `status` behaves like Article's: no link until it is live. */

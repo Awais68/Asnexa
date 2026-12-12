@@ -3,6 +3,7 @@ import { company } from "@/content/site";
 import { industries } from "@/content/industries";
 import { projects } from "@/pf/data/projects";
 import { publishedBlogPosts } from "@/pf/data/site";
+import { articles } from "@/content/pages/insights";
 import { pfServiceSlugs } from "./services/[slug]/PfServiceDetail";
 import { asnexaServiceSlugs } from "./services/[slug]/AsnexaServiceDetail";
 
@@ -65,6 +66,12 @@ const entries: Entry[] = [
     path: `/industries/${i.slug}`,
     sources: ["src/app/industries/[slug]", "src/content/industries.ts"],
   })),
+  ...articles
+    .filter((a) => a.status === "published")
+    .map((a) => ({
+      path: `/insights/${a.slug}`,
+      sources: ["src/app/insights/[slug]", "src/content/pages/insights.ts"],
+    })),
 ];
 
 const GIT_DATES: Record<string, number> = JSON.parse(process.env.SITEMAP_GIT_DATES || "{}");
