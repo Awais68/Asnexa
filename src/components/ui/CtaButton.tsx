@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 
 /** The site's primary call to action. Styles live in globals.css (.cta). */
 export function CtaButton({
-  href = "#start",
+  href = "/contact",
   children = "Request a Consultancy Session",
   size = "md",
   tone = "dark",

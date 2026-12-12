@@ -266,7 +266,7 @@ export function MarketingChallenges({ images }: { images: ReactNode[] }) {
                 <p className="font-display text-6xl font-medium text-[#ff5fa2]">{String(active + 1).padStart(2, "0")}</p>
                 <h3 className="mt-4 font-display text-2xl font-medium sm:text-3xl">{item.title}</h3>
                 <p className="mt-4 max-w-2xl leading-relaxed text-muted">{item.body}</p>
-                <Link href="/#start" className="lglass mt-8 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold text-text">
+                <Link href="/contact" className="lglass mt-8 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold text-text">
                   Solve this with us <ArrowUpRight aria-hidden="true" className="size-4 text-[#ff5fa2]" />
                 </Link>
               </motion.div>

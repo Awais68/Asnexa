@@ -196,7 +196,7 @@ export function Capabilities({ capabilities, midCta }: { capabilities: C["capabi
               <p className="mt-4 max-w-2xl leading-relaxed text-on-photo/85">{midCta.copy}</p>
             </div>
             <div className="lg:justify-self-end">
-              <CtaButton href="/#start" tone="light">
+              <CtaButton href="/contact" tone="light">
                 {midCta.label}
               </CtaButton>
             </div>
@@ -405,7 +405,7 @@ export function BottomCta({ cta }: { cta: C["bottomCta"] }) {
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">{cta.copy}</p>
           <div className="mt-9 flex justify-center">
-            <CtaButton href="/#start" tone="light">
+            <CtaButton href="/contact" tone="light">
               {cta.label}
             </CtaButton>
           </div>

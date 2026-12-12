@@ -47,7 +47,7 @@ export function Footer({ base = "" }: { base?: string }) {
             />
             <p className="mt-6 max-w-sm text-white/75">{company.description}</p>
             <div className="mt-7">
-              <CtaButton tone="light" href={`${base}#start`} />
+              <CtaButton tone="light" href="/contact" />
             </div>
             <ul className="mt-8 flex max-w-sm flex-wrap gap-2" aria-label="AsNexa on social media">
               {socials.map((s) => (
@@ -85,13 +85,13 @@ export function Footer({ base = "" }: { base?: string }) {
               </div>
             ))}
             <div>
-              <a href={`${base}#start`} className="font-display text-lg font-semibold text-white hover:text-lilac-2">
+              <a href="/contact" className="font-display text-lg font-semibold text-white hover:text-lilac-2">
                 Contact
               </a>
               <ul className="mt-3 space-y-1">
                 <li>
-                  <a href={`${base}#start`} className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
-                    Project brief
+                  <a href="/contact" className="inline-flex min-h-9 items-center text-sm text-white/70 hover:text-white">
+                    Book a consultation
                   </a>
                 </li>
                 <li>

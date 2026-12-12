@@ -58,7 +58,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
     titleLines: [page.headline],
     accentLine: page.headlineAccent,
     lead: page.description,
-    primary: { label: "Request a Consultancy Session", href: "/#start" },
+    primary: { label: "Request a Consultancy Session", href: `/contact?service=${slug}` },
     secondary: { label: "All services", href: "/services" },
     media: serviceHero(slug),
   };
@@ -215,7 +215,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">{page.cta.text}</p>
             <Link
-              href="/#start"
+              href={`/contact?service=${slug}`}
               className="border-run mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-8 font-semibold text-violet hover:bg-lilac-2 transition-colors"
             >
               Request a Consultancy Session

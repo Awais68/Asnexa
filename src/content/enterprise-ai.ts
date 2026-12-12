@@ -18,7 +18,7 @@ export const enterpriseHero = {
   titleAccent: "Survives Production.",
   lead:
     "We design, build and run AI systems for organisations with real data, real users and real auditors. Each one is scoped around a business outcome, wired into the tools you already run, and measured from the first week it goes live.",
-  primaryCta: { label: "Book a discovery call", href: "/#start" },
+  primaryCta: { label: "Book a discovery call", href: "/contact" },
   secondaryCta: { label: "See the service lines", href: "#solutions" },
   badge: { value: 100, suffix: "%", label: "of agent actions written to an audit log" },
   stats: [

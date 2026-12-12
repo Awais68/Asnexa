@@ -34,7 +34,7 @@ export function EduIntro() {
           <Link
             data-reveal
             data-reveal-delay="0.2"
-            href="/#start"
+            href="/contact"
             className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#160b38] px-6 font-semibold text-white transition-transform hover:-translate-y-0.5 dark:bg-[#c4a7ff] dark:text-[#160b38]"
           >
             Let&apos;s work together <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -170,7 +170,7 @@ export function EduMidCta() {
           </div>
           <div data-reveal data-reveal-delay="0.15" className="mt-8">
             <Link
-              href="/#start"
+              href="/contact"
               data-magnetic
               className="inline-flex min-h-13 items-center gap-2 rounded-full bg-[#7cf5c8] px-7 font-semibold text-[#03231a] transition-transform hover:-translate-y-0.5"
             >
@@ -215,7 +215,7 @@ export function EduFinalCta() {
         </div>
         <div data-reveal data-reveal-delay="0.15" className="clear-both mt-10 flex flex-wrap gap-3">
           <Link
-            href="/#start"
+            href="/contact"
             data-magnetic
             className="inline-flex min-h-13 items-center gap-2 rounded-full bg-white px-7 font-semibold text-[#070818] transition-transform hover:-translate-y-0.5"
           >

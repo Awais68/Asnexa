@@ -192,7 +192,7 @@ export function EduChallenges({ images }: { images: ReactNode[] }) {
                   <p className="font-display text-6xl font-medium text-[#7cf5c8]">{pad(active + 1)}</p>
                   <h3 className="mt-4 font-display text-2xl font-medium sm:text-3xl">{item.title}</h3>
                   <p className="mt-4 leading-relaxed text-muted">{item.body}</p>
-                  <Link href="/#start" className="lglass mt-8 inline-flex min-h-12 w-fit items-center gap-2 rounded-full px-6 text-sm font-semibold text-text">
+                  <Link href="/contact" className="lglass mt-8 inline-flex min-h-12 w-fit items-center gap-2 rounded-full px-6 text-sm font-semibold text-text">
                     Solve this with us <ArrowUpRight aria-hidden="true" className="size-4 text-[#7cf5c8]" />
                   </Link>
                 </div>

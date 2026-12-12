@@ -253,7 +253,7 @@ export function LegalChallenges() {
                       {item.signal}
                     </motion.span>
                   </div>
-                  <Link href="/#start" className="lglass inline-flex min-h-12 w-fit items-center gap-2 rounded-full px-6 text-sm font-semibold text-text">
+                  <Link href="/contact" className="lglass inline-flex min-h-12 w-fit items-center gap-2 rounded-full px-6 text-sm font-semibold text-text">
                     Solve this with us <ArrowUpRight aria-hidden="true" className="size-4 text-accent" />
                   </Link>
                 </div>

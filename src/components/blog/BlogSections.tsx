@@ -205,7 +205,7 @@ export function FollowBand() {
             >
               <Medium className="size-4" /> Follow on Medium
             </a>
-            <CtaButton href="/#start" tone="light">
+            <CtaButton href="/contact" tone="light">
               Book a call
             </CtaButton>
           </div>

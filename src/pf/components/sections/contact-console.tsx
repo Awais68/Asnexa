@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { m, AnimatePresence } from "framer-motion";
 import { AlertCircle, ArrowRight, CalendarCheck, CheckCircle2, Clock3, FileText, Loader2, Mail, MessageSquare, Phone, ShieldCheck } from "lucide-react";
 import { Github, Linkedin } from "@/pf/lib/brand-icons";
@@ -207,10 +208,20 @@ function ChannelCard({
  * ConsultationForm: the booking panel.
  * ------------------------------------------------------------------ */
 function ConsultationForm() {
+  const searchParams = useSearchParams();
+  const preselectedService = searchParams.get("service");
+  const matchedService = preselectedService
+    ? services.find(
+        (s) =>
+          s.slug === preselectedService ||
+          s.title.toLowerCase() === preselectedService.toLowerCase(),
+      )
+    : null;
+
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
   );
-  const [interest, setInterest] = useState(services[0]?.title ?? "");
+  const [interest, setInterest] = useState(matchedService?.title ?? services[0]?.title ?? "");
   const [budget, setBudget] = useState(BUDGETS[2]);
   const [timeline, setTimeline] = useState(TIMELINES[1]);
   const [charCount, setCharCount] = useState(0);
