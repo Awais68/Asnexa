@@ -79,9 +79,6 @@ function lastModified(sources: string[]): Date {
   return newest ? new Date(newest) : BUILD_DATE;
 }
 
-const priorityFor = (path: string) =>
-  path === "/" ? 1 : path === "/contact" || path === "/services" ? 0.9 : 0.7;
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const seen = new Set<string>();
   return entries
@@ -89,7 +86,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map(({ path, sources }) => ({
       url: path === "/" ? company.siteUrl : `${company.siteUrl}${path}`,
       lastModified: lastModified(sources),
-      changeFrequency: "monthly",
-      priority: priorityFor(path),
     }));
 }
