@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { financeHero } from "@/content/pages/finance";
@@ -79,12 +79,14 @@ export function FinanceHero() {
             className="mt-6 max-w-3xl font-display text-[2.4rem] font-medium leading-[1.05] tracking-[-0.025em] sm:text-6xl"
           >
             {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <span data-fh="word" className={`inline-block ${i >= words.length - 3 ? "text-accent" : ""}`}>
-                  {w}
+              <Fragment key={i}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span data-fh="word" className={`inline-block ${i >= words.length - 3 ? "text-accent" : ""}`}>
+                    {w}
+                  </span>
                 </span>
-                {i < words.length - 1 && " "}
-              </span>
+                {i < words.length - 1 && " "}
+              </Fragment>
             ))}
           </h1>
 

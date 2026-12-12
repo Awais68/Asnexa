@@ -20,7 +20,7 @@ export function SplitText({
     <span className={className}>
       {rows.map((row, i) => (
         <span key={i} className="split-line">
-          <span>{row}</span>
+          <span>{row}{i < rows.length - 1 ? " " : ""}</span>
         </span>
       ))}
     </span>
