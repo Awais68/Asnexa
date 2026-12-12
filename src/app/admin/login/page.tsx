@@ -40,19 +40,20 @@ export default function AdminLogin() {
           </div>
           <h1 className="text-2xl font-bold text-white">Admin Login</h1>
           <p className="mt-1 text-sm text-zinc-400">
-            Sign in to manage your portfolio
+            Sign in to the admin panel
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm text-zinc-400">Name</label>
+            <label className="mb-1 block text-sm text-zinc-400">Username</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              autoComplete="username"
               className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-white placeholder-zinc-500 outline-none transition-colors focus:border-violet-500"
-              placeholder="Awais Niaz"
+              placeholder="admin"
               required
             />
           </div>

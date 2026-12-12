@@ -3,7 +3,7 @@ import { company } from "@/content/site";
 import { industries } from "@/content/industries";
 import { projects } from "@/pf/data/projects";
 import { publishedBlogPosts } from "@/pf/data/site";
-import { INSIGHTS_ENABLED } from "@/content/pages/insights";
+const INSIGHTS_ENABLED = !!process.env.INSIGHTS_ENABLED;
 import { pfServiceSlugs } from "./services/[slug]/PfServiceDetail";
 import { asnexaServiceSlugs } from "./services/[slug]/AsnexaServiceDetail";
 
