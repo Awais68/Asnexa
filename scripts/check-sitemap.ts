@@ -78,11 +78,38 @@ for (const route of appRoutes) {
   missing.push(route);
 }
 
+// Routes that must NOT be in the sitemap (draft, noindex, internal).
+const MUST_NOT_BE_IN_SITEMAP = [
+  "/admin",
+  "/design-system",
+  "/privacy",
+  "/terms",
+];
+
+const leaked: string[] = [];
+for (const route of MUST_NOT_BE_IN_SITEMAP) {
+  if (sitemapPaths.has(route)) leaked.push(route);
+  for (const p of sitemapPaths) {
+    if (p.startsWith(`${route}/`)) leaked.push(p);
+  }
+}
+
+let exitCode = 0;
+
 if (missing.length === 0) {
   console.log(`✓ All ${appRoutes.length} public routes are in the sitemap.`);
-  process.exit(0);
 } else {
   console.error(`✗ ${missing.length} route(s) missing from the sitemap:`);
   for (const r of missing.sort()) console.error(`  ${r}`);
-  process.exit(1);
+  exitCode = 1;
 }
+
+if (leaked.length === 0) {
+  console.log(`✓ No draft/noindex routes leaked into the sitemap.`);
+} else {
+  console.error(`✗ ${leaked.length} draft/noindex route(s) should NOT be in the sitemap:`);
+  for (const r of leaked.sort()) console.error(`  ${r}`);
+  exitCode = 1;
+}
+
+process.exit(exitCode);
