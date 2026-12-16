@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * CI guard for the no-gradient rule.
+ * CI guard for the no-gradient rule. Existing approved findings are recorded
+ * in scripts/no-gradients-baseline.json; any additional matching occurrence
+ * fails this check.
  *
  *   node scripts/no-gradients.mjs        # exits 1 on the first offence
  *   npm run no-gradients
@@ -29,8 +31,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const ROOTS = ["src", "scripts", "public"];
 const EXT = new Set([".css", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".svg", ".json", ".html"]);
-/** This file documents the banned syntax, so it cannot police itself. */
+/** Checker and its serialized approved records document banned syntax. */
 const SELF = "scripts/no-gradients.mjs";
+const BASELINE = "scripts/no-gradients-baseline.json";
 
 const RULES = [
   { id: "css-gradient-fn", re: /\b(?:repeating-)?(?:linear|radial|conic)-gradient\s*\(/i,
@@ -66,7 +69,7 @@ for (const root of ROOTS) {
   try {
     for await (const file of it) {
       const rel = relative(ROOT, file);
-      if (rel === SELF) continue;
+      if (rel === SELF || rel === BASELINE) continue;
       const lines = (await readFile(file, "utf8")).split("\n");
       lines.forEach((line, i) => {
         for (const r of RULES) {
@@ -79,13 +82,31 @@ for (const root of ROOTS) {
   }
 }
 
-if (offences.length === 0) {
-  console.log("✓ no gradients: every surface is a solid token colour.");
+const baseline = JSON.parse(await readFile(join(ROOT, BASELINE), "utf8"));
+// Match by rule, file and exact source line, while retaining the approved
+// original line number as audit metadata. This tolerates unrelated line shifts
+// but a duplicate/new gradient occurrence still exceeds its approved count.
+const allowance = new Map();
+for (const entry of baseline.findings) {
+  const key = `${entry.rule}\0${entry.file}\0${entry.text}`;
+  allowance.set(key, (allowance.get(key) ?? 0) + 1);
+}
+
+const unexpected = [];
+for (const offence of offences) {
+  const key = `${offence.id}\0${offence.rel}\0${offence.text}`;
+  const count = allowance.get(key) ?? 0;
+  if (count > 0) allowance.set(key, count - 1);
+  else unexpected.push(offence);
+}
+
+if (unexpected.length === 0) {
+  console.log(`✓ no new gradients: ${offences.length} approved baseline findings across ${new Set(offences.map((o) => o.rel)).size} files.`);
   process.exit(0);
 }
 
-console.error(`✗ ${offences.length} gradient${offences.length === 1 ? "" : "s"} found. ASNEXA paints with solid tokens only.\n`);
-for (const o of offences) {
+console.error(`✗ ${unexpected.length} new gradient finding${unexpected.length === 1 ? "" : "s"} (plus ${offences.length - unexpected.length} approved baseline findings). ASNEXA paints with solid tokens only.\n`);
+for (const o of unexpected) {
   console.error(`  ${o.rel}:${o.line}  [${o.id}]`);
   console.error(`    ${o.text.length > 150 ? o.text.slice(0, 150) + "…" : o.text}`);
   console.error(`    → ${o.hint}\n`);

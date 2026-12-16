@@ -1,8 +1,8 @@
-import { after } from "next/server";
-import { saveLeadToD1 } from "@/pf/lib/leads-d1";
+import { claimLeadDelivery, findLeadByKey, markLeadDelivery, saveLeadToD1 } from "@/pf/lib/leads-d1";
 import { clientIp, createRateLimiter, rateLimitResponse } from "@/pf/lib/rate-limit";
 import { env } from "@/pf/lib/env";
 import { buildContactEmail } from "@/pf/lib/contact-email";
+import { sendViaResend } from "@/pf/lib/contact-delivery";
 
 /**
  * Contact endpoint powering the contact console and the consultation modal.
@@ -10,13 +10,11 @@ import { buildContactEmail } from "@/pf/lib/contact-email";
  * Sends the message through Resend's REST API (RESEND_API_KEY, a worker
  * secret) from SENDER_EMAIL (a plain var in wrangler.jsonc), with reply-to set
  * to the visitor. The email is the primary record of an enquiry: when the send
- * fails the route answers 502 and logs the visitor's name and email (never the
- * message body) so the enquiry can be recovered from Cloudflare logs.
+ * fails the route answers 502. Logs must not contain visitor-submitted data.
  *
- * After the send, the submission is stored in the asnexa-leads D1 database
- * (binding LEADS_DB) with the Resend id, or NULL when the send failed. That
- * write runs after the response and its failure is only logged, never
- * returned to the visitor. Set CONTACT_MIRROR_TO_BACKEND=true to also store it in the Express
+ * The submission is stored first in the asnexa-leads D1 database (binding
+ * LEADS_DB), then claimed and delivered with a stable provider idempotency
+ * key. Set CONTACT_MIRROR_TO_BACKEND=true to also store it in the Express
  * backend's admin inbox (off by default: the backend sends its own email on
  * POST /messages, which would arrive as a duplicate).
  */
@@ -41,6 +39,7 @@ const isRateLimited = createRateLimiter({
   limit: 5,
   windowMs: 10 * 60_000,
   binding: { name: "CONTACT_RATE_LIMITER", periodSeconds: 60 },
+  requireShared: process.env.NODE_ENV === "production",
 });
 
 const MAX = {
@@ -52,53 +51,65 @@ const MAX = {
   company: 160,
   service: 160,
   budget: 80,
+  idempotencyKey: 80,
 } as const;
+const MAX_BODY_BYTES = 16 * 1024;
 
 function field(body: Record<string, unknown>, key: keyof typeof MAX): string {
   const raw = body[key];
   return typeof raw === "string" ? raw.trim().slice(0, MAX[key]) : "";
 }
 
-type ResendResult = { ok: true; id: string } | { ok: false; error: string };
-
-/** One POST to https://api.resend.com/emails, bounded so it cannot hang the request. */
-async function sendViaResend(email: {
-  from: string;
-  to: string;
-  replyTo: string;
-  subject: string;
-  text: string;
-  html: string;
-}): Promise<ResendResult> {
+/** Require a browser request to originate from this exact site. */
+function isSameOrigin(req: Request): boolean {
+  const source = req.headers.get("origin") ?? req.headers.get("referer");
+  if (!source) return false;
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: email.from,
-        to: [email.to],
-        reply_to: email.replyTo,
-        subject: email.subject,
-        text: email.text,
-        html: email.html,
-      }),
-      signal: AbortSignal.timeout(15000),
-    });
-    const payload = (await res.json().catch(() => null)) as
-      | { id?: string; message?: string; name?: string }
-      | null;
-    if (!res.ok || !payload?.id) {
-      return {
-        ok: false,
-        error: `HTTP ${res.status} ${payload?.name ?? ""} ${payload?.message ?? ""}`.trim(),
-      };
+    return new URL(source).origin === new URL(req.url).origin;
+  } catch {
+    return false;
+  }
+}
+
+/** Parse JSON with a hard byte cap, including requests without Content-Length. */
+async function readJsonBody(req: Request): Promise<Record<string, unknown> | null> {
+  const contentLength = Number(req.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) return null;
+  if (!req.body) return null;
+
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
     }
-    return { ok: true, id: payload.id };
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? `${err.name}: ${err.message}` : String(err) };
+  } catch {
+    return null;
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    const body: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    return body && typeof body === "object" && !Array.isArray(body)
+      ? (body as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
   }
 }
 
@@ -129,7 +140,14 @@ async function mirrorToBackend(payload: Record<string, string>) {
 }
 
 export async function POST(req: Request) {
+  if (!isSameOrigin(req)) {
+    return Response.json({ error: "Forbidden." }, { status: 403 });
+  }
+
   const rate = await isRateLimited(clientIp(req));
+  if (rate.unavailable) {
+    return Response.json({ error: "Enquiry service is temporarily unavailable. Please retry shortly." }, { status: 503 });
+  }
   if (rate.limited) {
     return rateLimitResponse(
       "Too many messages. Please wait a few minutes and try again.",
@@ -137,10 +155,8 @@ export async function POST(req: Request) {
     );
   }
 
-  let body: Record<string, unknown>;
-  try {
-    body = (await req.json()) as Record<string, unknown>;
-  } catch {
+  const body = await readJsonBody(req);
+  if (!body) {
     return Response.json({ error: "Invalid request body" }, { status: 400 });
   }
 
@@ -153,6 +169,7 @@ export async function POST(req: Request) {
   const email = field(body, "email");
   const subject = field(body, "subject") || "New enquiry";
   const message = field(body, "message");
+  const suppliedKey = field(body, "idempotencyKey");
 
   if (!name || !email || !message) {
     return Response.json(
@@ -164,9 +181,12 @@ export async function POST(req: Request) {
     return Response.json({ error: "That email looks invalid." }, { status: 400 });
   }
 
+  const idempotencyKey = /^[\w-]{16,80}$/.test(suppliedKey) ? suppliedKey : crypto.randomUUID();
+
   const lead = {
     name,
     email,
+    subject,
     message,
     company: field(body, "company"),
     service: field(body, "service"),
@@ -174,35 +194,68 @@ export async function POST(req: Request) {
     sourcePage: field(body, "sourcePage") || refererPath(req),
     ip: clientIp(req),
   };
-  // Runs after the response: a D1 failure is logged, never returned.
-  const storeLead = (resendId: string | null) =>
-    after(() => saveLeadToD1({ ...lead, resendId }).then(() => undefined));
+
+  // Local QA can exercise the real form and validation without sending email,
+  // writing a lead, or mirroring to another service. This switch is ignored in
+  // production, even if an environment variable is accidentally set there.
+  if (
+    process.env.NODE_ENV === "development" &&
+    process.env.CONTACT_EMAIL_PROVIDER === "mock"
+  ) {
+    console.info("[contact] mock provider accepted one local synthetic submission");
+    return Response.json({ ok: true, status: "sent", message: "Message sent successfully" });
+  }
+
+  // Commit the lead before calling a provider. A stable client key allows a
+  // browser retry after a timeout to resume this same durable record.
+  let existing: Awaited<ReturnType<typeof findLeadByKey>>;
+  try {
+    existing = await findLeadByKey(idempotencyKey);
+    if (!existing) {
+      const saved = await saveLeadToD1({ ...lead, idempotencyKey, resendId: null });
+      if (!saved) throw new Error("D1 insert failed");
+      existing = await findLeadByKey(idempotencyKey);
+    }
+  } catch {
+    console.error("[contact] durable lead persistence unavailable");
+    return Response.json({ error: "Could not save your enquiry. Please retry." }, { status: 503 });
+  }
+  if (existing?.delivery_status === "sent") {
+    return Response.json({ ok: true, status: "sent", duplicate: true, message: "Message sent successfully" });
+  }
 
   if (!env.RESEND_API_KEY || !env.SENDER_EMAIL) {
-    console.error(
-      "[contact] RESEND_API_KEY / SENDER_EMAIL not set, enquiry NOT emailed",
-      JSON.stringify({ name, email })
-    );
-    storeLead(null);
+    console.error("[contact] provider configuration missing; submission was not emailed");
     return Response.json(
       { error: "Email is not configured on the server." },
       { status: 503 }
     );
   }
 
+  let claimed;
+  try {
+    claimed = await claimLeadDelivery(idempotencyKey);
+  } catch {
+    console.error("[contact] could not claim delivery attempt");
+    return Response.json({ error: "Could not send the enquiry right now. Please retry." }, { status: 503 });
+  }
+  if (!claimed) {
+    return Response.json({ ok: true, status: "processing", message: "Your enquiry is being delivered." }, { status: 202 });
+  }
+
   const result = await sendViaResend({
     from: env.SENDER_EMAIL,
     to: CONTACT_TO,
     replyTo: email,
+    idempotencyKey,
     ...buildContactEmail({ name, email, subject, message }),
   });
 
   if (!result.ok) {
-    console.error(
-      "[contact] Resend send failed, enquiry NOT emailed",
-      JSON.stringify({ name, email, error: result.error })
-    );
-    storeLead(null);
+    // Provider errors can include submitted addresses or message fragments.
+    // Keep only a fixed category in application logs.
+    console.error("[contact] provider send failed; submission was not emailed");
+    try { await markLeadDelivery(idempotencyKey, "failed", null); } catch { /* sending lease remains recoverable */ }
     return Response.json(
       { error: "Could not send the message right now." },
       { status: 502 }
@@ -210,9 +263,14 @@ export async function POST(req: Request) {
   }
 
   console.log("[contact] sent", JSON.stringify({ resendId: result.id }));
-  storeLead(result.id);
+  try {
+    await markLeadDelivery(idempotencyKey, "sent", result.id);
+  } catch {
+    console.error("[contact] email sent but delivery state update failed");
+    return Response.json({ ok: true, status: "sent", message: "Message sent successfully" });
+  }
 
   await mirrorToBackend({ name, email, subject, message });
 
-  return Response.json({ ok: true, message: "Message sent successfully" });
+  return Response.json({ ok: true, status: "sent", message: "Message sent successfully" });
 }

@@ -34,7 +34,7 @@ router.post("/", authenticate, validateBody(projectSchema), asyncHandler(async (
 
 router.put("/:id", authenticate, validateBody(projectSchema.partial()), asyncHandler(async (req: AuthRequest, res: Response) => {
   const project = await Project.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
+    returnDocument: "after",
     runValidators: true,
   });
   if (!project) {

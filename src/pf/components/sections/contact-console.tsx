@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { m, AnimatePresence } from "framer-motion";
 import { AlertCircle, ArrowRight, CalendarCheck, CheckCircle2, Clock3, FileText, Loader2, Mail, MessageSquare, Phone, ShieldCheck } from "lucide-react";
 import { Github, Linkedin } from "@/pf/lib/brand-icons";
@@ -79,7 +80,10 @@ export function ContactConsole() {
 function IntroPanel() {
   return (
     <m.div
-      initial={{ opacity: 0, y: 24 }}
+      // Keep the LCP copy visible in server HTML and at first paint. An
+      // opacity-zero entrance waits for hydration before this panel can count
+      // as the largest contentful paint on mobile.
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: EASE }}
       className="lg:pt-6"
@@ -396,6 +400,15 @@ function ConsultationForm() {
                 className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
               />
 
+              <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
+                We use the details you provide to respond to your enquiry. The request is sent through our email
+                provider and may be stored in our lead database. See the{" "}
+                <Link href="/privacy" className="text-[var(--color-accent)] underline underline-offset-2 hover:no-underline">
+                  privacy notice
+                </Link>{" "}
+                for information about this form and the website assistant.
+              </p>
+
               {status === "error" && (
                 <p
                   role="alert"
@@ -476,7 +489,7 @@ function TextField({
       >
         {label}
         {!required && (
-          <span className="ml-1 normal-case text-[var(--color-text-faint)]/70">
+          <span className="ml-1 normal-case text-[var(--color-text-muted)]">
             (optional)
           </span>
         )}
@@ -562,9 +575,9 @@ function PromiseGrid() {
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-accent)]">
                 <Icon className="h-5 w-5" />
               </span>
-              <h3 className="mt-5 font-display text-lg font-semibold">
+              <h2 className="mt-5 font-display text-lg font-semibold">
                 {title}
-              </h3>
+              </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
                 {body}
               </p>
@@ -599,9 +612,9 @@ function ProcessStrip() {
               <span className="font-mono text-3xl font-medium tabular-nums text-[var(--color-accent)]/35">
                 {n}
               </span>
-              <h3 className="mt-3 font-display text-lg font-semibold">
+              <h2 className="mt-3 font-display text-lg font-semibold">
                 {title}
-              </h3>
+              </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
                 {body}
               </p>

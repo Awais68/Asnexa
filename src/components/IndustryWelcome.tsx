@@ -39,7 +39,7 @@ export function IndustryWelcome({ name, photo }: { name: string; photo: PhotoRec
       <div className="absolute inset-0 -z-10 bg-scrim-strong" aria-hidden="true" />
 
       <header className="flex items-center justify-between px-5 py-5 sm:px-10">
-        <Link href="/" aria-label="AsNexa Technologies home" className="rounded-lg">
+        <Link href="/" className="rounded-lg">
           <Logo tone="light" />
         </Link>
         <Link

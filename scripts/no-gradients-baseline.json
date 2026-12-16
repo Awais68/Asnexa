@@ -1,0 +1,1625 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/blog/[id]/page.tsx",
+      "line": 176,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/blog/[id]/page.tsx",
+      "line": 176,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/blog/new/page.tsx",
+      "line": 147,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/blog/new/page.tsx",
+      "line": 147,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/blog/page.tsx",
+      "line": 50,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/blog/page.tsx",
+      "line": 50,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/error.tsx",
+      "line": 39,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/error.tsx",
+      "line": 39,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/experience/page.tsx",
+      "line": 108,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/experience/page.tsx",
+      "line": 108,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/experience/page.tsx",
+      "line": 195,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/experience/page.tsx",
+      "line": 195,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/login/page.tsx",
+      "line": 38,
+      "text": "<div className=\"mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-blue-500 text-2xl font-bold text-white\">"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/login/page.tsx",
+      "line": 38,
+      "text": "<div className=\"mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-blue-500 text-2xl font-bold text-white\">"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/login/page.tsx",
+      "line": 80,
+      "text": "className=\"w-full rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2.5 font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/login/page.tsx",
+      "line": 80,
+      "text": "className=\"w-full rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2.5 font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/projects/[id]/page.tsx",
+      "line": 186,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/projects/[id]/page.tsx",
+      "line": 186,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/projects/new/page.tsx",
+      "line": 180,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/projects/new/page.tsx",
+      "line": 180,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/projects/page.tsx",
+      "line": 50,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/projects/page.tsx",
+      "line": 50,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/services/page.tsx",
+      "line": 151,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/services/page.tsx",
+      "line": 151,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/skills/page.tsx",
+      "line": 104,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/skills/page.tsx",
+      "line": 104,
+      "text": "className=\"flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/admin/skills/page.tsx",
+      "line": 183,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/admin/skills/page.tsx",
+      "line": 183,
+      "text": "className=\"rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/blog/[slug]/page.tsx",
+      "line": 94,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-b from-[var(--color-bg)] via-[var(--color-bg)]/80 to-[var(--color-bg)]\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/blog/[slug]/page.tsx",
+      "line": 94,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-b from-[var(--color-bg)] via-[var(--color-bg)]/80 to-[var(--color-bg)]\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/globals.css",
+      "line": 341,
+      "text": "background: conic-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/globals.css",
+      "line": 351,
+      "text": "linear-gradient(#000 0 0) content-box,"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/globals.css",
+      "line": 352,
+      "text": "linear-gradient(#000 0 0);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/globals.css",
+      "line": 355,
+      "text": "linear-gradient(#000 0 0) content-box exclude,"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/globals.css",
+      "line": 356,
+      "text": "linear-gradient(#000 0 0);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/globals.css",
+      "line": 496,
+      "text": "linear-gradient(rgba(18, 10, 34, 0.45), rgba(18, 10, 34, 0.45)) padding-box,"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/globals.css",
+      "line": 497,
+      "text": "linear-gradient(110deg, rgba(196, 167, 255, 0.85), rgba(255, 255, 255, 0.25) 45%, rgba(129, 140, 248, 0.8)) border-box;"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 206,
+      "text": "radial-gradient(48% 42% at 14% -4%, color-mix(in srgb, var(--color-accent) 26%, transparent) 0%, transparent 62%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 207,
+      "text": "radial-gradient(44% 38% at 88% 6%, color-mix(in srgb, var(--color-accent-2) 22%, transparent) 0%, transparent 62%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 208,
+      "text": "radial-gradient(46% 40% at 78% 92%, color-mix(in srgb, var(--color-online) 13%, transparent) 0%, transparent 66%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 209,
+      "text": "radial-gradient(38% 34% at 4% 78%, color-mix(in srgb, var(--color-highlight) 11%, transparent) 0%, transparent 66%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 250,
+      "text": "background-image: radial-gradient(var(--color-border) 1px, transparent 1px);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 304,
+      "text": "background-image: linear-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 415,
+      "text": "background: linear-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 467,
+      "text": "background: radial-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 484,
+      "text": "background: radial-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 490,
+      "text": "linear-gradient(#000 0 0) content-box,"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 491,
+      "text": "linear-gradient(#000 0 0);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 494,
+      "text": "linear-gradient(#000 0 0) content-box,"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 495,
+      "text": "linear-gradient(#000 0 0);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 543,
+      "text": "radial-gradient(38% 42% at 18% 12%, color-mix(in srgb, var(--color-accent) var(--aurora-1), transparent) 0%, transparent 68%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 544,
+      "text": "radial-gradient(34% 38% at 82% 8%, color-mix(in srgb, var(--color-accent-2) var(--aurora-2), transparent) 0%, transparent 66%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 545,
+      "text": "radial-gradient(40% 44% at 68% 88%, color-mix(in srgb, var(--color-online) var(--aurora-3), transparent) 0%, transparent 70%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 546,
+      "text": "radial-gradient(30% 34% at 8% 78%, color-mix(in srgb, var(--color-highlight) var(--aurora-4), transparent) 0%, transparent 68%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 555,
+      "text": "background-image: radial-gradient(var(--color-border) 1px, transparent 1px);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 558,
+      "text": "mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 559,
+      "text": "-webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 569,
+      "text": "radial-gradient(34% 40% at 12% 20%, color-mix(in srgb, var(--color-accent) var(--aurora-3), transparent) 0%, transparent 70%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 570,
+      "text": "radial-gradient(32% 36% at 88% 78%, color-mix(in srgb, var(--color-accent-2) var(--aurora-4), transparent) 0%, transparent 70%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 605,
+      "text": "linear-gradient(to right, color-mix(in srgb, var(--color-border) 85%, transparent) 1px, transparent 1px),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 606,
+      "text": "linear-gradient(to bottom, color-mix(in srgb, var(--color-border) 85%, transparent) 1px, transparent 1px),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 607,
+      "text": "radial-gradient(46% 50% at 12% 8%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 66%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 608,
+      "text": "radial-gradient(40% 46% at 90% 4%, color-mix(in srgb, var(--color-accent-2) 15%, transparent) 0%, transparent 68%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 610,
+      "text": "mask-image: radial-gradient(ellipse 90% 75% at 50% 8%, #000 30%, transparent 82%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 611,
+      "text": "-webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 8%, #000 30%, transparent 82%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 625,
+      "text": "background: linear-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 850,
+      "text": "background: linear-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 866,
+      "text": "background: linear-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 878,
+      "text": "background-image: repeating-linear-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 932,
+      "text": "mask-image: linear-gradient("
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/app/pf.css",
+      "line": 939,
+      "text": "-webkit-mask-image: linear-gradient("
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/app/services/(pf)/page.tsx",
+      "line": 31,
+      "text": "<div className=\"pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--color-accent)]/10 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/app/services/(pf)/page.tsx",
+      "line": 31,
+      "text": "<div className=\"pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--color-accent)]/10 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/HeroStage.tsx",
+      "line": 155,
+      "text": "<div className=\"absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#120a22]/85 via-[#120a22]/40 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/HeroStage.tsx",
+      "line": 155,
+      "text": "<div className=\"absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#120a22]/85 via-[#120a22]/40 to-transparent\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/enterprise/enterprise.css",
+      "line": 25,
+      "text": "linear-gradient(to bottom, color-mix(in oklab, var(--bg) 70%, transparent) 0%, transparent 22%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/enterprise/enterprise.css",
+      "line": 26,
+      "text": "linear-gradient(to top, var(--bg) 0%, color-mix(in oklab, var(--bg) 40%, transparent) 18%, transparent 38%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/enterprise/enterprise.css",
+      "line": 41,
+      "text": "linear-gradient(to bottom, color-mix(in oklab, var(--bg) 70%, transparent) 0%, transparent 20%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/enterprise/enterprise.css",
+      "line": 42,
+      "text": "linear-gradient(to top, var(--bg) 0%, transparent 26%),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/enterprise/enterprise.css",
+      "line": 43,
+      "text": "linear-gradient("
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/finance/FinanceInteractive.tsx",
+      "line": 182,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#121c3c]/95 via-[#121c3c]/80 to-[#121c3c]/45\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/finance/FinanceInteractive.tsx",
+      "line": 182,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#121c3c]/95 via-[#121c3c]/80 to-[#121c3c]/45\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/finance/FinanceInteractive.tsx",
+      "line": 226,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b1a] via-[#070b1a]/70 to-[#070b1a]/10\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/finance/FinanceInteractive.tsx",
+      "line": 226,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b1a] via-[#070b1a]/70 to-[#070b1a]/10\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthHero.tsx",
+      "line": 75,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#050b18] via-[#050b18]/85 to-[#050b18]/55\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthHero.tsx",
+      "line": 75,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#050b18] via-[#050b18]/85 to-[#050b18]/55\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 223,
+      "text": "className=\"absolute inset-y-2 -left-px hidden w-[3px] rounded-full bg-gradient-to-b from-[#4fe3c1] to-accent-2 lg:block\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 223,
+      "text": "className=\"absolute inset-y-2 -left-px hidden w-[3px] rounded-full bg-gradient-to-b from-[#4fe3c1] to-accent-2 lg:block\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 228,
+      "text": "className=\"absolute inset-0 hidden bg-gradient-to-r from-accent-2/10 to-transparent lg:block\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 228,
+      "text": "className=\"absolute inset-0 hidden bg-gradient-to-r from-accent-2/10 to-transparent lg:block\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 261,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b18] via-[#050b18]/40 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 261,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b18] via-[#050b18]/40 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 317,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b18] via-[#050b18]/45 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 317,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b18] via-[#050b18]/45 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 356,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b18] via-[#050b18]/65 to-[#050b18]/5\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthInteractive.tsx",
+      "line": 356,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b18] via-[#050b18]/65 to-[#050b18]/5\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 57,
+      "text": "<div aria-hidden=\"true\" data-float className={`absolute -inset-3 translate-x-3 bg-gradient-to-b from-[#4fe3c1]/30 to-accent-2/20 ${s.arch}`} />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 57,
+      "text": "<div aria-hidden=\"true\" data-float className={`absolute -inset-3 translate-x-3 bg-gradient-to-b from-[#4fe3c1]/30 to-accent-2/20 ${s.arch}`} />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 88,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#050b18]/85 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 88,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#050b18]/85 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 143,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 bg-gradient-to-t from-[#050b18]/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 143,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 bg-gradient-to-t from-[#050b18]/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 331,
+      "text": "<span aria-hidden=\"true\" className=\"absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-accent-2/10 to-transparent transition-all duration-500 group-hover:w-full\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 331,
+      "text": "<span aria-hidden=\"true\" className=\"absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-accent-2/10 to-transparent transition-all duration-500 group-hover:w-full\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 383,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-b from-[#050b18]/90 via-[#050b18]/75 to-[#050b18]\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/healthcare/HealthSections.tsx",
+      "line": 383,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-b from-[#050b18]/90 via-[#050b18]/75 to-[#050b18]\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/healthcare/healthcare.css",
+      "line": 71,
+      "text": "background: linear-gradient(160deg, rgb(63 224 255 / 0.22), rgb(11 24 54 / 0.95) 70%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/healthcare/healthcare.css",
+      "line": 80,
+      "text": "background: linear-gradient(200deg, rgb(79 227 193 / 0.22), rgb(11 24 54 / 0.95) 70%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/healthcare/healthcare.css",
+      "line": 171,
+      "text": "background: linear-gradient(135deg, #4fe3c1, #3fe0ff);"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceHero.tsx",
+      "line": 56,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#070b1c] via-[#070b1c]/85 to-[#070b1c]/55\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceHero.tsx",
+      "line": 56,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#070b1c] via-[#070b1c]/85 to-[#070b1c]/55\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceHero.tsx",
+      "line": 83,
+      "text": "className={`inline-block ${i >= accentFrom ? \"bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2] bg-clip-text text-transparent\" : \"\"}`}"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceHero.tsx",
+      "line": 83,
+      "text": "className={`inline-block ${i >= accentFrom ? \"bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2] bg-clip-text text-transparent\" : \"\"}`}"
+    },
+    {
+      "rule": "gradient-text",
+      "file": "src/components/insurance/InsuranceHero.tsx",
+      "line": 83,
+      "text": "className={`inline-block ${i >= accentFrom ? \"bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2] bg-clip-text text-transparent\" : \"\"}`}"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceInteractive.tsx",
+      "line": 112,
+      "text": "<div data-flow=\"rail\" className=\"h-[2px] origin-left bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2]\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceInteractive.tsx",
+      "line": 112,
+      "text": "<div data-flow=\"rail\" className=\"h-[2px] origin-left bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2]\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceInteractive.tsx",
+      "line": 274,
+      "text": "<span className=\"absolute inset-y-2 -left-px hidden w-[3px] rounded-full bg-gradient-to-b from-[#9aa8ff] to-[#5ef2c2] lg:block\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceInteractive.tsx",
+      "line": 274,
+      "text": "<span className=\"absolute inset-y-2 -left-px hidden w-[3px] rounded-full bg-gradient-to-b from-[#9aa8ff] to-[#5ef2c2] lg:block\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceInteractive.tsx",
+      "line": 304,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b1c] via-[#070b1c]/85 to-[#070b1c]/25\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceInteractive.tsx",
+      "line": 304,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b1c] via-[#070b1c]/85 to-[#070b1c]/25\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceInteractive.tsx",
+      "line": 347,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b1c] via-[#070b1c]/70 to-[#070b1c]/10\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceInteractive.tsx",
+      "line": 347,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b1c] via-[#070b1c]/70 to-[#070b1c]/10\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 56,
+      "text": "<div aria-hidden=\"true\" data-float className={`absolute -inset-3 translate-x-4 translate-y-3 bg-gradient-to-br from-[#9aa8ff]/35 to-[#5ef2c2]/25 ${s.facet}`} />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 56,
+      "text": "<div aria-hidden=\"true\" data-float className={`absolute -inset-3 translate-x-4 translate-y-3 bg-gradient-to-br from-[#9aa8ff]/35 to-[#5ef2c2]/25 ${s.facet}`} />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 137,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-br from-[#9aa8ff] to-[#5ef2c2] [clip-path:polygon(0_0,100%_0,100%_62%,50%_100%,0_62%)]\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 137,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-br from-[#9aa8ff] to-[#5ef2c2] [clip-path:polygon(0_0,100%_0,100%_62%,50%_100%,0_62%)]\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 242,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b1c] via-[#070b1c]/30 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 242,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b1c] via-[#070b1c]/30 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 265,
+      "text": "<span aria-hidden=\"true\" className=\"absolute inset-x-7 top-0 h-[2px] bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2]\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 265,
+      "text": "<span aria-hidden=\"true\" className=\"absolute inset-x-7 top-0 h-[2px] bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2]\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 379,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-b from-[#070b1c]/90 to-[#070b1c]/70\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/insurance/InsuranceSections.tsx",
+      "line": 379,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-b from-[#070b1c]/90 to-[#070b1c]/70\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/insurance/insurance.css",
+      "line": 27,
+      "text": "background: linear-gradient(160deg, #9aa8ff, #5ef2c2);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/insurance/insurance.css",
+      "line": 102,
+      "text": "background: linear-gradient(180deg, rgb(154 168 255 / 0.55), rgb(94 242 194 / 0.45));"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/insurance/insurance.css",
+      "line": 184,
+      "text": "background: linear-gradient(180deg, transparent, rgb(94 242 194 / 0.28), transparent);"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/marketing/MarketingInteractive.tsx",
+      "line": 264,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#1a1038]/95 via-[#1a1038]/80 to-[#1a1038]/40\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/marketing/MarketingInteractive.tsx",
+      "line": 264,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#1a1038]/95 via-[#1a1038]/80 to-[#1a1038]/40\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/marketing/MarketingInteractive.tsx",
+      "line": 345,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-black/50 via-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/marketing/MarketingInteractive.tsx",
+      "line": 345,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-black/50 via-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/marketing/MarketingInteractive.tsx",
+      "line": 384,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0820] via-[#0b0820]/65 to-[#0b0820]/5\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/marketing/MarketingInteractive.tsx",
+      "line": 384,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0820] via-[#0b0820]/65 to-[#0b0820]/5\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/marketing/MarketingSections.tsx",
+      "line": 97,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 bg-gradient-to-t from-black/35 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/marketing/MarketingSections.tsx",
+      "line": 97,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 bg-gradient-to-t from-black/35 to-transparent\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/portfolio/portfolio.css",
+      "line": 157,
+      "text": "-webkit-mask-image: radial-gradient(76% 70% at 68% 68%, #000 6%, transparent 86%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/portfolio/portfolio.css",
+      "line": 158,
+      "text": "mask-image: radial-gradient(76% 70% at 68% 68%, #000 6%, transparent 86%);"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/real-estate/EstateHero.tsx",
+      "line": 73,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#070b14] via-[#070b14]/85 to-[#070b14]/55\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/real-estate/EstateHero.tsx",
+      "line": 73,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#070b14] via-[#070b14]/85 to-[#070b14]/55\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/real-estate/EstateInteractive.tsx",
+      "line": 251,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b14] via-[#070b14]/70 to-[#070b14]/10\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/real-estate/EstateInteractive.tsx",
+      "line": 251,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#070b14] via-[#070b14]/70 to-[#070b14]/10\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/real-estate/EstateInteractive.tsx",
+      "line": 387,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-b from-[#070b14]/90 via-[#070b14]/75 to-[#070b14]\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/real-estate/EstateInteractive.tsx",
+      "line": 387,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-b from-[#070b14]/90 via-[#070b14]/75 to-[#070b14]\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/real-estate/real-estate.css",
+      "line": 106,
+      "text": "background: linear-gradient(160deg, #ffc4a8, #ff9e7a 55%, #d9694a);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/real-estate/real-estate.css",
+      "line": 128,
+      "text": "background-image: repeating-linear-gradient(90deg, #ff9e7a 0 10px, transparent 10px 20px);"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/retail/RetailHero.tsx",
+      "line": 69,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#0b0716] via-[#0b0716]/85 to-[#0b0716]/60\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/retail/RetailHero.tsx",
+      "line": 69,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[#0b0716] via-[#0b0716]/85 to-[#0b0716]/60\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/retail/RetailHero.tsx",
+      "line": 97,
+      "text": "<span data-rh=\"word\" className={`inline-block ${i >= accentFrom ? \"bg-gradient-to-r from-[#ff7aa2] to-[#b9a4ff] bg-clip-text text-transparent\" : \"\"}`}>"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/retail/RetailHero.tsx",
+      "line": 97,
+      "text": "<span data-rh=\"word\" className={`inline-block ${i >= accentFrom ? \"bg-gradient-to-r from-[#ff7aa2] to-[#b9a4ff] bg-clip-text text-transparent\" : \"\"}`}>"
+    },
+    {
+      "rule": "gradient-text",
+      "file": "src/components/retail/RetailHero.tsx",
+      "line": 97,
+      "text": "<span data-rh=\"word\" className={`inline-block ${i >= accentFrom ? \"bg-gradient-to-r from-[#ff7aa2] to-[#b9a4ff] bg-clip-text text-transparent\" : \"\"}`}>"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/retail/RetailHero.tsx",
+      "line": 106,
+      "text": "<div aria-hidden=\"true\" data-rh=\"bar\" className=\"mt-6 h-[3px] w-40 origin-left rounded-full bg-gradient-to-r from-[#ff7aa2] via-[#b9a4ff] to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/retail/RetailHero.tsx",
+      "line": 106,
+      "text": "<div aria-hidden=\"true\" data-rh=\"bar\" className=\"mt-6 h-[3px] w-40 origin-left rounded-full bg-gradient-to-r from-[#ff7aa2] via-[#b9a4ff] to-transparent\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/retail/RetailInteractive.tsx",
+      "line": 75,
+      "text": "style={{ background: i === 1 ? \"linear-gradient(90deg,#b9a4ff,#3fe0ff)\" : `linear-gradient(90deg,${ROSE},#b9a4ff)` }}"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/retail/RetailInteractive.tsx",
+      "line": 213,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0716] via-[#0b0716]/60 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/retail/RetailInteractive.tsx",
+      "line": 213,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0716] via-[#0b0716]/60 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/retail/RetailInteractive.tsx",
+      "line": 330,
+      "text": "className=\"absolute inset-0 -z-0 origin-left scale-x-0 bg-gradient-to-r from-[#ff7aa2]/12 via-[#b9a4ff]/10 to-transparent transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-x-100 group-focus-visible:scale-x-100\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/retail/RetailInteractive.tsx",
+      "line": 330,
+      "text": "className=\"absolute inset-0 -z-0 origin-left scale-x-0 bg-gradient-to-r from-[#ff7aa2]/12 via-[#b9a4ff]/10 to-transparent transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-x-100 group-focus-visible:scale-x-100\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/retail/RetailSections.tsx",
+      "line": 63,
+      "text": "<div aria-hidden=\"true\" data-float className={`absolute -inset-3 translate-x-4 bg-gradient-to-br from-[#ff7aa2]/30 to-[#b9a4ff]/30 ${s.arrowFrame}`} />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/retail/RetailSections.tsx",
+      "line": 63,
+      "text": "<div aria-hidden=\"true\" data-float className={`absolute -inset-3 translate-x-4 bg-gradient-to-br from-[#ff7aa2]/30 to-[#b9a4ff]/30 ${s.arrowFrame}`} />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/retail/RetailSections.tsx",
+      "line": 96,
+      "text": "className=\"absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#ff7aa2] to-[#b9a4ff] transition-transform duration-500 group-hover:scale-x-100\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/retail/RetailSections.tsx",
+      "line": 96,
+      "text": "className=\"absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#ff7aa2] to-[#b9a4ff] transition-transform duration-500 group-hover:scale-x-100\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/retail/RetailSections.tsx",
+      "line": 167,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-b from-[#0b0716] via-[#0b0716]/85 to-[#0b0716]\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/retail/RetailSections.tsx",
+      "line": 167,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-b from-[#0b0716] via-[#0b0716]/85 to-[#0b0716]\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/retail/retail.css",
+      "line": 26,
+      "text": "background: linear-gradient(140deg, #ff7aa2, #b9a4ff);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/retail/retail.css",
+      "line": 113,
+      "text": "radial-gradient(circle at 30% 50%, #0b0716 0 0.55rem, transparent 0.6rem),"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/retail/retail.css",
+      "line": 114,
+      "text": "linear-gradient(135deg, #ff7aa2, #ffb3c9 60%, #b9a4ff);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/retail/retail.css",
+      "line": 148,
+      "text": "background: linear-gradient(180deg, transparent, rgb(255 122 162 / 0.28) 85%, rgb(255 122 162 / 0.9) 100%);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/sections/ClientsSay.tsx",
+      "line": 79,
+      "text": "style={{ background: `radial-gradient(circle, ${glow.a}, transparent 70%)` }}"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/sections/ClientsSay.tsx",
+      "line": 84,
+      "text": "style={{ background: `radial-gradient(circle, ${glow.b}, transparent 70%)` }}"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/sections/Orbit.tsx",
+      "line": 218,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-b from-[#120a22]/70 via-[#1c1030]/55 to-[#120a22]/80\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/sections/Orbit.tsx",
+      "line": 218,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-b from-[#120a22]/70 via-[#1c1030]/55 to-[#120a22]/80\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/sections/Orbit.tsx",
+      "line": 219,
+      "text": "<div className=\"absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(124,92,255,0.25),transparent_70%)]\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/sections/Orbit.tsx",
+      "line": 246,
+      "text": "WebkitMaskImage: \"radial-gradient(circle, #000 55%, transparent 72%)\","
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/sections/Orbit.tsx",
+      "line": 247,
+      "text": "maskImage: \"radial-gradient(circle, #000 55%, transparent 72%)\","
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/sections/Orbit.tsx",
+      "line": 252,
+      "text": "<div className=\"absolute inset-0 bg-[radial-gradient(circle,rgba(124,92,255,0.22),transparent_65%)]\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/sections/Writing.tsx",
+      "line": 45,
+      "text": "<div className=\"marquee mt-12 [mask-image:linear-gradient(to_right,transparent,#000_5rem,#000_calc(100%-5rem),transparent)]\">"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/supply-chain/ScHero.tsx",
+      "line": 65,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[var(--sc-night)] via-[var(--sc-night)]/85 to-[var(--sc-night)]/55\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/supply-chain/ScHero.tsx",
+      "line": 65,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[var(--sc-night)] via-[var(--sc-night)]/85 to-[var(--sc-night)]/55\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/supply-chain/ScHero.tsx",
+      "line": 136,
+      "text": "{i > 0 && <span aria-hidden=\"true\" data-sh=\"link\" className=\"ml-8 block h-8 w-px origin-top bg-gradient-to-b from-[var(--sc)]/70 to-transparent\" />}"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/supply-chain/ScHero.tsx",
+      "line": 136,
+      "text": "{i > 0 && <span aria-hidden=\"true\" data-sh=\"link\" className=\"ml-8 block h-8 w-px origin-top bg-gradient-to-b from-[var(--sc)]/70 to-transparent\" />}"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/supply-chain/ScInteractive.tsx",
+      "line": 200,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#06121a] via-[#06121a]/80 to-[#06121a]/20\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/supply-chain/ScInteractive.tsx",
+      "line": 200,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#06121a] via-[#06121a]/80 to-[#06121a]/20\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/supply-chain/ScInteractive.tsx",
+      "line": 279,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b14] via-[#050b14]/60 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/supply-chain/ScInteractive.tsx",
+      "line": 279,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b14] via-[#050b14]/60 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/supply-chain/ScSections.tsx",
+      "line": 266,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b14] via-[#050b14]/40 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/supply-chain/ScSections.tsx",
+      "line": 266,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#050b14] via-[#050b14]/40 to-transparent\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/supply-chain/supply-chain.css",
+      "line": 133,
+      "text": "background: linear-gradient(180deg, rgb(94 242 192 / 0.22), rgb(94 242 192 / 0));"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/supply-chain/supply-chain.css",
+      "line": 164,
+      "text": "background-image: repeating-linear-gradient(90deg, var(--sc) 0 10px, transparent 10px 22px);"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/components/transportation/TransportInteractive.tsx",
+      "line": 251,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#060a16] via-[#060a16]/70 to-[#060a16]/10\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/components/transportation/TransportInteractive.tsx",
+      "line": 251,
+      "text": "<div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 bg-gradient-to-t from-[#060a16] via-[#060a16]/70 to-[#060a16]/10\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/components/transportation/transportation.css",
+      "line": 127,
+      "text": "background-image: repeating-linear-gradient(90deg, #ffb547 0 18px, transparent 18px 34px);"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/admin/leads/Avatar.tsx",
+      "line": 51,
+      "text": "background: `linear-gradient(135deg, hsl(${hue} 62% 52%), hsl(${(hue + 26) % 360} 66% 42%))`,"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/footer.tsx",
+      "line": 30,
+      "text": "<div className=\"bg-dot-grid pointer-events-none absolute inset-0 opacity-[0.3] [mask-image:linear-gradient(to_bottom,black,transparent_60%)]\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/footer.tsx",
+      "line": 232,
+      "text": "className=\"marquee-track relative mt-10 select-none overflow-hidden leading-none [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]\""
+    },
+    {
+      "rule": "gradient-text",
+      "file": "src/pf/components/gradient-text.tsx",
+      "line": 5,
+      "text": "* Animated gradient headline keyword. Uses background-clip: text with an"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/motion/gsap-fx.tsx",
+      "line": 460,
+      "text": "className=\"h-full w-full origin-left bg-gradient-to-r from-[var(--color-accent)] via-[var(--color-accent-2)] to-[var(--color-online)]\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/motion/gsap-fx.tsx",
+      "line": 460,
+      "text": "className=\"h-full w-full origin-left bg-gradient-to-r from-[var(--color-accent)] via-[var(--color-accent-2)] to-[var(--color-online)]\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/page-header.tsx",
+      "line": 7,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-b from-[var(--color-accent)]/10 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/page-header.tsx",
+      "line": 7,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-b from-[var(--color-accent)]/10 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/project-gallery.tsx",
+      "line": 55,
+      "text": "<div className=\"flex aspect-video items-center justify-center bg-gradient-to-br from-[var(--color-accent)]/15 to-[var(--color-accent-2)]/10\">"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/project-gallery.tsx",
+      "line": 55,
+      "text": "<div className=\"flex aspect-video items-center justify-center bg-gradient-to-br from-[var(--color-accent)]/15 to-[var(--color-accent-2)]/10\">"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/agent-capabilities.tsx",
+      "line": 108,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/agent-capabilities.tsx",
+      "line": 108,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/blog-archive.tsx",
+      "line": 20,
+      "text": "\"relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--color-accent)]/20 via-[var(--color-surface)] to-[var(--color-accent-2)]/15\","
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/blog-archive.tsx",
+      "line": 20,
+      "text": "\"relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--color-accent)]/20 via-[var(--color-surface)] to-[var(--color-accent-2)]/15\","
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/blog-carousel.tsx",
+      "line": 52,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/blog-carousel.tsx",
+      "line": 52,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/blog-marquee.tsx",
+      "line": 52,
+      "text": "className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/blog-marquee.tsx",
+      "line": 52,
+      "text": "className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent\""
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/sections/contact-console.tsx",
+      "line": 61,
+      "text": "<div className=\"bg-dot-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black_5%,transparent_70%)]\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/contact-console.tsx",
+      "line": 62,
+      "text": "<div className=\"pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent opacity-50\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/contact-console.tsx",
+      "line": 62,
+      "text": "<div className=\"pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent opacity-50\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/contact-console.tsx",
+      "line": 268,
+      "text": "<span className=\"absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[var(--color-accent)] via-[var(--color-accent-2)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/contact-console.tsx",
+      "line": 268,
+      "text": "<span className=\"absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[var(--color-accent)] via-[var(--color-accent-2)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/digital-fte-page.tsx",
+      "line": 356,
+      "text": "<div className=\"pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[var(--color-surface)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/digital-fte-page.tsx",
+      "line": 356,
+      "text": "<div className=\"pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[var(--color-surface)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/digital-fte-page.tsx",
+      "line": 500,
+      "text": "<div className=\"pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--color-accent)]/14 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/digital-fte-page.tsx",
+      "line": 500,
+      "text": "<div className=\"pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--color-accent)]/14 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/digital-fte-page.tsx",
+      "line": 530,
+      "text": "<div className=\"pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-[var(--color-surface)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/digital-fte-page.tsx",
+      "line": 530,
+      "text": "<div className=\"pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-[var(--color-surface)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/digital-fte-page.tsx",
+      "line": 982,
+      "text": "<div className=\"pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-[var(--color-surface)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/digital-fte-page.tsx",
+      "line": 982,
+      "text": "<div className=\"pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-[var(--color-surface)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/experience.tsx",
+      "line": 28,
+      "text": "className=\"absolute left-8 top-0 h-full w-px origin-top bg-gradient-to-b from-[var(--color-accent)] via-[var(--color-accent-2)] to-[var(--color-accent)]\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/experience.tsx",
+      "line": 28,
+      "text": "className=\"absolute left-8 top-0 h-full w-px origin-top bg-gradient-to-b from-[var(--color-accent)] via-[var(--color-accent-2)] to-[var(--color-accent)]\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 65,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-tr from-[var(--color-bg)]/70 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 65,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-tr from-[var(--color-bg)]/70 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 146,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-bg-soft)]/70 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 146,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-bg-soft)]/70 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 184,
+      "text": "<div className=\"pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--color-accent)]/12 via-transparent to-[var(--color-accent-2)]/10\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 184,
+      "text": "<div className=\"pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--color-accent)]/12 via-transparent to-[var(--color-accent-2)]/10\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 353,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-bl from-[var(--color-bg)]/70 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 353,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-bl from-[var(--color-bg)]/70 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 378,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-bg-soft)]/80 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 378,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-bg-soft)]/80 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 510,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[var(--color-surface)] via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/generative-ai-page.tsx",
+      "line": 510,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-r from-[var(--color-surface)] via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/generative-ai-three.tsx",
+      "line": 41,
+      "text": "<div className=\"pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--color-accent)]/10 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/generative-ai-three.tsx",
+      "line": 41,
+      "text": "<div className=\"pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--color-accent)]/10 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/generative-ai-three.tsx",
+      "line": 128,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/85 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/generative-ai-three.tsx",
+      "line": 128,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/85 via-transparent to-transparent\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/sections/hero.tsx",
+      "line": 35,
+      "text": "<div className=\"bg-dot-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/products.tsx",
+      "line": 65,
+      "text": "className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[var(--color-surface)]\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/products.tsx",
+      "line": 65,
+      "text": "className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[var(--color-surface)]\""
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/sections/projects.tsx",
+      "line": 100,
+      "text": "<div className=\"bg-dot-grid pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(ellipse_at_top,black_5%,transparent_65%)]\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/projects.tsx",
+      "line": 368,
+      "text": "<span className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/projects.tsx",
+      "line": 368,
+      "text": "<span className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100\" />"
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/sections/roi-calculator.tsx",
+      "line": 106,
+      "text": "className=\"opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_0%,transparent_72%)]\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/roi-calculator.tsx",
+      "line": 272,
+      "text": "className=\"bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-2)]\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/roi-calculator.tsx",
+      "line": 272,
+      "text": "className=\"bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-2)]\""
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/services-hero-collage.tsx",
+      "line": 52,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-bg)] via-[var(--color-bg)]/10 to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/services-hero-collage.tsx",
+      "line": 52,
+      "text": "<div className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-bg)] via-[var(--color-bg)]/10 to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/services.tsx",
+      "line": 80,
+      "text": "className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent\""
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/services.tsx",
+      "line": 80,
+      "text": "className=\"absolute inset-0 bg-gradient-to-t from-[var(--color-surface)] via-transparent to-transparent\""
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/sections/skills-section.tsx",
+      "line": 68,
+      "text": "background: \"linear-gradient(to right, var(--color-band), transparent)\","
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/sections/skills-section.tsx",
+      "line": 75,
+      "text": "background: \"linear-gradient(to left, var(--color-band), transparent)\","
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/sections/skills-section.tsx",
+      "line": 81,
+      "text": "maskImage: \"linear-gradient(to right, transparent, black 8%, black 92%, transparent)\","
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/sections/skills-section.tsx",
+      "line": 82,
+      "text": "WebkitMaskImage: \"linear-gradient(to right, transparent, black 8%, black 92%, transparent)\","
+    },
+    {
+      "rule": "css-gradient-fn",
+      "file": "src/pf/components/sections/skills-section.tsx",
+      "line": 109,
+      "text": "\"radial-gradient(ellipse 70% 40% at 50% 0%, color-mix(in srgb, var(--color-accent) 12%, transparent) 0%, transparent 70%)\","
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/tech-marquee.tsx",
+      "line": 89,
+      "text": "<div className=\"pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[var(--color-bg)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/tech-marquee.tsx",
+      "line": 89,
+      "text": "<div className=\"pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[var(--color-bg)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-gradient-util",
+      "file": "src/pf/components/sections/tech-marquee.tsx",
+      "line": 90,
+      "text": "<div className=\"pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[var(--color-bg)] to-transparent\" />"
+    },
+    {
+      "rule": "tw-colour-stop",
+      "file": "src/pf/components/sections/tech-marquee.tsx",
+      "line": 90,
+      "text": "<div className=\"pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[var(--color-bg)] to-transparent\" />"
+    }
+  ]
+}

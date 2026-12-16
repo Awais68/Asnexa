@@ -1,0 +1,272 @@
+
+> asnexa@0.1.0 build
+> node scripts/check-env-files.mjs && next build --webpack --debug
+
+[check-env-files] OK: no secret-bearing .env* files in the repo root
+▲ Next.js 16.4.6 (webpack)
+- Environments: .env.production
+✓ Running next.config.ts took 67ms
+
+  Creating an optimized production build ...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+✓ Compiled successfully in 19.8s
+  Running TypeScript ...
+  Finished TypeScript in 14.1s ...
+  Collecting page data using 11 workers ...
+[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. Run `node scripts/create-admin.mjs` to generate one (required in production).
+[env] DEEPSEEK_API_KEY is not set: /api/chat will answer with Groq only. Set it in every environment (required in production).
+[env] GROQ_API_KEY is not set: /api/chat has no fallback provider. Set it in every environment (required in production).
+[env] LOG_SALT is not set: chat logs will omit the ipHash field. Set it in every environment (required in production).
+[env] MONGODB_URI is not set: contact and chat leads are not stored and chat logs are off. Set it in every environment (required in production).
+[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. Run `node scripts/create-admin.mjs` to generate one (required in production).
+[env] DEEPSEEK_API_KEY is not set: /api/chat will answer with Groq only. Set it in every environment (required in production).
+[env] GROQ_API_KEY is not set: /api/chat has no fallback provider. Set it in every environment (required in production).
+[env] LOG_SALT is not set: chat logs will omit the ipHash field. Set it in every environment (required in production).
+[env] MONGODB_URI is not set: contact and chat leads are not stored and chat logs are off. Set it in every environment (required in production).
+[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. Run `node scripts/create-admin.mjs` to generate one (required in production).
+[env] DEEPSEEK_API_KEY is not set: /api/chat will answer with Groq only. Set it in every environment (required in production).
+[env] GROQ_API_KEY is not set: /api/chat has no fallback provider. Set it in every environment (required in production).
+[env] LOG_SALT is not set: chat logs will omit the ipHash field. Set it in every environment (required in production).
+[env] MONGODB_URI is not set: contact and chat leads are not stored and chat logs are off. Set it in every environment (required in production).
+[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. Run `node scripts/create-admin.mjs` to generate one (required in production).
+[env] DEEPSEEK_API_KEY is not set: /api/chat will answer with Groq only. Set it in every environment (required in production).
+[env] GROQ_API_KEY is not set: /api/chat has no fallback provider. Set it in every environment (required in production).
+[env] LOG_SALT is not set: chat logs will omit the ipHash field. Set it in every environment (required in production).
+[env] MONGODB_URI is not set: contact and chat leads are not stored and chat logs are off. Set it in every environment (required in production).
+[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. Run `node scripts/create-admin.mjs` to generate one (required in production).
+[env] DEEPSEEK_API_KEY is not set: /api/chat will answer with Groq only. Set it in every environment (required in production).
+[env] GROQ_API_KEY is not set: /api/chat has no fallback provider. Set it in every environment (required in production).
+[env] LOG_SALT is not set: chat logs will omit the ipHash field. Set it in every environment (required in production).
+[env] MONGODB_URI is not set: contact and chat leads are not stored and chat logs are off. Set it in every environment (required in production).
+[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. Run `node scripts/create-admin.mjs` to generate one (required in production).
+[env] DEEPSEEK_API_KEY is not set: /api/chat will answer with Groq only. Set it in every environment (required in production).
+[env] GROQ_API_KEY is not set: /api/chat has no fallback provider. Set it in every environment (required in production).
+[env] LOG_SALT is not set: chat logs will omit the ipHash field. Set it in every environment (required in production).
+[env] MONGODB_URI is not set: contact and chat leads are not stored and chat logs are off. Set it in every environment (required in production).
+[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. Run `node scripts/create-admin.mjs` to generate one (required in production).
+[env] DEEPSEEK_API_KEY is not set: /api/chat will answer with Groq only. Set it in every environment (required in production).
+[env] GROQ_API_KEY is not set: /api/chat has no fallback provider. Set it in every environment (required in production).
+[env] LOG_SALT is not set: chat logs will omit the ipHash field. Set it in every environment (required in production).
+[env] MONGODB_URI is not set: contact and chat leads are not stored and chat logs are off. Set it in every environment (required in production).
+  Generating static pages using 11 workers (0/103) ...
+  Generating static pages using 11 workers (25/103) 
+  Generating static pages using 11 workers (51/103) 
+  Generating static pages using 11 workers (77/103) 
+Error: Static generation failed due to dynamic usage on /projects, reason: `await searchParams`, `searchParams.then`, or similar
+    at m (.next/server/chunks/2970.js:8:8544)
+    at Object.get (.next/server/chunks/4728.js:48:12483)
+    at Promise.all (<anonymous>)
+    at B (.next/server/app/projects/page.js:1:11686)
+✓ Generating static pages using 11 workers (103/103) in 2.8s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+
+Redirects
+┌ source: /:path+/
+├ destination: /:path+
+└ permanent: true
+
+┌ source: /service/enterprise-ai
+├ destination: /services/enterprise-ai
+└ permanent: true
+
+┌ source: /company/about
+├ destination: /about
+└ status: 301
+
+┌ source: /projects/nora-fatehi-movie-booking
+├ destination: /projects/movie-ticket-booking
+└ status: 301
+
+┌ source: /skills
+├ destination: /platform/stack
+└ status: 301
+
+┌ source: /case-studies
+├ destination: /projects?filter=case-studies
+└ status: 301
+
+┌ source: /projects/personal-portfolio
+├ destination: /about
+└ status: 301
+
+┌ source: /services/voice-ai-agents
+├ destination: /services/ai-voice-agents
+└ status: 301
+
+┌ source: /services/rag-chatbot-development
+├ destination: /services/rag-chatbots
+└ status: 301
+
+
+Headers
+┌ source: /:path*
+└ headers:
+  ├ Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://portfolio-9a4g.onrender.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; frame-src https://maps.google.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri /api/csp-report; report-to csp-endpoint
+  └ Reporting-Endpoints: csp-endpoint="/api/csp-report"
+  ├ Strict-Transport-Security: max-age=63072000; includeSubDomains
+  ├ X-Content-Type-Options: nosniff
+  ├ X-Frame-Options: DENY
+  ├ Referrer-Policy: strict-origin-when-cross-origin
+  ├ Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+
+┌ source: /:file([\w-]+\.[a-f0-9]{10,}\.(?:svg|png|jpg|webp|avif|woff2))
+└ headers:
+  ├ Cache-Control: public, max-age=31536000, immutable
+
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /admin
+├ ○ /admin/blog
+├ ƒ /admin/blog/[id]
+├ ○ /admin/blog/new
+├ ○ /admin/experience
+├ ○ /admin/leads
+├ ○ /admin/login
+├ ○ /admin/messages
+├ ○ /admin/projects
+├ ƒ /admin/projects/[id]
+├ ○ /admin/projects/new
+├ ○ /admin/services
+├ ○ /admin/skills
+├ ƒ /api/admin/[...path]
+├ ƒ /api/admin/chat-logs
+├ ƒ /api/admin/login
+├ ƒ /api/admin/logout
+├ ƒ /api/chat
+├ ƒ /api/contact
+├ ƒ /api/csp-report
+├ ○ /apple-icon.png
+├ ○ /blog
+├ ● /blog/[slug]
+├ ○ /company/careers
+├ ○ /contact
+├ ○ /design-system
+├ ○ /icon.png
+├   /industries/[slug]
+│ ├ ● /industries/sports
+│ ├ ● /industries/travel-tourism
+│ ├ ● /industries/fashion
+│ └ ● [+7 more paths]
+├ ○ /industries/education
+├ ○ /industries/finance
+├ ○ /industries/healthcare
+├ ○ /industries/insurance
+├ ○ /industries/legal
+├ ○ /industries/marketing
+├ ○ /industries/real-estate
+├ ○ /industries/retail
+├ ○ /industries/supply-chain
+├ ○ /industries/transportation
+├ ○ /insights
+├ ○ /opengraph-image
+├ ○ /platform/stack
+├ ○ /privacy
+├ ƒ /projects
+├   /projects/[slug]
+│ ├ ● /projects/digital-fte-dashboard
+│ ├ ● /projects/ksor-knowledge-system-of-record
+│ ├ ● /projects/axiomra
+│ └ ● [+29 more paths]
+├ ○ /robots.txt
+├ ○ /services
+├   /services/[slug]
+│ ├ ● /services/nextjs-saas-development
+│ ├ ● /services/cms-ecommerce
+│ ├ ● /services/technical-consulting-mvp
+│ └ ● [+7 more paths]
+├ ○ /services/ai-agent-development
+├ ○ /services/ai-voice-agents
+├ ○ /services/custom-agents-automation
+├ ○ /services/enterprise-ai
+├ ○ /services/generative-ai-development
+├ ○ /services/rag-chatbots
+├ ○ /sitemap.xml
+├ ○ /terms
+└ ○ /work
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

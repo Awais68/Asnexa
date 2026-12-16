@@ -64,6 +64,10 @@ const schema = z
     SENDER_EMAIL: optional,
     CONTACT_TO_EMAIL: optional,
     CONTACT_MIRROR_TO_BACKEND: optional,
+    CONTACT_RECOVERY_SECRET: optional.refine(
+      (v) => v === undefined || v.length >= 32,
+      "must be at least 32 characters"
+    ),
 
     // Shared rate limits, chat token budget and chat history. Without them
     // each server instance falls back to its own in-memory store. The KV_*
@@ -100,6 +104,24 @@ const schema = z
         code: "custom",
         path: ["SESSION_SECRET"],
         message: "SESSION_SECRET is required when VERCEL_ENV is production",
+      });
+    }
+    if (value.VERCEL_ENV === "production" && !value.JWT_SECRET) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["JWT_SECRET"],
+        message: "is required in production because the backend verifies admin BFF tokens",
+      });
+    }
+    if (
+      value.SESSION_SECRET &&
+      value.JWT_SECRET &&
+      value.SESSION_SECRET !== value.JWT_SECRET
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["JWT_SECRET"],
+        message: "must match SESSION_SECRET so the backend can verify admin BFF tokens",
       });
     }
     if (value.VERCEL_ENV === "production" && !value.LOG_SALT) {
@@ -187,7 +209,8 @@ if (
 ) {
   globalForEnv._redisWarned = true;
   console.warn(
-    "[env] UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN are not set: rate limits, " +
-      "the chat token budget and chat history are per-instance and reset on cold start."
+    "[env] UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN are not set: chat token budget " +
+      "and history are per-instance and reset on cold start; production-sensitive rate-limited routes " +
+      "need Cloudflare shared bindings or Redis."
   );
 }

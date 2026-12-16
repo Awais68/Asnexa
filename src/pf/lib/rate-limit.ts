@@ -9,7 +9,8 @@
 // 2. The route's own sliding window (`limit` per `windowMs`, any length):
 //    Upstash Redis when it is configured, so it holds across instances;
 //    otherwise, or when a Redis call fails, an in-memory window on this
-//    isolate that resets on cold start.
+//    isolate that resets on cold start. Sensitive production routes opt into
+//    requireShared and fail closed when neither shared store is available.
 // ─────────────────────────────────────────────────────────────
 
 import "server-only";
@@ -20,6 +21,7 @@ import { getRateLimitBinding } from "@/pf/lib/cf-bindings";
 
 export type RateLimitResult = {
   limited: boolean;
+  unavailable?: boolean;
   /** Seconds until the next request would be allowed (0 when not limited). */
   retryAfter: number;
 };
@@ -60,25 +62,33 @@ export function createRateLimiter({
   limit,
   windowMs,
   binding,
+  requireShared = false,
 }: {
   name: string;
   limit: number;
   windowMs: number;
   /** Workers rate limiting binding checked first, with its configured period. */
-  binding?: { name: "CONTACT_RATE_LIMITER" | "CHAT_RATE_LIMITER"; periodSeconds: 10 | 60 };
+  binding?: {
+    name: "CONTACT_RATE_LIMITER" | "CHAT_RATE_LIMITER" | "ADMIN_RATE_LIMITER" | "LEAD_RATE_LIMITER";
+    periodSeconds: 10 | 60;
+  };
+  /** Refuse requests when neither a shared binding nor Redis can enforce limits. */
+  requireShared?: boolean;
 }): RateLimiter {
   const memory = createMemoryLimiter(limit, windowMs);
   let upstash: Ratelimit | null | undefined;
 
   return async function check(ip) {
+    let sharedEnforced = false;
     if (binding) {
       const limiter = getRateLimitBinding(binding.name);
       if (limiter) {
         try {
           const { success } = await limiter.limit({ key: `${name}:${ip}` });
+          sharedEnforced = true;
           if (!success) return { limited: true, retryAfter: binding.periodSeconds };
-        } catch (err) {
-          console.error(`[rate-limit] ${binding.name} check failed for ${name}:`, err);
+        } catch {
+          console.error(`[rate-limit] ${binding.name} check failed for ${name}`);
         }
       }
     }
@@ -96,16 +106,22 @@ export function createRateLimiter({
           })
         : null;
     }
-    if (!upstash) return memory(ip);
+    if (!upstash) {
+      return requireShared && !sharedEnforced
+        ? { limited: false, unavailable: true, retryAfter: 0 }
+        : memory(ip);
+    }
 
     try {
       const { success, reset } = await upstash.limit(ip);
       return success
         ? { limited: false, retryAfter: 0 }
         : { limited: true, retryAfter: Math.max(1, Math.ceil((reset - Date.now()) / 1000)) };
-    } catch (err) {
-      console.error(`[rate-limit] Redis check failed for ${name}, using memory:`, err);
-      return memory(ip);
+    } catch {
+      console.error(`[rate-limit] Redis check failed for ${name}`);
+      return requireShared && !sharedEnforced
+        ? { limited: false, unavailable: true, retryAfter: 0 }
+        : memory(ip);
     }
   };
 }

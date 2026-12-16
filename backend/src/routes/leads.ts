@@ -1,5 +1,5 @@
 import { Router, Request } from "express";
-import { FilterQuery } from "mongoose";
+import { QueryFilter } from "mongoose";
 import {
   Lead,
   ILead,
@@ -46,8 +46,8 @@ const SORTABLE: Record<string, string> = {
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-function buildFilter(q: Request["query"]): FilterQuery<ILead> {
-  const filter: FilterQuery<ILead> = {};
+function buildFilter(q: Request["query"]): QueryFilter<ILead> {
+  const filter: QueryFilter<ILead> = {};
 
   const search = str(q.search);
   if (search) {
@@ -207,7 +207,7 @@ router.get(
       res.status(404).json({ error: "Lead not found" });
       return;
     }
-    const or: FilterQuery<ILead>[] = [{ email: lead.email }];
+    const or: QueryFilter<ILead>[] = [{ email: lead.email }];
     if (lead.company) {
       or.push({ company: new RegExp(`^${escapeRegex(lead.company)}$`, "i") });
     }

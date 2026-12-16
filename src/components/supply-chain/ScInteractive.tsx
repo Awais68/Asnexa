@@ -1,5 +1,6 @@
 "use client";
 
+import { useMounted } from "@/pf/hooks/use-mounted";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
@@ -246,6 +247,8 @@ export function ScSectors({ images }: { images: ReactNode[] }) {
 }
 
 function SectorCard({ index, title, body, image, reduce }: { index: number; title: string; body: string; image: ReactNode; reduce: boolean }) {
+  const mounted = useMounted();
+  const showWithoutMotion = mounted && reduce;
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rx = useSpring(useTransform(my, [0, 1], [6, -6]), { stiffness: 200, damping: 20 });
@@ -253,11 +256,12 @@ function SectorCard({ index, title, body, image, reduce }: { index: number; titl
 
   return (
     <motion.li
-      initial={reduce ? false : { opacity: 0, y: 30 }}
+      initial={showWithoutMotion ? false : { opacity: 0, y: 30 }}
+      animate={showWithoutMotion ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay: reduce ? 0 : index * 0.07, ease }}
-      style={reduce ? undefined : { rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+      transition={{ duration: showWithoutMotion ? 0 : 0.6, delay: showWithoutMotion ? 0 : index * 0.07, ease }}
+      style={showWithoutMotion ? undefined : { rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         mx.set((e.clientX - r.left) / r.width);

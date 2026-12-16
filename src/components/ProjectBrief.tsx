@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, Copy, Info, PencilLine } from "lucide-react";
 import { services, serviceBySlug } from "@/content/services";
 import { industries } from "@/content/industries";
 import { regions } from "@/content/regions";
 import { useSelectedService } from "@/lib/brief-store";
+import { sendMessage } from "@/pf/lib/contact";
 
 const stages = [
   { id: "idea", label: "An idea or problem" },
@@ -38,6 +40,10 @@ export function ProjectBrief() {
   const [view, setView] = useState<"form" | "summary">("form");
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
   const summaryRef = useRef<HTMLDivElement>(null);
 
   // A service CTA elsewhere on the page preselects the service here
@@ -90,6 +96,26 @@ export function ProjectBrief() {
       setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const submitBrief = async () => {
+    if (!name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Enter your name and a valid email so we can reply.");
+      return;
+    }
+    setError("");
+    setSending(true);
+    try {
+      await sendMessage({
+        name: name.trim(), email: email.trim(), subject: `Project brief: ${serviceBySlug(brief.service)?.name ?? "New enquiry"}`,
+        message: summary, service: brief.service, budget: brief.timeline,
+      });
+      setSent(true);
+    } catch {
+      setError("We could not submit your brief. Your details are still here; please retry.");
+    } finally {
+      setSending(false);
     }
   };
 
@@ -221,13 +247,20 @@ export function ProjectBrief() {
             aria-labelledby={`${id}-summary-title`}
           >
             <h3 id={`${id}-summary-title`} className="font-display text-2xl font-semibold text-text">
-              Your Brief Is Ready to Copy
+              {sent ? "Your Brief Was Sent" : "Your Brief Is Ready"}
             </h3>
-            <p className="mt-1 text-muted">It has not been sent anywhere. Copy it and keep it handy for your first conversation with us.</p>
+            <p className="mt-1 text-muted">{sent ? "Your project brief was sent. We’ll reply using the email you provided." : "Review your brief, then send it to our team or copy it for later."}</p>
             <pre className="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-2xl border border-line bg-panel p-5 font-mono text-sm leading-relaxed text-muted">
               {summary}
             </pre>
             <div className="mt-4 flex flex-wrap gap-2">
+              {!sent && <>
+                <label className="sr-only" htmlFor={`${id}-name`}>Your name</label>
+                <input id={`${id}-name`} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="min-h-12 rounded-full border border-line-strong bg-surface px-4 text-text" />
+                <label className="sr-only" htmlFor={`${id}-email`}>Email address</label>
+                <input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" className="min-h-12 rounded-full border border-line-strong bg-surface px-4 text-text" />
+                <button type="button" disabled={sending} onClick={submitBrief} className="min-h-12 rounded-full bg-accent-2 px-5 font-semibold text-on-accent disabled:opacity-60">{sending ? "Sending…" : "Send project brief"}</button>
+              </>}
               <button
                 type="button"
                 onClick={copy}
@@ -250,10 +283,13 @@ export function ProjectBrief() {
           </motion.div>
         )}
       </AnimatePresence>
+      {error && view === "summary" && <p role="alert" className="mt-3 text-sm font-semibold text-danger">{error}</p>}
       <p id={`${id}-note`} className="mt-6 flex items-start gap-2 rounded-xl border border-line bg-raise p-3 text-sm text-muted">
         <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
-        Preview mode: online submission isn&apos;t connected yet, so nothing you enter here is sent or stored.
+        Building, reviewing, and copying the brief stays in your browser. If you choose Send project brief, the summary and your contact details go through our enquiry form for follow-up. Read the{" "}
+        <Link href="/privacy" className="shrink-0 font-semibold text-accent underline">privacy notice</Link>.
       </p>
+      {process.env.NEXT_PUBLIC_BOOKING_URL && <a className="mt-3 inline-flex text-sm font-semibold text-accent underline" href={process.env.NEXT_PUBLIC_BOOKING_URL} target="_blank" rel="noreferrer">Prefer to book a call?</a>}
     </div>
   );
 }

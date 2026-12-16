@@ -34,7 +34,9 @@ async function pingDb(): Promise<boolean> {
     ]);
     return true;
   } catch (err) {
-    console.error("Database ping failed:", (err as Error).message);
+    console.error("Database ping failed", {
+      name: err instanceof Error ? err.name : "UnknownError",
+    });
     return false;
   } finally {
     clearTimeout(timer);

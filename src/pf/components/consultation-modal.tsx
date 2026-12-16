@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { AnimatePresence, m } from "framer-motion";
 import {
   AlertCircle,
@@ -332,6 +333,10 @@ export function ConsultationModal() {
                       aria-hidden="true"
                       className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
                     />
+
+                    <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
+                      We use your details to respond to your request. The request is sent through our email provider and may be stored in our lead database. Read the <Link href="/privacy" className="text-[var(--color-accent)] underline">privacy notice</Link>.
+                    </p>
 
                     {status === "error" && (
                       <p

@@ -2,9 +2,10 @@
 // Optional shared Upstash Redis client.
 //
 // Rate limits, the chat token budget and chat history use Redis when it is
-// configured so they hold across serverless instances. Without it (previews,
-// local dev) each caller falls back to an in-memory store and getRedis()
-// returns null; the fallback is logged once per process.
+// configured so they hold across serverless instances. Production-sensitive
+// API routes also require a shared Cloudflare limiter or Redis; local and
+// non-sensitive callers may use per-instance memory. The fallback is logged
+// once per process.
 // ─────────────────────────────────────────────────────────────
 
 import "server-only";

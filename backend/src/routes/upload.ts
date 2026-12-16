@@ -68,7 +68,9 @@ router.post(
         });
         res.json({ url: result.secure_url, publicId: result.public_id });
       } catch (err) {
-        console.error("Cloudinary upload failed:", err);
+        console.error("Cloudinary upload failed", {
+          name: err instanceof Error ? err.name : "UnknownError",
+        });
         res.status(502).json({ error: "Cloudinary upload failed" });
       }
       return;

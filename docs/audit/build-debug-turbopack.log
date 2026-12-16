@@ -1,0 +1,11 @@
+
+> asnexa@0.1.0 build
+> node scripts/check-env-files.mjs && next build --debug
+
+[check-env-files] OK: no secret-bearing .env* files in the repo root
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.production
+✓ Running next.config.ts took 75ms
+
+  Creating an optimized production build ...
+⚠ Turbopack's filesystem cache has been deleted because we previously detected an internal error in Turbopack. Builds or page loads may be slower as a result.

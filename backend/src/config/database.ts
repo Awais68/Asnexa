@@ -12,11 +12,13 @@ export async function connectDB(): Promise<void> {
     });
     console.log("MongoDB connected");
   } catch (err) {
-    console.error("MongoDB connection error:", err);
+    console.error("MongoDB connection error", {
+      name: err instanceof Error ? err.name : "UnknownError",
+    });
     process.exit(1);
   }
 
   mongoose.connection.on("error", (err) => {
-    console.error("MongoDB runtime error:", err);
+    console.error("MongoDB runtime error", { name: err.name });
   });
 }

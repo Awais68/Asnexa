@@ -31,7 +31,7 @@ const transporter = nodemailer.createTransport({
 
 if (env.EMAIL_USER && env.EMAIL_PASSWORD) {
   transporter.verify().catch((err: Error) => {
-    console.error("Email transporter not ready:", err.message);
+    console.error("Email transporter not ready", { name: err.name });
   });
 } else {
   console.warn(
@@ -93,10 +93,12 @@ router.post("/", asyncHandler(async (req: Request, res: Response) => {
       await sendContactEmail(msg.toObject());
       await Message.findByIdAndUpdate(msg._id, { emailStatus: "sent" });
     } catch (err) {
-      console.error("Email send failed:", err);
+      console.error("Email send failed", { name: err instanceof Error ? err.name : "UnknownError" });
       await Message.findByIdAndUpdate(msg._id, { emailStatus: "failed" });
     }
-  })().catch((err) => console.error("Could not record email status:", err));
+  })().catch((err) => console.error("Could not record email status", {
+    name: err instanceof Error ? err.name : "UnknownError",
+  }));
 
   res.status(201).json({
     message: "Message sent successfully",
@@ -112,7 +114,7 @@ router.put(
     const msg = await Message.findByIdAndUpdate(
       req.params.id,
       { read: true },
-      { new: true }
+      { returnDocument: "after" }
     );
     if (!msg) {
       res.status(404).json({ error: "Message not found" });

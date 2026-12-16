@@ -63,7 +63,9 @@ export function createAuthRouter(options: AuthOptions = {}) {
       await throttle.succeed(ip, account);
     } catch (err) {
       // The throttle store is unreachable: refuse rather than log in unthrottled.
-      console.error("[auth] login throttle unavailable, refusing login:", (err as Error).message);
+      console.error("[auth] login throttle unavailable, refusing login", {
+        name: err instanceof Error ? err.name : "UnknownError",
+      });
       res.status(503).json({ error: "Login is temporarily unavailable. Try again shortly." });
       return;
     }

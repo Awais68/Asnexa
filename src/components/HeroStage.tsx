@@ -162,7 +162,7 @@ export function HeroStage({
       */}
       <h1
         id="hero-title"
-        className="mt-6 mx-auto font-display text-[2.9rem] font-medium leading-[1.02] tracking-[-0.025em] text-balance text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] sm:text-7xl xl:text-[5.6rem] lg:whitespace-nowrap"
+        className="mt-6 mx-auto max-w-full font-display text-[2.9rem] font-medium leading-[1.02] tracking-[-0.025em] text-balance text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] sm:text-7xl xl:text-[5.6rem]"
       >
         <span key={`l1-${active}`} className="hero-copy inline">
           {slide.lineOne}

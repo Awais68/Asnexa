@@ -78,12 +78,15 @@ function Card({
       id={`service-${s.slug}`}
       aria-labelledby={`service-${s.slug}-title`}
       className={big ? "sm:col-span-2 lg:row-span-2" : ""}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 32 }}
+      // Keep initial DOM styles identical in SSR and hydration. The reduced-
+      // motion preference is only available in the browser, so using it to
+      // choose `initial` produces a React hydration mismatch.
+      initial={{ opacity: 0, y: 32 }}
       whileInView={late ? undefined : { opacity: 1, y: 0 }}
       animate={late ? { opacity: 1, y: 0 } : undefined}
       exit={{ opacity: 0, y: reduce ? 0 : 16 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay: reduce ? 0 : index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : index * 0.07, ease: [0.22, 1, 0.36, 1] }}
     >
       <article className="group relative flex h-full flex-col justify-end overflow-hidden rounded-[1.6rem] bg-plum-3 p-6 ring-1 ring-white/10 sm:p-7">
         {p && (

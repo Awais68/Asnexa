@@ -8,7 +8,9 @@
 
 import { resolveApiUrl } from "./backend-url";
 
-const CSP_ENFORCE = false;
+// Keep report-only as the safe default. Set CSP_ENFORCE=true after reviewing
+// production reports and validating all integration origins in staging.
+const CSP_ENFORCE = process.env.CSP_ENFORCE === "true";
 
 /** Violation reports are logged by src/app/api/csp-report/route.ts. */
 const CSP_REPORT_PATH = "/api/csp-report";
@@ -59,7 +61,7 @@ export function contentSecurityPolicy(opts: { enforce: boolean }) {
     "frame-src": ["https://maps.google.com", "https://www.google.com", ...VERCEL_LIVE],
     "worker-src": ["'self'", "blob:"],
     "object-src": ["'none'"],
-    "base-uri": ["'self'"],
+    "base-uri": ["'none'"],
     "form-action": ["'self'"],
     "frame-ancestors": ["'none'"],
   };

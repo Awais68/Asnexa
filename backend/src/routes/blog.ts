@@ -63,7 +63,7 @@ router.post("/", authenticate, validateBody(blogPostSchema), asyncHandler(async 
 
 router.put("/:id", authenticate, validateBody(blogPostSchema.partial()), asyncHandler(async (req: AuthRequest, res: Response) => {
   const post = await BlogPost.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
+    returnDocument: "after",
     runValidators: true,
   });
   if (!post) {

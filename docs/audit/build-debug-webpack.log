@@ -1,0 +1,16 @@
+
+> asnexa@0.1.0 build
+> node scripts/check-env-files.mjs && next build --webpack --debug
+
+[check-env-files] OK: no secret-bearing .env* files in the repo root
+▲ Next.js 16.4.6 (webpack)
+- Environments: .env.production
+✓ Running next.config.ts took 73ms
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Could not parse output from TypeScript's --showConfig.
+    at ignore-listed frames {
+  type: 'Error'
+}

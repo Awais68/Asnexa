@@ -54,7 +54,13 @@ export function errorHandler(
     return;
   }
 
-  console.error("Unhandled error:", err);
+  // Error messages can contain submitted values, query fragments or connection
+  // details. Keep production diagnostics useful without serializing them.
+  console.error("Unhandled request error", {
+    name: err.name,
+    status: err.status ?? err.statusCode ?? 500,
+    code: typeof err.code === "string" || typeof err.code === "number" ? err.code : undefined,
+  });
   res.status(500).json({
     error:
       env.NODE_ENV === "production"

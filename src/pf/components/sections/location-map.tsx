@@ -30,7 +30,7 @@ export function LocationMap() {
               with a few overlapping hours every day and clear async updates in
               between.
             </p>
-            <dl className="mt-6 space-y-4 text-sm">
+            <ul className="mt-6 space-y-4 text-sm">
               <LocationRow
                 icon={MapPin}
                 label="Coverage"
@@ -53,7 +53,7 @@ export function LocationMap() {
                 value={profile.phone}
                 href={`tel:${profile.phone}`}
               />
-            </dl>
+            </ul>
           </Reveal>
 
           <Reveal delay={0.1}>
@@ -98,25 +98,18 @@ function LocationRow({
   href?: string;
 }) {
   const content = (
-    <div className="group flex min-h-11 items-center gap-3">
-      <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-accent)] transition-colors group-hover:border-[var(--color-accent)]">
+    <span className="group flex min-h-11 items-center gap-3">
+      <div aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-accent)] transition-colors group-hover:border-[var(--color-accent)]">
         <Icon className="h-4 w-4" />
       </div>
-      <div className="min-w-0">
-        <dt className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-text-faint)]">
+      <span className="min-w-0">
+        <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--color-text-faint)]">
           {label}
-        </dt>
-        <dd className="truncate text-sm text-[var(--color-text)]">{value}</dd>
-      </div>
-    </div>
+        </span>
+        <span className="block truncate text-sm text-[var(--color-text)]">{value}</span>
+      </span>
+    </span>
   );
 
-  if (href) {
-    return (
-      <a href={href} className="block">
-        {content}
-      </a>
-    );
-  }
-  return <div>{content}</div>;
+  return <li>{href ? <a href={href} className="block">{content}</a> : content}</li>;
 }

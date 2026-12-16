@@ -14,6 +14,8 @@ export type D1Result = { success: boolean; meta?: Record<string, unknown> };
 export type D1PreparedStatement = {
   bind(...values: unknown[]): D1PreparedStatement;
   run(): Promise<D1Result>;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
+  all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
 };
 export type D1Database = { prepare(sql: string): D1PreparedStatement };
 
@@ -26,6 +28,8 @@ type Bindings = {
   LEADS_DB?: D1Database;
   CONTACT_RATE_LIMITER?: RateLimitBinding;
   CHAT_RATE_LIMITER?: RateLimitBinding;
+  ADMIN_RATE_LIMITER?: RateLimitBinding;
+  LEAD_RATE_LIMITER?: RateLimitBinding;
 };
 
 function bindings(): Bindings | null {
@@ -41,7 +45,7 @@ export function getLeadsDb(): D1Database | null {
 }
 
 export function getRateLimitBinding(
-  name: "CONTACT_RATE_LIMITER" | "CHAT_RATE_LIMITER"
+  name: "CONTACT_RATE_LIMITER" | "CHAT_RATE_LIMITER" | "ADMIN_RATE_LIMITER" | "LEAD_RATE_LIMITER"
 ): RateLimitBinding | null {
   return bindings()?.[name] ?? null;
 }

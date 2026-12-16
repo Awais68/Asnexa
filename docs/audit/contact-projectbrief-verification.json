@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-16",
+  "summary": {
+    "initialPorts3000And49152": "clear",
+    "oldNextDevOrBuildFound": false,
+    "oldProcessStopped": false,
+    "projectBriefBrowserJourney": "passed",
+    "productionBuild": "passed_with_host_process_permissions",
+    "productionEmailSent": false,
+    "productionD1Accessed": false,
+    "productionSecretsUsed": false,
+    "applicationBugConfirmed": false,
+    "applicationFixes": []
+  },
+  "ports": {
+    "initialCommand": "ss -ltnp '( sport = :3000 or sport = :49152 )'",
+    "initialResult": "no listeners",
+    "finalResult": "no listeners; mock dev server was stopped",
+    "otherProcessHandling": "no unrelated processes found or touched"
+  },
+  "projectBriefBrowser": {
+    "nextVersion": "16.4.6",
+    "serverPort": 49152,
+    "serverMode": "development; CONTACT_EMAIL_PROVIDER=mock",
+    "headlessChrome": "passed",
+    "cases": {
+      "emptyFormShowsValidation": "passed",
+      "nameAndEmailSubmissionShowsSuccess": "passed",
+      "contactFailureShowsRetryableError": "passed",
+      "retryUsesSameIdempotencyKey": "passed",
+      "retryAfterFailureSucceeds": "passed",
+      "bookingUrlConfiguredLinkShown": "passed",
+      "bookingUrlClickReachesConfiguredDestination": "passed",
+      "bookingUrlUnsetLinkHiddenAndPageUsable": "passed"
+    },
+    "bookingUrl": "http://booking.example.test/",
+    "bookingDestination": "fulfilled by local CDP interception; no external request",
+    "contactApi": "responses intercepted by local CDP; mock email provider enabled; no D1 or email provider access",
+    "screenshots": [
+      "docs/audit/screenshots/projectbrief-a-empty-validation.png",
+      "docs/audit/screenshots/projectbrief-b-success.png",
+      "docs/audit/screenshots/projectbrief-c-retryable-error.png",
+      "docs/audit/screenshots/projectbrief-c-retry-success.png",
+      "docs/audit/screenshots/projectbrief-d-booking-present.png",
+      "docs/audit/screenshots/projectbrief-e-booking-absent.png"
+    ]
+  },
+  "build": {
+    "nextVersion": "16.4.6",
+    "debugFlag": "--debug",
+    "timeoutSeconds": 600,
+    "sandboxedTurbopack": {
+      "command": "timeout 600s npm run build -- --debug",
+      "exitCode": 124,
+      "lastStep": "Creating an optimized production build ... (compile)",
+      "lastLogLines": [
+        "Creating an optimized production build ...",
+        "Turbopack's filesystem cache has been deleted because an internal error was previously detected."
+      ],
+      "diagnostics": {
+        "buildStage": "compile",
+        "useBuildWorker": true
+      },
+      "processSnapshotAtElapsed": "5:09",
+      "processState": "S (sleeping)",
+      "waitChannel": "ep_poll",
+      "nextProcessRssKiB": 1019472,
+      "nextProcessVirtualSizeGiB": 12.38,
+      "nextProcessAccumulatedCpuPercent": 7.8,
+      "systemMemoryGiB": 22,
+      "systemMemoryAvailableGiB": 8.6,
+      "systemSwapUsedGiB": 3.1,
+      "syscallTrace": "worker threads waited in epoll_wait; build output files did not advance"
+    },
+    "sandboxedWebpack": {
+      "command": "timeout 600s npm run build -- --webpack --debug",
+      "exitCode": 1,
+      "stage": "compile",
+      "error": "Could not parse output from TypeScript's --showConfig.",
+      "cause": "TypeScript child process returned no stdout in the sandbox; a child-process probe showed EPERM. Direct tsc --showConfig emitted valid JSON."
+    },
+    "hostPermissionWebpack": {
+      "command": "timeout 600s npm run build -- --webpack --debug",
+      "exitCode": 0,
+      "status": "passed",
+      "compileSeconds": 19.8,
+      "typescriptSeconds": 14.1,
+      "staticGenerationAndRouteOutput": "completed",
+      "log": "docs/audit/build-debug-webpack-escalated.log"
+    },
+    "hostPermissionTurbopack": {
+      "command": "timeout 600s npm run build -- --debug",
+      "exitCode": 0,
+      "status": "passed",
+      "compileSeconds": 12.7,
+      "typescriptSeconds": 3.0,
+      "staticGenerationAndRouteOutput": "completed",
+      "cacheWarning": "Turbopack reported and cleared a prior internal cache error; build succeeded.",
+      "log": "docs/audit/build-debug-turbopack-escalated.log"
+    },
+    "conclusion": "The sandbox blocked build-worker/TypeScript child-process behavior. Both bundlers succeed with host process permissions; no application fix is indicated.",
+    "logs": [
+      "docs/audit/build-debug-turbopack.log",
+      "docs/audit/build-debug-webpack.log",
+      "docs/audit/build-debug-webpack-escalated.log",
+      "docs/audit/build-debug-turbopack-escalated.log"
+    ]
+  },
+  "earlierAudit": {
+    "date": "2026-12-15",
+    "localD1Migration": "passed; previously verified with Wrangler local D1",
+    "contactRouteMockScenarios": "passed; actual handler and in-memory storage helper, not production D1",
+    "typescript": "passed in prior audit",
+    "lint": "passed with existing warnings in prior audit",
+    "productionDelivery": "not verified"
+  },
+  "report": "docs/audit/contact-projectbrief-verification.md"
+}

@@ -21,7 +21,7 @@ router.post("/", authenticate, validateBody(skillSchema), asyncHandler(async (re
 
 router.put("/:id", authenticate, validateBody(skillSchema.partial()), asyncHandler(async (req: AuthRequest, res: Response) => {
   const skill = await Skill.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
+    returnDocument: "after",
     runValidators: true,
   });
   if (!skill) {

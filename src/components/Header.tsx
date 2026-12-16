@@ -142,7 +142,7 @@ export function Header() {
         className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
         onPointerEnter={cancelHoverClose}
       >
-        <a href="#top" aria-label="AsNexa Technologies home" className="shrink-0 rounded-lg">
+        <a href="#top" className="shrink-0 rounded-lg">
           <Logo tone="ink" />
         </a>
 

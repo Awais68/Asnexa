@@ -99,19 +99,18 @@ export function DigitalFteHero() {
                   return (
                     <div
                       key={stat.label}
-                      className="card-glow rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]/90 p-4"
+                      className="card-glow flex flex-col rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]/90 p-4"
                     >
-                      <dt className="sr-only">{stat.label}</dt>
-                      <dd className="font-display text-2xl font-semibold text-[var(--color-text)]">
+                      <dt className="order-2 mt-1 font-mono text-[10px] uppercase leading-relaxed tracking-wider text-[var(--color-text-faint)]">
+                        {stat.label}
+                      </dt>
+                      <dd className="order-1 font-display text-2xl font-semibold text-[var(--color-text)]">
                         {number === null ? (
                           stat.value
                         ) : (
                           <GsapCounter value={number} suffix={suffix} />
                         )}
                       </dd>
-                      <p className="mt-1 font-mono text-[10px] uppercase leading-relaxed tracking-wider text-[var(--color-text-faint)]">
-                        {stat.label}
-                      </p>
                     </div>
                   );
                 })}

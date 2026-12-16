@@ -50,7 +50,9 @@ export async function GET(request: Request) {
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (err) {
-    console.error("[admin/chat-logs] query failed:", err);
+    console.error("[admin/chat-logs] query failed", {
+      name: err instanceof Error ? err.name : "UnknownError",
+    });
     return Response.json({ error: "Query failed." }, { status: 500 });
   }
 }

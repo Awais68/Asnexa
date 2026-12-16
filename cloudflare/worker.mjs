@@ -41,4 +41,20 @@ export default {
     }
     return handler.fetch(request, env, ctx);
   },
+  async scheduled(_controller, env, ctx) {
+    const secret = env.CONTACT_RECOVERY_SECRET;
+    if (!secret) {
+      console.error("[contact-recovery] scheduled retry skipped: secret is not configured");
+      return;
+    }
+    ctx.waitUntil((async () => {
+      const response = await env.WORKER_SELF_REFERENCE.fetch(
+        new Request("https://asnexatech.com/api/internal/contact-recovery", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${secret}` },
+        })
+      );
+      if (!response.ok) console.error("[contact-recovery] scheduled batch returned", response.status);
+    })());
+  },
 };

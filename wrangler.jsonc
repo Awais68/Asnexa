@@ -39,8 +39,21 @@
       "name": "CHAT_RATE_LIMITER",
       "namespace_id": "1002",
       "simple": { "limit": 20, "period": 60 }
+    },
+    {
+      "name": "ADMIN_RATE_LIMITER",
+      "namespace_id": "1003",
+      "simple": { "limit": 5, "period": 60 }
+    },
+    {
+      "name": "LEAD_RATE_LIMITER",
+      "namespace_id": "1004",
+      "simple": { "limit": 3, "period": 60 }
     }
   ],
+  "triggers": {
+    "crons": ["*/10 * * * *"]
+  },
   "vars": {
     "SENDER_EMAIL": "AsNexa Website <noreply@mail.asnexatech.com>"
   },

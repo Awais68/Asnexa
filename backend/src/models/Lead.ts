@@ -77,9 +77,8 @@ const LeadSchema = new Schema<ILead>(
   { timestamps: true }
 );
 
-LeadSchema.pre("save", function (next) {
+LeadSchema.pre("save", function () {
   if (this.isModified("budget")) this.budgetValue = parseBudget(this.budget);
-  next();
 });
 
 LeadSchema.index({ createdAt: -1 });

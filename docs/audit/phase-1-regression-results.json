@@ -1,0 +1,176 @@
+[
+  {
+    "case": "Ctrl+Plus 4x browser zoom",
+    "baseline": {
+      "width": 1440,
+      "dpr": 1,
+      "scroll": 1425,
+      "title": "AI Agents That Own The Work, End To End."
+    },
+    "observed": {
+      "width": 1440,
+      "dpr": 1,
+      "scroll": 1425,
+      "outer": 780,
+      "scale": 1
+    },
+    "passed": false
+  },
+  {
+    "case": "animated hero heading states",
+    "motionState": {
+      "stored": "on",
+      "attribute": "on",
+      "buttons": [
+        "Pause motion"
+      ]
+    },
+    "motionAfterClick": {
+      "attribute": "on",
+      "buttons": [
+        "Pause motion"
+      ]
+    },
+    "count": 7,
+    "states": [
+      "Digital Teammates Beside Your People.",
+      "Voice Agents That Answer Every Call.",
+      "Agents That Greet Every Customer.",
+      "Assistants That Answer From Your Own Sources.",
+      "Automations That Run The Work That Repeats.",
+      "And The Product The Agent Lives In.",
+      "AI Agents That Own The Work, End To End."
+    ],
+    "passed": true
+  },
+  {
+    "case": "keyboard and themes",
+    "enterOpen": {
+      "expanded": "false",
+      "focus": "BUTTON",
+      "panel": false
+    },
+    "escape": {
+      "expanded": "false",
+      "focus": "BUTTON"
+    },
+    "skipTarget": {
+      "hash": "#main",
+      "focus": "main"
+    },
+    "themeButton": {
+      "label": "Switch to dark theme"
+    },
+    "themeBefore": "light",
+    "themeAfter": "dark",
+    "themeRestored": "light",
+    "ctas": [
+      {
+        "text": "Request a Consultancy Session",
+        "href": "/contact"
+      },
+      {
+        "text": "Request a Consultancy Session",
+        "href": "/contact"
+      },
+      {
+        "text": "AI Consulting & Custom AI Solutions\nAI Consulting & Custom AI Solutions",
+        "href": "/services/ai-consulting"
+      },
+      {
+        "text": "Request a Consultancy Session\nabout AI Voice Agents",
+        "href": "#start"
+      },
+      {
+        "text": "Request a Consultancy Session\nabout AI Chatbots",
+        "href": "#start"
+      },
+      {
+        "text": "Request a Consultancy Session\nabout RAG Chatbots",
+        "href": "#start"
+      },
+      {
+        "text": "Request a Consultancy Session\nabout AI Automation",
+        "href": "#start"
+      },
+      {
+        "text": "Request a Consultancy Session\nabout MCP Integrations",
+        "href": "#start"
+      },
+      {
+        "text": "Request a Consultancy Session",
+        "href": "/contact"
+      },
+      {
+        "text": "Request a Consultancy Session",
+        "href": "/contact"
+      }
+    ],
+    "passed": false
+  },
+  {
+    "case": "hero CTA navigation",
+    "href": "/contact",
+    "passed": true
+  },
+  {
+    "case": "mobile portrait",
+    "layout": {
+      "width": 390,
+      "height": 844,
+      "scroll": 390,
+      "heading": {
+        "x": 24,
+        "y": 265.890625,
+        "width": 342,
+        "height": 141.984375,
+        "top": 265.890625,
+        "right": 366,
+        "bottom": 407.875,
+        "left": 24
+      },
+      "orientation": "portrait-primary",
+      "docHeight": 26339
+    },
+    "passed": true
+  },
+  {
+    "case": "mobile landscape",
+    "layout": {
+      "width": 844,
+      "height": 390,
+      "scroll": 844,
+      "heading": {
+        "x": 48,
+        "y": 395.75,
+        "width": 748,
+        "height": 146.875,
+        "top": 395.75,
+        "right": 796,
+        "bottom": 542.625,
+        "left": 48
+      },
+      "orientation": "landscape-primary",
+      "docHeight": 21209
+    },
+    "passed": true
+  },
+  {
+    "case": "200% zoom layout equivalent (720 CSS px)",
+    "layout": {
+      "width": 720,
+      "scroll": 705,
+      "heading": {
+        "x": 48,
+        "y": 395.75,
+        "width": 609,
+        "height": 146.875,
+        "top": 395.75,
+        "right": 657,
+        "bottom": 542.625,
+        "left": 48
+      }
+    },
+    "passed": true
+  }
+]

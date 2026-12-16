@@ -150,7 +150,7 @@ export function GlassNav() {
         data-raised={scrolled || !!open}
         onPointerEnter={cancelHoverClose}
       >
-        <Link href="/" aria-label="ASNEXA Technologies home" className="shrink-0 rounded-xl px-1.5">
+        <Link href="/" className="shrink-0 rounded-xl px-1.5">
           <Logo />
         </Link>
 

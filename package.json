@@ -10,6 +10,7 @@
     "contrast": "node scripts/contrast-check.mjs",
     "no-gradients": "node scripts/no-gradients.mjs",
     "llms": "node --no-warnings scripts/generate-llms.mts",
+    "check:privacy-draft": "node scripts/check-privacy-draft.mjs",
     "og:projects": "node --no-warnings scripts/og-project-images.mts",
     "check": "npm run no-gradients && npm run contrast && npm run build",
     "preview": "node scripts/check-env-files.mjs && opennextjs-cloudflare build && node scripts/check-batcher-patch.mjs && opennextjs-cloudflare preview",
@@ -20,7 +21,7 @@
   },
   "dependencies": {
     "@next/third-parties": "^16.3.8",
-    "@opennextjs/cloudflare": "^1.20.20",
+    "@opennextjs/cloudflare": "1.20.20",
     "@radix-ui/react-accordion": "^1.2.16",
     "@radix-ui/react-dialog": "^1.1.19",
     "@radix-ui/react-tabs": "^1.1.17",
@@ -37,7 +38,7 @@
     "jose": "^6.2.12",
     "lenis": "^1.3.30",
     "lucide-react": "^1.83.0",
-    "mongodb": "^6.21.0",
+    "mongodb": "^7.10.1",
     "motion": "^14.14.0",
     "next": "16.4.6",
     "next-themes": "^0.4.6",
@@ -65,5 +66,8 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "wrangler": "^4.173.1"
+  },
+  "overrides": {
+    "terser": "^5.51.3"
   }
 }

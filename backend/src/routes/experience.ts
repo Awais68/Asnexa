@@ -21,7 +21,7 @@ router.post("/", authenticate, validateBody(experienceSchema), asyncHandler(asyn
 
 router.put("/:id", authenticate, validateBody(experienceSchema.partial()), asyncHandler(async (req: AuthRequest, res: Response) => {
   const entry = await Experience.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
+    returnDocument: "after",
     runValidators: true,
   });
   if (!entry) {

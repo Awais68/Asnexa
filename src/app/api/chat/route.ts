@@ -19,6 +19,7 @@ import { clientIp, createRateLimiter, rateLimitResponse } from "@/pf/lib/rate-li
 import { encodeEvent } from "@/pf/lib/chat-stream";
 import { GREETINGS, readGreetingIndex } from "@/pf/lib/chat-voice";
 import { env } from "@/pf/lib/env";
+import { readCapped } from "@/pf/lib/csp-report";
 import { recordLead } from "@/pf/lib/leads";
 import {
   LlmError,
@@ -54,12 +55,19 @@ const isRateLimited = createRateLimiter({
   limit: 20,
   windowMs: 60_000,
   binding: { name: "CHAT_RATE_LIMITER", periodSeconds: 60 },
+  requireShared: process.env.NODE_ENV === "production",
 });
 /**
  * Leads saved per IP. The model decides when to call capture_lead, so a
  * prompt-injected conversation could otherwise fill /admin/leads.
  */
-const isLeadLimited = createRateLimiter({ name: "lead", limit: 3, windowMs: 60 * 60_000 });
+const isLeadLimited = createRateLimiter({
+  name: "lead",
+  limit: 3,
+  windowMs: 60 * 60_000,
+  binding: { name: "LEAD_RATE_LIMITER", periodSeconds: 60 },
+  requireShared: process.env.NODE_ENV === "production",
+});
 
 // ── Same-origin check ─────────────────────────────────────────
 // Only the site's own widget may call this endpoint. Browsers always send
@@ -97,6 +105,9 @@ export async function POST(request: Request) {
   }
 
   const rate = await isRateLimited(clientIp(request));
+  if (rate.unavailable) {
+    return errorResponse("The assistant is temporarily unavailable. Please retry shortly.", 503);
+  }
   if (rate.limited) {
     return rateLimitResponse(
       "You're sending messages faster than the assistant can keep up. Please wait a moment.",
@@ -111,9 +122,12 @@ export async function POST(request: Request) {
     );
   }
 
+  const text = await readCapped(request, 8 * 1024);
+  if (text === null) return errorResponse("Request body is too large.", 413);
+
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(text);
   } catch {
     return errorResponse("Invalid JSON body.", 400);
   }
@@ -168,8 +182,10 @@ export async function POST(request: Request) {
     : [
         createLeadTool({
           question,
-          save: async (lead) =>
-            !(await isLeadLimited(clientIp(request))).limited && recordLead(lead),
+          save: async (lead) => {
+            const leadRate = await isLeadLimited(clientIp(request));
+            return !leadRate.limited && !leadRate.unavailable && recordLead(lead);
+          },
           onCaptured: (lead) => {
             capturedLead = lead;
           },
@@ -189,7 +205,10 @@ export async function POST(request: Request) {
     answer = await streamWithFallback(providers, messages, { tools });
   } catch (err) {
     const status = err instanceof LlmError ? err.status : 502;
-    console.error("[chat] no provider answered:", err);
+    console.error("[chat] no provider answered", {
+      name: err instanceof Error ? err.name : "UnknownError",
+      status,
+    });
     // 429 = too many requests, 413 = over the tokens-per-minute allowance.
     // Pass the status through rather than flattening everything to 502, so the
     // browser and any monitoring can tell "slow down" apart from "broken".
@@ -232,7 +251,9 @@ export async function POST(request: Request) {
         if (lead) controller.enqueue(encoder.encode(encodeEvent({ lead: { email: lead.email } })));
         controller.close();
       } catch (err) {
-        console.error("[chat] stream error:", err);
+        console.error("[chat] stream error", {
+          name: err instanceof Error ? err.name : "UnknownError",
+        });
         controller.error(err);
       } finally {
         finishedAt = Date.now();

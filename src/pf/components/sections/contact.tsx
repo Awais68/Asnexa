@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Mail, MapPin, Phone, Send, CheckCircle, Calendar, ArrowRight, AlertCircle, ChevronDown } from "lucide-react";
 import { Github, Linkedin, Twitter, Instagram, Facebook, Medium } from "@/pf/lib/brand-icons";
 import { profile, services, socialLinks } from "@/pf/data/site";
@@ -264,6 +265,10 @@ export function Contact() {
                       tabIndex={-1}
                       autoComplete="off"
                     />
+
+                    <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
+                      We use your details to respond to your message. The request is sent through our email provider and may be stored in our lead database. Read the <Link href="/privacy" className="text-[var(--color-accent)] underline">privacy notice</Link>.
+                    </p>
 
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <Button

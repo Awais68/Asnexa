@@ -38,7 +38,6 @@ export function FounderBlock() {
           target="_blank"
           rel="noopener noreferrer"
           className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-2"
-          aria-label={`${profile.name} on LinkedIn`}
         >
           <LinkedinSvg className="size-4" />
           Connect on LinkedIn

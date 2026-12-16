@@ -6,6 +6,7 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-m
 import { CheckCircle2 } from "lucide-react";
 import { titleCase } from "@/lib/title-case";
 import { screens, type IndustryBuild } from "@/content/industry-pages";
+import { useMounted } from "@/pf/hooks/use-mounted";
 
 const spring = { type: "spring", stiffness: 420, damping: 34 } as const;
 
@@ -34,7 +35,9 @@ const shot = {
  */
 export function BuildTabs({ builds, industryName }: { builds: IndustryBuild[]; industryName: string }) {
   const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
+  const mounted = useMounted();
+  const reduce = mounted && prefersReducedMotion;
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const uid = useId();
   const b = builds[active];

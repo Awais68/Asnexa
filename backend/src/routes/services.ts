@@ -29,7 +29,7 @@ router.put(
     const service = await Service.findOneAndUpdate(
       { slug: req.params.slug },
       req.body,
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     );
     if (!service) {
       res.status(404).json({ error: "Service not found" });

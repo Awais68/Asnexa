@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { Check } from "lucide-react";
 import type { CallPattern, VoiceUseCase } from "@/content/pages/voice-agents";
+import { useMounted } from "@/pf/hooks/use-mounted";
 
 /**
  * The two interactive lists on the voice page, both driven by Framer Motion.
@@ -26,17 +27,19 @@ const deck: Variants = {
 
 function card(reduce: boolean): Variants {
   return {
-    hidden: { opacity: 0, y: reduce ? 0 : 22 },
+    hidden: { opacity: 0, y: 22 },
     shown: {
       opacity: 1,
       y: 0,
-      transition: { type: "spring", stiffness: 260, damping: 28 },
+      transition: { type: "spring", stiffness: 260, damping: 28, y: reduce ? { duration: 0 } : undefined },
     },
   };
 }
 
 export function PatternDeck({ patterns }: { patterns: CallPattern[] }) {
   const reduce = useReducedMotion() ?? false;
+  const mounted = useMounted();
+  const enableInteractionMotion = !mounted || !reduce;
   const item = card(reduce);
 
   return (
@@ -51,8 +54,8 @@ export function PatternDeck({ patterns }: { patterns: CallPattern[] }) {
         <motion.li
           key={p.title}
           variants={item}
-          whileHover={reduce ? undefined : { y: -6 }}
-          whileTap={reduce ? undefined : { y: -2 }}
+          whileHover={enableInteractionMotion ? { y: -6 } : undefined}
+          whileTap={enableInteractionMotion ? { y: -2 } : undefined}
           transition={{ type: "spring", stiffness: 340, damping: 26 }}
           data-glass
           className="lglass glass-distort group relative isolate flex flex-col rounded-glass p-7"

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { useMounted } from "@/pf/hooks/use-mounted";
 
 type Review = { quote: string; name: string; role: string; source: string; rating: number };
 
@@ -16,6 +17,7 @@ type Review = { quote: string; name: string; role: string; source: string; ratin
 export function Voices({ reviews }: { reviews: Review[] }) {
   const [[index, dir], set] = useState<[number, number]>([0, 0]);
   const reduce = useReducedMotion();
+  const mounted = useMounted();
   const r = reviews[index];
 
   const go = (d: number) => set(([i]) => [(i + d + reviews.length) % reviews.length, d]);
@@ -58,7 +60,7 @@ export function Voices({ reviews }: { reviews: Review[] }) {
                 animate="center"
                 exit="exit"
                 transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 30 }}
-                drag={reduce ? false : "x"}
+                drag={mounted && !reduce ? "x" : false}
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.25}
                 onDragEnd={onDragEnd}
@@ -67,7 +69,7 @@ export function Voices({ reviews }: { reviews: Review[] }) {
                 <span className="inline-flex size-12 items-center justify-center rounded-full bg-accent-2 font-display text-sm font-semibold text-on-accent">
                   {r.name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase()}
                 </span>
-                <p className="mt-4 flex gap-0.5" aria-label={`Rated ${r.rating} out of 5`}>
+                <div className="mt-4 flex gap-0.5" role="img" aria-label={`Rated ${r.rating} out of 5`}>
                   {Array.from({ length: 5 }, (_, i) => (
                     <Star
                       key={i}
@@ -75,7 +77,7 @@ export function Voices({ reviews }: { reviews: Review[] }) {
                       className={`size-4 ${i < r.rating ? "fill-notice text-notice" : "text-line-strong"}`}
                     />
                   ))}
-                </p>
+                </div>
                 <blockquote className="mt-5 text-lg leading-relaxed text-pretty text-text">“{r.quote}”</blockquote>
                 <figcaption className="mt-6">
                   <span className="block font-semibold text-text">{r.name}</span>
@@ -102,7 +104,7 @@ export function Voices({ reviews }: { reviews: Review[] }) {
                   aria-label={`Show review ${i + 1}`}
                   aria-current={i === index}
                   onClick={() => set([i, i > index ? 1 : -1])}
-                  className="grid h-11 place-items-center px-0.5"
+                  className="grid h-11 min-w-6 place-items-center px-2"
                 >
                   <motion.span
                     aria-hidden="true"

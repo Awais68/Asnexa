@@ -63,7 +63,9 @@ export function DeferredWidgets() {
   return (
     <>
       <AssistantWidget />
-      <WhatsAppButton />
+      <aside aria-label="Contact options">
+        <WhatsAppButton />
+      </aside>
       <ScrollProgress />
       <ScrollTriggerRefresher />
       <ConsultationModal />

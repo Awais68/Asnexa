@@ -686,7 +686,7 @@ function Comparison() {
               <thead>
                 <tr className="border-b border-[var(--color-border)]">
                   <th className="w-1/4 px-6 py-4 text-left font-mono text-[10px] font-normal uppercase tracking-[0.2em] text-[var(--color-text-faint)]">
-                    &nbsp;
+                    <span className="sr-only">Factor</span>
                   </th>
                   <th className="px-6 py-4 text-left font-mono text-[10px] font-normal uppercase tracking-[0.2em] text-[var(--color-text-faint)]">
                     Human hire

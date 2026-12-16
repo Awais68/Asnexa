@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    // The separate Express backend compiles here; generated CommonJS is not source.
+    "backend/dist/**",
     "next-env.d.ts",
     // OpenNext / wrangler build output: bundled worker code, not source.
     // Linting it runs ESLint out of memory.

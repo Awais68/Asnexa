@@ -32,7 +32,7 @@ export function SiteFooter() {
           <div>
             {/* Logo on top, centred over the call to action right under it. */}
             <div className="inline-flex flex-col items-center gap-4">
-              <Link href="/" aria-label={`${company.name} home`} className="shrink-0 rounded-full">
+              <Link href="/" aria-label="AsNexa Technologies AsNexa Technologies home" className="shrink-0 rounded-full">
                 <RingLogo />
               </Link>
               <Button href={primaryCta.href} size="sm" magnetic className="border-run">
@@ -75,13 +75,9 @@ export function SiteFooter() {
             © {copyrightYear} {company.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            {company.privacyPolicyUrl ? (
-              <a href={company.privacyPolicyUrl} className="text-sm text-white/70 hover:text-white">
-                Privacy policy
-              </a>
-            ) : (
-              <span className="text-sm text-white/55">Privacy policy in preparation</span>
-            )}
+            <Link href="/privacy" className="text-sm text-white/70 hover:text-white">
+              Privacy notice
+            </Link>
             <MotionToggle tone="dark" />
           </div>
         </div>

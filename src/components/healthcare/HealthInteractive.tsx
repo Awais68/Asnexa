@@ -230,7 +230,7 @@ export function HealthChallenges({ images }: { images: ReactNode[] }) {
                       </>
                     )}
                     <span className="relative whitespace-nowrap lg:whitespace-normal">
-                      <span className="mr-3 font-mono text-xs opacity-70">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="mr-3 font-mono text-xs">{String(i + 1).padStart(2, "0")}</span>
                       {it.title}
                     </span>
                   </button>
@@ -294,7 +294,20 @@ export function HealthOrgs({ images }: { images: ReactNode[] }) {
           {c.items.map((it, i) => (
             <motion.li
               key={it.title}
-              variants={{ hidden: { opacity: 0, y: reduce ? 0 : 40 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 200, damping: 24 } } }}
+              variants={{
+                hidden: { opacity: 0, y: 40 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: {
+                    type: "spring",
+                    stiffness: 200,
+                    damping: 24,
+                    // The server's hidden offset must snap to zero for reduced motion.
+                    y: reduce ? { duration: 0 } : undefined,
+                  },
+                },
+              }}
               whileHover={reduce ? undefined : { y: -10 }}
               className={`group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden p-7 text-white ${s.arch}`}
             >

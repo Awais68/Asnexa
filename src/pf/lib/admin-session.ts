@@ -9,7 +9,10 @@
 import { SignJWT, jwtVerify } from "jose";
 import { env } from "./env";
 
-export const ADMIN_COOKIE = "admin_session";
+// __Host- requires Secure, Path=/ and no Domain. Keep a plain name only for
+// local HTTP development, where browsers correctly reject the __Host- form.
+export const ADMIN_COOKIE =
+  env.NODE_ENV === "production" ? "__Host-admin_session" : "admin_session";
 
 const SESSION_HOURS = 8;
 

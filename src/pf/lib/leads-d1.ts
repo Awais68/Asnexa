@@ -2,9 +2,9 @@
 // Website enquiries → the `leads` table in the asnexa-leads D1 database
 // (binding LEADS_DB, schema in migrations/0001_create_leads.sql).
 //
-// Called from /api/contact after the Resend send. It never throws: every
-// failure, including a missing binding, is logged with a [leads] prefix and
-// the visitor's response is unaffected.
+// Called from /api/contact before delivery and by the scheduled recovery
+// worker. Storage errors are returned to the caller so delivery cannot be
+// reported as durable when the D1 write failed.
 // ─────────────────────────────────────────────────────────────
 
 import "server-only";
@@ -15,6 +15,7 @@ import { hashIp } from "@/pf/lib/ip-hash";
 export type ContactLead = {
   name: string;
   email: string;
+  subject: string;
   message: string;
   company?: string;
   service?: string;
@@ -23,6 +24,7 @@ export type ContactLead = {
   /** Resend email id; null when the send failed. */
   resendId: string | null;
   ip: string;
+  idempotencyKey: string;
 };
 
 const nullIfEmpty = (v: string | undefined) => (v && v.trim() ? v : null);
@@ -35,33 +37,103 @@ export async function saveLeadToD1(lead: ContactLead): Promise<boolean> {
       return false;
     }
     const id = crypto.randomUUID();
-    await db
+    const result = await db
       .prepare(
-        `INSERT INTO leads
-           (id, created_at, name, email, company, service, budget, message, source_page, resend_id, ip_hash)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT OR IGNORE INTO leads
+           (id, created_at, name, email, subject, company, service, budget, message, source_page, resend_id, ip_hash, idempotency_key, delivery_status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`
       )
       .bind(
         id,
         new Date().toISOString(),
         lead.name,
         lead.email.toLowerCase(),
+        lead.subject,
         nullIfEmpty(lead.company),
         nullIfEmpty(lead.service),
         nullIfEmpty(lead.budget),
         lead.message,
         nullIfEmpty(lead.sourcePage),
         lead.resendId,
-        hashIp(lead.ip)
+        hashIp(lead.ip),
+        lead.idempotencyKey
       )
       .run();
+    if (!result.success) return false;
     console.log("[leads] saved", JSON.stringify({ id, resendId: lead.resendId }));
     return true;
   } catch (err) {
-    console.error(
-      "[leads] could not record website lead in D1:",
-      err instanceof Error ? `${err.name}: ${err.message}` : String(err)
-    );
+    console.error("[leads] could not record website lead in D1", {
+      name: err instanceof Error ? err.name : "UnknownError",
+    });
     return false;
   }
+}
+
+export async function findLeadByKey(key: string): Promise<{ id: string; delivery_status: string; resend_id: string | null } | null> {
+  const db = getLeadsDb();
+  if (!db) throw new Error("LEADS_DB binding missing");
+  return db.prepare("SELECT id, delivery_status, resend_id FROM leads WHERE idempotency_key = ?")
+    .bind(key).first();
+}
+
+export type RecoverableLead = {
+  idempotency_key: string;
+  name: string;
+  email: string;
+  subject: string;
+  company: string | null;
+  service: string | null;
+  budget: string | null;
+  message: string;
+};
+
+/** Claim is atomic, so concurrent form retries and scheduled workers cannot race sends. */
+export async function claimLeadDelivery(key: string): Promise<RecoverableLead | null> {
+  const db = getLeadsDb();
+  if (!db) throw new Error("LEADS_DB binding missing");
+  const claimed = await db.prepare(
+    `UPDATE leads
+       SET delivery_status = 'sending', delivery_attempts = delivery_attempts + 1,
+           next_attempt_at = datetime('now', '+15 minutes')
+     WHERE idempotency_key = ? AND delivery_attempts < 5
+       AND delivery_status IN ('pending', 'failed', 'sending')
+       AND (next_attempt_at IS NULL OR next_attempt_at <= datetime('now'))`
+  ).bind(key).run();
+  if (!claimed.success || Number(claimed.meta?.changes ?? 0) !== 1) return null;
+  return db.prepare(
+    `SELECT idempotency_key, name, email, subject, company, service, budget, message
+       FROM leads WHERE idempotency_key = ?`
+  ).bind(key).first<RecoverableLead>();
+}
+
+export async function findRecoverableLeads(limit = 10): Promise<RecoverableLead[]> {
+  const db = getLeadsDb();
+  if (!db) throw new Error("LEADS_DB binding missing");
+  const result = await db.prepare(
+    `SELECT idempotency_key, name, email, subject, company, service, budget, message
+       FROM leads
+      WHERE delivery_attempts < 5
+        AND delivery_status IN ('pending', 'failed', 'sending')
+        AND (next_attempt_at IS NULL OR next_attempt_at <= datetime('now'))
+      ORDER BY created_at ASC LIMIT ?`
+  ).bind(Math.max(1, Math.min(25, limit))).all<RecoverableLead>();
+  return result.results;
+}
+
+export async function markLeadDelivery(key: string, status: "sent" | "failed", resendId: string | null) {
+  const db = getLeadsDb();
+  if (!db) throw new Error("LEADS_DB binding missing");
+  const result = await db.prepare(
+    `UPDATE leads
+        SET delivery_status = ?, resend_id = ?,
+            next_attempt_at = CASE
+              WHEN ? = 'sent' OR delivery_attempts >= 5 THEN NULL
+              WHEN delivery_attempts = 1 THEN datetime('now', '+5 minutes')
+              WHEN delivery_attempts = 2 THEN datetime('now', '+15 minutes')
+              WHEN delivery_attempts = 3 THEN datetime('now', '+1 hour')
+              ELSE datetime('now', '+6 hours') END
+      WHERE idempotency_key = ?`
+  ).bind(status, resendId, status, key).run();
+  if (!result.success) throw new Error("D1 delivery status update failed");
 }
