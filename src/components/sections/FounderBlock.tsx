@@ -37,7 +37,7 @@ export function FounderBlock() {
           href={profile.social.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-2"
+          className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-2-text"
         >
           <LinkedinSvg className="size-4" />
           Connect on LinkedIn

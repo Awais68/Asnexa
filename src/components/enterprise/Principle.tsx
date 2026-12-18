@@ -64,7 +64,7 @@ export function Principle() {
                   data-glass
                   className="lglass-thin relative rounded-2xl p-5"
                 >
-                  <span className="absolute -left-14 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-panel text-accent-2 shadow-[var(--shadow-glass)]">
+                  <span className="absolute -left-14 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-panel text-accent-2-text shadow-[var(--shadow-glass)]">
                     <Ico aria-hidden="true" className="size-5" />
                   </span>
                   <h3 className="font-display text-xl font-medium text-text">{s.k}</h3>

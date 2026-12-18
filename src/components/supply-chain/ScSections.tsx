@@ -31,7 +31,7 @@ export function ScIntro() {
             title={
               <>
                 {before}
-                <span className="text-accent-2">{scIntro.highlight}</span>
+                <span className="text-accent-2-text">{scIntro.highlight}</span>
                 {after}
               </>
             }
@@ -150,7 +150,7 @@ export function ScSolutions() {
                 <div className="flex flex-1 flex-col p-7">
                   <h3 className="font-display text-xl font-medium text-text sm:text-2xl">{it.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted">{it.body}</p>
-                  <Link href="/contact" className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-accent-2 hover:underline">
+                  <Link href="/contact" className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-accent-2-text hover:underline">
                     Contact us <ArrowUpRight aria-hidden="true" className="size-4" />
                     <span className="sr-only"> about {it.title}</span>
                   </Link>
@@ -227,13 +227,13 @@ export function ScServices() {
                   </span>
                 </div>
                 <div data-reveal data-reveal-delay="0.1">
-                  <p className="font-mono text-sm text-accent-2">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-mono text-sm text-accent-2-text">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-2 font-display text-3xl font-medium leading-tight text-text sm:text-4xl">{it.title}</h3>
                   <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{it.body}</p>
                   <ul className="mt-6 space-y-3">
                     {it.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-3 text-text">
-                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2" />
+                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2-text" />
                         {pt}
                       </li>
                     ))}
@@ -302,7 +302,7 @@ export function ScBenefits() {
               className={`lglass glass-distort relative overflow-hidden p-7 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 ${s.notch}`}
             >
               <span aria-hidden="true" className={`absolute inset-x-7 top-0 h-[2px] ${s.conveyor}`} />
-              <span className="font-mono text-sm text-accent-2">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-sm text-accent-2-text">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 font-display text-xl font-medium text-text">{it.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{it.body}</p>
             </li>
@@ -362,7 +362,7 @@ export function ScWhy() {
             const Icon = WHY_ICONS[i];
             return (
               <li key={it.title} data-stagger-item data-glass className={`lglass glass-distort p-8 ${s.tag}`}>
-                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-accent-2/10 text-accent-2">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-accent-2/10 text-accent-2-text">
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
                 <p className="mt-6 font-mono text-xs text-faint">{String(i + 1).padStart(2, "0")}</p>

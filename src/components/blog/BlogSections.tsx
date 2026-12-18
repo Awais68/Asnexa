@@ -54,7 +54,7 @@ export function Latest() {
               ))}
             </ul>
             <h3 className="mt-6 font-display text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-text text-balance sm:text-4xl">
-              <a href={lead.href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0 hover:text-accent-2">
+              <a href={lead.href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0 hover:text-accent-2-text">
                 {lead.title}
               </a>
             </h3>
@@ -92,10 +92,10 @@ function PostRow({ post }: { post: ExternalPost }) {
         className="lglass group flex items-center justify-between gap-6 rounded-2xl p-5 sm:p-6"
       >
         <span>
-          <span className="block font-display text-xl font-medium text-text group-hover:text-accent-2">{post.title}</span>
+          <span className="block font-display text-xl font-medium text-text group-hover:text-accent-2-text">{post.title}</span>
           <span className="mt-1 block text-sm text-muted">{post.excerpt}</span>
         </span>
-        <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-faint group-hover:text-accent-2" />
+        <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-faint group-hover:text-accent-2-text" />
       </a>
     </li>
   );
@@ -167,7 +167,7 @@ export function Topics() {
                 </span>
                 <span className="mt-6 font-display text-2xl font-medium text-text">{t.title}</span>
                 <span className="mt-3 flex-1 text-sm leading-relaxed text-muted">{t.copy}</span>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-2">
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-2-text">
                   {t.link} <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </Link>

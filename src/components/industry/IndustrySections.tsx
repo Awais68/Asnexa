@@ -113,7 +113,7 @@ export function IndustrySolutions({ industry, page }: Props) {
                   {s.points.map((p) => (
                     <li key={p.title} data-stagger-item data-glass className="lglass-thin glass-distort rounded-2xl p-4">
                       <p className="flex items-center gap-2 font-semibold text-text">
-                        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-accent-2" />
+                        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-accent-2-text" />
                         {p.title}
                       </p>
                       <p className="mt-1 pl-6 text-sm leading-relaxed text-muted">{p.body}</p>
@@ -303,7 +303,7 @@ export function IndustrySizes({ industry, page }: Props) {
             >
               <span className="font-mono text-sm text-accent">{pad(i + 1)}</span>
               <span className="flex items-center gap-3 font-display text-xl font-medium text-text">
-                <s.icon aria-hidden="true" className="size-5 text-accent-2" />
+                <s.icon aria-hidden="true" className="size-5 text-accent-2-text" />
                 {s.title}
               </span>
               <span className="max-w-xl leading-relaxed text-muted">{s.body(page.noun)}</span>

@@ -128,7 +128,7 @@ function HeroPhoto() {
       <svg
         data-rag-hero-ring
         viewBox="0 0 100 100"
-        className="absolute -inset-[14%] size-[128%] text-accent-2"
+        className="absolute -inset-[14%] size-[128%] text-accent-2-text"
       >
         <path
           fillRule="evenodd"

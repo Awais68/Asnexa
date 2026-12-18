@@ -67,7 +67,7 @@ const swatches = [
   { token: "--faint", utility: "text-faint", role: "Captions and metadata only." },
   { token: "--accent", utility: "text-accent", role: "Accent stop one. Figures, icons, mono labels." },
   { token: "--accent-soft", utility: "text-accent-soft", role: "The legible accent step: eyebrows and inline links." },
-  { token: "--accent-2", utility: "text-accent-2", role: "Accent stop two. Gradient end, focus outlines." },
+  { token: "--accent-2", utility: "text-accent-2-text", role: "Accent stop two. Gradient end, focus outlines." },
   { token: "--on-accent", utility: "text-on-accent", role: "Type on an accent fill. Flips with the theme." },
   { token: "--border", utility: "border-line", role: "Hairline. The default border everywhere." },
   { token: "--border-strong", utility: "border-line-strong", role: "Emphasised border: inputs, chips, icon wells." },

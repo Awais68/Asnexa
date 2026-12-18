@@ -36,7 +36,7 @@ export function StatsRow() {
               data-glass
               className={`lglass-thin glass-distort relative overflow-hidden rounded-[1.75rem] p-7 ${i === 0 ? "md:translate-y-6" : i === 2 ? "md:-translate-y-6" : ""}`}
             >
-              <p className="font-display text-6xl font-semibold tracking-tight text-accent-2" data-count={c.value} data-suffix={c.suffix}>
+              <p className="font-display text-6xl font-semibold tracking-tight text-accent-2-text" data-count={c.value} data-suffix={c.suffix}>
                 {c.value}
                 {c.suffix}
               </p>

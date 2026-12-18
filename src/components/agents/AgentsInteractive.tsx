@@ -123,7 +123,7 @@ export function ProcessRail({ steps }: { steps: ServicePageContent["process"]["s
       />
       {steps.map((s, i) => (
         <li key={s.title} className="relative pl-14 lg:pl-0 lg:pt-14">
-          <span className="absolute left-0 top-0 inline-flex size-10 items-center justify-center rounded-full border border-line bg-panel font-mono text-sm font-semibold text-accent-2 shadow-[var(--shadow-glass)]">
+          <span className="absolute left-0 top-0 inline-flex size-10 items-center justify-center rounded-full border border-line bg-panel font-mono text-sm font-semibold text-accent-2-text shadow-[var(--shadow-glass)]">
             {i + 1}
           </span>
           <h3 className="font-display text-xl font-medium leading-snug text-text">{s.title}</h3>

@@ -317,7 +317,7 @@ function Metrics({ metrics, dense = false }: { metrics: { value: string; label: 
       {metrics.map((m) => (
         <div key={m.label} className="flex h-full flex-col bg-raise px-4 py-4">
           <dd
-            className={`order-first font-display font-semibold text-balance text-accent-2 ${
+            className={`order-first font-display font-semibold text-balance text-accent-2-text ${
               m.value.length > 3 ? "text-xl leading-snug" : "text-[2rem] leading-none"
             }`}
           >
@@ -356,7 +356,7 @@ function Actions({ c }: { c: CaseItem }) {
           href={c.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-text underline-offset-4 hover:text-accent-2 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-text underline-offset-4 hover:text-accent-2-text hover:underline"
         >
           Visit the live site <ArrowUpRight aria-hidden="true" className="size-3.5" />
         </a>
@@ -639,12 +639,25 @@ function ProjectTile({
 
         <div className="flex flex-1 flex-col p-6 lg:p-7">
           <h3 className="font-display text-[1.35rem] font-medium leading-tight text-text 2xl:text-[1.45rem]">
-            <Link
-              href={`/projects/${p.slug}`}
-              className="transition-colors duration-300 after:absolute after:inset-0 hover:text-accent-2"
-            >
-              {p.title}
-            </Link>
+            {p.hasCaseStudy ? (
+              <Link
+                href={`/projects/${p.slug}`}
+                className="transition-colors duration-300 after:absolute after:inset-0 hover:text-accent-2-text"
+              >
+                {p.title}
+              </Link>
+            ) : live ? (
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors duration-300 after:absolute after:inset-0 hover:text-accent-2-text"
+              >
+                {p.title}
+              </a>
+            ) : (
+              p.title
+            )}
           </h3>
           {p.subtitle && <p className="mt-1.5 text-sm text-accent">{p.subtitle}</p>}
           <div className="mt-3 flex-1">
@@ -668,7 +681,7 @@ function ProjectTile({
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-accent-2 hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-accent-2-text hover:underline"
               >
                 Live site <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </a>

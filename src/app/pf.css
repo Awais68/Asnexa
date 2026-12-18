@@ -36,7 +36,7 @@
   --color-text-faint: #959aa3; /* was #858a92 */
 
   /* Signal violet — primary accent (replaces original's accent) */
-  --color-accent: #8e80ff; /* was #7c6cff (3.43–4.59:1), now 4.55–5.75:1 */
+  --color-accent: #9587ff; /* adjusted to clear 4.5:1 on the darkest rendered panel */
   --color-accent-soft: #8e80ff1a;
   --color-accent-hover: #a79cff;
 

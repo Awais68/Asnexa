@@ -1,0 +1,864 @@
+[
+  {
+    "url": "/",
+    "title": "AsNexa Technologies | Applied AI, Voice Agents & Automation",
+    "lang": "en",
+    "mainCount": 1,
+    "landmarks": [
+      {
+        "tag": "HEADER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Primary",
+        "id": ""
+      },
+      {
+        "tag": "MAIN",
+        "role": null,
+        "name": "",
+        "id": "main"
+      },
+      {
+        "tag": "FOOTER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Services",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Products",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Industries",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Work & writing",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Company",
+        "id": ""
+      }
+    ],
+    "axe": [],
+    "focusableCount": 152,
+    "duplicateLinkNames": [
+      {
+        "name": "Case Studies",
+        "hrefs": [
+          "/case-studies",
+          "/projects?filter=case-studies"
+        ]
+      }
+    ],
+    "reducedMotion": true,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "accessibilityTree": [
+      {
+        "role": "button",
+        "name": "Chat with the AsNexa assistant",
+        "ignored": false
+      },
+      {
+        "role": "banner",
+        "name": "",
+        "ignored": false
+      },
+      {
+        "role": "main",
+        "name": "",
+        "ignored": false
+      },
+      {
+        "role": "contentinfo",
+        "name": "",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "Chat with Awais Niaz on WhatsApp",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "Skip to content",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "ASNEXA TECHNOLOGIES",
+        "ignored": false
+      },
+      {
+        "role": "navigation",
+        "name": "Primary",
+        "ignored": false
+      },
+      {
+        "role": "button",
+        "name": "Switch to dark theme",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "Request a Consultancy Session",
+        "ignored": false
+      },
+      {
+        "role": "button",
+        "name": "Show all 9 services",
+        "ignored": false
+      },
+      {
+        "role": "button",
+        "name": "Show all 15 industries",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "Ask us something else →",
+        "ignored": false
+      },
+      {
+        "role": "navigation",
+        "name": "Services",
+        "ignored": false
+      },
+      {
+        "role": "navigation",
+        "name": "Products",
+        "ignored": false
+      },
+      {
+        "role": "navigation",
+        "name": "Industries",
+        "ignored": false
+      },
+      {
+        "role": "navigation",
+        "name": "Work & writing",
+        "ignored": false
+      },
+      {
+        "role": "navigation",
+        "name": "Company",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "Privacy notice",
+        "ignored": false
+      },
+      {
+        "role": "button",
+        "name": "Play motion",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "Request a Consultancy Session",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "See it working",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "Connect on LinkedIn",
+        "ignored": false
+      },
+      {
+        "role": "button",
+        "name": "Previous industry",
+        "ignored": false
+      },
+      {
+        "role": "button",
+        "name": "Next industry",
+        "ignored": false
+      },
+      {
+        "role": "button",
+        "name": "Show questions",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "EVERY ARTICLE ON MEDIUM",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "Request a Consultancy Session",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "Read how we work",
+        "ignored": false
+      },
+      {
+        "role": "link",
+        "name": "AsNexa Technologies AsNexa Technologies home",
+        "ignored": false
+      }
+    ],
+    "keyboard": {
+      "firstTab": {
+        "name": "Skip to content",
+        "href": "#main"
+      },
+      "skipResult": {
+        "hash": "#main",
+        "focused": "MAIN#main"
+      },
+      "tabFocusSequence": [
+        {
+          "name": "Request a Consultancy Session",
+          "href": "/contact",
+          "outline": "solid"
+        },
+        {
+          "name": "See it working",
+          "href": "#demo",
+          "outline": "solid"
+        },
+        {
+          "name": "AI Voice Agents\nPhone agents that answer common calls, capture requests and hand off to your team with a summary.",
+          "href": "/services/ai-voice-agents",
+          "outline": "solid"
+        },
+        {
+          "name": "AI Chatbots\nConversational assistants for a defined conversation: qualifying a lead, answering set FAQs or collecting a request.",
+          "href": "/services/ai-chatbots",
+          "outline": "solid"
+        },
+        {
+          "name": "RAG Chatbots\nAssistants that answer from your approved documents and cite their sources where available, and say so when they can't find an answer.",
+          "href": "/services/rag-chatbots",
+          "outline": "solid"
+        },
+        {
+          "name": "AI Automation\nWorkflows that read, sort and route information between your tools, with a person reviewing the steps that matter.",
+          "href": "/services/ai-automation",
+          "outline": "solid"
+        },
+        {
+          "name": "MCP Integrations\nModel Context Protocol servers that let AI assistants use your tools and data through scoped, auditable access.",
+          "href": "/services/mcp-integrations",
+          "outline": "solid"
+        },
+        {
+          "name": "AI Consulting & Custom AI Solutions\nWorkshops and prototypes to find where AI fits your operations, then a custom build for the use cases worth pursuing.",
+          "href": "/services/ai-consulting",
+          "outline": "solid"
+        },
+        {
+          "name": "KSOR\nA Knowledge System of Record that keeps company knowledge as governed markdown and serves it to AI agents over MCP, with citations.",
+          "href": "/services",
+          "outline": "solid"
+        },
+        {
+          "name": "Web Development\nFast, accessible marketing sites, portals and web apps built on a modern, maintainable stack.",
+          "href": "/services/web-development",
+          "outline": "solid"
+        },
+        {
+          "name": "Mobile App Development\niOS and Android apps, from first prototype to store release, sharing code where it makes sense.",
+          "href": "/services/mobile-app-development",
+          "outline": "solid"
+        },
+        {
+          "name": "Healthcare\nA voice or chat assistant books, reschedules and routes appointment requests, and passes anything clinical to staff.",
+          "href": "/industries/healthcare",
+          "outline": "solid"
+        },
+        {
+          "name": "Finance\nAutomates intake, collects missing documents, answers policy questions from approved sources, and routes sensitive cases to advisors.",
+          "href": "/industries/finance",
+          "outline": "solid"
+        },
+        {
+          "name": "Legal\nCollects matter details from new inquiries, sorts them by practice area and queues them for an attorney to review.",
+          "href": "/industries/legal",
+          "outline": "solid"
+        }
+      ],
+      "menuTriggerState": {
+        "name": "Services",
+        "focused": true,
+        "display": "inline-flex"
+      },
+      "menuOpenedByEnter": "false",
+      "escapeResult": {
+        "expanded": "false",
+        "triggerFocused": true
+      }
+    },
+    "touch": {
+      "viewport": "390x844 CSS px",
+      "menuExpanded": "true",
+      "menuClosedWithEscape": true
+    },
+    "viewportChecks": [
+      {
+        "width": 320,
+        "documentWidth": 320,
+        "h1WithinWidth": true
+      },
+      {
+        "width": 768,
+        "documentWidth": 753,
+        "h1WithinWidth": true
+      },
+      {
+        "width": 1440,
+        "documentWidth": 1425,
+        "h1WithinWidth": true
+      }
+    ]
+  },
+  {
+    "url": "/about",
+    "title": "About Our Applied AI Studio | AsNexa Technologies",
+    "lang": "en",
+    "mainCount": 1,
+    "landmarks": [
+      {
+        "tag": "HEADER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Primary",
+        "id": ""
+      },
+      {
+        "tag": "MAIN",
+        "role": null,
+        "name": "",
+        "id": "main"
+      },
+      {
+        "tag": "FOOTER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Services",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Products",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Industries",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Work & writing",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Company",
+        "id": ""
+      }
+    ],
+    "axe": [],
+    "focusableCount": 62,
+    "duplicateLinkNames": [
+      {
+        "name": "Case Studies",
+        "hrefs": [
+          "/case-studies",
+          "/projects?filter=case-studies"
+        ]
+      }
+    ],
+    "reducedMotion": true,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "themeAxe": {
+      "light": [],
+      "dark": []
+    }
+  },
+  {
+    "url": "/contact",
+    "title": "Contact: Book a Free AI Consultation | AsNexa Technologies",
+    "lang": "en",
+    "mainCount": 1,
+    "landmarks": [
+      {
+        "tag": "HEADER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Primary",
+        "id": ""
+      },
+      {
+        "tag": "MAIN",
+        "role": null,
+        "name": "",
+        "id": "main"
+      },
+      {
+        "tag": "FOOTER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Services",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Products",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Industries",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Work & writing",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Company",
+        "id": ""
+      }
+    ],
+    "axe": [],
+    "focusableCount": 91,
+    "duplicateLinkNames": [
+      {
+        "name": "Case Studies",
+        "hrefs": [
+          "/case-studies",
+          "/projects?filter=case-studies"
+        ]
+      },
+      {
+        "name": "EMAIL\nasnexatechnologies@gmail.com",
+        "hrefs": [
+          "mailto:asnexatechnologies@gmail.com?subject=Free%20Consultation%20Request",
+          "mailto:asnexatechnologies@gmail.com"
+        ]
+      },
+      {
+        "name": "PHONE\n+92 335 2204606",
+        "hrefs": [
+          "tel:+923352204606",
+          "tel:+92 335 2204606"
+        ]
+      }
+    ],
+    "reducedMotion": true,
+    "skipLink": true,
+    "mainTabIndex": "-1"
+  },
+  {
+    "url": "/industries/healthcare",
+    "title": "AI Healthcare Software Development | AsNexa Technologies",
+    "lang": "en",
+    "mainCount": 1,
+    "landmarks": [
+      {
+        "tag": "HEADER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Primary",
+        "id": ""
+      },
+      {
+        "tag": "MAIN",
+        "role": null,
+        "name": "",
+        "id": "main"
+      },
+      {
+        "tag": "FOOTER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Services",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Products",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Industries",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Work & writing",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Company",
+        "id": ""
+      }
+    ],
+    "axe": [],
+    "focusableCount": 97,
+    "duplicateLinkNames": [
+      {
+        "name": "Case Studies",
+        "hrefs": [
+          "/case-studies",
+          "/projects?filter=case-studies"
+        ]
+      }
+    ],
+    "reducedMotion": true,
+    "skipLink": true,
+    "mainTabIndex": "-1"
+  },
+  {
+    "url": "/services/ai-voice-agents",
+    "title": "AI Voice Agents | AsNexa Technologies",
+    "lang": "en",
+    "mainCount": 1,
+    "landmarks": [
+      {
+        "tag": "HEADER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Primary",
+        "id": ""
+      },
+      {
+        "tag": "MAIN",
+        "role": null,
+        "name": "",
+        "id": "main"
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Breadcrumb",
+        "id": ""
+      },
+      {
+        "tag": "FOOTER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Services",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Products",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Industries",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Work & writing",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Company",
+        "id": ""
+      }
+    ],
+    "axe": [],
+    "focusableCount": 71,
+    "duplicateLinkNames": [
+      {
+        "name": "Case Studies",
+        "hrefs": [
+          "/case-studies",
+          "/projects?filter=case-studies"
+        ]
+      }
+    ],
+    "reducedMotion": true,
+    "skipLink": true,
+    "mainTabIndex": "-1"
+  },
+  {
+    "url": "/work",
+    "title": "Case Snapshots | AsNexa Technologies",
+    "lang": "en",
+    "mainCount": 1,
+    "landmarks": [
+      {
+        "tag": "HEADER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Primary",
+        "id": ""
+      },
+      {
+        "tag": "MAIN",
+        "role": null,
+        "name": "",
+        "id": "main"
+      },
+      {
+        "tag": "FOOTER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Services",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Products",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Industries",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Work & writing",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Company",
+        "id": ""
+      }
+    ],
+    "axe": [],
+    "focusableCount": 68,
+    "duplicateLinkNames": [
+      {
+        "name": "Case Studies",
+        "hrefs": [
+          "/case-studies",
+          "/projects?filter=case-studies"
+        ]
+      }
+    ],
+    "reducedMotion": true,
+    "skipLink": true,
+    "mainTabIndex": "-1"
+  },
+  {
+    "url": "/privacy",
+    "title": "Privacy Notice | AsNexa Technologies",
+    "lang": "en",
+    "mainCount": 1,
+    "landmarks": [
+      {
+        "tag": "MAIN",
+        "role": null,
+        "name": "",
+        "id": "main"
+      }
+    ],
+    "axe": [],
+    "focusableCount": 5,
+    "duplicateLinkNames": [],
+    "reducedMotion": true,
+    "skipLink": true,
+    "mainTabIndex": "-1"
+  },
+  {
+    "url": "/terms",
+    "title": "Terms of Service | AsNexa Technologies",
+    "lang": "en",
+    "mainCount": 1,
+    "landmarks": [
+      {
+        "tag": "MAIN",
+        "role": null,
+        "name": "",
+        "id": "main"
+      }
+    ],
+    "axe": [],
+    "focusableCount": 3,
+    "duplicateLinkNames": [],
+    "reducedMotion": true,
+    "skipLink": true,
+    "mainTabIndex": "-1"
+  },
+  {
+    "url": "/blog",
+    "title": "Blog: Notes on Building AI Agents | AsNexa Technologies",
+    "lang": "en",
+    "mainCount": 1,
+    "landmarks": [
+      {
+        "tag": "HEADER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Primary",
+        "id": ""
+      },
+      {
+        "tag": "MAIN",
+        "role": null,
+        "name": "",
+        "id": "main"
+      },
+      {
+        "tag": "FOOTER",
+        "role": null,
+        "name": "",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Services",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Products",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Industries",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Work & writing",
+        "id": ""
+      },
+      {
+        "tag": "NAV",
+        "role": null,
+        "name": "Company",
+        "id": ""
+      }
+    ],
+    "axe": [],
+    "focusableCount": 61,
+    "duplicateLinkNames": [
+      {
+        "name": "Case Studies",
+        "hrefs": [
+          "/case-studies",
+          "/projects?filter=case-studies"
+        ]
+      }
+    ],
+    "reducedMotion": true,
+    "skipLink": true,
+    "mainTabIndex": "-1"
+  }
+]

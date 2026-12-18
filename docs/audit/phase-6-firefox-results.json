@@ -1,0 +1,110 @@
+[
+  {
+    "route": "/",
+    "title": "AsNexa Technologies | Applied AI, Voice Agents & Automation",
+    "mainCount": 1,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "reducedMotion": true,
+    "axe": [],
+    "keyboard": {
+      "firstTab": {
+        "name": "Skip to content",
+        "href": "#main"
+      },
+      "menuEnterExpanded": "true",
+      "menuEscapeResult": {
+        "expanded": "false",
+        "triggerFocused": true
+      },
+      "menuSpaceExpanded": "true"
+    },
+    "zoom": {
+      "before": {
+        "innerWidth": 1388,
+        "outerWidth": 1440,
+        "dpr": 1,
+        "scale": 1
+      },
+      "after": {
+        "innerWidth": 1388,
+        "outerWidth": 1440,
+        "dpr": 1,
+        "scale": 1
+      },
+      "applied": false
+    }
+  },
+  {
+    "route": "/about",
+    "title": "About Our Applied AI Studio | AsNexa Technologies",
+    "mainCount": 1,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "reducedMotion": true,
+    "axe": []
+  },
+  {
+    "route": "/contact",
+    "title": "Contact: Book a Free AI Consultation | AsNexa Technologies",
+    "mainCount": 1,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "reducedMotion": true,
+    "axe": []
+  },
+  {
+    "route": "/industries/healthcare",
+    "title": "AI Healthcare Software Development | AsNexa Technologies",
+    "mainCount": 1,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "reducedMotion": true,
+    "axe": []
+  },
+  {
+    "route": "/services/ai-voice-agents",
+    "title": "AI Voice Agents | AsNexa Technologies",
+    "mainCount": 1,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "reducedMotion": true,
+    "axe": []
+  },
+  {
+    "route": "/work",
+    "title": "Case Snapshots | AsNexa Technologies",
+    "mainCount": 1,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "reducedMotion": true,
+    "axe": []
+  },
+  {
+    "route": "/privacy",
+    "title": "Privacy Notice | AsNexa Technologies",
+    "mainCount": 1,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "reducedMotion": true,
+    "axe": []
+  },
+  {
+    "route": "/terms",
+    "title": "Terms of Service | AsNexa Technologies",
+    "mainCount": 1,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "reducedMotion": true,
+    "axe": []
+  },
+  {
+    "route": "/blog",
+    "title": "Blog: Notes on Building AI Agents | AsNexa Technologies",
+    "mainCount": 1,
+    "skipLink": true,
+    "mainTabIndex": "-1",
+    "reducedMotion": true,
+    "axe": []
+  }
+]

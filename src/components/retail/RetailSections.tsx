@@ -39,7 +39,7 @@ export function RetailIntro() {
             title={
               <>
                 {before}
-                <span className="text-accent-2">{retailIntro.highlight}</span>
+                <span className="text-accent-2-text">{retailIntro.highlight}</span>
                 {after}
               </>
             }
@@ -95,7 +95,7 @@ export function RetailProblems() {
                   aria-hidden="true"
                   className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#ff7aa2] to-[#b9a4ff] transition-transform duration-500 group-hover:scale-x-100"
                 />
-                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent-2/10 text-accent-2">
+                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent-2/10 text-accent-2-text">
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
                 <h3 className="mt-5 font-display text-xl font-medium text-text">{it.title}</h3>
@@ -136,13 +136,13 @@ export function RetailSolutions() {
                   </span>
                 </div>
                 <div data-reveal data-reveal-delay="0.1">
-                  <p className="font-mono text-sm text-accent-2">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-mono text-sm text-accent-2-text">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-2 font-display text-3xl font-medium leading-tight text-text sm:text-4xl">{it.title}</h3>
                   <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{it.body}</p>
                   <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                     {it.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-3 text-text">
-                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2" />
+                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2-text" />
                         {pt}
                       </li>
                     ))}
@@ -238,7 +238,7 @@ export function RetailOutcomes() {
               data-glass
               className={`lglass glass-distort relative overflow-hidden p-7 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 ${s.ticket}`}
             >
-              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2">
+              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2-text">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-5 font-display text-xl font-medium text-text">{it.title}</h3>

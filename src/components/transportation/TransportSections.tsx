@@ -29,7 +29,7 @@ export function TransportIntro() {
             title={
               <>
                 {before}
-                <span className="text-accent-2">{transportIntro.highlight}</span>
+                <span className="text-accent-2-text">{transportIntro.highlight}</span>
                 {after}
               </>
             }
@@ -183,7 +183,7 @@ export function TransportServices() {
                   <ul className="mt-6 space-y-3">
                     {it.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-3 text-text">
-                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2" />
+                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2-text" />
                         {pt}
                       </li>
                     ))}
@@ -238,7 +238,7 @@ export function TransportBenefits() {
               className={`lglass glass-distort relative overflow-hidden p-7 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 ${s.notch}`}
             >
               <span aria-hidden="true" className={`absolute inset-x-7 top-0 h-[2px] ${s.road}`} />
-              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2">
+              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2-text">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-5 font-display text-xl font-medium text-text">{it.title}</h3>

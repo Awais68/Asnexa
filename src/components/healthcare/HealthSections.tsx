@@ -20,7 +20,7 @@ import { ECG_BEAT, s } from "./shapes";
    attributes (data-reveal, data-stagger, data-parallax, data-float,
    data-count), so the HTML is complete and visible without JavaScript. */
 
-function Highlight({ title, highlight, className = "text-accent-2" }: { title: string; highlight: string; className?: string }) {
+function Highlight({ title, highlight, className = "text-accent-2-text" }: { title: string; highlight: string; className?: string }) {
   const [before, after] = title.split(highlight);
   return (
     <>
@@ -93,7 +93,7 @@ export function HealthShift() {
           <ul data-stagger className="grid gap-5">
             {c.stats.map((st) => (
               <li key={st.source} data-stagger-item data-glass className={`lglass relative overflow-hidden p-7 ${s.tag}`}>
-                <p className="font-display text-5xl font-medium tracking-tight text-accent-2 sm:text-6xl">
+                <p className="font-display text-5xl font-medium tracking-tight text-accent-2-text sm:text-6xl">
                   <span data-count={st.value} data-suffix={st.suffix}>
                     {st.value.toLocaleString("en-US")}
                     {st.suffix}
@@ -234,13 +234,13 @@ export function HealthServices() {
                   </span>
                 </div>
                 <div data-reveal data-reveal-delay="0.1">
-                  <p className="font-mono text-xs text-accent-2">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-mono text-xs text-accent-2-text">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-2 font-display text-3xl font-medium leading-tight text-text sm:text-4xl">{it.title}</h3>
                   <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{it.body}</p>
                   <ul className="mt-6 space-y-3">
                     {it.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-3 text-text">
-                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2" />
+                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2-text" />
                         {pt}
                       </li>
                     ))}
@@ -299,9 +299,9 @@ export function HealthBenefits() {
               className={`lglass glass-distort group relative overflow-hidden p-7 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 ${s.tag}`}
             >
               <svg aria-hidden="true" viewBox="0 0 200 40" className={`absolute right-5 top-6 h-6 w-28 opacity-40 transition-opacity group-hover:opacity-100 ${s.ecg}`} fill="none">
-                <path pathLength="100" d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="currentColor" className="text-accent-2" strokeWidth="2" strokeLinejoin="round" />
+                <path pathLength="100" d={`M0,26 ${ECG_BEAT} ${ECG_BEAT}`} stroke="currentColor" className="text-accent-2-text" strokeWidth="2" strokeLinejoin="round" />
               </svg>
-              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2">
+              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2-text">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-5 font-display text-xl font-medium text-text">{it.title}</h3>
@@ -329,12 +329,12 @@ export function HealthSizes() {
               className="group relative grid gap-3 border-b border-border py-8 transition-colors md:grid-cols-[4rem_minmax(0,16rem)_minmax(0,1fr)_3rem] md:items-start md:gap-8"
             >
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-accent-2/10 to-transparent transition-all duration-500 group-hover:w-full" />
-              <span className="relative font-mono text-sm text-accent-2">{String(i + 1).padStart(2, "0")}</span>
+              <span className="relative font-mono text-sm text-accent-2-text">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="relative font-display text-2xl font-medium text-text">{it.title}</h3>
               <p className="relative max-w-2xl leading-relaxed text-muted">{it.body}</p>
               <span
                 aria-hidden="true"
-                className="relative hidden size-10 items-center justify-center rounded-full border border-border text-muted transition-all duration-500 group-hover:rotate-45 group-hover:border-accent-2 group-hover:text-accent-2 md:flex"
+                className="relative hidden size-10 items-center justify-center rounded-full border border-border text-muted transition-all duration-500 group-hover:rotate-45 group-hover:border-accent-2 group-hover:text-accent-2-text md:flex"
               >
                 <ArrowUpRight className="size-4" />
               </span>

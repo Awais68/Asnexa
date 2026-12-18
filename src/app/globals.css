@@ -809,6 +809,7 @@ html[data-motion="on"] .marquee__track {
   --accent: #07687f;
   --accent-soft: #055363;
   --accent-2: #5a33d6;
+  --accent-2-text: #4a28b8;
   --accent-2-soft: #4a28b8;
   --on-accent: #ffffff;
   /* Type sitting on the `--accent` fill specifically. `--on-accent` is
@@ -921,6 +922,7 @@ html[data-motion="on"] .marquee__track {
   /* Deep enough that WHITE type on the fill clears 4.5:1 (4.85:1). The old
      #8a6cff carried navy type, which read as black and vanished. */
   --accent-2: #7354f5;
+  --accent-2-text: #a397ff;
   --accent-2-soft: #b9a4ff;
   --on-accent: #ffffff;
   /* Near-black navy on the bright cyan fill: white reaches 1.58:1 there. */
@@ -993,6 +995,7 @@ html[data-motion="on"] .marquee__track {
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-2: var(--accent-2);
+  --color-accent-2-text: var(--accent-2-text);
   --color-accent-2-soft: var(--accent-2-soft);
   --color-on-accent: var(--on-accent);
   --color-on-accent-1: var(--on-accent-1);
@@ -1104,7 +1107,7 @@ html[data-motion="on"] .marquee__track {
    One solid accent colour, not a clipped gradient: `color` keeps the text
    selectable, high-contrast and legible with forced colours on. */
 .accent-text {
-  color: var(--accent-2);
+  color: var(--accent-2-text);
 }
 .accent-rule {
   height: 1px;

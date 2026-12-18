@@ -83,6 +83,7 @@ function CoreCard({ cap, index }: { cap: Capability; index: number }) {
           className="mt-6 inline-flex w-fit items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)]"
         >
           How we build it
+          <span className="sr-only"> for {cap.name}</span>
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>

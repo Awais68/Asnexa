@@ -29,7 +29,7 @@ export function FinanceIntro() {
             title={
               <>
                 {before}
-                <span className="text-accent-2">{financeIntro.highlight}</span>
+                <span className="text-accent-2-text">{financeIntro.highlight}</span>
                 {after}
               </>
             }
@@ -176,7 +176,7 @@ export function FinanceBenefits() {
               data-glass
               className={`lglass glass-distort p-7 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 ${s.notch}`}
             >
-              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2">
+              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2-text">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-5 font-display text-xl font-medium text-text">{it.title}</h3>

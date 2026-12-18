@@ -580,7 +580,7 @@ const projectList: Project[] = [
     results:
       "Automated multi-channel campaign operations and consolidated tracking so campaigns run and report with far less manual coordination.",
     role: "AI and full-stack engineering. Private client work, with implementation details shared under NDA.",
-    images: ["GTM100 campaign.png", "GTM100.png"],
+    images: ["gtm100-campaign.png", "GTM100.png"],
   },
   {
     slug: "ai-chatbot-builder",
@@ -675,7 +675,7 @@ const projectList: Project[] = [
     results:
       "Converted manual process chains into automated workflows that route themselves and make decisions at every step.",
     role: "Architecture and implementation of the workflow engine.",
-    images: ["openAI WORKFLOE.png"],
+    images: ["openai-workfloe.png"],
   },
   {
     slug: "jewelry-vara-e-commerce",

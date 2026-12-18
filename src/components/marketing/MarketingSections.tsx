@@ -35,7 +35,7 @@ export function MarketingIntro() {
           <SectionHeader
             id="mkt-intro"
             eyebrow={marketingIntro.eyebrow}
-            title={<Highlight title={marketingIntro.title} highlight={marketingIntro.highlight} className="text-accent-2" />}
+            title={<Highlight title={marketingIntro.title} highlight={marketingIntro.highlight} className="text-accent-2-text" />}
           />
           <div data-reveal data-reveal-delay="0.1" className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted">
             {marketingIntro.paragraphs.map((p) => (
@@ -75,7 +75,7 @@ export function MarketingSolutions() {
         <SectionHeader
           id="mkt-solutions"
           eyebrow={marketingSolutions.eyebrow}
-          title={<Highlight title={marketingSolutions.title} highlight={marketingSolutions.highlight} className="text-accent-2" />}
+          title={<Highlight title={marketingSolutions.title} highlight={marketingSolutions.highlight} className="text-accent-2-text" />}
           intro={marketingSolutions.lead}
         />
         <ol data-stagger className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
@@ -202,7 +202,7 @@ export function MarketingBenefits() {
               className="lglass glass-distort group relative overflow-hidden rounded-glass p-7 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5"
             >
               <span aria-hidden="true" className="absolute -right-8 -top-8 size-28 rounded-full bg-[#ff5fa2]/10 transition-transform duration-700 group-hover:scale-[2.2]" />
-              <span className="relative font-display text-4xl font-medium text-accent-2">{String(i + 1).padStart(2, "0")}</span>
+              <span className="relative font-display text-4xl font-medium text-accent-2-text">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="relative mt-5 font-display text-xl font-medium text-text">{it.title}</h3>
               <p className="relative mt-2 text-sm leading-relaxed text-muted">{it.body}</p>
             </li>

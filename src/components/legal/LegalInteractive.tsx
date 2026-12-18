@@ -353,8 +353,8 @@ export function LegalSizes() {
                     onClick={() => setOpen(on ? null : i)}
                     className="group grid w-full grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-4 py-7 text-left"
                   >
-                    <span className="font-mono text-sm text-accent-2">{it.k}</span>
-                    <span className="font-display text-2xl font-medium text-text transition-colors group-hover:text-accent-2 sm:text-3xl">
+                    <span className="font-mono text-sm text-accent-2-text">{it.k}</span>
+                    <span className="font-display text-2xl font-medium text-text transition-colors group-hover:text-accent-2-text sm:text-3xl">
                       {it.title}
                     </span>
                     <motion.span

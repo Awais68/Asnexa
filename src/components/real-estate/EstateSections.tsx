@@ -28,7 +28,7 @@ export function EstateIntro() {
             title={
               <>
                 {before}
-                <span className="text-accent-2">{estateIntro.highlight}</span>
+                <span className="text-accent-2-text">{estateIntro.highlight}</span>
                 {after}
               </>
             }
@@ -91,7 +91,7 @@ export function EstateAreas() {
                   </span>
                 </div>
                 <div data-reveal data-reveal-delay="0.1">
-                  <p className="font-mono text-xs text-accent-2">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-mono text-xs text-accent-2-text">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-2 font-display text-3xl font-medium leading-tight text-text sm:text-4xl">{it.title}</h3>
                   <div aria-hidden="true" className={`mt-4 h-[2px] w-28 ${s.survey}`} />
                   <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{it.body}</p>
@@ -209,7 +209,7 @@ export function EstateBenefits() {
               className={`lglass glass-distort relative overflow-hidden p-7 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 ${s.plot}`}
             >
               <span aria-hidden="true" className={`absolute inset-x-7 top-0 h-[2px] ${s.survey}`} />
-              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2">
+              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2-text">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-5 font-display text-xl font-medium text-text">{it.title}</h3>

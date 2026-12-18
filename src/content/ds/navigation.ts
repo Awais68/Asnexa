@@ -189,7 +189,7 @@ export const menus: SiteMenu[] = [
  */
 export const directLinks: SiteLink[] = [
   { label: "Portfolio", href: "/projects", ready: true },
-  { label: "Case Studies", href: "/case-studies", ready: true },
+  { label: "Case Studies", href: "/projects?filter=case-studies", ready: true },
   { label: "Blog", href: "/blog", ready: true },
   { label: "Digital FTE (AI Employee)", href: "/services/ai-agent-development", ready: true },
 ];
@@ -222,7 +222,11 @@ export const footerColumns: SiteGroup[] = [
   {
     // Every industry page, so each one is linked from every page of the site.
     heading: "Industries",
-    links: industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}`, ready: true })),
+    links: [
+      ...industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}`, ready: true })),
+      { label: "Marketing & Advertising", href: "/industries/marketing", ready: true },
+      { label: "Supply Chain", href: "/industries/supply-chain", ready: true },
+    ],
   },
   {
     heading: "Work & writing",

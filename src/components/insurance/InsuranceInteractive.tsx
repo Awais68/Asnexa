@@ -274,7 +274,7 @@ export function InsuranceChallenges({ images }: { images: ReactNode[] }) {
                         <span className="absolute inset-y-2 -left-px hidden w-[3px] rounded-full bg-gradient-to-b from-[#9aa8ff] to-[#5ef2c2] lg:block" />
                       </motion.span>
                     )}
-                    <span className={`relative font-mono text-xs ${on ? "text-accent-2" : "opacity-60"}`}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={`relative font-mono text-xs ${on ? "text-accent-2-text" : "opacity-60"}`}>{String(i + 1).padStart(2, "0")}</span>
                     <span className="relative whitespace-nowrap lg:whitespace-normal">{it.title}</span>
                   </button>
                 );
@@ -407,7 +407,7 @@ export function InsuranceSegments() {
                     onClick={() => setOpen(on ? null : i)}
                     className="group grid min-h-20 w-full grid-cols-[3rem_1fr_auto] items-center gap-4 py-5 text-left sm:grid-cols-[5rem_1fr_auto]"
                   >
-                    <span className="font-mono text-xs text-accent-2">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-xs text-accent-2-text">{String(i + 1).padStart(2, "0")}</span>
                     <span className={`font-display text-2xl font-medium transition-colors sm:text-3xl ${on ? "text-text" : "text-muted group-hover:text-text"}`}>
                       {it.title}
                     </span>

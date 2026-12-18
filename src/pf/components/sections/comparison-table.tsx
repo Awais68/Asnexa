@@ -52,8 +52,8 @@ export function ComparisonTable() {
               <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)]">
                 Agent-status
               </span>
-              <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--color-success)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-online)]" />
                 Online
               </span>
             </div>
@@ -62,7 +62,7 @@ export function ComparisonTable() {
               <table className="w-full min-w-[420px] border-collapse text-sm">
                 <thead>
                   <tr className="text-left font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)]">
-                    <th className="px-6 py-4 font-medium"> </th>
+                    <th scope="col" className="px-6 py-4 font-medium"><span className="sr-only">Comparison factor</span></th>
                     <th className="px-6 py-4 font-medium">
                       {comparisonLabels.human}
                     </th>
@@ -87,7 +87,7 @@ export function ComparisonTable() {
                       <td className="px-6 py-4 text-[var(--color-text-muted)]">
                         {row.human}
                       </td>
-                      <td className="px-6 py-4 text-emerald-400">
+                      <td className="px-6 py-4 text-[var(--color-success)]">
                         {row.agent}
                       </td>
                     </tr>

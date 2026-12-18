@@ -18,7 +18,9 @@ const bodyClass = "mt-3 space-y-3 text-sm leading-7 text-muted sm:text-base";
 
 export default function PrivacyPage() {
   return (
-    <main id="main" className="mx-auto max-w-3xl px-6 py-24 sm:px-8">
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-6 py-24 outline-none sm:px-8">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-accent)]">
         Website information
       </p>
@@ -88,6 +90,7 @@ export default function PrivacyPage() {
         <h2 className={headingClass}>Changes to this notice</h2>
         <p className={bodyClass}>The website owner should review this notice when its data flows, vendors, or operating arrangements change. This page remains a review draft until the owner and qualified counsel approve it.</p>
       </section>
-    </main>
+      </main>
+    </>
   );
 }

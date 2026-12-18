@@ -96,13 +96,13 @@ function Snapshot({ item, flip }: { item: CaseSnapshot; flip: boolean }) {
             className="aspect-[4/3] rounded-glass"
           />
         )}
-        <dl className="mt-6 space-y-5">
+        <ul aria-label="Design target measures" className="mt-6 space-y-5">
           {item.measures.map((m) => (
-            <div key={m.label} className="rounded-2xl border border-line bg-raise p-5">
+            <li key={m.label} className="rounded-2xl border border-line bg-raise p-5">
               <StatCounter stat={m} size="sm" />
-            </div>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </GlassCard>
   );

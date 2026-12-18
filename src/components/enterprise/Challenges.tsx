@@ -61,7 +61,7 @@ export function Challenges() {
                     onClick={() => setOpen(isOpen ? -1 : i)}
                     className="flex min-h-16 w-full items-center gap-4 px-5 py-4 text-left"
                   >
-                    <span className="font-mono text-sm text-accent-2">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-sm text-accent-2-text">{String(i + 1).padStart(2, "0")}</span>
                     <span className="flex-1 font-display text-lg font-medium leading-snug text-text sm:text-xl">{c.title}</span>
                     <motion.span
                       aria-hidden="true"

@@ -102,11 +102,11 @@ export function ScrambleText({
     <span
       ref={ref}
       className={cn(className)}
-      aria-label={text}
       // Prevent layout shift + reflow flicker while scrambling.
       style={{ whiteSpace: "pre-wrap" }}
     >
-      <span aria-hidden>{display}</span>
+      <span aria-hidden="true">{display}</span>
+      <span className="sr-only">{text}</span>
     </span>
   );
 }

@@ -309,7 +309,7 @@ export function ScRange() {
                     onClick={() => setOpen(on ? -1 : i)}
                     className="group grid min-h-20 w-full grid-cols-[3rem_1fr_auto] items-center gap-4 py-6 text-left sm:grid-cols-[5rem_1fr_auto]"
                   >
-                    <span className={`font-mono text-sm ${on ? "text-accent-2" : "text-faint"}`}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={`font-mono text-sm ${on ? "text-accent-2-text" : "text-faint"}`}>{String(i + 1).padStart(2, "0")}</span>
                     <span className={`font-display text-2xl font-medium transition-colors sm:text-3xl ${on ? "text-text" : "text-muted group-hover:text-text"}`}>{it.title}</span>
                     <span className={`flex size-11 items-center justify-center rounded-full border transition-colors ${on ? "border-accent-2 bg-accent-2 text-on-accent" : "border-border text-text"}`}>
                       <AnimatePresence mode="wait" initial={false}>

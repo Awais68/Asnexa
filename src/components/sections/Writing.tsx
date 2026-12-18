@@ -110,7 +110,7 @@ export function Writing() {
           href={MEDIUM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent hover:text-accent-2"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent hover:text-accent-2-text"
         >
           <SocialIcon id="medium" className="size-4" />
           Every article on Medium

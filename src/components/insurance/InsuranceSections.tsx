@@ -32,7 +32,7 @@ export function InsuranceIntro() {
             title={
               <>
                 {before}
-                <span className="text-accent-2">{insuranceIntro.highlight}</span>
+                <span className="text-accent-2-text">{insuranceIntro.highlight}</span>
                 {after}
               </>
             }
@@ -92,10 +92,10 @@ export function InsuranceSolutions() {
                   />
                 </div>
                 <div className="flex flex-col p-6">
-                  <p className="font-mono text-xs text-accent-2">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-mono text-xs text-accent-2-text">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-2 font-display text-xl font-medium text-text">{it.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{it.body}</p>
-                  <p className="mt-auto pt-5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-accent-2">{it.tag}</p>
+                  <p className="mt-auto pt-5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-accent-2-text">{it.tag}</p>
                 </div>
               </li>
             );
@@ -178,7 +178,7 @@ export function InsuranceServices() {
                   <ul className="mt-6 space-y-3">
                     {it.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-3 text-text">
-                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2" />
+                        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent-2-text" />
                         {pt}
                       </li>
                     ))}
@@ -263,7 +263,7 @@ export function InsuranceBenefits() {
               className={`lglass glass-distort relative overflow-hidden p-7 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 ${s.notch}`}
             >
               <span aria-hidden="true" className="absolute inset-x-7 top-0 h-[2px] bg-gradient-to-r from-[#9aa8ff] to-[#5ef2c2]" />
-              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2">
+              <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent-2/10 font-mono text-sm text-accent-2-text">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-5 font-display text-xl font-medium text-text">{it.title}</h3>
@@ -286,7 +286,7 @@ export function InsuranceRoadmap() {
       <div aria-hidden="true" className="absolute -left-20 top-10 -z-10 size-[24rem] rounded-full bg-[#9aa8ff]/15 blur-[100px]" />
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div data-reveal>
-          <p className="font-mono text-eyebrow font-medium uppercase text-accent-2">{r.eyebrow}</p>
+          <p className="font-mono text-eyebrow font-medium uppercase text-accent-2-text">{r.eyebrow}</p>
           <h2 id="in-roadmap" className="mt-4 font-display text-4xl font-medium leading-[1.08] text-text sm:text-5xl">
             {r.title}
           </h2>
@@ -317,7 +317,7 @@ export function InsuranceRoadmap() {
           <ul data-float className="lglass absolute -left-4 bottom-8 space-y-2 rounded-2xl px-5 py-4 text-sm text-text">
             {["Sequenced plan", "Cost range", "What stays human"].map((t) => (
               <li key={t} className="flex items-center gap-2">
-                <Check aria-hidden="true" className="size-4 text-accent-2" /> {t}
+                <Check aria-hidden="true" className="size-4 text-accent-2-text" /> {t}
               </li>
             ))}
           </ul>

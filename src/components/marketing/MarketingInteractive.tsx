@@ -74,7 +74,7 @@ export function MarketingRole() {
         <SectionHeader
           id="mkt-role"
           eyebrow={marketingRole.eyebrow}
-          title={<Highlight title={marketingRole.title} highlight={marketingRole.highlight} className="text-accent-2" />}
+          title={<Highlight title={marketingRole.title} highlight={marketingRole.highlight} className="text-accent-2-text" />}
           intro={marketingRole.lead}
         />
         <ul data-role="grid" className="mt-14 grid gap-5 [perspective:1200px] md:grid-cols-3">
@@ -96,7 +96,7 @@ export function MarketingRole() {
                 href={st.href}
                 target="_blank"
                 rel="noopener"
-                className={`inline-flex items-center gap-1.5 bg-accent-2/10 px-3 pt-1.5 pb-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-accent-2 transition-colors hover:bg-accent-2/20 ${m.tag}`}
+                className={`inline-flex items-center gap-1.5 bg-accent-2/10 px-3 pt-1.5 pb-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-accent-2-text transition-colors hover:bg-accent-2/20 ${m.tag}`}
               >
                 {st.source}
                 <ExternalLink aria-hidden="true" className="size-3" />

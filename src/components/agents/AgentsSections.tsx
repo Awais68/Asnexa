@@ -31,7 +31,7 @@ function Title({ title, highlight }: { title: string; highlight: string }) {
   return (
     <>
       {title.slice(0, i)}
-      <em className="text-accent-2">{highlight}</em>
+      <em className="text-accent-2-text">{highlight}</em>
       {title.slice(i + highlight.length)}
     </>
   );
@@ -75,7 +75,7 @@ export function Problem({ problem }: { problem: C["problem"] }) {
               const Ico = PROBLEM_ICONS[i % PROBLEM_ICONS.length];
               return (
                 <li key={it.title} data-stagger-item data-glass className="lglass flex gap-4 rounded-2xl p-5">
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-raise-2 text-accent-2">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-raise-2 text-accent-2-text">
                     <Ico aria-hidden="true" className="size-5" />
                   </span>
                   <span>
@@ -107,7 +107,7 @@ export function Problem({ problem }: { problem: C["problem"] }) {
             {problem.stats.map((s) => (
               <div key={s.label} className="lglass flex flex-col rounded-2xl p-4">
                 <dt className="text-xs leading-snug text-muted">{s.label}</dt>
-                <dd className="order-first font-display text-3xl font-semibold text-accent-2">{s.value}</dd>
+                <dd className="order-first font-display text-3xl font-semibold text-accent-2-text">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -305,7 +305,7 @@ export function Work({ work, slugs }: { work: C["work"]; slugs: string[] }) {
                   </span>
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="size-5 shrink-0 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-2"
+                    className="size-5 shrink-0 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-2-text"
                   />
                 </span>
                 <span className="mt-4 block flex-1 text-sm leading-relaxed text-muted">{p.problem ?? p.description}</span>
@@ -343,7 +343,7 @@ export function Sectors({ industries, expertise }: { industries: C["industries"]
               <details key={it.name} data-stagger-item open={i === 0} className="lglass group rounded-2xl">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-display text-lg font-medium text-text [&::-webkit-details-marker]:hidden">
                   {it.name}
-                  <span aria-hidden="true" className="text-2xl leading-none text-accent-2 transition-transform group-open:rotate-45">
+                  <span aria-hidden="true" className="text-2xl leading-none text-accent-2-text transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>

@@ -62,3 +62,6 @@ next-env.d.ts
 /portfolio
 export/
 .dev.vars
+lh.json
+seo-audit-report.txt
+sitemap.xml

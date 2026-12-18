@@ -72,7 +72,7 @@ export function Solutions() {
                 data-glass
                 className={`lglass-thin glass-distort group flex flex-col rounded-[1.75rem] p-6 ${i === rest.length - 1 ? "md:col-span-2" : ""} transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5`}
               >
-                <span className="inline-flex size-11 items-center justify-center rounded-2xl border border-line bg-raise-2 text-accent-2 transition-colors group-hover:bg-accent-2 group-hover:text-on-accent">
+                <span className="inline-flex size-11 items-center justify-center rounded-2xl border border-line bg-raise-2 text-accent-2-text transition-colors group-hover:bg-accent-2 group-hover:text-on-accent">
                   <Ico aria-hidden="true" className="size-5" />
                 </span>
                 <h3 className="mt-5 font-display text-xl font-medium leading-tight text-text">{s.title}</h3>

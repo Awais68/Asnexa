@@ -168,10 +168,10 @@ export function IndustryFan() {
       </div>
 
       <div className="mt-8 flex flex-col items-center gap-4 lg:mt-6">
-        <p aria-live="polite" className="max-w-xl text-center text-ink-2">
-          <strong className="text-ink">{items[active].name}:</strong> {items[active].useCase.description}
+        <p aria-live="polite" className="max-w-xl text-center text-muted">
+          <strong className="text-text">{items[active].name}:</strong> {items[active].useCase.description}
           {items[active].guardrail && (
-            <span className="mt-1 block text-sm text-ink-3">{items[active].guardrail}</span>
+            <span className="mt-1 block text-sm text-faint">{items[active].guardrail}</span>
           )}
         </p>
         <div className="flex items-center gap-3">

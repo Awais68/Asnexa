@@ -329,7 +329,7 @@ export function RetailFormats() {
                   aria-hidden="true"
                   className="absolute inset-0 -z-0 origin-left scale-x-0 bg-gradient-to-r from-[#ff7aa2]/12 via-[#b9a4ff]/10 to-transparent transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
                 />
-                <span className="relative font-mono text-sm text-accent-2">{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative font-mono text-sm text-accent-2-text">{String(i + 1).padStart(2, "0")}</span>
                 <span className="relative font-display text-2xl font-medium text-text">{it.title}</span>
                 <span className="relative text-muted">{it.body}</span>
                 <span className="relative hidden size-11 items-center justify-center rounded-full border border-border text-text transition-[transform,background-color] duration-300 group-hover:translate-x-1 group-hover:bg-accent-2 group-hover:text-on-accent sm:inline-flex">
