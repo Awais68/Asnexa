@@ -16,7 +16,7 @@ import { PortfolioExperience, type CaseItem } from "@/components/portfolio/Portf
 const description = `${projectCount} projects shipped by AsNexa Technologies: AI agents, Digital FTEs, SaaS platforms, dashboards, websites and e-commerce, each with problem, build and outcome.`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Portfolio",
+  title: "AI & Software Case Studies",
   description,
   path: "/projects",
 });
@@ -24,13 +24,13 @@ export const metadata: Metadata = buildPageMetadata({
 const jsonLd = graph(
   collectionPageNode({
     path: "/projects",
-    name: "Portfolio | AsNexa Technologies",
+    name: "AI & Software Case Studies | AsNexa Technologies",
     description,
     items: projects.map((p) => ({ name: p.title, url: absoluteUrl(`/projects/${p.slug}`) })),
   }),
   breadcrumbNode([
     ["Home", "/"],
-    ["Portfolio", "/projects"],
+    ["AI & Software Case Studies", "/projects"],
   ])
 );
 

@@ -264,7 +264,8 @@ function Hero({
                     src={art.src}
                     alt={art.alt}
                     fill
-                    priority
+                    loading="eager"
+                    fetchPriority="high"
                     sizes="(min-width: 1024px) 680px, 100vw"
                     className="object-cover"
                   />

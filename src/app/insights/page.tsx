@@ -31,7 +31,7 @@ import {
 } from "@/content/pages/insights";
 
 /** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
-const pageTitle = "Insights";
+const pageTitle = "AI Engineering Insights";
 const title = `${pageTitle} | ${company.name}`;
 const description =
   "Specific writing on evaluation sets, retrieval failures, refusal design, voice handoffs and what a resolved case costs, from the engineers doing the work.";

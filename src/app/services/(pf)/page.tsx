@@ -16,7 +16,7 @@ import { Button } from "@/pf/components/ui/button";
 import { profile } from "@/pf/data/site";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Services",
+  title: "AI, Automation & Software Services",
   description:
     "AI agents, Digital FTEs, voice agents, RAG chatbots, workflow automation and Next.js SaaS from AsNexa Technologies, scoped spec-first for teams worldwide.",
   path: "/services",

@@ -31,7 +31,7 @@ import {
 } from "@/content/pages/work";
 
 /** The root layout's title template appends the brand to <title>; og/twitter titles need it spelled out. */
-const pageTitle = "Case Snapshots";
+const pageTitle = "Applied AI Workflow Examples";
 const title = `${pageTitle} | ${company.name}`;
 const description =
   "Six applied AI workflows worked through end to end: the constraint, our approach, what we'd measure, and what the system may not decide. Illustrative.";

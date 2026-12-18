@@ -27,7 +27,7 @@ const PATH = "/industries/finance";
 const ind = industries.find((i) => i.slug === "finance")!;
 const TITLE = "AI Financial Software Development";
 const DESC =
-  "Custom AI for banks, fintechs and finance teams: document intelligence, reconciliation, risk scoring and onboarding agents, with human sign-off and a full audit trail.";
+  "AI for banks, fintechs and finance teams: document intelligence, reconciliation, risk scoring and onboarding agents, with human sign-off and audit trails.";
 
 export const metadata: Metadata = {
   title: TITLE,

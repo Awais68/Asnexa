@@ -43,7 +43,7 @@ const PATH = "/industries/marketing";
 const NAME = "Marketing & Advertising";
 const TITLE = "AI Marketing Software Development";
 const DESC =
-  "Custom AI marketing software for brands and agencies: campaign automation, attribution analytics, personalisation and generative content, built around your stack.";
+  "AI marketing software for brands and agencies: campaign automation, attribution, personalisation and generative content built around your existing stack.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -41,7 +41,7 @@ const PATH = "/industries/supply-chain";
 const NAME = "Supply Chain";
 const TITLE = "AI Supply Chain Software Development";
 const DESC =
-  "Custom AI supply chain software: demand forecasting, inventory, WMS, OMS, procurement and document AI, integrated with your ERP, with planners approving every change.";
+  "AI supply chain software for demand forecasting, inventory, WMS, OMS, procurement and document AI, integrated with your ERP and planner-approved changes.";
 
 export const metadata: Metadata = {
   title: TITLE,

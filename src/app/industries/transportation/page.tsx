@@ -42,7 +42,7 @@ const PATH = "/industries/transportation";
 const ind = industries.find((i) => i.slug === "transportation")!;
 const TITLE = "Transportation Software Development";
 const DESC =
-  "Custom transportation and logistics software: TMS, dispatch, fleet telematics, freight document AI and shipment updates, with dispatchers approving every change.";
+  "Transportation software for logistics teams: TMS, dispatch, fleet telematics, freight document AI and shipment updates, with dispatcher-approved changes.";
 
 export const metadata: Metadata = {
   title: TITLE,

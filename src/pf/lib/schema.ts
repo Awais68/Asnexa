@@ -14,7 +14,10 @@ export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const ORG_NAME = "AsNexa Technologies";
-export const ORG_EMAIL = "asnexatechnologies@gmail.com";
+// Keep Organization contact fields sourced from the same verified values
+// rendered on /contact. An unpublished/unknown value is omitted from JSON-LD.
+export const ORG_EMAIL = profile.email || null;
+export const ORG_PHONE = profile.phone || null;
 export const ORG_LOGO = `${SITE_URL}/brand/asnexa-mark-256.png`;
 export const ORG_DESCRIPTION =
   "AsNexa Technologies is an applied AI studio founded by Awais Niaz. We build voice agents, chatbots, RAG assistants and workflow automations, plus the web and mobile products that run them.";
@@ -24,9 +27,6 @@ export const ORG_SAME_AS = company.sameAs;
 const FOUNDER_SAME_AS = [
   profile.social.linkedin,
   profile.social.github,
-  profile.social.twitter,
-  profile.social.upwork,
-  profile.social.fiverr,
 ];
 
 /** The founder, in full. Rendered on / and /about. */
@@ -80,12 +80,14 @@ export function organizationNode() {
     logo: { "@type": "ImageObject", url: ORG_LOGO, width: 256, height: 256 },
     image: ORG_LOGO,
     description: ORG_DESCRIPTION,
-    email: ORG_EMAIL,
+    ...(ORG_EMAIL ? { email: ORG_EMAIL } : {}),
+    ...(ORG_PHONE ? { telephone: ORG_PHONE } : {}),
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        email: ORG_EMAIL,
+        ...(ORG_EMAIL ? { email: ORG_EMAIL } : {}),
+        ...(ORG_PHONE ? { telephone: ORG_PHONE } : {}),
         url: absoluteUrl("/contact"),
         availableLanguage: ["English"],
         areaServed: "Worldwide",
@@ -95,6 +97,8 @@ export function organizationNode() {
     foundingLocation: { "@type": "Place", name: "Pakistan" },
     areaServed: "Worldwide",
     sameAs: ORG_SAME_AS,
+    // TODO: Add PostalAddress only after the owner supplies a verified public
+    // business address. The current site states Pakistan/remote, not a street address.
   };
 }
 
@@ -131,7 +135,8 @@ export function providerOrganization() {
     name: ORG_NAME,
     url: SITE_URL,
     logo: ORG_LOGO,
-    email: ORG_EMAIL,
+    ...(ORG_EMAIL ? { email: ORG_EMAIL } : {}),
+    ...(ORG_PHONE ? { telephone: ORG_PHONE } : {}),
     founder: founderRef(),
     sameAs: ORG_SAME_AS,
   };

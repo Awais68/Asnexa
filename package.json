@@ -20,7 +20,6 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
-    "@next/third-parties": "^16.3.8",
     "@opennextjs/cloudflare": "1.20.20",
     "@radix-ui/react-accordion": "^1.2.16",
     "@radix-ui/react-dialog": "^1.1.19",
