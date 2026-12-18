@@ -34,7 +34,7 @@ export const company = {
   /** Approved privacy policy URL. Null means the link is shown as planned. */
   privacyPolicyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL ?? null,
   /** Verified public profiles only (LinkedIn etc.). */
-  sameAs: ["https://www.linkedin.com/company/asnexa-technologies"] as string[],
+  sameAs: ["https://www.linkedin.com/company/asnexa-technologies", "https://medium.com/@asnexatechnologies"] as string[],
   /** No verified contact endpoint, address or phone in phase one. */
   contactEndpoint: null as string | null,
   /**
