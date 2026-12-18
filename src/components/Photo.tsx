@@ -21,15 +21,32 @@ export function Photo({
   sizes,
   className = "",
   preload = false,
+  localSrc,
   alt,
 }: {
   photo: PhotoRecord;
   sizes: string;
   className?: string;
   preload?: boolean;
+  /** Local image path for a page-specific LCP image. */
+  localSrc?: string;
   /** Override the Unsplash description when context needs a better one. Use "" for decorative images. */
   alt?: string;
 }) {
+  if (localSrc) {
+    return (
+      <Image
+        src={localSrc}
+        alt={alt ?? photo.alt}
+        fill
+        sizes={sizes}
+        preload={preload}
+        className={`object-cover ${className}`}
+        style={{ backgroundColor: photo.color }}
+      />
+    );
+  }
+
   return (
     <Image
       loader={unsplashLoader}

@@ -38,6 +38,7 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   partialPrefetching: false,
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: IMAGE_HOSTS.map((hostname) => ({
       protocol: "https" as const,
       hostname,

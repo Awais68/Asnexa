@@ -6,6 +6,8 @@ export interface HeroSlide {
   record: PhotoRecord;
   label: string;
   alt: string;
+  /** Optional local copy used when a page needs to avoid a third-party LCP request. */
+  localSrc?: string;
 }
 
 /**
@@ -15,8 +17,17 @@ export interface HeroSlide {
  * the first slide (the LCP image) in the initial HTML.
  */
 export function heroSlides(specs: HeroSlideSpec[]): HeroSlide[] {
-  return specs.flatMap((spec) => {
+  return specs.flatMap((spec, index) => {
     const record = lookupPhoto(spec.photo);
-    return record ? [{ record, label: spec.label, alt: spec.alt }] : [];
+    return record
+      ? [{
+          record,
+          label: spec.label,
+          alt: spec.alt,
+          ...(index === 0 && spec.photo === "service-ai-chatbots"
+            ? { localSrc: "/images/ai-chatbots-hero.jpg" }
+            : {}),
+        }]
+      : [];
   });
 }

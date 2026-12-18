@@ -171,12 +171,13 @@ export function HeroCarousel({
             <div key={i === active ? `zoom-${active}` : "idle"} className="hero-slide__blur">
               <Photo
                 photo={slide.record}
-                /* Blurred, so it never needs a full-width source: half the
-                   viewport is more than enough detail behind 18px of blur. */
-                sizes="60vw"
+                /* The locally served first slide covers the viewport; other
+                   blurred slides use half width behind 18px of blur. */
+                sizes={slide.localSrc ? "100vw" : "60vw"}
                 /* The first slide is the page's LCP element. `preload` replaces
                    the `priority` prop, which Next 16 deprecates. */
                 preload={i === 0}
+                localSrc={i === 0 ? slide.localSrc : undefined}
                 alt=""
               />
             </div>
@@ -237,7 +238,12 @@ export function HeroCarousel({
             <div className="relative size-full overflow-hidden rounded-glass">
               {panel && (
                 <div key={`panel-${panel.record.id}`} className="hero-figure__photo">
-                  <Photo photo={panel.record} sizes="(min-width: 1024px) 42vw, 92vw" alt={panel.alt} />
+                  <Photo
+                    photo={panel.record}
+                    sizes="(min-width: 1024px) 42vw, 92vw"
+                    localSrc={panel.localSrc}
+                    alt={panel.alt}
+                  />
                 </div>
               )}
             </div>
