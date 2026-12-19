@@ -4,6 +4,7 @@
     {
       "slug": "dental-front-desk-phone-line",
       "keyword": "AI receptionist for dental office",
+      "intent": "informational / problem-aware",
       "linkedPages": [
         "/services/ai-voice-agents",
         "/industries/healthcare"
@@ -12,6 +13,7 @@
     {
       "slug": "after-hours-clinic-calls",
       "keyword": "after hours answering service medical office",
+      "intent": "commercial comparison",
       "linkedPages": [
         "/services/ai-voice-agents"
       ]
@@ -19,6 +21,7 @@
     {
       "slug": "how-we-built-zara",
       "keyword": "AI appointment booking phone agent",
+      "intent": "commercial investigation / implementation example",
       "linkedPages": [
         "/services/ai-voice-agents"
       ]
@@ -26,6 +29,7 @@
     {
       "slug": "ai-phone-consent-recording-handoff",
       "keyword": "AI phone answering consent rules",
+      "intent": "informational / jurisdiction-sensitive",
       "linkedPages": [
         "/services/ai-voice-agents"
       ]
@@ -33,6 +37,7 @@
     {
       "slug": "restaurant-phone-orders-reservations",
       "keyword": "AI phone answering for restaurants",
+      "intent": "commercial / use-case evaluation",
       "linkedPages": [
         "/services/ai-voice-agents",
         "/industries/hospitality"
@@ -41,6 +46,7 @@
     {
       "slug": "chatbot-vs-rag-chatbot",
       "keyword": "RAG chatbot vs chatbot",
+      "intent": "comparison / solution selection",
       "linkedPages": [
         "/services/rag-chatbots",
         "/services/ai-chatbots"
@@ -49,6 +55,7 @@
     {
       "slug": "why-your-support-bot-makes-things-up",
       "keyword": "AI chatbot hallucination customer support",
+      "intent": "informational / problem-aware",
       "linkedPages": [
         "/services/rag-chatbots",
         "/projects/customer-support-agent"
@@ -57,6 +64,7 @@
     {
       "slug": "rag-chatbot-cost",
       "keyword": "RAG chatbot development cost",
+      "intent": "commercial investigation / cost evaluation",
       "linkedPages": [
         "/services/rag-chatbots"
       ]
@@ -64,6 +72,7 @@
     {
       "slug": "n8n-lead-follow-up",
       "keyword": "n8n lead follow up automation",
+      "intent": "informational / implementation",
       "linkedPages": [
         "/services/ai-automation"
       ]
@@ -71,6 +80,7 @@
     {
       "slug": "n8n-vs-make-vs-custom-code",
       "keyword": "n8n vs Make for small business",
+      "intent": "comparison / solution selection",
       "linkedPages": [
         "/services/custom-agents-automation"
       ]
@@ -78,6 +88,7 @@
     {
       "slug": "five-back-office-tasks-to-automate",
       "keyword": "document data extraction automation",
+      "intent": "informational / use-case discovery",
       "linkedPages": [
         "/services/ai-automation"
       ]
@@ -85,6 +96,7 @@
     {
       "slug": "what-is-a-digital-fte",
       "keyword": "AI employee for small business",
+      "intent": "informational / early evaluation",
       "linkedPages": [
         "/services/ai-agent-development"
       ]
@@ -92,6 +104,7 @@
     {
       "slug": "mcp-for-business-owners",
       "keyword": "MCP server for business",
+      "intent": "informational / early commercial evaluation",
       "linkedPages": [
         "/services/mcp-integrations"
       ]
@@ -99,6 +112,7 @@
     {
       "slug": "real-estate-leads-at-11pm",
       "keyword": "AI lead follow up real estate",
+      "intent": "commercial / use-case evaluation",
       "linkedPages": [
         "/industries/real-estate",
         "/services/ai-chatbots"
@@ -107,9 +121,36 @@
     {
       "slug": "where-does-ai-fit-two-week-discovery",
       "keyword": "AI consulting for small business",
+      "intent": "commercial investigation",
       "linkedPages": [
         "/services/ai-consulting"
       ]
+    },
+    {
+      "slug": "enterprise-rag-implementation-guide",
+      "keyword": "enterprise RAG implementation guide",
+      "intent": "commercial investigation / technical evaluation",
+      "linkedPages": [
+        "/services/rag-chatbots",
+        "/services/ai-chatbots",
+        "/industries/healthcare",
+        "/industries/finance",
+        "/industries/insurance",
+        "/industries/legal"
+      ],
+      "markets": ["UK", "USA"]
+    },
+    {
+      "slug": "enterprise-voice-ai-deployment-guide",
+      "keyword": "enterprise voice AI deployment guide",
+      "intent": "commercial investigation / implementation planning",
+      "linkedPages": [
+        "/services/ai-voice-agents",
+        "/industries/healthcare",
+        "/industries/hospitality",
+        "/industries/real-estate"
+      ],
+      "markets": ["UK", "USA"]
     }
   ],
   "services": [
@@ -413,11 +454,132 @@
         "UK",
         "USA"
       ]
+    },
+    {
+      "path": "/industries/retail",
+      "keyword": "AI solutions for retail operations",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "retail customer service automation",
+        "retail knowledge assistant",
+        "retail workflow automation"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/transportation",
+      "keyword": "AI automation for transportation operations",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "transportation document processing AI",
+        "logistics support automation",
+        "transport operations AI assistant"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/sports",
+      "keyword": "AI fan support for sports venues",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "sports venue guest support automation",
+        "event-day customer service AI",
+        "sports ticketing AI assistant"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/travel-tourism",
+      "keyword": "AI booking support for travel and tourism",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "travel booking request automation",
+        "tourism voice AI agent",
+        "guest inquiry automation"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/fashion",
+      "keyword": "AI solutions for fashion retail",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "fashion product recommendation assistant",
+        "AI size and fit guidance",
+        "fashion catalogue workflow automation"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/manufacturing",
+      "keyword": "AI maintenance request automation for manufacturing",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "manufacturing maintenance intake AI",
+        "factory operations workflow automation",
+        "industrial knowledge assistant"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/construction",
+      "keyword": "AI workflow automation for construction",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "construction daily report automation",
+        "construction document processing AI",
+        "site operations AI assistant"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/professional-services",
+      "keyword": "AI solutions for professional services firms",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "professional services client onboarding automation",
+        "professional services MCP integration",
+        "professional services knowledge assistant"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
     }
   ],
   "methodology": {
     "searchVolume": "Not supplied: no Google Ads Keyword Planner, Search Console, paid search, or third-party volume dataset was available. Do not infer volume from SERP presence.",
     "commercialIntentBasis": "Observed service-provider SERPs and service-page language; validate with market-targeted Keyword Planner, Search Console after indexing, and qualified lead data.",
+    "blogIntent": "Blog intents are editorial target classifications, not measured query intent. Only routes represented in the sitemap are live articles. Market assignments do not establish separate regional demand; the two new technical guides are assigned to UK and USA only pending evidence or approval for UAE targeting.",
     "regionalLandingPages": "Do not create country/city clones. Keep one canonical service URL; regionalize only where evidence supports material differences in buyer needs, delivery, language, data handling, or proof."
   }
 }

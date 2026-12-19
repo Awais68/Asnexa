@@ -1,6 +1,6 @@
 # Phase 8 — International SEO and content plan
 
-**Status:** Research and implementation package complete. The owner approved AnswerFirst blocks and contextual links on six existing service pages; those are implemented and locally verified. Technical guides remain unpublished drafts, and no regional landing pages were created.
+**Status:** Research, intent map, content architecture, FAQ bank, regional plan, and five technical guides are prepared. Enterprise RAG and Voice AI deployment are approved for publication; the other three guides remain drafts. The owner approved AnswerFirst blocks and contextual links on six existing service pages; those are implemented and locally verified. No regional landing pages were created.
 
 **Markets:** United Arab Emirates (UAE), United Kingdom (UK), United States (USA).  
 **Focus:** Enterprise AI agents, MCP development, RAG systems, voice AI, and workflow automation.
@@ -10,6 +10,18 @@
 The keyword assignments in [`src/content/keyword-map.json`](../../src/content/keyword-map.json) now cover the listed service and industry routes with a primary target, intent tier, supporting terms, and target markets. Existing blog entries retain their previous targets. Search volume and CPC are deliberately absent: no Google Ads Keyword Planner account export, Search Console data, paid search report, or reputable volume dataset was available. Google describes Keyword Planner figures as estimates, and its forecasts depend on targeting and campaign inputs ([Keyword Planner overview](https://support.google.com/google-ads/answer/7337243/use-keyword-planner), [forecast limitations](https://support.google.com/google-ads/answer/3022575)).
 
 The commercial-intent review sampled current service-provider SERPs for UAE, UK, and US enterprise AI agent, RAG, MCP, and automation terms. Observed pages offer custom development, consulting, integration, governance, and deployment: these are service-evaluation and vendor-selection intents. Results were not treated as volume evidence, rankings, or proof of market demand. Examples: [UAE RAG development services](https://trangotech.ae/rag-development-services/), [UK AI development services](https://www.devteamsolutions.com/services/ai-development/), [UK agentic AI consulting](https://www.quandarycg.com/business-transformation-accelerator/ai-consulting-and-strategy).
+
+### Commercial search intent sample (checked 19 December 2026)
+
+The sample used current English-language web results and provider pages surfaced for market-modified commercial searches. It is qualitative: search location, personalization, and result ordering can vary, so this is not a stable rank report or a demand estimate.
+
+| Market | Result-page example | Observed service-evaluation signals | Map implication |
+|---|---|---|---|
+| UAE | [Trango Tech RAG development](https://trangotech.ae/rag-development-services/) | RAG pipeline development, enterprise knowledge assistants, integrations, governance, and pricing/engagement choices are presented together. Vendor claims and figures on that page are not adopted as facts or benchmarks. | Keep the RAG service page as the commercial owner; do not create a UAE duplicate without unique proof or delivery information. |
+| UK | [Audacia agentic AI](https://audacia.co.uk/services/agentic-ai), [Dev Team Solutions AI development](https://www.devteamsolutions.com/services/ai-development/) | Buyers are offered design/build/run support, enterprise integration, and implementation services. | Keep agent delivery and broad enterprise AI on separate service pages, with clear scope boundaries. |
+| USA | [Augmantis generative AI agents](https://www.augmantis.ai/generative-ai-agents/), [TuringEdge USA AI development](https://www.turingedge.ai/usa) | Pages package custom agents with enterprise data, integration, security, and deployment considerations. These are provider positioning examples, not independent proof of outcomes. | Retain one shared canonical agent/enterprise page; explain deployment requirements only from AsNexa's verified capabilities. |
+
+This evidence supports the intent classification (commercial evaluation) only. No search counts, CPC, ranking position, conversion rate, or competitive market share were inferred from these pages.
 
 ## Keyword-intent map
 
@@ -39,8 +51,8 @@ Use the existing routes and templates. Do not create a parallel country director
 
 1. Service pages are the commercial conversion nodes. Add a concise direct answer beneath the hero only after approved copy; then retain the existing body, FAQ, CTA, and visual order.
 2. Industry pages describe the sector's concrete workflow, constraints, and integration context. Link to the most relevant service page in context and back from the service page only where useful.
-3. Insights are informational support. The current insights entries are explicitly draft cards and have no article routes. Do not link them as live content or generate article URLs until approved articles and routes exist.
-4. MCP technical guide links to MCP service and agent development; RAG guide to RAG service and chatbot service; voice guide to voice service and relevant industry pages; automation guide to automation and custom-agent pages; enterprise deployment guide to enterprise AI and consulting.
+3. Insights are informational support. Only the approved Enterprise RAG and Voice AI deployment guides have article routes. Other insight entries remain draft cards and must not receive article URLs or live links.
+4. RAG guide links to RAG and chatbot services plus relevant industry pages; voice guide links to voice service and relevant industry pages. The MCP, workflow, and enterprise-agent drafts retain their planned destinations but remain unpublished.
 5. Every article should have one primary conversion destination and, at most, a small number of contextually relevant links. Avoid sitewide repeated exact-match anchors.
 6. Breadcrumbs, canonical URLs, sitemap inclusion, and page metadata should continue to use the existing route as canonical. Do not make unsupported claims of offices, local partners, local response times, certifications, compliance, or local case studies.
 
@@ -141,14 +153,13 @@ Sequence assumes owner approval and technical/editorial capacity; dates are rela
 
 | Window | Deliverable | Purpose / links | Gate |
 |---|---|---|---|
-| Days 1–14 | Export Google Ads Keyword Planner by UAE, UK, USA (exact location/language/date range); export available Search Console queries; record source/date and ranges | Replace intent-only prioritization with first-party/advertiser estimates, without promising precision | Access and data available; no fabricated values |
-| Days 1–14 | Approve service-page AnswerFirst answers and FAQ bank; review page-level keyword map for actual service fit | Establish direct answers while protecting existing layouts | Owner approval; SME check |
-| Days 15–28 | Update six approved commercial service answers and contextual links; resolve duplicate FAQ schema behavior | Support agent, MCP, RAG, voice, automation and enterprise clusters | Before/after screenshots; metadata and schema validation |
-| Days 29–42 | Publish enterprise agent production guide | Support enterprise agent and consulting evaluation | Technical review, citations, sanitized examples |
-| Days 43–56 | Publish MCP implementation guide | Capture emerging developer/enterprise consideration and link commercial MCP offer | Current spec checked at publication; security review |
-| Days 57–70 | Publish RAG implementation guide | Support RAG evaluations and disambiguate chatbot/RAG pages | Retrieval SME review; no unsourced benchmark claims |
-| Days 71–84 | Publish voice AI and workflow-vs-agent guides | Support voice and automation evaluation | Call/consent review by qualified owner; operational accuracy review |
-| Days 85–90 | Review query impressions/clicks, qualified enquiries, assisted paths, indexability, and cannibalization; decide whether localized pages merit evidence | Prioritize next quarter and preserve one owner URL per intent | Annotated data export; no ranking promises |
+| Days 1–14 | Export Google Ads Keyword Planner by UAE, UK, USA (exact location/language/date range); export available Search Console queries; record source/date and ranges. Confirm technical/editorial reviewers for the five guide drafts. | Replace intent-only prioritization with first-party/advertiser estimates and prepare the approved content queue. | Account access and data available; no fabricated values; named reviewers |
+| Days 15–28 | Publish enterprise agent production guide after approval; link to enterprise AI, agent development, consulting, and automation. | Support enterprise agent and consulting evaluation. | Technical review, citations, sanitized examples, publication metadata |
+| Days 29–42 | Publish MCP implementation guide after approval; link to MCP integration and custom-agent pages. | Support developer/enterprise consideration for MCP integrations. | Current spec checked at publication; security review |
+| Days 43–56 | Publish RAG implementation guide after approval; link to RAG/chatbot pages and relevant industries. | Support RAG evaluations and clarify RAG vs chatbot scope. | Retrieval SME review; no unsourced benchmark claims |
+| Days 57–70 | Publish voice AI guide after approval; link to voice service and relevant industries. | Support voice implementation planning. | Call/consent review by qualified owner; operational accuracy review |
+| Days 71–84 | Publish workflow-vs-agent guide after approval; link to workflow automation, custom agents, and consulting. | Help buyers select deterministic automation or bounded agent steps. | Technical review; cost language uses measured inputs or no figures |
+| Days 85–90 | Review query impressions/clicks, qualified enquiries, assisted paths, indexability, and cannibalization; decide whether localized pages merit evidence. | Prioritize next quarter and preserve one owner URL per intent. | Annotated data export; no ranking promises |
 
 If capacity requires fewer assets, publish in this priority order: service answers/internal links, MCP guide, enterprise agents guide, RAG guide, voice guide, workflow guide. Avoid publishing thin pages to meet a calendar target.
 
@@ -158,17 +169,17 @@ This is a source/content readiness assessment, not a ranking or answer-engine ou
 
 | Area | Current source finding | Phase 8 action / readiness |
 |---|---|---|
-| SEO | Canonicals, titles/descriptions, sitemap and crawl controls exist in the app; core service pages include Service/Breadcrumb schema and FAQs. `keyword-map.json` had service/industry TODOs. | Map completed. **Partial:** render-level indexing, canonical, sitemap, duplicate-title, and link-crawl checks still require current build/runtime evidence. |
-| GEO | Useful technical/service material exists in service pages; some insight cards are explicitly drafts and have TODO copy. No live article routes exist. | Create source-led guides, direct answers, clear entity/service naming, authorship and update evidence before publishing. Draft guides are complete but not published. **Not ready for guide citations until review and publication.** |
-| AIO | Site has structured service/FAQ data, but no evidence of indexing or use by any model. Schema does not guarantee ingestion or citations. | Keep schema accurate and consistent with visible copy; make key facts crawlable text; validate outputs. **Partial; no inclusion claim.** |
+| SEO | Canonicals, titles/descriptions, sitemap and crawl controls exist in the app; core service pages include Service/Breadcrumb schema and FAQs. | The map covers 11 service targets and all 17 indexable industry routes. Local production HTML audit passed for all 75 sitemap URLs: HTTP 200, one H1, title, description, canonical, and no `noindex`; zero duplicate titles/descriptions and zero missing alt text. **Partial:** this does not establish external indexing or deployment-origin redirects. |
+| GEO | Useful technical/service material exists in service pages; two approved guide routes now provide sourced RAG and voice AI material. Other insight cards remain drafts. | Keep guide content sourced, direct, and aligned with visible service scope. No answer-engine citation or inclusion claim is made. |
+| AIO | Site has structured service/FAQ data, but no evidence of indexing or use by any model. Schema does not guarantee ingestion or citations. | Follow core search accessibility and content practices; keep schema accurate and consistent with visible copy; make key facts crawlable text; validate outputs. Google's current generative-search guidance continues to emphasize crawlability, useful original content, and core SEO eligibility ([Google Search generative AI guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)). **Partial; no inclusion claim.** |
 | AEO | `AnswerFirst` is present on six existing service pages; page FAQs and FAQ JSON-LD remain separate. | Direct answers are implemented and visible. This does not establish inclusion in featured answers or AI search results. |
-| Internal links | A blog keyword map includes `linkedPages`, but insights entries are draft-only and no article detail route exists. Service pages have contextual sections/CTAs. | Mapping and graph provided above. **Partial:** no live article links to verify; recheck anchors and 404s when approved pages exist. |
+| Internal links | Two approved guides link to their service pages and relevant industry pages; other drafts are not linked as live articles. | Mapping and guide links are in place. Verify the rendered destinations and 404s in the production-build audit. |
 | Trust / regional | Region data currently describes remote collaboration and makes no office/partner claims. There is no evidence package for localized case studies or compliance guarantees. | Preserve this accuracy. **Ready only for qualified, evidence-backed regional descriptions; no city landing pages.** |
-| Search demand | No account-level volume, GSC, CPC, or lead attribution data supplied. | Use qualitative commercial intent only. **Quantitative prioritization pending data access.** |
+| Search demand | No account-level volume, GSC, CPC, or lead attribution data supplied. The result sample above is not a substitute for query data. | Use qualitative commercial intent only. **Quantitative prioritization pending data access.** |
 
 ## Verification and completion gate
 
-- Updated the strategy map and prepared five technical guide drafts. Applied the approved AnswerFirst copy and links to six existing service routes without changing their section order or creating routes.
-- Built HTML confirms all 13 contextual links render on the intended pages. Guides remain drafts; no regional landing pages or FAQ schema entries were added.
-- Verification: `npm run build` PASS; `npm run lint` PASS with 0 errors and 43 warnings in existing unrelated files; `node scripts/check-sitemap.mjs` PASS (75 unique URLs, 26 eligible static pages present, no excluded URLs or duplicates); `git diff --check` PASS; `./seo-audit.sh http://127.0.0.1:49153` completed against the local production build with all 75 sitemap URLs returning HTTP 200, one H1, canonical, description, and noindex absent. Origin redirect checks were skipped for local base; the audit reports title lengths below its 60–65 character heuristic, without failures.
-- **Phase 8 approved subset: complete.** Guide publication and regional expansion remain outside this approval.
+- Updated the strategy map and prepared five technical guides. The keyword map labels all 17 guide/topic intents and covers all 17 indexable industry routes. Applied the approved AnswerFirst copy and links to six existing service routes without changing their section order.
+- Only the RAG and Voice AI guides are live; the other three guides remain drafts. Each live guide has visible FAQs and matching FAQ JSON-LD. No regional landing pages were added.
+- Verification: `npm run build` PASS; `npm run lint` PASS (0 errors, 43 existing warnings); current `node scripts/check-sitemap.mjs` PASS (77 unique URLs, 26 eligible static pages present, only the two approved guide routes, no excluded or duplicate URLs); keyword-map JSON parsed with all 17 blog/topic intent labels and no duplicate targets; `git diff --check` PASS; local production `./seo-audit.sh` PASS for all 77 sitemap URLs, robots access, one H1, title, description, canonical, and no `noindex`; zero duplicate titles/descriptions and zero missing alt text. Both new guide URLs return 200, each has one H1, canonical, and no `noindex`. Deployment-origin redirects are not tested by the local audit; several titles are shorter than its 60–65 character heuristic without duplicate or missing-title failures.
+- **Phase 8 approved subset: complete after the requested commit, push, deployment, secret, and live-route checks pass.** UAE targeting remains unchanged for the two new guides pending approval.
