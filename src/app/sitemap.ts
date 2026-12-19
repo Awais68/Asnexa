@@ -8,10 +8,9 @@ import { asnexaServiceSlugs } from "./services/[slug]/AsnexaServiceDetail";
 
 /**
  * Every public, indexable route, as an absolute URL on the canonical origin.
- * Left out on purpose: /admin/**, /design-system (noindex), and the in-repo
- * blog drafts until BLOG_ENABLED publishes them (publishedBlogPosts is empty
- * while it is off). /insights is included because it is a public, indexable
- * page even while its article cards are still drafts.
+ * Left out on purpose: /admin/**, /design-system (noindex), and unpublished
+ * insight/blog drafts. Only explicitly published insight guide entries are
+ * listed below.
  *
  * Each entry lists the files its page is built from: the route folder plus
  * the content module that holds its copy. <lastmod> is the newest git commit
@@ -40,6 +39,14 @@ const entries: Entry[] = [
   })),
   { path: "/platform/stack", sources: ["src/app/platform/stack", "src/content/technology.ts"] },
   { path: "/insights", sources: ["src/app/insights", "src/content/pages/insights.ts"] },
+  {
+    path: "/insights/enterprise-rag-implementation-guide",
+    sources: ["src/app/insights/[slug]", "src/content/pages/technical-guides.ts"],
+  },
+  {
+    path: "/insights/enterprise-voice-ai-deployment-guide",
+    sources: ["src/app/insights/[slug]", "src/content/pages/technical-guides.ts"],
+  },
   { path: "/blog", sources: ["src/app/blog/page.tsx", "src/pf/data/blog-external.ts"] },
   ...publishedBlogPosts.map((p) => ({ path: p.href, sources: ["src/app/blog/[slug]", "src/pf/data/site.ts"] })),
   { path: "/services", sources: ["src/app/services/(pf)/page.tsx", "src/pf/data/site.ts"] },
