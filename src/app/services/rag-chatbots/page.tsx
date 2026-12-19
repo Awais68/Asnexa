@@ -6,6 +6,7 @@ import { company } from "@/content/site";
 import { providerOrganization } from "@/pf/lib/schema";
 import {
   Button,
+  AnswerFirst,
   CTABand,
   Faq,
   FaqJsonLd,
@@ -221,6 +222,15 @@ export default function RagChatbotsPage() {
                 </div>
               </div>
             </section>
+
+            <AnswerFirst
+              question="What is a RAG chatbot?"
+              answer="A RAG chatbot retrieves passages from a selected knowledge collection and uses them to ground its responses, often with citations. Its implementation can include document ingestion, permission-aware retrieval, evaluation and human handoff. Retrieval can still miss or misstate evidence, so both sources and answers need testing."
+              relatedLinks={[
+                { label: "AI chatbot development", href: "/services/ai-chatbots" },
+                { label: "Enterprise AI development", href: "/services/enterprise-ai" },
+              ]}
+            />
 
             {/* 2 — breadcrumb, then the sticky glass sub-nav */}
             <nav aria-label="Breadcrumb" className="shell pb-5">

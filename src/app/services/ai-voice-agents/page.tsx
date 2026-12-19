@@ -9,6 +9,7 @@ import { providerOrganization } from "@/pf/lib/schema";
 import { SERVICE_COVERS, serviceShareImagePath } from "@/pf/data/service-share-images";
 import {
   Accordion,
+  AnswerFirst,
   Button,
   CTABand,
   Faq,
@@ -222,6 +223,14 @@ export default function VoiceAgentsPage() {
         <MotionProvider>
           <main id="main" tabIndex={-1} className="outline-none">
             <VoiceHero hero={voiceHero} media={{ field: media.field, inset: media.inset }} />
+            <AnswerFirst
+              question="What can an AI voice agent handle?"
+              answer="An AI voice agent connects a phone conversation to defined tasks in business systems, such as answering questions, collecting a request or routing a call. The design also defines when the agent should transfer the caller to a person and what context to pass along."
+              relatedLinks={[
+                { label: "Healthcare AI solutions", href: "/industries/healthcare" },
+                { label: "Hospitality AI solutions", href: "/industries/hospitality" },
+              ]}
+            />
 
             {/* breadcrumb, under the hero where it does not fight the H1 */}
             <nav aria-label="Breadcrumb" className="shell pt-7">

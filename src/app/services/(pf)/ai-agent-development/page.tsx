@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DigitalFteHero } from "@/pf/components/sections/digital-fte-hero";
 import { DigitalFtePageContent } from "@/pf/components/sections/digital-fte-page";
+import { AnswerFirst } from "@/components/kit";
 import { fteFaqs } from "@/pf/data/digital-fte";
 import { serviceDetails } from "@/pf/data/site";
 import { buildPageMetadata } from "@/pf/lib/seo";
@@ -59,6 +60,14 @@ export default function DigitalFteServicePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
       />
       <DigitalFteHero />
+      <AnswerFirst
+        question="What does an AI agent development service build?"
+        answer="Custom AI agents combine a model with approved data and tools to carry out bounded tasks in business workflows. The project defines what actions the agent may take, what needs human review, how behavior is evaluated and when work is handed to a person."
+        relatedLinks={[
+          { label: "MCP integrations", href: "/services/mcp-integrations" },
+          { label: "AI workflow automation", href: "/services/ai-automation" },
+        ]}
+      />
       <DigitalFtePageContent />
     </>
   );

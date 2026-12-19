@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { HeroSection } from "@/components/archetypes";
 import { serviceHero } from "@/content/hero";
 import type { HeroContent } from "@/components/archetypes/types";
-import { GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
+import { AnswerFirst, GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
 import { serviceNode } from "@/pf/lib/schema";
 import { titleCase } from "@/lib/title-case";
 
@@ -67,6 +67,26 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
     .filter((s) => s.group === service.group && s.slug !== slug && !s.pendingApproval)
     .slice(0, 3);
 
+  const answerFirst = slug === "mcp-integrations"
+    ? {
+        question: "What is MCP development?",
+        answer: "MCP development builds servers or client integrations that let AI applications use explicitly exposed tools and data through the Model Context Protocol. Authentication, permissions and input validation still need to be handled by the integration; MCP does not grant safe access automatically.",
+        relatedLinks: [
+          { label: "AI agent development", href: "/services/ai-agent-development" },
+          { label: "Enterprise AI development", href: "/services/enterprise-ai" },
+        ],
+      }
+    : slug === "ai-automation"
+      ? {
+          question: "What does AI workflow automation do?",
+          answer: "AI workflow automation can read, sort and route information between business tools, with human review for steps that need it. A well-scoped workflow also defines how inputs are checked and how exceptions are handled.",
+          relatedLinks: [
+            { label: "Custom agents and automation", href: "/services/custom-agents-automation" },
+            { label: "Enterprise AI development", href: "/services/enterprise-ai" },
+          ],
+        }
+      : null;
+
   return (
     <>
       <BreadcrumbJsonLd name={service.name} slug={slug} />
@@ -84,6 +104,7 @@ export function AsnexaServiceDetail({ slug }: { slug: string }) {
             the service's position in the list, so no two neighbouring service
             pages show the same silhouette. */}
         <HeroSection hero={hero} headingId="service-hero-title" />
+        {answerFirst && <AnswerFirst {...answerFirst} />}
 
         <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-5 pt-8 sm:px-8">
           <ol className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-ink-3">

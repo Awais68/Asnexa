@@ -4,7 +4,7 @@ import { company } from "@/content/site";
 import { enterpriseFaqs, enterpriseHero } from "@/content/enterprise-ai";
 import { breadcrumbNode, graph, serviceNode } from "@/pf/lib/schema";
 import { LdScript } from "@/pf/components/JsonLd";
-import { CTABand, Faq, FaqJsonLd, GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
+import { AnswerFirst, CTABand, Faq, FaqJsonLd, GlassNav, MotionProvider, SiteFooter, SvgDefs } from "@/components/kit";
 import "@/components/enterprise/enterprise.css";
 import { EnterpriseHero } from "@/components/enterprise/EnterpriseHero";
 import { PlatformMarquee } from "@/components/enterprise/PlatformMarquee";
@@ -54,6 +54,15 @@ export default function EnterpriseAiPage() {
         <MotionProvider>
           <main id="main" tabIndex={-1} className="outline-none">
             <EnterpriseHero />
+            <AnswerFirst
+              question="What does enterprise AI development include?"
+              answer="Enterprise AI development connects AI systems to organizational data, software and workflows, with access rules, evaluation, oversight and a plan for operation. Depending on the use case, the work can include AI agents, RAG assistants, workflow automation or model integration."
+              relatedLinks={[
+                { label: "AI agent development", href: "/services/ai-agent-development" },
+                { label: "RAG chatbot development", href: "/services/rag-chatbots" },
+                { label: "AI workflow automation", href: "/services/ai-automation" },
+              ]}
+            />
             <PlatformMarquee />
             <StatsRow />
             <Principle />

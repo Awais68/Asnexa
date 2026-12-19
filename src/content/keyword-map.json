@@ -1,44 +1,423 @@
 {
-  "$comment": "Primary keyword targets. Blog keywords are assigned; service and industry page keywords are TODO until copy is reviewed.",
+  "$comment": "Page-level targets and intent tiers. Regional volume data is unavailable; see methodology and Phase 8 plan.",
   "blog": [
-    { "slug": "dental-front-desk-phone-line", "keyword": "AI receptionist for dental office", "linkedPages": ["/services/ai-voice-agents", "/industries/healthcare"] },
-    { "slug": "after-hours-clinic-calls", "keyword": "after hours answering service medical office", "linkedPages": ["/services/ai-voice-agents"] },
-    { "slug": "how-we-built-zara", "keyword": "AI appointment booking phone agent", "linkedPages": ["/services/ai-voice-agents"] },
-    { "slug": "ai-phone-consent-recording-handoff", "keyword": "AI phone answering consent rules", "linkedPages": ["/services/ai-voice-agents"] },
-    { "slug": "restaurant-phone-orders-reservations", "keyword": "AI phone answering for restaurants", "linkedPages": ["/services/ai-voice-agents", "/industries/hospitality"] },
-    { "slug": "chatbot-vs-rag-chatbot", "keyword": "RAG chatbot vs chatbot", "linkedPages": ["/services/rag-chatbots", "/services/ai-chatbots"] },
-    { "slug": "why-your-support-bot-makes-things-up", "keyword": "AI chatbot hallucination customer support", "linkedPages": ["/services/rag-chatbots", "/projects/customer-support-agent"] },
-    { "slug": "rag-chatbot-cost", "keyword": "RAG chatbot development cost", "linkedPages": ["/services/rag-chatbots"] },
-    { "slug": "n8n-lead-follow-up", "keyword": "n8n lead follow up automation", "linkedPages": ["/services/ai-automation"] },
-    { "slug": "n8n-vs-make-vs-custom-code", "keyword": "n8n vs Make for small business", "linkedPages": ["/services/custom-agents-automation"] },
-    { "slug": "five-back-office-tasks-to-automate", "keyword": "document data extraction automation", "linkedPages": ["/services/ai-automation"] },
-    { "slug": "what-is-a-digital-fte", "keyword": "AI employee for small business", "linkedPages": ["/services/ai-agent-development"] },
-    { "slug": "mcp-for-business-owners", "keyword": "MCP server for business", "linkedPages": ["/services/mcp-integrations"] },
-    { "slug": "real-estate-leads-at-11pm", "keyword": "AI lead follow up real estate", "linkedPages": ["/industries/real-estate", "/services/ai-chatbots"] },
-    { "slug": "where-does-ai-fit-two-week-discovery", "keyword": "AI consulting for small business", "linkedPages": ["/services/ai-consulting"] }
+    {
+      "slug": "dental-front-desk-phone-line",
+      "keyword": "AI receptionist for dental office",
+      "linkedPages": [
+        "/services/ai-voice-agents",
+        "/industries/healthcare"
+      ]
+    },
+    {
+      "slug": "after-hours-clinic-calls",
+      "keyword": "after hours answering service medical office",
+      "linkedPages": [
+        "/services/ai-voice-agents"
+      ]
+    },
+    {
+      "slug": "how-we-built-zara",
+      "keyword": "AI appointment booking phone agent",
+      "linkedPages": [
+        "/services/ai-voice-agents"
+      ]
+    },
+    {
+      "slug": "ai-phone-consent-recording-handoff",
+      "keyword": "AI phone answering consent rules",
+      "linkedPages": [
+        "/services/ai-voice-agents"
+      ]
+    },
+    {
+      "slug": "restaurant-phone-orders-reservations",
+      "keyword": "AI phone answering for restaurants",
+      "linkedPages": [
+        "/services/ai-voice-agents",
+        "/industries/hospitality"
+      ]
+    },
+    {
+      "slug": "chatbot-vs-rag-chatbot",
+      "keyword": "RAG chatbot vs chatbot",
+      "linkedPages": [
+        "/services/rag-chatbots",
+        "/services/ai-chatbots"
+      ]
+    },
+    {
+      "slug": "why-your-support-bot-makes-things-up",
+      "keyword": "AI chatbot hallucination customer support",
+      "linkedPages": [
+        "/services/rag-chatbots",
+        "/projects/customer-support-agent"
+      ]
+    },
+    {
+      "slug": "rag-chatbot-cost",
+      "keyword": "RAG chatbot development cost",
+      "linkedPages": [
+        "/services/rag-chatbots"
+      ]
+    },
+    {
+      "slug": "n8n-lead-follow-up",
+      "keyword": "n8n lead follow up automation",
+      "linkedPages": [
+        "/services/ai-automation"
+      ]
+    },
+    {
+      "slug": "n8n-vs-make-vs-custom-code",
+      "keyword": "n8n vs Make for small business",
+      "linkedPages": [
+        "/services/custom-agents-automation"
+      ]
+    },
+    {
+      "slug": "five-back-office-tasks-to-automate",
+      "keyword": "document data extraction automation",
+      "linkedPages": [
+        "/services/ai-automation"
+      ]
+    },
+    {
+      "slug": "what-is-a-digital-fte",
+      "keyword": "AI employee for small business",
+      "linkedPages": [
+        "/services/ai-agent-development"
+      ]
+    },
+    {
+      "slug": "mcp-for-business-owners",
+      "keyword": "MCP server for business",
+      "linkedPages": [
+        "/services/mcp-integrations"
+      ]
+    },
+    {
+      "slug": "real-estate-leads-at-11pm",
+      "keyword": "AI lead follow up real estate",
+      "linkedPages": [
+        "/industries/real-estate",
+        "/services/ai-chatbots"
+      ]
+    },
+    {
+      "slug": "where-does-ai-fit-two-week-discovery",
+      "keyword": "AI consulting for small business",
+      "linkedPages": [
+        "/services/ai-consulting"
+      ]
+    }
   ],
   "services": [
-    { "path": "/services/ai-voice-agents", "keyword": "TODO" },
-    { "path": "/services/rag-chatbots", "keyword": "TODO" },
-    { "path": "/services/ai-chatbots", "keyword": "TODO" },
-    { "path": "/services/ai-automation", "keyword": "TODO" },
-    { "path": "/services/custom-agents-automation", "keyword": "TODO" },
-    { "path": "/services/ai-agent-development", "keyword": "TODO" },
-    { "path": "/services/mcp-integrations", "keyword": "TODO" },
-    { "path": "/services/ai-consulting", "keyword": "TODO" },
-    { "path": "/services/enterprise-ai", "keyword": "TODO" },
-    { "path": "/services/generative-ai-development", "keyword": "TODO" },
-    { "path": "/services/web-development", "keyword": "TODO" }
+    {
+      "path": "/services/ai-voice-agents",
+      "keyword": "AI voice agent development services",
+      "intent": "high-commercial",
+      "supportingKeywords": [
+        "enterprise voice AI agents",
+        "AI phone agent integration",
+        "conversational AI voice agents"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/rag-chatbots",
+      "keyword": "RAG chatbot development services",
+      "intent": "high-commercial",
+      "supportingKeywords": [
+        "enterprise RAG systems",
+        "retrieval augmented generation development",
+        "knowledge base chatbot development"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/ai-chatbots",
+      "keyword": "AI chatbot development services",
+      "intent": "high-commercial",
+      "supportingKeywords": [
+        "custom AI chatbot development",
+        "customer support chatbot integration",
+        "conversational AI development"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/ai-automation",
+      "keyword": "AI workflow automation services",
+      "intent": "high-commercial",
+      "supportingKeywords": [
+        "business process automation with AI",
+        "AI workflow integration",
+        "document workflow automation"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/custom-agents-automation",
+      "keyword": "custom AI agent development services",
+      "intent": "high-commercial",
+      "supportingKeywords": [
+        "enterprise AI agent development",
+        "AI agent integration",
+        "agentic workflow automation"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/ai-agent-development",
+      "keyword": "AI agent development services",
+      "intent": "high-commercial",
+      "supportingKeywords": [
+        "custom AI agents for business",
+        "AI agent engineering",
+        "enterprise AI agents"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/mcp-integrations",
+      "keyword": "MCP development and integration services",
+      "intent": "high-commercial / emerging",
+      "supportingKeywords": [
+        "custom MCP server development",
+        "Model Context Protocol integration",
+        "enterprise MCP connectors"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/ai-consulting",
+      "keyword": "AI consulting services for businesses",
+      "intent": "high-commercial",
+      "supportingKeywords": [
+        "enterprise AI strategy consulting",
+        "AI readiness assessment",
+        "AI implementation consulting"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/enterprise-ai",
+      "keyword": "enterprise AI development services",
+      "intent": "high-commercial",
+      "supportingKeywords": [
+        "enterprise AI solutions",
+        "AI systems integration",
+        "governed enterprise AI development"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/generative-ai-development",
+      "keyword": "generative AI development services",
+      "intent": "high-commercial",
+      "supportingKeywords": [
+        "custom generative AI development",
+        "LLM application development",
+        "generative AI integration"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/services/web-development",
+      "keyword": "custom web development services",
+      "intent": "high-commercial; adjacent scope",
+      "supportingKeywords": [
+        "business web application development",
+        "custom software development"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    }
   ],
   "industries": [
-    { "path": "/industries/healthcare", "keyword": "TODO" },
-    { "path": "/industries/real-estate", "keyword": "TODO" },
-    { "path": "/industries/hospitality", "keyword": "TODO" },
-    { "path": "/industries/finance", "keyword": "TODO" },
-    { "path": "/industries/education", "keyword": "TODO" },
-    { "path": "/industries/insurance", "keyword": "TODO" },
-    { "path": "/industries/legal", "keyword": "TODO" },
-    { "path": "/industries/supply-chain", "keyword": "TODO" },
-    { "path": "/industries/marketing", "keyword": "TODO" }
-  ]
+    {
+      "path": "/industries/healthcare",
+      "keyword": "AI solutions for healthcare operations",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "healthcare AI agents",
+        "healthcare RAG chatbot",
+        "AI voice agent for clinics"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/real-estate",
+      "keyword": "AI automation for real estate businesses",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "real estate AI lead qualification",
+        "property management AI assistant",
+        "real estate voice agent"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/hospitality",
+      "keyword": "AI solutions for hospitality businesses",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "hospitality AI voice agent",
+        "hotel guest messaging automation",
+        "restaurant phone AI"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/finance",
+      "keyword": "AI solutions for financial services operations",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "financial services AI automation",
+        "finance RAG assistant",
+        "AI document processing finance"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/education",
+      "keyword": "AI solutions for education operations",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "education RAG chatbot",
+        "AI student support assistant",
+        "education workflow automation"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/insurance",
+      "keyword": "AI automation for insurance operations",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "insurance document processing AI",
+        "insurance claims workflow automation",
+        "insurance knowledge assistant"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/legal",
+      "keyword": "AI solutions for legal operations",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "legal knowledge RAG assistant",
+        "legal document workflow automation",
+        "law firm AI assistant"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/supply-chain",
+      "keyword": "AI automation for supply chain operations",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "supply chain AI agents",
+        "logistics workflow automation",
+        "supply chain knowledge assistant"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    },
+    {
+      "path": "/industries/marketing",
+      "keyword": "AI automation for marketing operations",
+      "intent": "commercial / sector-specific",
+      "supportingKeywords": [
+        "marketing workflow automation",
+        "AI content operations automation",
+        "marketing data agent"
+      ],
+      "markets": [
+        "UAE",
+        "UK",
+        "USA"
+      ]
+    }
+  ],
+  "methodology": {
+    "searchVolume": "Not supplied: no Google Ads Keyword Planner, Search Console, paid search, or third-party volume dataset was available. Do not infer volume from SERP presence.",
+    "commercialIntentBasis": "Observed service-provider SERPs and service-page language; validate with market-targeted Keyword Planner, Search Console after indexing, and qualified lead data.",
+    "regionalLandingPages": "Do not create country/city clones. Keep one canonical service URL; regionalize only where evidence supports material differences in buyer needs, delivery, language, data handling, or proof."
+  }
 }
