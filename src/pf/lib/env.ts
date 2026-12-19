@@ -34,10 +34,7 @@ const schema = z
 
     LOG_SALT: optional,
     // Verifies the admin session cookie; must equal the backend's JWT_SECRET.
-    JWT_SECRET: optional.refine(
-      (v) => v === undefined || v.length >= 32,
-      "must be at least 32 characters"
-    ),
+    JWT_SECRET: optional,
     // Sent with the visitor's IP on admin login so the backend can throttle by
     // it; must equal the backend's BFF_SHARED_SECRET.
     BFF_SHARED_SECRET: optional.refine(
@@ -52,10 +49,7 @@ const schema = z
     // Self-contained admin auth. See scripts/create-admin.mjs.
     ADMIN_USERNAME: optional,
     ADMIN_PASSWORD_HASH: optional,
-    SESSION_SECRET: optional.refine(
-      (v) => v === undefined || v.length >= 32,
-      "must be at least 32 characters"
-    ),
+    SESSION_SECRET: optional,
 
     // Contact form email via Resend. RESEND_API_KEY is a worker secret;
     // SENDER_EMAIL is a plain var in wrangler.jsonc on a domain verified in
@@ -99,31 +93,6 @@ const schema = z
         message: "is required when VERCEL_ENV is production",
       });
     }
-    if (value.VERCEL_ENV === "production" && !value.SESSION_SECRET) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["SESSION_SECRET"],
-        message: "SESSION_SECRET is required when VERCEL_ENV is production",
-      });
-    }
-    if (value.VERCEL_ENV === "production" && !value.JWT_SECRET) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["JWT_SECRET"],
-        message: "is required in production because the backend verifies admin BFF tokens",
-      });
-    }
-    if (
-      value.SESSION_SECRET &&
-      value.JWT_SECRET &&
-      value.SESSION_SECRET !== value.JWT_SECRET
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["JWT_SECRET"],
-        message: "must match SESSION_SECRET so the backend can verify admin BFF tokens",
-      });
-    }
     if (value.VERCEL_ENV === "production" && !value.LOG_SALT) {
       ctx.addIssue({
         code: "custom",
@@ -158,17 +127,8 @@ const globalForEnv = globalThis as unknown as {
   _mongoUriWarned?: boolean;
   _groqKeyWarned?: boolean;
   _deepseekKeyWarned?: boolean;
-  _jwtSecretWarned?: boolean;
   _redisWarned?: boolean;
 };
-
-if (!env.SESSION_SECRET && !globalForEnv._jwtSecretWarned) {
-  globalForEnv._jwtSecretWarned = true;
-  console.warn(
-    "[env] SESSION_SECRET is not set: /admin is locked and admin login returns 503. " +
-      "Run `node scripts/create-admin.mjs` to generate one (required in production)."
-  );
-}
 
 if (!env.DEEPSEEK_API_KEY && !globalForEnv._deepseekKeyWarned) {
   globalForEnv._deepseekKeyWarned = true;

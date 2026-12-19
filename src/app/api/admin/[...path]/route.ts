@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { resolveApiUrl } from "@/pf/lib/backend-url";
-import { ADMIN_COOKIE, verifyAdminToken } from "@/pf/lib/admin-session";
+import {
+  ADMIN_COOKIE,
+  areAdminSecretsConfigured,
+  verifyAdminToken,
+} from "@/pf/lib/admin-session";
 import { isAllowedAdminCall } from "@/pf/lib/admin-routes";
 
 /**
@@ -19,6 +23,13 @@ async function handle(
   request: NextRequest,
   ctx: RouteContext<"/api/admin/[...path]">
 ) {
+  if (!areAdminSecretsConfigured()) {
+    return NextResponse.json(
+      { error: "Admin API is not configured in this environment." },
+      { status: 503 }
+    );
+  }
+
   const token = request.cookies.get(ADMIN_COOKIE)?.value;
   if (!(await verifyAdminToken(token))) {
     return NextResponse.json({ error: "Not signed in." }, { status: 401 });

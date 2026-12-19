@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   createAdminToken,
   sessionCookie,
+  areAdminSecretsConfigured,
 } from "@/pf/lib/admin-session";
 import { verifyPassword, constantTimeEqual } from "@/pf/lib/admin-auth";
 import { clientIp, createRateLimiter } from "@/pf/lib/rate-limit";
@@ -23,6 +24,10 @@ function error(message: string, status: number) {
 }
 
 export async function POST(request: Request) {
+  if (!areAdminSecretsConfigured()) {
+    return error("Admin login is not configured in this environment.", 503);
+  }
+
   const ip = clientIp(request);
   const rate = await isRateLimited(ip);
   if (rate.unavailable) {

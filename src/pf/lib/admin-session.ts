@@ -14,6 +14,15 @@ import { env } from "./env";
 export const ADMIN_COOKIE =
   env.NODE_ENV === "production" ? "__Host-admin_session" : "admin_session";
 
+/** Admin credentials are checked at the login and BFF boundaries only. */
+export function areAdminSecretsConfigured() {
+  return Boolean(
+    env.SESSION_SECRET &&
+      env.JWT_SECRET &&
+      env.SESSION_SECRET === env.JWT_SECRET
+  );
+}
+
 const SESSION_HOURS = 8;
 
 export type AdminSession = { name: string; exp: number };
