@@ -48,7 +48,7 @@ export default async function TechnicalGuidePage({ params }: PageProps<"/insight
   };
 
   return (
-    <>
+    <main id="main" tabIndex={-1}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
@@ -86,6 +86,6 @@ export default async function TechnicalGuidePage({ params }: PageProps<"/insight
       </section>
 
       <Faq id={`${guide.slug}-faq`} items={guide.faqs} title="Frequently Asked Questions" />
-    </>
+    </main>
   );
 }

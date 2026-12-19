@@ -1,6 +1,7 @@
 import "server-only";
 
 import { projects as staticProjects, type Project } from "@/pf/data/site";
+import { projectSlugRedirects } from "@/pf/lib/project-redirects";
 import { resolveApiUrl } from "@/pf/lib/backend-url";
 
 /**
@@ -48,8 +49,9 @@ export function slugify(title: string): string {
 
 /** Maps a backend project document into the frontend `Project` shape. */
 function mapApiProject(p: Record<string, unknown>): Project {
+  const slug = slugify(String(p.title ?? "Project"));
   return {
-    slug: slugify(String(p.title ?? "Project")),
+    slug: Object.hasOwn(projectSlugRedirects, slug) ? projectSlugRedirects[slug] : slug,
     title: String(p.title ?? "Untitled Project"),
     category: String(p.category ?? "AI Tool"),
     tags: Array.isArray(p.tags) ? p.tags.map(String) : [],

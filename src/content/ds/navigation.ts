@@ -162,7 +162,7 @@ export const menus: SiteMenu[] = [
         heading: "Company",
         links: [
           { label: "About AsNexa", href: "/about", hint: "The company, and what we turn down", ready: true },
-          { label: "How We Work", href: "/company/process" },
+          { label: "How We Work", href: "/#about", ready: true },
           { label: "Careers", href: "/company/careers", hint: "Three open roles, two in the pipeline", ready: true },
           { label: "Contact", href: "/contact", hint: "Book a call, or build a brief", ready: true },
         ],
@@ -242,7 +242,7 @@ export const footerColumns: SiteGroup[] = [
     heading: "Company",
     links: [
       { label: "About", href: "/about", ready: true },
-      { label: "How We Work", href: "/company/process" },
+      { label: "How We Work", href: "/#about", ready: true },
       { label: "Careers", href: "/company/careers", ready: true },
       { label: "Insights", href: "/insights", ready: true },
       { label: "Case snapshots", href: "/work", ready: true },

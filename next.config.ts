@@ -1,38 +1,14 @@
-import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import { IMAGE_HOSTS } from "./src/pf/lib/image-hosts";
 import { securityHeaders } from "./src/pf/lib/security-headers";
+import { projectSlugRedirects } from "./src/pf/lib/project-redirects";
 import { SERVICE_SLUG_REDIRECTS } from "./src/pf/lib/service-redirects";
 
 // `name.<10+ hex chars>.ext` at the public/ root (path-to-regexp source).
 const HASHED_PUBLIC_ASSET =
   "/:file([\\w-]+\\.[a-f0-9]{10,}\\.(?:svg|png|jpg|webp|avif|woff2))";
-
-/**
- * Last-commit date of every file under src/, for the sitemap's <lastmod>.
- * Worked out here because the worker re-renders sitemap.xml per request and
- * has no git; `env` inlines the result at build time. Empty without git.
- */
-function gitLastModified(): Record<string, number> {
-  const dates: Record<string, number> = {};
-  try {
-    const log = execFileSync("git", ["log", "--format=@%ct", "--name-only", "--", "src"], {
-      encoding: "utf8",
-      maxBuffer: 64 * 1024 * 1024,
-      stdio: ["ignore", "pipe", "ignore"],
-    });
-    let date = 0;
-    for (const line of log.split("\n")) {
-      if (line.startsWith("@")) date = Number(line.slice(1)) * 1000;
-      else if (line && !dates[line]) dates[line] = date; // newest first
-    }
-  } catch {
-    // No git (e.g. a build from a tarball): the sitemap uses the build date.
-  }
-  return dates;
-}
 
 const nextConfig: NextConfig = {
   cacheComponents: false,
@@ -47,8 +23,6 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_API_URL:
       process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api",
-    SITEMAP_GIT_DATES: JSON.stringify(gitLastModified()),
-    SITEMAP_BUILD_DATE: new Date().toISOString(),
   },
   async redirects() {
     return [
@@ -60,6 +34,12 @@ const nextConfig: NextConfig = {
       // 301, not `permanent` (which Next sends as 308), as requested for SEO.
       // /company/about was an earlier about page; /about is the current one.
       { source: "/company/about", destination: "/about", statusCode: 301 },
+      { source: "/company/process", destination: "/#about", statusCode: 301 },
+      ...Object.entries(projectSlugRedirects).map(([from, to]) => ({
+        source: `/projects/${from}`,
+        destination: `/projects/${to}`,
+        statusCode: 301 as const,
+      })),
       // Renamed project: the generic slug replaces the one that named a person.
       {
         source: "/projects/nora-fatehi-movie-booking",
