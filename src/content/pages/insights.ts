@@ -195,6 +195,22 @@ export const articles: Article[] = [
     status: "drafting",
     answerFirst: { question: "TODO", answer: "TODO" },
   },
+  {
+    slug: "enterprise-rag-implementation-guide",
+    title: "Enterprise RAG: Ingestion, Retrieval, Evaluation, and Access Control",
+    dek: "A practical guide to building enterprise RAG systems, from source inventory and permission-aware retrieval to evaluation, citations, freshness, and monitoring.",
+    topic: "Retrieval",
+    minutes: 10,
+    status: "published",
+  },
+  {
+    slug: "enterprise-voice-ai-deployment-guide",
+    title: "Voice AI Deployment: Telephony, Turn-Taking, Transfer, and QA",
+    dek: "Plan a voice AI deployment around bounded call tasks, telephony integration, speech quality, human handoff, monitoring, and jurisdiction-specific review.",
+    topic: "Voice AI",
+    minutes: 10,
+    status: "published",
+  },
 ];
 
 /** Topics, with an honest count of what exists so far. */
