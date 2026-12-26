@@ -1,9 +1,10 @@
 /**
  * Insights hub. Archetype F (pinned timeline / process hero).
  *
- * No article route exists yet, so every entry carries `status: "drafting"`
- * and the card renders as a non-link. Nothing on this page links into a 404,
- * and nothing claims to be published that is not.
+ * An entry carries `status: "drafting"` until its article route exists; only
+ * then does its card render as a link. Nothing on this page links into a 404,
+ * and nothing claims to be published that is not — the counts below are
+ * derived from `articles`, not typed in.
  */
 import type { Article, FaqEntry, Phase, Stat } from "@/content/ds/kit-types";
 import type { HeroContent } from "@/components/archetypes/types";
@@ -213,14 +214,25 @@ export const articles: Article[] = [
   },
 ];
 
+/**
+ * Publishing counts, derived from `articles` so the shelf, the stats, the FAQ
+ * and the nav hint can never claim a different state from the cards below.
+ */
+export const draftingCount = articles.filter((article) => article.status === "drafting").length;
+export const publishedCount = articles.filter((article) => article.status === "published").length;
+
+/** A topic's count includes its sub-topics (the Voice AI guide counts as Voice). */
+const countTopic = (name: string) =>
+  articles.filter((article) => article.topic === name || article.topic.startsWith(`${name} `)).length;
+
 /** Topics, with an honest count of what exists so far. */
 export const topics = [
-  { name: "Voice", body: "Phone agents, handoff design, consent, and what to measure on a call.", count: 6 },
-  { name: "Retrieval", body: "RAG vs plain chatbot, hallucination, and cost drivers.", count: 3 },
-  { name: "Automation", body: "n8n, Make.com, back-office tasks worth automating.", count: 3 },
-  { name: "Architecture", body: "Digital FTEs, MCP, and when AI fits a workflow.", count: 2 },
-  { name: "Economics", body: "What a RAG chatbot actually costs and how to keep it down.", count: 1 },
-  { name: "Consulting", body: "What a two-week AI discovery looks like.", count: 1 },
+  { name: "Voice", body: "Phone agents, handoff design, consent, and what to measure on a call.", count: countTopic("Voice") },
+  { name: "Retrieval", body: "RAG vs plain chatbot, hallucination, and cost drivers.", count: countTopic("Retrieval") },
+  { name: "Automation", body: "n8n, Make.com, back-office tasks worth automating.", count: countTopic("Automation") },
+  { name: "Architecture", body: "Digital FTEs, MCP, and when AI fits a workflow.", count: countTopic("Architecture") },
+  { name: "Economics", body: "What a RAG chatbot actually costs and how to keep it down.", count: countTopic("Economics") },
+  { name: "Consulting", body: "What a two-week AI discovery looks like.", count: countTopic("Consulting") },
 ];
 
 /** Editorial standards, stated as commitments. */
@@ -249,14 +261,14 @@ export const standards = [
 
 export const insightsStats: Stat[] = [
   {
-    value: 15,
+    value: draftingCount,
     label: "Pieces in draft",
-    note: "Planned and in various stages of drafting. None published yet, which is why every card on this page is marked as drafting.",
+    note: "Planned and in various stages of drafting. Those cards carry a drafting chip and are not links.",
   },
   {
-    value: 0,
+    value: publishedCount,
     label: "Published so far",
-    note: "The article routes do not exist yet, so no card here links anywhere. We would rather show an empty shelf than a broken link.",
+    note: "Each published piece has an article route, and its card on this page links to it.",
   },
   {
     value: "9–14",
@@ -272,8 +284,8 @@ export const insightsStats: Stat[] = [
 
 export const insightsFaqs: FaqEntry[] = [
   {
-    q: "Why can I not read any of these?",
-    a: "Because they are not finished, and listing them as 'coming soon' links that 404 would be worse than listing them honestly. Each card is marked as drafting and is deliberately not a link. When a piece is published, its card becomes a link and the status changes.",
+    q: "Why can I not read most of these?",
+    a: `${draftingCount} of them are not finished, and listing unfinished work as 'coming soon' links that 404 would be worse than listing it honestly. Those cards are marked as drafting and are deliberately not a link. The ${publishedCount} that are finished have an article page, and their cards link to it. When a piece is published, its card becomes a link and the status changes.`,
   },
   {
     q: "Is there a newsletter?",

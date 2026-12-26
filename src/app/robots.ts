@@ -15,17 +15,21 @@ const AI_CRAWLERS = [
   "Google-Extended",
 ];
 
+// Crawl directives are not authorization. API/admin protections remain in
+// their handlers; crawlers only need the public HTML and rendering assets.
+const PRIVATE_PATHS = ["/admin", "/api/"];
+
 export default function robots(): MetadataRoute.Robots {
   if (!company.allowIndexing) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: "/admin" },
+      { userAgent: "*", allow: "/", disallow: PRIVATE_PATHS },
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: "/admin",
+        disallow: PRIVATE_PATHS,
       })),
     ],
     sitemap: `${company.siteUrl}/sitemap.xml`,

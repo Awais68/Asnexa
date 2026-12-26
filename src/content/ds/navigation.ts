@@ -7,6 +7,7 @@
  * into a 404 — so the map can be complete long before all 30+ pages are.
  */
 import { industries } from "@/content/industries";
+import { articles, publishedCount } from "@/content/pages/insights";
 
 export interface SiteLink {
   label: string;
@@ -174,7 +175,7 @@ export const menus: SiteMenu[] = [
           { label: "Portfolio", href: "/projects", hint: "Shipped work, with the problem stated", ready: true },
           { label: "Case Studies", href: "/projects?filter=case-studies", hint: "Longer form, one system each", ready: true },
           { label: "Tech Stack", href: "/platform/stack", hint: "What we build with, grouped by job", ready: true },
-          { label: "Insights", href: "/insights", hint: "Six pieces, all in draft", ready: true },
+          { label: "Insights", href: "/insights", hint: `${articles.length} pieces, ${publishedCount} published`, ready: true },
           { label: "Case Snapshots", href: "/work", hint: "Illustrative scenarios, labelled", ready: true },
           { label: "Design System", href: "/design-system", hint: "Internal component reference", ready: true },
         ],

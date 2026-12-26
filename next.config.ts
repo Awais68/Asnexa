@@ -26,12 +26,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Every config-level redirect uses statusCode: 301. `permanent: true`
+      // sends 308, which no crawler needs to treat differently but which the
+      // rest of this list deliberately avoids.
       {
         source: "/service/enterprise-ai",
         destination: "/services/enterprise-ai",
-        permanent: true,
+        statusCode: 301,
       },
-      // 301, not `permanent` (which Next sends as 308), as requested for SEO.
       // /company/about was an earlier about page; /about is the current one.
       { source: "/company/about", destination: "/about", statusCode: 301 },
       { source: "/company/process", destination: "/#about", statusCode: 301 },

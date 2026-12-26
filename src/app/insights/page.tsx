@@ -21,11 +21,13 @@ import { ArchetypeF } from "@/components/archetypes";
 import type { Article } from "@/content/ds/kit-types";
 import {
   articles,
+  draftingCount,
   editorialProcess,
   insightsCta,
   insightsFaqs,
   insightsHero,
   insightsStats,
+  publishedCount,
   standards,
   topics,
 } from "@/content/pages/insights";
@@ -111,14 +113,26 @@ function ArticleCard({ article, featured = false }: { article: Article; featured
  * Insights hub — archetype F, the pinned timeline hero.
  *
  * Eleven sections: pinned hero with the editorial process scrolling past it,
- * the standing note about nothing being published, the featured piece, the
- * article grid, topics, editorial standards, the figures, what we will not
- * publish, FAQ and the closing CTA.
+ * the standing note counting what is published versus in review, the featured
+ * piece, the article grid, topics, editorial standards, the figures, what we
+ * will not publish, FAQ and the closing CTA.
  *
  * Its Resources-group neighbour is Case snapshots (archetype B).
  */
 export default function InsightsPage() {
   const [featured, ...rest] = articles;
+  // The hero chips and the standing note are counted from the same list the
+  // grid renders, so publishing a piece can no longer leave them behind.
+  const hero = {
+    ...insightsHero,
+    media: {
+      ...insightsHero.media!,
+      chips: [
+        { value: String(articles.length), label: "Articles" },
+        { value: String(topics.length), label: "Themes" },
+      ],
+    },
+  };
 
   return (
     <>
@@ -130,21 +144,23 @@ export default function InsightsPage() {
           <main id="main" tabIndex={-1} className="outline-none">
             {/* 1 + 2 — pinned hero (clip-path technique 2) with the editorial
                    process as the scrolling column */}
-            <ArchetypeF hero={insightsHero} phases={editorialProcess} />
+            <ArchetypeF hero={hero} phases={editorialProcess} />
 
             {/* 3 — the standing note */}
             <Section labelledBy="status-h" tone="raised" tight>
               <div className="shell-narrow mx-auto">
                 <GlassCard padding="lg" radius="lg">
                   <h2 id="status-h" className="font-display text-d3 font-medium text-text">
-                    Nothing Here Is Published Yet
+                    {publishedCount > 0
+                      ? `${publishedCount} Published, ${draftingCount} Still in Review`
+                      : "Nothing Here Is Published Yet"}
                   </h2>
                   <p className="mt-4 leading-relaxed text-muted">
-                    Six pieces are written and in review. None of them has an article page, so none of the cards below
-                    is a link — they carry an &ldquo;in draft&rdquo; chip instead. We are listing them because the
-                    subjects say more about how we work than another paragraph about our approach would, and because a
-                    shelf of &ldquo;coming soon&rdquo; links that return a 404 is the exact failure this site is trying
-                    to avoid.
+                    {draftingCount} pieces are written and in review, and {publishedCount} have been published, so each
+                    card below is either a link to its article or an &ldquo;in draft&rdquo; chip. We are listing them
+                    because the subjects say more about how we work than another paragraph about our approach would, and
+                    because a shelf of &ldquo;coming soon&rdquo; links that return a 404 is the exact failure this site
+                    is trying to avoid.
                   </p>
                 </GlassCard>
               </div>
@@ -168,7 +184,7 @@ export default function InsightsPage() {
               <SectionHeader
                 id="grid-h"
                 eyebrow="The shelf"
-                title="Five More in the Queue"
+                title={`${rest.length} More in the Queue`}
                 intro="Ordered by how close they are to finished, which is not the same as how useful they are."
               />
               <div data-stagger className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -183,7 +199,7 @@ export default function InsightsPage() {
               <SectionHeader
                 id="topics-h"
                 eyebrow="Topics"
-                title="Six Subjects We Keep Returning To"
+                title={`${topics.length} Subjects We Keep Returning To`}
                 intro="The count beside each one is what exists today, drafts included. We would rather show a one than round it up to a category."
               />
               <ul data-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -3,7 +3,6 @@ import Image from "next/image";
 import { buildPageMetadata } from "@/pf/lib/seo";
 import { getProjectCards } from "@/pf/lib/projects-server";
 import { projects, caseStudies } from "@/pf/data/site";
-import { projectCount } from "@/pf/data/projects";
 import { absoluteUrl } from "@/pf/lib/site-url";
 import { breadcrumbNode, collectionPageNode, graph } from "@/pf/lib/schema";
 import { LdScript } from "@/pf/components/JsonLd";
@@ -13,36 +12,22 @@ import { CtaButton } from "@/components/ui/CtaButton";
 import "@/components/portfolio/portfolio.css";
 import { PortfolioExperience, type CaseItem } from "@/components/portfolio/PortfolioExperience";
 
-const description = `${projectCount} projects shipped by AsNexa Technologies: AI agents, Digital FTEs, SaaS platforms, dashboards, websites and e-commerce, each with problem, build and outcome.`;
+/**
+ * The page counts the list it renders — curated projects plus any the admin
+ * panel added — so the meta description, the hero stats and the grid filter
+ * can never report three different totals for the same page.
+ */
+const projectDescription = (count: number) =>
+  `${count} projects shipped by AsNexa Technologies: AI agents, Digital FTEs, SaaS platforms, dashboards, websites and e-commerce, each with problem, build and outcome.`;
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "AI & Software Case Studies",
-  description,
-  path: "/projects",
-});
-
-const jsonLd = graph(
-  collectionPageNode({
+export async function generateMetadata(): Promise<Metadata> {
+  const cards = await getProjectCards();
+  return buildPageMetadata({
+    title: "AI & Software Case Studies",
+    description: projectDescription(cards.length),
     path: "/projects",
-    name: "AI & Software Case Studies | AsNexa Technologies",
-    description,
-    items: projects.map((p) => ({ name: p.title, url: absoluteUrl(`/projects/${p.slug}`) })),
-  }),
-  breadcrumbNode([
-    ["Home", "/"],
-    ["AI & Software Case Studies", "/projects"],
-  ])
-);
-
-/** Headline numbers derived from the real project list, nothing invented. */
-const liveCount = projects.filter((p) => p.href && p.href !== "#" && !p.isPrivate).length;
-const categoryCount = new Set(projects.map((p) => p.category)).size;
-const stats = [
-  { value: String(projects.length), label: "Projects shipped" },
-  { value: String(liveCount), label: "Live and public" },
-  { value: String(caseStudies.length), label: "Full case studies" },
-  { value: String(categoryCount), label: "Kinds of work" },
-];
+  });
+}
 
 /** Case studies in their ranked order, trimmed to what the list renders. */
 const cases: CaseItem[] = caseStudies.map((c) => {
@@ -71,6 +56,32 @@ const cases: CaseItem[] = caseStudies.map((c) => {
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ filter?: string }> }) {
   const [{ filter }, cards] = await Promise.all([searchParams, getProjectCards()]);
   const initialMode = filter === "case-studies" ? "cases" : "all";
+
+  // One list, one set of numbers: the hero stats, the JSON-LD description and
+  // the grid's own count all describe the cards rendered in this HTML.
+  const description = projectDescription(cards.length);
+  const jsonLd = graph(
+    collectionPageNode({
+      path: "/projects",
+      name: "AI & Software Case Studies | AsNexa Technologies",
+      description,
+      // Only cards that actually link to a detail page join the ItemList, so
+      // the JSON-LD can never enumerate a URL this build does not produce.
+      items: cards
+        .filter((card) => card.hasCaseStudy)
+        .map((card) => ({ name: card.title, url: absoluteUrl(`/projects/${card.slug}`) })),
+    }),
+    breadcrumbNode([
+      ["Home", "/"],
+      ["AI & Software Case Studies", "/projects"],
+    ])
+  );
+  const stats = [
+    { value: String(cards.length), label: "Projects shipped" },
+    { value: String(cards.filter((card) => card.href && card.href !== "#" && !card.isPrivate).length), label: "Live and public" },
+    { value: String(cases.length), label: "Full case studies" },
+    { value: String(new Set(cards.map((card) => card.category)).size), label: "Kinds of work" },
+  ];
 
   return (
     <>
