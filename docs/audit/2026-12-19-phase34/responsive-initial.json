@@ -1,0 +1,741 @@
+[
+  {
+    "path": "/",
+    "width": 320,
+    "status": 200,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "path": "/",
+    "width": 375,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "path": "/",
+    "width": 768,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "path": "/",
+    "width": 1024,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "path": "/contact",
+    "width": 320,
+    "status": 200,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(1) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(2) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(3) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      "color-contrast",
+      "frame-tested"
+    ]
+  },
+  {
+    "path": "/contact",
+    "width": 375,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(1) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(2) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(3) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      "color-contrast",
+      "frame-tested"
+    ]
+  },
+  {
+    "path": "/contact",
+    "width": 768,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(1) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(2) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(3) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      "color-contrast",
+      "frame-tested"
+    ]
+  },
+  {
+    "path": "/contact",
+    "width": 1024,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(1) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(2) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(3) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      "color-contrast",
+      "frame-tested"
+    ]
+  },
+  {
+    "path": "/contact",
+    "width": 1440,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(1) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(2) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".p-7.bg-\\[var\\(--color-surface\\)\\].relative:nth-child(3) > .text-\\[var\\(--color-accent\\)\\]\\/35.tabular-nums.text-3xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.72 (foreground color: #c5bff6, background color: #ffffff, font size: 22.5pt (30px), font weight: normal). Expected contrast ratio of 3:1"
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      "color-contrast",
+      "frame-tested"
+    ]
+  },
+  {
+    "path": "/about",
+    "width": 320,
+    "status": 200,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              ".overflow-x-auto"
+            ],
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "path": "/about",
+    "width": 375,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              ".h-full:nth-child(5) > figure > figcaption > div:nth-child(2) > .text-\\[10px\\].text-\\[var\\(--color-text-faint\\)\\].tracking-wider"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.33 (foreground color: #757982, background color: #fffeff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".h-full:nth-child(6) > figure > div > blockquote"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #777c86, background color: #fefeff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".h-full:nth-child(6) > figure > figcaption > div:nth-child(2) > .text-\\[10px\\].text-\\[var\\(--color-text-faint\\)\\].tracking-wider"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.52 (foreground color: #848890, background color: #fefeff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-6.rounded-2xl.bg-\\[var\\(--color-surface\\)\\]:nth-child(4) > .text-base"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.39 (foreground color: #7364ea, background color: #fefeff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-6.rounded-2xl.bg-\\[var\\(--color-surface\\)\\]:nth-child(5) > .text-base"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.5 (foreground color: #a197f1, background color: #fdfcff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-6.rounded-2xl.bg-\\[var\\(--color-surface\\)\\]:nth-child(5) > .mt-2.leading-relaxed.text-sm"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.48 (foreground color: #a0a2ab, background color: #fdfcff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "div[data-align=\"left\"] > div:nth-child(3) > .max-w-3xl.text-lg.mt-4"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.5 (foreground color: #9d9fa9, background color: #faf8ff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(1) > .mt-1\\.5.leading-relaxed.text-sm"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #8b8f98, background color: #fdfdff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(1) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(1)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #8b8f98, background color: #fdfdff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(1) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(2)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #8b8f98, background color: #fdfdff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(1) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(3)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #8b8f98, background color: #fdfdff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .tracking-tight.sm\\:text-2xl.text-xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.89 (foreground color: #95959a, background color: #fcfbff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .mt-1\\.5.leading-relaxed.text-sm"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2 (foreground color: #b2b4bd, background color: #fcfbff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(1)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2 (foreground color: #b2b4bd, background color: #fcfbff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(2)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2 (foreground color: #b2b4bd, background color: #fcfbff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(3)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2 (foreground color: #b2b4bd, background color: #fcfbff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(4)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2 (foreground color: #b2b4bd, background color: #fcfbff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(5)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2 (foreground color: #b2b4bd, background color: #fcfbff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .tracking-tight.sm\\:text-2xl.text-xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.2 (foreground color: #e6e4eb, background color: #faf9ff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .mt-1\\.5.leading-relaxed.text-sm"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #ecebf2, background color: #faf9ff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(1)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #ecebf2, background color: #faf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(2)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #ecebf2, background color: #faf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(3)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #ecebf2, background color: #faf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(4)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #ecebf2, background color: #faf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(5)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.13 (foreground color: #ecebf2, background color: #faf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              ".overflow-x-auto"
+            ],
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "path": "/about",
+    "width": 768,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [
+              ".h-full:nth-child(5) > figure > figcaption > div:nth-child(2) > .text-\\[10px\\].text-\\[var\\(--color-text-faint\\)\\].tracking-wider"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.2 (foreground color: #777b84, background color: #fefeff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".h-full:nth-child(6) > figure > div > blockquote"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.19 (foreground color: #777b86, background color: #fefeff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".h-full:nth-child(6) > figure > figcaption > div:nth-child(2) > .text-\\[10px\\].text-\\[var\\(--color-text-faint\\)\\].tracking-wider"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #848790, background color: #fefeff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-6.rounded-2xl.bg-\\[var\\(--color-surface\\)\\]:nth-child(4) > .text-base"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #7869eb, background color: #fefeff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-6.rounded-2xl.bg-\\[var\\(--color-surface\\)\\]:nth-child(4) > .mt-2.leading-relaxed.text-sm"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.27 (foreground color: #757a84, background color: #fefeff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-6.rounded-2xl.bg-\\[var\\(--color-surface\\)\\]:nth-child(5) > .text-base"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.19 (foreground color: #aca3f3, background color: #fcfbff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-6.rounded-2xl.bg-\\[var\\(--color-surface\\)\\]:nth-child(5) > .mt-2.leading-relaxed.text-sm"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.17 (foreground color: #abadb6, background color: #fcfbff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "div[data-align=\"left\"] > div:nth-child(3) > .max-w-3xl.text-lg.mt-4"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.99 (foreground color: #8d919a, background color: #faf8ff, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(1) > .mt-1\\.5.leading-relaxed.text-sm"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.5 (foreground color: #848891, background color: #fefdff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(1) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(1)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.5 (foreground color: #848891, background color: #fefdff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(1) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(2)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.5 (foreground color: #848891, background color: #fefdff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(1) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(3)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.5 (foreground color: #848891, background color: #fefdff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .mt-1\\.5.leading-relaxed.text-sm"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.29 (foreground color: #a7a9b2, background color: #fdfcff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(1)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.29 (foreground color: #a7a9b2, background color: #fdfcff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(2)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.29 (foreground color: #a7a9b2, background color: #fdfcff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(3)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.29 (foreground color: #a7a9b2, background color: #fdfcff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(4)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.29 (foreground color: #a7a9b2, background color: #fdfcff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(2) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(5)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.29 (foreground color: #a7a9b2, background color: #fdfcff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .tracking-tight.sm\\:text-2xl.text-xl"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.51 (foreground color: #cecdd4, background color: #fbf9ff, font size: 18.0pt (24px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .mt-1\\.5.leading-relaxed.text-sm"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.31 (foreground color: #dbdbe2, background color: #fbf9ff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(1)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.31 (foreground color: #dbdbe2, background color: #fbf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(2)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.31 (foreground color: #dbdbe2, background color: #fbf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(3)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.31 (foreground color: #dbdbe2, background color: #fbf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(4)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.31 (foreground color: #dbdbe2, background color: #fbf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".hover\\:border-\\[var\\(--color-accent\\)\\]\\/55:nth-child(3) > .flex-wrap.gap-1\\.5 > .text-\\[0\\.78rem\\].py-1.px-2\\.5:nth-child(5)"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.31 (foreground color: #dbdbe2, background color: #fbf9ff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "path": "/about",
+    "width": 1024,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  },
+  {
+    "path": "/about",
+    "width": 1440,
+    "status": 304,
+    "errors": [],
+    "firstFocus": {
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#main"
+    },
+    "overflow": false,
+    "h1s": 1,
+    "main": 1,
+    "violations": [],
+    "incomplete": [
+      "color-contrast"
+    ]
+  }
+]

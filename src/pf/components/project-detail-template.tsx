@@ -11,6 +11,13 @@ import { Reveal } from "@/pf/components/reveal";
 import { SITE_URL } from "@/pf/lib/site-url";
 import { serializeJsonLd } from "@/pf/lib/json-ld";
 
+const relatedServices: Record<string, { href: string; label: string }> = {
+  "AI Tool": { href: "/services/ai-agent-development", label: "AI agent development" },
+  Ecommerce: { href: "/services/cms-ecommerce", label: "CMS and e-commerce development" },
+  Platform: { href: "/services/nextjs-saas-development", label: "Next.js and SaaS development" },
+  Dashboard: { href: "/services/nextjs-saas-development", label: "Next.js and SaaS development" },
+  Website: { href: "/services/nextjs-saas-development", label: "Next.js and SaaS development" },
+};
 
 /**
  * Server-rendered case-study layout for /projects/[slug]. Structured so AI
@@ -20,6 +27,7 @@ import { serializeJsonLd } from "@/pf/lib/json-ld";
 export function ProjectDetailTemplate({ project }: { project: Project }) {
   const stack = project.stack ?? project.tags;
   const cover = project.images?.[0];
+  const relatedService = relatedServices[project.category];
 
   const related = projects
     .filter((p) => p.slug !== project.slug && p.category === project.category)
@@ -39,7 +47,8 @@ export function ProjectDetailTemplate({ project }: { project: Project }) {
     ...(cover
       ? { image: absoluteProjectImageSrc(cover, SITE_URL) }
       : {}),
-    ...(project.year ? { dateCreated: project.year } : {}),
+    // A display year/range is not a full schema.org Date. Keep it in the
+    // visible project context; do not invent a creation day for JSON-LD.
     creator: {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
@@ -266,6 +275,27 @@ export function ProjectDetailTemplate({ project }: { project: Project }) {
           </section>
         </div>
       </div>
+
+      {project.verifiedDetails?.length ? (
+        <section className="mx-auto max-w-3xl px-6 py-16 sm:px-8 lg:px-12" aria-labelledby="project-walkthrough">
+          <h2 id="project-walkthrough" className="font-display text-3xl font-semibold tracking-tight">Project walkthrough</h2>
+          {project.verifiedDetails.map((detail) => (
+            <div key={detail.heading} className="mt-8">
+              <h3 className="font-display text-xl font-semibold">{detail.heading}</h3>
+              <p className="mt-3 leading-relaxed text-[var(--color-text-muted)]">{detail.body}</p>
+              <a href={detail.source} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm text-[var(--color-accent)] underline underline-offset-4">{detail.sourceLabel}</a>
+            </div>
+          ))}
+        </section>
+      ) : null}
+
+      {relatedService && (
+        <nav aria-label="Related service" className="mx-auto max-w-3xl px-6 py-8 sm:px-8 lg:px-12">
+          <Link href={relatedService.href} className="inline-flex min-h-11 items-center gap-2 text-[var(--color-accent)] underline underline-offset-4">
+            Explore {relatedService.label} <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+        </nav>
+      )}
 
       {/* More projects */}
       {related.length > 0 && (

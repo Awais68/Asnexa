@@ -247,7 +247,7 @@ export function Orbit({
                       maskImage: "radial-gradient(circle, #000 55%, transparent 72%)",
                     }}
                   >
-                    <Photo photo={backdrop} sizes="48rem" alt="" />
+                    <Photo photo={backdrop} sizes="(min-width: 1024px) 48rem, (min-width: 640px) 36rem, 25.5rem" alt="" />
                     <div className="absolute inset-0 bg-[#120a22]/70" />
                     <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(124,92,255,0.22),transparent_65%)]" />
                   </div>

@@ -72,9 +72,11 @@ export function ProjectGallery({
         alt={`${title} screenshot ${idx + 1}`}
         unoptimized={!isOptimizableImage(srcFor(idx))}
         fill
-        priority={priority && idx === 0}
+        preload={priority && idx === 0}
         className="object-cover object-top transition-transform duration-500 group-hover/image:scale-105"
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        sizes={aspect === "wide"
+          ? "(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(100vw - 64px), (max-width: 1320px) calc(100vw - 96px), 1224px"
+          : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
       />
 
       {total > 1 && showArrows && (

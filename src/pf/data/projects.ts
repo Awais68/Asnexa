@@ -39,6 +39,8 @@ export type Project = {
   results?: string;
   /** One-line role note shown under Results & Impact. */
   role?: string;
+  /** Walkthrough facts checked against the linked public source, not outcome claims. */
+  verifiedDetails?: { heading: string; body: string; source: string; sourceLabel: string }[];
   /** Three "What it does" cells in the showcase. Factual labels only. */
   highlights?: { value: string; label: string }[];
   /** Scope figures shown as "By the numbers". Counts of the build itself only, never outcomes we cannot show. */
@@ -87,6 +89,20 @@ const projectList: Project[] = [
     results:
       "Gives AI agents one governed, citable source to answer from, with an explicit refusal path instead of hallucinated answers. Released publicly with the source on GitHub.",
     role: "Product design and engineering as a Forward Deployed Engineer product: governance model, MCP server and docs site.",
+    verifiedDetails: [
+      {
+        heading: "One record, two interfaces",
+        body: "The public repository separates the knowledge record from the code that serves it. Markdown lives under knowledge/, serving code under system/, and audience and approval rules under .ksor/governance.yaml. The human-facing documentation site and the MCP process serve the same record but deploy separately. This makes the source documents portable even if the serving implementation changes.",
+        source: "https://github.com/Awais68/KSOR#readme",
+        sourceLabel: "Read the repository architecture and deployment guide",
+      },
+      {
+        heading: "An explicit boundary for answers",
+        body: "The documented agent interface answers from the record with citations and declines when the record does not cover a question. Governance defines who may approve or withdraw a document for each audience. These are the repository's documented design boundaries; they are not a measured claim about answer accuracy or production adoption.",
+        source: "https://github.com/Awais68/KSOR#readme",
+        sourceLabel: "Explore the documented governance model",
+      },
+    ],
     images: [
       "/images/projects/showcase/ksor-home.jpg",
       "/images/projects/showcase/ksor-record.jpg",
@@ -759,10 +775,24 @@ const projectList: Project[] = [
     problem:
       "Home cooks and food enthusiasts needed an intelligent platform for discovering and generating recipes with AI assistance and chef expertise.",
     solution:
-      "Built an AI-powered recipe platform featuring 150+ chef profiles, 2.5K+ recipes, AI recipe generation, and an interactive cooking assistant.",
+      "Built a recipe discovery interface with featured chef cards, cuisine categories and separate entry points for AI recipe generation and cooking questions.",
     results:
-      "Created a comprehensive recipe platform with 150+ chefs, 2.5K+ recipes, and AI-powered generation capabilities.",
+      "The public demo presents recipe discovery and cooking-assistance flows in one interface. Displayed catalogue totals are demo content, not independently verified adoption or business results.",
     role: "Full-stack development with AI/ML integration.",
+    verifiedDetails: [
+      {
+        heading: "Two entry points for cooking assistance",
+        body: "The public demo gives visitors separate entry points for generating a recipe and asking an AI question. Both appear in the main navigation and again as prominent home-page actions. Visitors can choose whether they want to create a dish or ask for cooking help before entering either flow. The home page also includes a login link.",
+        source: "https://java-s-lq3y.vercel.app/",
+        sourceLabel: "Explore the public recipe demo",
+      },
+      {
+        heading: "Recipe discovery on the home page",
+        body: "A featured-chef panel presents cuisine specialties, including Italian cuisine, Asian fusion, French pastry and Mediterranean cooking. A separate tip panel gives cooking advice, while the footer groups recipe discovery into Italian, Asian, Mexican and Healthy categories. These observations describe the visible demo interface. Its displayed chef, recipe and rating figures have not been independently verified as real usage or customer outcomes.",
+        source: "https://java-s-lq3y.vercel.app/",
+        sourceLabel: "View the demo's discovery interface",
+      },
+    ],
     images: [
       "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80"
     ],

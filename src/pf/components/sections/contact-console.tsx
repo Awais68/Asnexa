@@ -609,7 +609,7 @@ function ProcessStrip() {
               transition={{ duration: 0.5, delay: i * 0.1, ease: EASE }}
               className="relative bg-[var(--color-surface)] p-7"
             >
-              <span className="font-mono text-3xl font-medium tabular-nums text-[var(--color-accent)]/35">
+              <span className="font-mono text-3xl font-medium tabular-nums text-[var(--color-accent)]">
                 {n}
               </span>
               <h2 className="mt-3 font-display text-lg font-semibold">

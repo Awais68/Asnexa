@@ -4,6 +4,7 @@ import { projects, getProjectBySlug } from "@/pf/data/site";
 import { buildPageMetadata } from "@/pf/lib/seo";
 import { ProjectDetailTemplate } from "@/pf/components/project-detail-template";
 import { SITE_URL } from "@/pf/lib/site-url";
+import { PROJECT_SHARE_IMAGES } from "@/pf/data/project-share-images";
 
 
 type Props = {
@@ -29,19 +30,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found", robots: { index: false } };
 
-  const cover = project.images?.[0];
-  // A local cover has a 1200×630 JPEG share card generated from it by
-  // scripts/og-project-images.mts (npm run og:projects); the raw covers are
-  // multi-megabyte 1920×900 PNGs. A remote cover (an 800px stock photo)
-  // would misreport the declared 1200×630, so those pages keep the company card.
-  const localCover = cover && !/^(https?:)?\/\//.test(cover);
+  // A local cover does not guarantee its generated card exists. The manifest
+  // is refreshed by npm run og:projects; other projects use the company card.
+  const shareImage = Object.hasOwn(PROJECT_SHARE_IMAGES, project.slug)
+    ? PROJECT_SHARE_IMAGES[project.slug]
+    : undefined;
 
   return buildPageMetadata({
     title: project.metaTitle ?? caseStudyTitle(project.title),
     description: project.seoDescription ?? project.description,
     path: `/projects/${project.slug}`,
     type: "article",
-    ...(localCover ? { ogImage: `${SITE_URL}/images/og/projects/${project.slug}.jpg` } : {}),
+    ...(shareImage ? { ogImage: `${SITE_URL}${shareImage}` } : {}),
   });
 }
 

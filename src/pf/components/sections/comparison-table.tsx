@@ -58,7 +58,7 @@ export function ComparisonTable() {
               </span>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" role="region" aria-label="Service comparison" tabIndex={0}>
               <table className="w-full min-w-[420px] border-collapse text-sm">
                 <thead>
                   <tr className="text-left font-mono text-xs uppercase tracking-wider text-[var(--color-text-faint)]">
