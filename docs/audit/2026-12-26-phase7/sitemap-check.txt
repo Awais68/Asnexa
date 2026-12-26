@@ -1,0 +1,5 @@
+✓ All 26 eligible static pages are in the sitemap.
+✓ Excluded routes are absent.
+✓ Only the two approved insight guides are listed.
+✓ Exactly 77 unique URLs; /insights is included.
+✓ No duplicate URLs.

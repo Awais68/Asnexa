@@ -1,0 +1,312 @@
+{
+  "base": "http://127.0.0.1:49153",
+  "at": "2026-12-26T14:29:30.548Z",
+  "counts": {
+    "sitemapUrls": 77,
+    "prerenderedHtmlRoutes": 84,
+    "internalTargets": 78,
+    "redirects": 18,
+    "noindexPages": 4
+  },
+  "robots": "User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-Agent: GPTBot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-Agent: OAI-SearchBot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-Agent: ClaudeBot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-Agent: PerplexityBot\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nUser-Agent: Google-Extended\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: https://asnexatech.com/sitemap.xml\n",
+  "redirects": [
+    {
+      "from": "/service/enterprise-ai",
+      "to": "/services/enterprise-ai",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/company/about",
+      "to": "/about",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/company/process",
+      "to": "/#about",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/skills",
+      "to": "/platform/stack",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/case-studies",
+      "to": "/projects?filter=case-studies",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/projects/personal-portfolio",
+      "to": "/about",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/projects/nora-fatehi-movie-booking",
+      "to": "/projects/movie-ticket-booking",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/projects/e-commerce-dashboard",
+      "to": "/projects/one-sight-analytics-dashboard",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/projects/blue-sea-chat-app",
+      "to": "/projects/blue-sea-chat-app-2",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/projects/al-quran-institute-online",
+      "to": "/projects/al-quran-learning-platform",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/projects/task-planner-app",
+      "to": "/projects/task-automation-engine",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/projects/campaign-optimization-tool",
+      "to": "/projects/gtm100-campaign-manager",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/projects/e-commerce-marketplace",
+      "to": "/projects/ecommerce-marketplace",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/services/voice-ai-agents",
+      "to": "/services/ai-voice-agents",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/services/rag-chatbot-development",
+      "to": "/services/rag-chatbots",
+      "status": 301,
+      "hops": 1
+    },
+    {
+      "from": "/industries/financial-services",
+      "to": "/industries/finance",
+      "status": 308,
+      "hops": 1
+    },
+    {
+      "from": "/industries/transportation-logistics",
+      "to": "/industries/transportation",
+      "status": 308,
+      "hops": 1
+    },
+    {
+      "from": "/industries/retail-ecommerce",
+      "to": "/industries/retail",
+      "status": 308,
+      "hops": 1
+    }
+  ],
+  "noindex": [
+    {
+      "path": "/privacy",
+      "status": 200,
+      "directive": "noindex, nofollow"
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "directive": "noindex, nofollow"
+    },
+    {
+      "path": "/design-system",
+      "status": 200,
+      "directive": "noindex, nofollow"
+    },
+    {
+      "path": "/admin/login",
+      "status": 200,
+      "directive": "noindex, nofollow"
+    }
+  ],
+  "orphanFree": [],
+  "weakInbound": [
+    {
+      "path": "/projects/noor-haramain-travels",
+      "inbound": 2,
+      "from": [
+        "/projects",
+        "/projects/haque-travel-tours"
+      ]
+    },
+    {
+      "path": "/projects/haque-travel-tours",
+      "inbound": 2,
+      "from": [
+        "/projects",
+        "/projects/noor-haramain-travels"
+      ]
+    },
+    {
+      "path": "/projects/ai-chatbot-chainlit",
+      "inbound": 2,
+      "from": [
+        "/projects",
+        "/services/generative-ai-development"
+      ]
+    },
+    {
+      "path": "/projects/ai-recipe-generator",
+      "inbound": 2,
+      "from": [
+        "/projects",
+        "/services/generative-ai-development"
+      ]
+    },
+    {
+      "path": "/projects/obsidian-plugin-suite",
+      "inbound": 2,
+      "from": [
+        "/projects",
+        "/services/technical-consulting-mvp"
+      ]
+    },
+    {
+      "path": "/projects/school-lms-platform",
+      "inbound": 1,
+      "from": [
+        "/projects"
+      ]
+    },
+    {
+      "path": "/projects/physical-ai-robotics-book",
+      "inbound": 2,
+      "from": [
+        "/projects",
+        "/services/technical-consulting-mvp"
+      ]
+    },
+    {
+      "path": "/projects/blue-sea-chat-app-2",
+      "inbound": 1,
+      "from": [
+        "/projects"
+      ]
+    },
+    {
+      "path": "/projects/skintone-glow-skincare",
+      "inbound": 1,
+      "from": [
+        "/projects"
+      ]
+    },
+    {
+      "path": "/insights/enterprise-rag-implementation-guide",
+      "inbound": 1,
+      "from": [
+        "/insights"
+      ]
+    },
+    {
+      "path": "/insights/enterprise-voice-ai-deployment-guide",
+      "inbound": 1,
+      "from": [
+        "/insights"
+      ]
+    },
+    {
+      "path": "/services/technical-consulting-mvp",
+      "inbound": 2,
+      "from": [
+        "/about",
+        "/services"
+      ]
+    },
+    {
+      "path": "/services/ai-consulting",
+      "inbound": 2,
+      "from": [
+        "/",
+        "/services/mcp-integrations"
+      ]
+    },
+    {
+      "path": "/services/web-development",
+      "inbound": 2,
+      "from": [
+        "/",
+        "/services/mobile-app-development"
+      ]
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "inbound": 2,
+      "from": [
+        "/",
+        "/services/web-development"
+      ]
+    }
+  ],
+  "projects": {
+    "shipped": 34,
+    "gridAll": 34,
+    "showing": "Showing 12 of 34",
+    "linked": 32,
+    "listed": 32
+  },
+  "insights": {
+    "publishedClaim": 2,
+    "linkedGuides": [
+      "/insights/enterprise-rag-implementation-guide",
+      "/insights/enterprise-voice-ai-deployment-guide"
+    ],
+    "listedGuides": [
+      "/insights/enterprise-rag-implementation-guide",
+      "/insights/enterprise-voice-ai-deployment-guide"
+    ],
+    "articleCards": 17
+  },
+  "failures": [],
+  "warnings": [
+    "weak linking: /projects/noor-haramain-travels has 2 inbound link(s): /projects, /projects/haque-travel-tours",
+    "weak linking: /projects/haque-travel-tours has 2 inbound link(s): /projects, /projects/noor-haramain-travels",
+    "weak linking: /projects/ai-chatbot-chainlit has 2 inbound link(s): /projects, /services/generative-ai-development",
+    "weak linking: /projects/ai-recipe-generator has 2 inbound link(s): /projects, /services/generative-ai-development",
+    "weak linking: /projects/obsidian-plugin-suite has 2 inbound link(s): /projects, /services/technical-consulting-mvp",
+    "weak linking: /projects/school-lms-platform has 1 inbound link(s): /projects",
+    "weak linking: /projects/physical-ai-robotics-book has 2 inbound link(s): /projects, /services/technical-consulting-mvp",
+    "weak linking: /projects/blue-sea-chat-app-2 has 1 inbound link(s): /projects",
+    "weak linking: /projects/skintone-glow-skincare has 1 inbound link(s): /projects",
+    "weak linking: /insights/enterprise-rag-implementation-guide has 1 inbound link(s): /insights",
+    "weak linking: /insights/enterprise-voice-ai-deployment-guide has 1 inbound link(s): /insights",
+    "weak linking: /services/technical-consulting-mvp has 2 inbound link(s): /about, /services",
+    "weak linking: /services/ai-consulting has 2 inbound link(s): /, /services/mcp-integrations",
+    "weak linking: /services/web-development has 2 inbound link(s): /, /services/mobile-app-development",
+    "weak linking: /services/mobile-app-development has 2 inbound link(s): /, /services/web-development",
+    "/projects: 2 of 34 cards have no detail URL (backend-only entries)"
+  ],
+  "notes": [
+    "robots.txt: 6 agents checked against 77 listed paths",
+    "sitemap alias: /industries/financial-services -> 308 /industries/finance (deliberately unlisted)",
+    "sitemap alias: /industries/retail-ecommerce -> 308 /industries/retail (deliberately unlisted)",
+    "sitemap alias: /industries/transportation-logistics -> 308 /industries/transportation (deliberately unlisted)",
+    "sitemap coverage: 77 listed URLs, 84 prerendered HTML routes, 3 alias redirects unlisted, 0 listed but not built",
+    "redirects: 18 legacy paths checked, 15 301 / 3 308",
+    "internal links: 78 distinct targets, 77 listed pages with inbound links",
+    "/projects: 32 project links, 32 listed project URLs, hero/grid 34/34",
+    "/insights: 2 linked guides, 17 article cards, published claim 2, inbound enterprise-rag-implementation-guide=1, enterprise-voice-ai-deployment-guide=1",
+    "structured data: checked 5 pages"
+  ]
+}
