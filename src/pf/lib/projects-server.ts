@@ -26,7 +26,10 @@ export type ProjectCard = Pick<
   | "year"
   | "stack"
   | "highlights"
-> & { hasCaseStudy: boolean };
+  | "problem"
+  | "solution"
+  | "results"
+> & { hasCaseStudy: boolean; index?: number };
 
 /** Hard cap on the backend call: a cold Render instance must never hold up the page. */
 const API_TIMEOUT_MS = 3000;
@@ -94,6 +97,9 @@ function toCard(p: Project, hasCaseStudy: boolean): ProjectCard {
     year: p.year,
     stack: p.stack,
     highlights: p.highlights,
+    problem: p.problem,
+    solution: p.solution,
+    results: p.results,
     hasCaseStudy,
   };
 }

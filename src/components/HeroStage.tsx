@@ -20,6 +20,22 @@ export type HeroStageSlide = HeroSlide;
  * viewport (art direction), which `srcSet` alone cannot express.
  */
 function HeroPicture({ slide, priority }: { slide: HeroSlide; priority: boolean }) {
+  // A slide whose `image` already carries an extension (e.g. "Asnexa.jpeg")
+  // is a single static file rather than a webp set: serve it directly so it
+  // works on every viewport (object-cover keeps it responsive).
+  if (slide.image.includes(".")) {
+    const src = `/images/hero/${slide.image}`;
+    return (
+      <img
+        src={src}
+        alt=""
+        decoding="async"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        className="absolute inset-0 size-full object-cover object-center"
+      />
+    );
+  }
   const base = `/images/hero/${slide.image}`;
   return (
     <picture>
@@ -131,7 +147,7 @@ export function HeroStage({
 
   return (
     <>
-      <div ref={stage} className="absolute inset-0 -z-10 overflow-hidden bg-plum" aria-hidden="true">
+      <div ref={stage} className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         {slides.slice(0, mounted).map((s, i) => (
           <div
             key={s.image}
@@ -150,9 +166,11 @@ export function HeroStage({
           </div>
         ))}
         {/* Phones: the copy covers the whole frame, so the scrim is even.
-            Wider screens: dark behind the copy, clear over the subject. */}
-        <div className="absolute inset-0 bg-[#120a22]/72 md:bg-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#120a22]/85 via-[#120a22]/40 to-transparent" />
+            Wider screens: dark behind the copy, clear over the subject. Uses the
+            design-system scrim tokens so the veil is correct in both themes
+            instead of a hardcoded dark colour that muddies light mode. */}
+        <div className="absolute inset-0 bg-scrim-strong md:bg-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-scrim-strong via-scrim/40 to-transparent" />
       </div>
 
       {/*
@@ -162,19 +180,18 @@ export function HeroStage({
       */}
       <h1
         id="hero-title"
-        className="mt-6 mx-auto max-w-full font-display text-[2.9rem] font-medium leading-[1.02] tracking-[-0.025em] text-balance text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] sm:text-7xl xl:text-[5.6rem]"
+        className="mt-6 mx-auto max-w-none font-display text-[2.9rem] font-medium leading-[1.02] tracking-[-0.025em] whitespace-nowrap text-on-photo drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] sm:text-7xl xl:text-[5.6rem]"
       >
         <span key={`l1-${active}`} className="hero-copy inline">
           {slide.lineOne}
-        </span>
-        {" "}
+        </span>{" "}
         <span key={`l2-${active}`} className="hero-copy hero-copy--late inline italic text-lilac-2">
           {slide.lineTwo}
         </span>
       </h1>
       <p
         key={`sub-${active}`}
-        className="hero-copy hero-copy--late mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-white/85 drop-shadow-[0_1px_12px_rgba(0,0,0,0.5)] sm:text-xl"
+        className="hero-copy hero-copy--late mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-on-photo/85 drop-shadow-[0_1px_12px_rgba(0,0,0,0.5)] sm:text-xl"
       >
         {slide.subhead}
       </p>

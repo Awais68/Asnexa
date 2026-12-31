@@ -95,7 +95,7 @@ export const megaMenus: MegaMenu[] = [
 ];
 
 export const simpleLinks: NavLink[] = [
-  { label: "About", href: "#about" },
+  { label: "About", href: "/about" },
   { label: "ROI", href: "#roi" },
   { label: "All Services", href: "/services" },
 ];

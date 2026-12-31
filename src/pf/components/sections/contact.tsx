@@ -9,7 +9,7 @@ import { Button, buttonVariants } from "@/pf/components/ui/button";
 import { Reveal } from "@/pf/components/reveal";
 import { LocalTime } from "@/pf/components/local-time";
 import { sendMessage } from "@/pf/lib/contact";
-import { trackEvent } from "@/pf/lib/track";
+import { trackEvent, trackFormStart, trackFormSubmit, trackFormSuccess } from "@/pf/lib/track";
 import { m } from "framer-motion";
 
 const socialIconMap: Record<string, typeof Github> = {
@@ -46,9 +46,18 @@ export function Contact() {
       message: (form.elements.namedItem("message") as HTMLTextAreaElement)
         .value,
     };
+    trackFormSubmit({
+      formId: "contact_section",
+      service: subject || "General",
+    });
     try {
       await sendMessage(data);
       trackEvent("contact_form_submit", { service: subject || "General" });
+      trackFormSuccess({
+        formId: "contact_section",
+        service: subject || "General",
+        source: "contact_section",
+      });
       setSenderName(data.name.trim());
       setStatus("sent");
       form.reset();
@@ -190,6 +199,7 @@ export function Contact() {
 
                   <form
                     onSubmit={handleSubmit}
+                    onFocus={() => trackFormStart("contact_section")}
                     className="space-y-5"
                   >
                     <div>

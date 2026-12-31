@@ -34,6 +34,8 @@ const mocks = {
       return { ok: true, id: "resend-synthetic-1" };
     },
   },
+  "@/pf/lib/attribution": { sanitizeAttribution: () => ({}) },
+  "@/pf/lib/crm": { forwardToCrm: async () => "skipped" },
   "@/pf/lib/env": { env: { CONTACT_RECOVERY_SECRET: secret, RESEND_API_KEY: "local-only", SENDER_EMAIL: "qa@example.test", CONTACT_TO_EMAIL: "qa@example.test" } },
   "@/pf/lib/leads-d1": {
     async findRecoverableLeads() { return state === "failed" && attempts < 5 ? [lead] : []; },

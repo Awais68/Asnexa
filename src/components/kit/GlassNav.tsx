@@ -205,7 +205,7 @@ export function GlassNav() {
               makes the breakpoint behaviour unambiguous. */}
           <ThemeToggle />
           <div className="hidden sm:flex">
-            <Button href={primaryCta.href} size="xs" className="border-run">
+            <Button href={primaryCta.href} size="xs" className="border-run" data-cta="nav-primary">
               {primaryCta.label}
             </Button>
           </div>
@@ -315,7 +315,7 @@ export function GlassNav() {
                   ))}
                 </ul>
               </div>
-              <Button href={primaryCta.href} size="sm" className="border-run w-full">
+              <Button href={primaryCta.href} size="sm" className="border-run w-full" data-cta="nav-primary-mobile">
                 {primaryCta.label}
               </Button>
             </nav>

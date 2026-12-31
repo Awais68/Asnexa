@@ -118,7 +118,7 @@ export function Orbit({
   const banner = photo("hero-city");
   const backdrop = photo("hero-code");
   const title = (
-    <h2 id={`${id}-h`} className="font-display text-d2 font-medium text-balance text-white">
+    <h2 id={`${id}-h`} className="font-display text-d2 font-medium text-balance text-lilac-2">
       Services{" "}
       <span className="orbit-title__spin text-lilac-2" aria-hidden="true">
         ✦
@@ -167,7 +167,7 @@ export function Orbit({
         { label: "Industries", items: industries },
       ].map((group) => (
         <div key={group.label}>
-          <h3 className="font-mono text-eyebrow uppercase tracking-[0.2em] text-accent-soft">
+          <h3 className="font-mono text-eyebrow uppercase tracking-[0.2em] text-lilac-2">
             {group.label}
           </h3>
           <ul className="mt-4 grid gap-2">
@@ -175,14 +175,14 @@ export function Orbit({
               <li key={item.slug}>
                 <Link
                   href={item.href}
-                  className="flex items-start gap-3 rounded-2xl border border-line bg-panel px-4 py-3 transition-colors hover:border-line-strong hover:bg-raise"
+                  className="flex items-start gap-3 rounded-2xl border border-lilac-2/30 bg-plum-2 px-4 py-3 transition-colors hover:border-lilac-2/50 hover:bg-plum-3"
                 >
                   <span className="orbit-chip__icon mt-0.5" aria-hidden="true">
                     <Icon name={item.icon} className="size-3.5" />
                   </span>
                   <span>
-                    <span className="block font-semibold text-text">{item.name}</span>
-                    <span className="mt-0.5 block text-sm leading-snug text-muted">{item.summary}</span>
+                    <span className="block font-semibold text-lilac-2">{item.name}</span>
+                    <span className="mt-0.5 block text-sm leading-snug text-lilac-2/70">{item.summary}</span>
                   </span>
                 </Link>
               </li>
@@ -194,7 +194,22 @@ export function Orbit({
   );
 
   return (
-    <section ref={root} aria-labelledby={`${id}-h`} className="section relative isolate overflow-hidden">
+    <section
+      ref={root}
+      aria-labelledby={`${id}-h`}
+      className="section relative isolate overflow-hidden min-h-screen bg-plum text-lilac-2"
+    >
+      {/* re.jpeg as a light, full-screen backdrop on desktop; on mobile the
+          orbit animation keeps its own suitable background. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-30">
+        <img
+          src="/images/hero/re.jpeg"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="hidden md:block size-full object-cover opacity-20"
+        />
+      </div>
       <div aria-hidden="true" className="orbit-field">
         {BACKDROP.map((tile) => {
           const record = photo(tile.key);
@@ -221,7 +236,7 @@ export function Orbit({
           )}
           <div className="mx-auto max-w-3xl">
             {title}
-            <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-white/80">
+            <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-lilac-2/80">
               {services.length} service lines applied across {industries.length} sectors. Every
               node is a page.
             </p>
@@ -275,10 +290,10 @@ export function Orbit({
                       height={109}
                       className="orbit__core-mark"
                     />
-                    <span className="font-display text-base font-semibold tracking-tight text-text sm:text-lg">
+                    <span className="font-display text-base font-semibold tracking-tight text-lilac-2 sm:text-lg">
                       ASNEXA
                     </span>
-                    <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-faint">
+                    <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-lilac-2/70">
                       Applied AI
                     </span>
                   </div>

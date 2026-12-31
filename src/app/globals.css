@@ -2236,6 +2236,36 @@ html[data-motion="on"] .orbit-field__tile {
   inset: 0;
   background: var(--orbit-veil);
 }
+/* The Services & Industries section wears a fixed plum/lilac theme in both
+   light and dark mode, so its chips and core ignore the page theme tokens. */
+.bg-plum .orbit-chip {
+  background: var(--color-plum-2);
+  border-color: rgba(184, 164, 255, 0.35);
+  color: var(--color-lilac-2);
+}
+.bg-plum .orbit-chip__icon {
+  background: rgba(184, 164, 255, 0.15);
+  color: var(--color-lilac-2);
+}
+.bg-plum .orbit-chip:hover,
+.bg-plum .orbit-chip:focus-visible {
+  background: var(--color-lilac-2);
+  border-color: var(--color-lilac-2);
+  color: var(--color-plum);
+}
+.bg-plum .orbit-chip:hover .orbit-chip__icon,
+.bg-plum .orbit-chip:focus-visible .orbit-chip__icon {
+  background: var(--color-plum);
+  color: var(--color-lilac-2);
+}
+.bg-plum .orbit__core {
+  background: var(--color-plum-2);
+  border-color: rgba(184, 164, 255, 0.4);
+}
+.bg-plum .orbit__guide circle {
+  stroke: var(--color-lilac-2);
+  stroke-opacity: 0.45;
+}
 
 /* Decorative ring guides. Solid hairline circles, no ramp. */
 .orbit__guide {

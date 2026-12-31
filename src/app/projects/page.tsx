@@ -40,7 +40,10 @@ const cases: CaseItem[] = caseStudies.map((c) => {
     image: c.image,
     stack: c.stack,
     description: c.description,
+    problem: c.problem,
+    solution: c.solution,
     results: c.results,
+    conclusion: c.conclusion,
     highlights: c.highlights,
     metrics: c.metrics,
     // Private client work keeps its link off the list.

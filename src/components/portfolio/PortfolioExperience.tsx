@@ -29,7 +29,10 @@ export type CaseItem = {
   image: string;
   stack?: string[];
   description: string;
+  problem?: string;
+  solution?: string;
   results: string;
+  conclusion?: string;
   highlights: string[];
   metrics?: { value: string; label: string }[];
   href?: string;
@@ -276,6 +279,16 @@ function Hero({ mode, stats, caseCount }: { mode: AfterHoursMode; stats: { value
                 {mode === "all" ? "Browse the work" : "Read the case studies"} <ArrowDown aria-hidden="true" className="size-4" />
               </a>
             </div>
+            {/* Asnexa logo top-right */}
+            <div className="absolute top-6 right-6 md:top-8 md:right-8 flex items-center gap-2">
+              <Image
+                src="/brand/asnexa-logo-full-white.png"
+                alt="Asnexa logo"
+                width={40}
+                height={40}
+                className="rounded-md"
+              />
+            </div>
           </motion.div>
         </AnimatePresence>
 
@@ -508,6 +521,10 @@ function Plate({
           sizes={sizes}
           className="transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.05]"
         />
+        {/* Skeleton while loading for local images */}
+        {src && !/^https?:\/\//i.test(src) && (
+          <div className="absolute inset-0 bg-line/30 rounded-glass-lg animate-pulse" />
+        )}
       </div>
       <p className="pf2-seat text-[0.78rem] font-semibold text-text">{label}</p>
     </div>
@@ -584,7 +601,7 @@ function AllWork({
         </p>
       </div>
 
-      <ul ref={grid} className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 lg:mt-14">
+      <ul ref={grid} className="mt-10 grid gap-5 grid-cols-1 lg:mt-14">
         {cards.map((p, i) => (
           <ProjectTile key={p.slug} project={p} hidden={i >= visible} flip={i % 2 === 1} />
         ))}
@@ -626,19 +643,26 @@ function ProjectTile({
     >
       <article
         data-tilt
-        className="pf2-card lglass-panel relative flex h-full flex-col overflow-hidden rounded-glass"
+        className="pf2-card lglass-panel relative grid overflow-hidden rounded-glass-lg lg:grid-cols-[1.1fr_1fr]"
       >
-        <Plate
-          src={p.images?.[0]}
-          alt={`${p.title} screenshot`}
-          sizes="(min-width:1536px) 24vw, (min-width:1280px) 32vw, (min-width:640px) 48vw, 100vw"
-          label={p.category}
-          flip={flip}
-          frameClassName="aspect-[16/10]"
-        />
-
-        <div className="flex flex-1 flex-col p-6 lg:p-7">
-          <h3 className="font-display text-[1.35rem] font-medium leading-tight text-text 2xl:text-[1.45rem]">
+        <div className={`p-3 sm:p-4 lg:flex lg:items-center ${flip ? "lg:order-last" : ""}`}>
+          <Plate
+            src={p.images?.[0]}
+            alt={`${p.title} screenshot`}
+            sizes="(min-width:1024px) 50vw, 100vw"
+            label={p.category}
+            flip={flip}
+            className="w-full"
+            frameClassName="aspect-[16/10]"
+          />
+        </div>
+        <div className="flex flex-col p-7 sm:p-9 lg:py-10 lg:pr-10 lg:pl-8">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs font-semibold text-accent">{String(p.index || 1).padStart(2, '0')}</span>
+            <span className="text-faint">/</span>
+            <span className="font-mono text-xs text-muted">{p.category}</span>
+          </div>
+          <h3 className="font-display text-[1.9rem] font-medium leading-[1.1] text-balance text-text sm:text-[2.25rem]">
             {p.hasCaseStudy ? (
               <Link
                 href={`/projects/${p.slug}`}
@@ -659,34 +683,66 @@ function ProjectTile({
               p.title
             )}
           </h3>
-          {p.subtitle && <p className="mt-1.5 text-sm text-accent">{p.subtitle}</p>}
-          <div className="mt-3 flex-1">
-            <p className="line-clamp-3 text-sm leading-relaxed text-muted">{p.description}</p>
+          {p.subtitle && <p className="mt-2 text-base text-accent">{p.subtitle}</p>}
+          <div className="mt-4">
+            <p className="leading-relaxed text-pretty text-muted text-base">{p.description}</p>
           </div>
-
-          {p.highlights && (
-            <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-line">
-              {p.highlights.slice(0, 3).map((h) => (
-                <div key={h.label} className="flex flex-col bg-raise px-2.5 py-2.5">
-                  <dt className="text-[0.7rem] leading-snug text-faint">{h.label}</dt>
-                  <dd className="order-first truncate text-sm font-semibold text-text">{h.value}</dd>
-                </div>
-              ))}
-            </dl>
+          {p.problem && (
+            <p className="mt-4 text-sm text-[var(--color-text-muted)] line-clamp-2">
+              <span className="font-mono text-xs uppercase tracking-[0.15em] text-[var(--color-accent)]">
+                Problem
+              </span>
+              <span className="ml-2 break-words">{p.problem}</span>
+            </p>
+          )}
+          {p.solution && (
+            <p className="mt-2 text-sm text-[var(--color-text-muted)] line-clamp-2">
+              <span className="font-mono text-xs uppercase tracking-[0.15em] text-[var(--color-accent)]">
+                Solution
+              </span>
+              <span className="ml-2 break-words">{p.solution}</span>
+            </p>
           )}
 
-          <div className="relative z-10 mt-5 flex items-center gap-4 border-t border-line pt-4 text-sm">
+          {p.highlights && (
+            <div className="mt-7">
+              <Metrics metrics={p.highlights.map(h => ({ value: h.value, label: h.label }))} />
+            </div>
+          )}
+
+          <div className="mt-6 border-t border-line pt-5">
+            <p className="text-[0.8125rem] font-semibold text-accent">What changed</p>
+            <p className="mt-2 text-[0.95rem] leading-relaxed text-pretty text-text">
+              {p.results || `Production deployment of ${p.title} with full integration and zero downtime.`}
+            </p>
+          </div>
+
+          {p.stack && (
+            <div className="mt-6">
+              <Stack items={p.stack} />
+            </div>
+          )}
+
+          <div className="relative z-10 mt-auto pt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {p.hasCaseStudy && (
+              <Link
+                href={`/projects/${p.slug}`}
+                className="border-run inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-2 px-6 font-semibold text-on-accent shadow-[var(--shadow-accent)] transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                Read case study <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
+            )}
             {live ? (
               <a
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-accent-2-text hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-text underline-offset-4 hover:text-accent-2-text hover:underline"
               >
-                Live site <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                Visit live site <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </a>
             ) : p.isPrivate ? (
-              <span className="inline-flex items-center gap-1 text-faint">
+              <span className="inline-flex items-center gap-1 text-faint text-sm">
                 <Lock aria-hidden="true" className="size-3.5" /> Private client work
               </span>
             ) : null}
@@ -696,12 +752,11 @@ function ProjectTile({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${p.title} on GitHub`}
-                className="text-muted hover:text-text"
+                className="text-muted hover:text-text ml-auto"
               >
-                <Github className="size-4" />
+                <Github className="size-5" />
               </a>
             )}
-            <span className="ml-auto text-muted">Case study</span>
           </div>
         </div>
       </article>
@@ -754,6 +809,23 @@ function CaseStudies({ cases }: { cases: CaseItem[] }) {
           <CaseRow key={c.slug} item={c} index={i} featured={i === 0} />
         ))}
       </ol>
+
+      {/* "More Case Studies" section */}
+      <div className="mt-16 pt-8 border-t border-line">
+        <div className="mx-auto max-w-3xl px-6 sm:px-8 lg:px-12 text-center">
+          <h3 className="font-display text-xl font-semibold text-text mb-4">
+            More Case Studies
+          </h3>
+          <p className="text-muted text-lg leading-relaxed mb-6">
+            Explore our complete portfolio of shipped projects, filter by category, or
+            contact us to discuss building custom AI agents, SaaS platforms, or automation
+            workflows tailored to your business needs.
+          </p>
+          <CtaButton href="/contact" tone="light">
+            Start a project discussion
+          </CtaButton>
+        </div>
+      </div>
     </motion.section>
   );
 }

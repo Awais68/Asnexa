@@ -8,7 +8,7 @@ import { Github, Linkedin } from "@/pf/lib/brand-icons";
 import { profile, services } from "@/pf/data/site";
 import { LocalTime } from "@/pf/components/local-time";
 import { sendMessage } from "@/pf/lib/contact";
-import { trackEvent } from "@/pf/lib/track";
+import { trackEvent, trackFormStart, trackFormSubmit, trackFormSuccess } from "@/pf/lib/track";
 import { Magnetic } from "@/pf/components/motion/gsap-fx";
 import { cn } from "@/pf/lib/utils";
 
@@ -229,6 +229,12 @@ function ConsultationForm() {
       (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement)
         ?.value ?? "";
 
+    trackFormSubmit({
+      formId: "contact_console",
+      service: interest,
+      budget,
+    });
+
     try {
       await sendMessage({
         name: value("name"),
@@ -247,6 +253,11 @@ function ConsultationForm() {
         budget,
       });
       trackEvent("consultation_request", {
+        service: interest,
+        source: "contact_page",
+      });
+      trackFormSuccess({
+        formId: "contact_console",
         service: interest,
         source: "contact_page",
       });
@@ -313,6 +324,7 @@ function ConsultationForm() {
             <m.form
               key="form"
               onSubmit={handleSubmit}
+              onFocus={() => trackFormStart("contact_console")}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="space-y-6 px-6 py-7 sm:px-8 sm:py-8"

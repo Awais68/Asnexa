@@ -3,6 +3,8 @@ import { clientIp, createRateLimiter, rateLimitResponse } from "@/pf/lib/rate-li
 import { env } from "@/pf/lib/env";
 import { buildContactEmail } from "@/pf/lib/contact-email";
 import { sendViaResend } from "@/pf/lib/contact-delivery";
+import { sanitizeAttribution } from "@/pf/lib/attribution";
+import { forwardToCrm } from "@/pf/lib/crm";
 
 /**
  * Contact endpoint powering the contact console and the consultation modal.
@@ -17,6 +19,10 @@ import { sendViaResend } from "@/pf/lib/contact-delivery";
  * key. Set CONTACT_MIRROR_TO_BACKEND=true to also store it in the Express
  * backend's admin inbox (off by default: the backend sends its own email on
  * POST /messages, which would arrive as a duplicate).
+ *
+ * Phase 9: the request may carry the visitor's anonymous session id and
+ * campaign attribution; both are re-sanitised here and stored on the lead, and
+ * the lead is forwarded to an approved CRM only when CRM_WEBHOOK_URL is set.
  */
 
 export const runtime = "nodejs";
@@ -52,6 +58,8 @@ const MAX = {
   service: 160,
   budget: 80,
   idempotencyKey: 80,
+  sessionId: 64,
+  market: 40,
 } as const;
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -183,6 +191,13 @@ export async function POST(req: Request) {
 
   const idempotencyKey = /^[\w-]{16,80}$/.test(suppliedKey) ? suppliedKey : crypto.randomUUID();
 
+  // Phase 9 attribution: campaign metadata only, re-sanitised server-side so a
+  // client can never store an unexpected field. The session id is the anonymous
+  // key that ties this lead back to the visitor's funnel events.
+  const suppliedSessionId = field(body, "sessionId");
+  const sessionId = /^[\w-]{16,64}$/.test(suppliedSessionId) ? suppliedSessionId : undefined;
+  const attribution = sanitizeAttribution(body.attribution);
+
   const lead = {
     name,
     email,
@@ -193,6 +208,9 @@ export async function POST(req: Request) {
     budget: field(body, "budget"),
     sourcePage: field(body, "sourcePage") || refererPath(req),
     ip: clientIp(req),
+    sessionId,
+    market: field(body, "market"),
+    attribution,
   };
 
   // Local QA can exercise the real form and validation without sending email,
@@ -271,6 +289,30 @@ export async function POST(req: Request) {
   }
 
   await mirrorToBackend({ name, email, subject, message });
+
+  // Optional approved-CRM hop. Skipped entirely until CRM_WEBHOOK_URL is set;
+  // a CRM failure never changes the response the visitor already earned.
+  try {
+    await forwardToCrm({
+      idempotencyKey,
+      receivedAt: new Date().toISOString(),
+      lead: {
+        name,
+        email,
+        subject,
+        message,
+        company: lead.company || undefined,
+        service: lead.service || undefined,
+        budget: lead.budget || undefined,
+        sourcePage: lead.sourcePage || undefined,
+        market: lead.market || undefined,
+      },
+      attribution,
+      sessionId,
+    });
+  } catch {
+    console.error("[crm] forward failed unexpectedly");
+  }
 
   return Response.json({ ok: true, status: "sent", message: "Message sent successfully" });
 }

@@ -1797,6 +1797,7 @@ export type Testimonial = {
   role: string;
   source: "Fiverr" | "Upwork";
   rating: number;
+  status?: "active" | "pending" | "archived";
 };
 
 export const testimonials: Testimonial[] = [
@@ -1807,6 +1808,7 @@ export const testimonials: Testimonial[] = [
     role: "Client, Fiverr",
     source: "Fiverr",
     rating: 5,
+    status: "active",
   },
   {
     quote:
@@ -1815,6 +1817,7 @@ export const testimonials: Testimonial[] = [
     role: "Client, Fiverr",
     source: "Fiverr",
     rating: 5,
+    status: "active",
   },
   {
     quote:
@@ -1823,6 +1826,7 @@ export const testimonials: Testimonial[] = [
     role: "Client, Fiverr",
     source: "Fiverr",
     rating: 5,
+    status: "active",
   },
   {
     quote:
@@ -1831,6 +1835,7 @@ export const testimonials: Testimonial[] = [
     role: "Client, Fiverr",
     source: "Fiverr",
     rating: 5,
+    status: "active",
   },
   {
     quote: "Knowledgeable and easy to work with. Highly dependable. Thanks!",
@@ -1838,6 +1843,7 @@ export const testimonials: Testimonial[] = [
     role: "Client, Upwork",
     source: "Upwork",
     rating: 5,
+    status: "active",
   },
   {
     quote:
@@ -1846,6 +1852,7 @@ export const testimonials: Testimonial[] = [
     role: "Client, Upwork",
     source: "Upwork",
     rating: 5,
+    status: "active",
   },
 ];
 

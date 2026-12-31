@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { MotionProvider } from "@/pf/components/motion-provider";
 import { DeferredWidgets } from "@/pf/components/deferred-widgets";
+import { FunnelTracker } from "@/pf/components/funnel-tracker";
 
 /**
  * Floating chrome (AI assistant, WhatsApp launcher, scroll progress,
@@ -19,6 +20,8 @@ export function SiteWidgets() {
   if (pathname?.startsWith("/admin")) return null;
   return (
     <div data-pf-widgets>
+      {/* Conversion funnel: page views + delegated CTA clicks. Renders nothing. */}
+      <FunnelTracker />
       <MotionProvider>
         <DeferredWidgets />
       </MotionProvider>

@@ -2,6 +2,7 @@ import { constantTimeEqual } from "@/pf/lib/admin-auth";
 import { buildContactEmail } from "@/pf/lib/contact-email";
 import { sendViaResend } from "@/pf/lib/contact-delivery";
 import { env } from "@/pf/lib/env";
+import { forwardToCrm } from "@/pf/lib/crm";
 import {
   claimLeadDelivery,
   findRecoverableLeads,
@@ -47,8 +48,38 @@ export async function POST(request: Request) {
         }),
       });
       await markLeadDelivery(lead.idempotency_key, result.ok ? "sent" : "failed", result.ok ? result.id : null);
-      if (result.ok) sent++;
-      else failed++;
+      if (result.ok) {
+        sent++;
+        // Same approved-CRM hop as the live path; skipped with no CRM_WEBHOOK_URL.
+        try {
+          await forwardToCrm({
+            idempotencyKey: lead.idempotency_key,
+            receivedAt: new Date().toISOString(),
+            lead: {
+              name: lead.name,
+              email: lead.email,
+              subject: lead.subject,
+              message: lead.message,
+              company: lead.company ?? undefined,
+              service: lead.service ?? undefined,
+              budget: lead.budget ?? undefined,
+              market: lead.market ?? undefined,
+            },
+            attribution: {
+              utm_source: lead.utm_source ?? undefined,
+              utm_medium: lead.utm_medium ?? undefined,
+              utm_campaign: lead.utm_campaign ?? undefined,
+              referrer_host: lead.referrer_host ?? undefined,
+              landing_page: lead.landing_page ?? undefined,
+            },
+            sessionId: lead.session_id ?? undefined,
+          });
+        } catch {
+          console.error("[crm] recovery forward failed unexpectedly");
+        }
+      } else {
+        failed++;
+      }
     }
   } catch (error) {
     console.error("[contact-recovery] batch failed", {

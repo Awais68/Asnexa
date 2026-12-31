@@ -48,11 +48,11 @@ export function CTABand({
           </p>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted">{body}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Button href={primary.href} size="lg" magnetic>
+            <Button href={primary.href} size="lg" magnetic data-cta="cta-band-primary">
               {primary.label}
             </Button>
             {secondary && (
-              <Button href={secondary.href} variant="secondary" size="lg">
+              <Button href={secondary.href} variant="secondary" size="lg" data-cta="cta-band-secondary">
                 {secondary.label}
               </Button>
             )}

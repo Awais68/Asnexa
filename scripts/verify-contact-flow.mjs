@@ -54,6 +54,8 @@ Module._load = function(request, parent, isMain) {
       return { ok: true, id: `resend-${providerCalls.length}` };
     },
   };
+  if (request === "@/pf/lib/attribution") return { sanitizeAttribution: () => ({}) };
+  if (request === "@/pf/lib/crm") return { forwardToCrm: async () => "skipped" };
   return originalLoad.call(this, request, parent, isMain);
 };
 const testModule = new Module(routePath);

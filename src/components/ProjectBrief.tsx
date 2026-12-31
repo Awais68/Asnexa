@@ -9,6 +9,7 @@ import { industries } from "@/content/industries";
 import { regions } from "@/content/regions";
 import { useSelectedService } from "@/lib/brief-store";
 import { sendMessage } from "@/pf/lib/contact";
+import { trackFormStart, trackFormSubmit, trackFormSuccess } from "@/pf/lib/track";
 
 const stages = [
   { id: "idea", label: "An idea or problem" },
@@ -106,10 +107,19 @@ export function ProjectBrief() {
     }
     setError("");
     setSending(true);
+    trackFormSubmit({
+      formId: "project_brief",
+      service: serviceBySlug(brief.service)?.name ?? "Not sure yet",
+    });
     try {
       await sendMessage({
         name: name.trim(), email: email.trim(), subject: `Project brief: ${serviceBySlug(brief.service)?.name ?? "New enquiry"}`,
-        message: summary, service: brief.service, budget: brief.timeline,
+        message: summary, service: brief.service, budget: brief.timeline, market: brief.market,
+      });
+      trackFormSuccess({
+        formId: "project_brief",
+        service: serviceBySlug(brief.service)?.name ?? "Not sure yet",
+        source: "project_brief",
       });
       setSent(true);
     } catch {
@@ -128,6 +138,7 @@ export function ProjectBrief() {
           <motion.form
             key="form"
             onSubmit={onSubmit}
+            onFocus={() => trackFormStart("project_brief")}
             noValidate
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -289,7 +300,7 @@ export function ProjectBrief() {
         Building, reviewing, and copying the brief stays in your browser. If you choose Send project brief, the summary and your contact details go through our enquiry form for follow-up. Read the{" "}
         <Link href="/privacy" className="shrink-0 font-semibold text-accent underline">privacy notice</Link>.
       </p>
-      {process.env.NEXT_PUBLIC_BOOKING_URL && <a className="mt-3 inline-flex text-sm font-semibold text-accent underline" href={process.env.NEXT_PUBLIC_BOOKING_URL} target="_blank" rel="noreferrer">Prefer to book a call?</a>}
+      {process.env.NEXT_PUBLIC_BOOKING_URL && <a className="mt-3 inline-flex text-sm font-semibold text-accent underline" data-cta="project-brief-book" href={process.env.NEXT_PUBLIC_BOOKING_URL} target="_blank" rel="noreferrer">Prefer to book a call?</a>}
     </div>
   );
 }

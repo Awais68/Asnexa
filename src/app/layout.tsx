@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { company } from "@/content/site";
-import { ThemeProvider } from "@/components/kit/ThemeProvider";
+import { ThemeProvider, ScrollTopOnNavigate } from "@/components/kit";
 import { SiteWidgets } from "@/pf/components/site-widgets";
 import { DEFAULT_OG_IMAGE } from "@/pf/lib/seo";
 import { siteGraph } from "@/pf/lib/schema";
@@ -106,6 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Site-wide structured data: Organization + WebSite, once per page. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteGraph()) }} />
         <ThemeProvider>
+          <ScrollTopOnNavigate />
           {children}
           <SiteWidgets />
         </ThemeProvider>

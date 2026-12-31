@@ -14,10 +14,10 @@ export function Hero() {
   // measure so it lines up with every section below.
   return (
     <section aria-labelledby="hero-title" className="relative -mt-20 pb-6">
-      <div className="on-dark relative isolate overflow-hidden text-white">
+      <div className="relative isolate overflow-hidden">
         <div className="mx-auto flex min-h-[46rem] max-w-[1500px] flex-col items-center justify-end px-6 pb-16 pt-28 text-center sm:min-h-[50rem] sm:px-12 sm:pt-32 sm:pb-20 lg:min-h-[54rem] lg:justify-end lg:px-16 lg:pb-24 lg:pt-40">
-          <p className="hero-eyebrow inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1.5 self-center rounded-full py-1.5 pl-2 pr-2 text-white sm:pr-4 backdrop-blur-md">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em]">
+          <p className="hero-eyebrow inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1.5 self-center rounded-full py-1.5 pl-2 pr-2 text-on-photo sm:pr-4 backdrop-blur-md">
+            <span className="inline-flex items-center gap-2 rounded-full bg-on-photo/15 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em]">
               <span className="relative flex size-2" aria-hidden="true">
                 <span className="hero-eyebrow-ping absolute inset-0 rounded-full bg-lilac-2" />
                 <span className="relative size-2 rounded-full bg-lilac-2" />
@@ -27,9 +27,9 @@ export function Hero() {
             {hero.eyebrowTags.map((tag) => (
               <span
                 key={tag}
-                className="hidden items-center gap-3 text-[0.8rem] font-medium tracking-wide text-white/85 sm:inline-flex"
+                className="hidden items-center gap-3 text-[0.8rem] font-medium tracking-wide text-on-photo/85 sm:inline-flex"
               >
-                <span className="size-1 rounded-full bg-white/40" aria-hidden="true" />
+                <span className="size-1 rounded-full bg-on-photo/40" aria-hidden="true" />
                 {tag}
               </span>
             ))}
@@ -41,7 +41,7 @@ export function Hero() {
               </CtaButton>
               <a
                 href={hero.secondaryCta.href}
-                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-white/30 px-7 font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+                className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-on-photo/30 px-7 font-semibold text-on-photo transition-colors hover:border-on-photo hover:bg-on-photo/10"
               >
                 {hero.secondaryCta.label}
               </a>

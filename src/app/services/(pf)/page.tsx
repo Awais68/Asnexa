@@ -52,10 +52,10 @@ export default function ServicesPage() {
             </Reveal>
             <Reveal delay={0.15}>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link href="/contact#consultation-form">
+                <Link href="/contact#consultation-form" data-cta="services-hero-primary">
                   <Button size="lg">Get Your Project Done</Button>
                 </Link>
-                <Link href="/contact#consultation-form">
+                <Link href="/contact#consultation-form" data-cta="services-hero-book">
                   <Button variant="outline" size="lg">
                     Book a Free Consultation
                   </Button>

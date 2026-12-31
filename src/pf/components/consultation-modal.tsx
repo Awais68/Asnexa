@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { profile, services } from "@/pf/data/site";
 import { sendMessage } from "@/pf/lib/contact";
-import { trackEvent } from "@/pf/lib/track";
+import { trackEvent, trackFormStart, trackFormSubmit, trackFormSuccess } from "@/pf/lib/track";
 import { isAssistantOpen, onAssistantOpenChange } from "@/pf/lib/assistant-state";
 import { onOpenConsultation, openConsultation } from "@/pf/lib/consultation";
 import { Magnetic } from "@/pf/components/motion/gsap-fx";
@@ -127,6 +127,12 @@ export function ConsultationModal() {
       form.elements.namedItem("details") as HTMLTextAreaElement
     ).value;
 
+    trackFormSubmit({
+      formId: "consultation_modal",
+      service: interest,
+      budget,
+    });
+
     try {
       await sendMessage({
         name,
@@ -137,6 +143,11 @@ export function ConsultationModal() {
         budget,
       });
       trackEvent("consultation_request", { service: interest, source });
+      trackFormSuccess({
+        formId: "consultation_modal",
+        service: interest,
+        source,
+      });
       setStatus("sent");
       form.reset();
     } catch {
@@ -251,7 +262,11 @@ export function ConsultationModal() {
                     </button>
                   </m.div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <form
+                    onSubmit={handleSubmit}
+                    onFocus={() => trackFormStart("consultation_modal")}
+                    className="space-y-4"
+                  >
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <Field label="Name">
                         <input

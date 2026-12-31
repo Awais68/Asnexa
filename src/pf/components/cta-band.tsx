@@ -41,11 +41,12 @@ export function CtaBand({
         </Reveal>
         <Reveal delay={0.1}>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className={buttonVariants({ size: "lg" })}>
+            <Link href="/contact" className={buttonVariants({ size: "lg" })} data-cta="services-cta-book">
               Book a Free Consultation
             </Link>
             <a
               href={`mailto:${profile.email}?subject=Project%20Inquiry&body=Hi%20AsNexa%20team%2C%0A%0A`}
+              data-cta="services-cta-email"
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               <Mail className="h-4 w-4" />

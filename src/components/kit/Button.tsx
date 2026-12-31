@@ -45,6 +45,12 @@ export interface ButtonProps {
   /** Set when the destination is outside the site. */
   external?: boolean;
   "aria-label"?: string;
+  /**
+   * Stable analytics id for the site-wide funnel listener
+   * (`src/pf/components/funnel-tracker.tsx`). Purely additive: no markup,
+   * styling or behaviour changes.
+   */
+  "data-cta"?: string;
 }
 
 /**

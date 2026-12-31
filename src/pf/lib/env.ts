@@ -62,6 +62,14 @@ const schema = z
       (v) => v === undefined || v.length >= 32,
       "must be at least 32 characters"
     ),
+    // Approved-CRM forward (Phase 9). Unset: leads go nowhere but the email,
+    // D1 and the optional backend mirror. The URL may carry a token, so it is
+    // set as a Worker secret rather than a plain var.
+    CRM_WEBHOOK_URL: optional.refine(
+      (v) => v === undefined || /^https:\/\//i.test(v),
+      "must be an https URL"
+    ),
+    CRM_WEBHOOK_SECRET: optional,
 
     // Shared rate limits, chat token budget and chat history. Without them
     // each server instance falls back to its own in-memory store. The KV_*

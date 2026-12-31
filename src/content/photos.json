@@ -1,4 +1,19 @@
 {
+  "asnexa-office": {
+    "id": "asnexa-office-hq",
+    "query": "asnexa technologies office",
+    "raw": "https://images.unsplash.com/photo-1497366216548-37526070297c",
+    "width": 1344,
+    "height": 756,
+    "color": "#151a28",
+    "blurHash": "L26v,TfQ000000ay^%ay00ay~qj[",
+    "alt": "AsNexa Technologies applied AI office headquarters with holographic team collaboration",
+    "author": "AsNexa",
+    "authorUrl": "https://asnexatech.com",
+    "photoUrl": "https://asnexatech.com",
+    "downloadLocation": "https://asnexatech.com",
+    "tracked": false
+  },
   "hero-voice": {
     "id": "wnpf3Q5pkXA",
     "query": "customer service headset smiling office",

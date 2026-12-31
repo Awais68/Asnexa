@@ -8,6 +8,8 @@ export function CtaButton({
   tone = "dark",
   className = "",
   onClick,
+  /** Stable funnel id for the site-wide click listener; no visual effect. */
+  dataCta,
 }: {
   href?: string;
   children?: React.ReactNode;
@@ -15,11 +17,13 @@ export function CtaButton({
   tone?: "dark" | "light";
   className?: string;
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+  dataCta?: string;
 }) {
   return (
     <a
       href={href}
       onClick={onClick}
+      data-cta={dataCta}
       className={`cta ${size === "sm" ? "cta-sm" : ""} ${tone === "light" ? "cta-light" : ""} ${className}`}
     >
       <span>{children}</span>

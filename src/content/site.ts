@@ -112,10 +112,10 @@ export const hero = {
   secondaryCta: { label: "See it working", href: "#demo" },
   slides: [
     {
-      image: "agentic-ai",
-      width: 1600,
-      alt: "Humanoid AI agents working with holographic documents in a bright office",
-      caption: "Agentic AI",
+      image: "Asnexa.jpeg",
+      width: 1344,
+      alt: "AsNexa Technologies applied AI office headquarters with holographic team collaboration",
+      caption: "Our Office",
       lineOne: "AI Agents That Own",
       lineTwo: "The Work, End To End.",
       subhead:

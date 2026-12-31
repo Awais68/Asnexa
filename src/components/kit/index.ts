@@ -21,6 +21,7 @@ export { LogoStrip } from "./LogoStrip";
 export { Marquee } from "./Marquee";
 export { MotionProvider } from "./MotionProvider";
 export { ScrollToTop } from "./ScrollToTop";
+export { ScrollTopOnNavigate } from "./ScrollTopOnNavigate";
 export { Section } from "./Section";
 export { SectionHeader } from "./SectionHeader";
 export { SiteFooter } from "./SiteFooter";

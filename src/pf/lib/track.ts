@@ -1,19 +1,22 @@
-const ENABLED =
-  typeof window !== "undefined" &&
-  process.env.NODE_ENV === "production" &&
-  Boolean(process.env.NEXT_PUBLIC_GA_ID);
+/**
+ * Event-tracking entry point used across the site.
+ *
+ * Phase 9 moved the implementation into `@/pf/lib/analytics`, which owns the
+ * event allowlist, the privacy scrub, deduplication and the first-party queue.
+ * This module keeps the original `trackEvent(name, params)` signature so
+ * existing callers and docs stay valid.
+ */
+export {
+  trackEvent,
+  trackPageView,
+  trackCtaClick,
+  trackFormStart,
+  trackFormSubmit,
+  trackFormSuccess,
+  trackBookingClick,
+  isTrackingAllowed,
+  getRecentEvents,
+  getSessionId,
+} from "@/pf/lib/analytics";
 
-export function trackEvent(
-  name: string,
-  params?: Record<string, string | number | boolean | undefined>,
-) {
-  if (!ENABLED) return;
-  window.dataLayer?.push(["event", name, params]);
-}
-
-declare global {
-  interface Window {
-    /** Pushed to by @next/third-parties' GoogleAnalytics tag. */
-    dataLayer?: unknown[];
-  }
-}
+export type { AnalyticsEvent, AnalyticsParams } from "@/pf/lib/analytics";

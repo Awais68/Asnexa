@@ -11,6 +11,7 @@ import "server-only";
 
 import { getLeadsDb } from "@/pf/lib/cf-bindings";
 import { hashIp } from "@/pf/lib/ip-hash";
+import type { LeadAttribution } from "@/pf/lib/attribution";
 
 export type ContactLead = {
   name: string;
@@ -25,6 +26,12 @@ export type ContactLead = {
   resendId: string | null;
   ip: string;
   idempotencyKey: string;
+  /** Anonymous per-session id shared with the client-side event queue (Phase 9). */
+  sessionId?: string;
+  /** Region the visitor declared in the project brief, e.g. `middle-east`. */
+  market?: string;
+  /** Campaign/booking attribution for this session (Phase 9). */
+  attribution?: LeadAttribution;
 };
 
 const nullIfEmpty = (v: string | undefined) => (v && v.trim() ? v : null);
@@ -37,11 +44,13 @@ export async function saveLeadToD1(lead: ContactLead): Promise<boolean> {
       return false;
     }
     const id = crypto.randomUUID();
+    const attribution = lead.attribution;
     const result = await db
       .prepare(
         `INSERT OR IGNORE INTO leads
-           (id, created_at, name, email, subject, company, service, budget, message, source_page, resend_id, ip_hash, idempotency_key, delivery_status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`
+           (id, created_at, name, email, subject, company, service, budget, message, source_page, resend_id, ip_hash, idempotency_key, delivery_status,
+            utm_source, utm_medium, utm_campaign, referrer_host, landing_page, session_id, market)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         id,
@@ -56,7 +65,14 @@ export async function saveLeadToD1(lead: ContactLead): Promise<boolean> {
         nullIfEmpty(lead.sourcePage),
         lead.resendId,
         hashIp(lead.ip),
-        lead.idempotencyKey
+        lead.idempotencyKey,
+        nullIfEmpty(attribution?.utm_source),
+        nullIfEmpty(attribution?.utm_medium),
+        nullIfEmpty(attribution?.utm_campaign),
+        nullIfEmpty(attribution?.referrer_host),
+        nullIfEmpty(attribution?.landing_page),
+        nullIfEmpty(lead.sessionId),
+        nullIfEmpty(lead.market)
       )
       .run();
     if (!result.success) return false;
@@ -86,6 +102,15 @@ export type RecoverableLead = {
   service: string | null;
   budget: string | null;
   message: string;
+  // Phase 9: attribution captured when the lead arrived; NULL for leads
+  // created before migration 0004.
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
+  referrer_host?: string | null;
+  landing_page?: string | null;
+  session_id?: string | null;
+  market?: string | null;
 };
 
 /** Claim is atomic, so concurrent form retries and scheduled workers cannot race sends. */
@@ -102,7 +127,8 @@ export async function claimLeadDelivery(key: string): Promise<RecoverableLead | 
   ).bind(key).run();
   if (!claimed.success || Number(claimed.meta?.changes ?? 0) !== 1) return null;
   return db.prepare(
-    `SELECT idempotency_key, name, email, subject, company, service, budget, message
+    `SELECT idempotency_key, name, email, subject, company, service, budget, message,
+            utm_source, utm_medium, utm_campaign, referrer_host, landing_page, session_id, market
        FROM leads WHERE idempotency_key = ?`
   ).bind(key).first<RecoverableLead>();
 }
